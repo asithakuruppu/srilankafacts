@@ -577,6 +577,39 @@ These were stated by you or are standing rules in [brainstorm-decisions.md](../b
 
 ---
 
+## D-055: Local-authority and MOH profile pages render only from a publishable composition
+- **Status:** Accepted · 2026-11-21 (proposed by the agent; accepted by the lead 2026-11-21; builds on D-046, D-030, D-040)
+- **Context:** `slf composition profile` now writes per-unit profiles (population, age, households, housing, rates recomputed from counts) from a composition build. The only membership source held, nuuuwan `gig-data`, has no licence. The internal run shows 423 spine GNs with no local authority and 986 with no MOH area, 97 local authorities and 88 MOH areas whose own shape overlaps their GN union poorly (IoU < 0.9), and 16 local authorities whose population DCS places mostly under another local-authority type.
+- **Decision (proposed):** (1) the website route `/units/la` and `/units/moh` renders profiles only from a file marked `publishable: true`, which is written only when the membership dataset passes the rights gate (D-046); otherwise it says unavailable and why. (2) `gig-data` stays internal. (3) The profiles of a source that passes the gate must show the flags (coverage gaps, shape disagreement, DCS type mismatch) beside each unit.
+- **Alternatives:** publish gig-data profiles under D-030-style terms (rejected: no stated origin, so no one to notify or credit, and the QA gaps above); hide flagged units (rejected: rule 6, show with the reason).
+- **Consequences:** nothing public changes now. Publishing needs an official GN list per unit with rights recorded, plus copying `units-<scheme>.json` into `web/public/release/atlas/` (atlas export wiring is not done).
+- **Revisit when:** an official GN list per local authority or MOH area is held with rights recorded.
+
+---
+
+## D-056: Population-weighted grid v1 from WorldPop weights at H3 r9 and r10, built locally; web unchanged
+- **Status:** Proposed · 2026-11-21 (agent proposal; implements D-014, G07 steps 1, 5 and 6 in part; follows D-048's "revisit when"). The lead replied "approved" on 2026-11-21 to the report recommending WorldPop as the primary weight source; web adoption (`/area`) still waits for the bundle-size check.
+- **Context:** D-048 deferred population weights and resolution 10 until the G07 rights work was done.
+- **Decision:**
+  - `slf grid popweights` builds weights from WorldPop R2025A 100 m (CC BY 4.0): pixels to r10 cells by centre, normalised within each GN, r9 summed from r10. The weight file contains no census numbers and is commercial-capable. Kontur, Overture buildings and OSM are not used (unclear or ODbL); GHSL is not used as a weight.
+  - Census GN totals are apportioned in a separate `..._NONCOMMERCIAL` file that inherits D-030. Every row carries `weight_source`, `method`, `information_floor`, `data_nature`.
+  - Outputs stay local. `/area`, the resolver and the live release keep the D-048 equal-share r9 grid until the lead chooses a weight source (G07 step 4) and the bundle size is checked.
+- **Alternatives:** Kontur as weight (rights unclear); Overture/OSM buildings (ODbL, uneven completeness); GHSL built-up mask (not population).
+- **Consequences:** All GN totals reproduce exactly (max residual 3.6e-12 people over 13,967 GN). 53.5% of r10 cells carry no weight. 13 GN fall back to equal shares; 76 GN have no 2024 total. WorldPop's census input for Sri Lanka is unconfirmed.
+- **Revisit when:** the lead approves the weight source; DCS answers on reuse; web adopts r10 or the r9 population weights.
+
+---
+
+## D-057: LA and MOH memberships from gig-data are published in the non-commercial preview, flagged
+- **Status:** Accepted · 2026-11-21 (decided by the lead: "build the preview with no restrictions" until broader permissions are obtained; amends D-046 and D-055 on the rights gate only)
+- **Context:** No official GN list per local authority or MOH area is held (D-046). The only membership source, nuuuwan `gig-data`, has no licence and no stated origin. The lead wants the preview to carry LA and MOH profiles now and to stay a preview until permissions are obtained.
+- **Decision:** (1) A new catalogue entry `nuuuwan-gig-data-lg-moh` (`lg_id` and `moh_id` only) gets a `publication` block under this decision, as for D-030/D-032: non-commercial, attribution, notice, 7-day takedown; `rights.status` stays `unclear`. (2) LA and MOH compositions and profiles built from it are committed to `catalog/` and shown at `/units/la` and `/units/moh` with their known gaps and per-unit flags. (3) gig-data's polling-division columns stay local (D-040) and its shapes are not published. (4) The preview is non-commercial only; nothing is a commercial release.
+- **Alternatives:** wait for an official list (rejected by the lead for the preview); also publish gig-data shapes (rejected: not needed for tables, and the IoU shows many disagree).
+- **Consequences:** units show coverage gaps (423 GNs in no LA, 986 in no MOH area), flagged shape and type disagreements, and the notice. The site header/footer notice for D-030 is unchanged; the unit pages carry their own notice. An official list replaces this when obtained.
+- **Revisit when:** an official GN list per local authority or MOH area is held; permissions are obtained; nuuuwan states a licence.
+
+---
+
 ## Template
 
 ```markdown
