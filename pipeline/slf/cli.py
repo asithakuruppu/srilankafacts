@@ -1020,6 +1020,10 @@ def atlas_export(
         Path | None,
         typer.Option(help="Build folder holding la/ and health/ (publishable profiles only)."),
     ] = None,
+    stat_tables_dir: Annotated[
+        Path | None,
+        typer.Option(help="Stat-tables build folder (`slf stat-tables build`); private only."),
+    ] = None,
     out_dir: Annotated[Path, typer.Option(help="Output folder.")] = Path("./data/build/atlas"),
     public: Annotated[
         bool,
@@ -1048,6 +1052,7 @@ def atlas_export(
         public=public,
         hazard_dir=hazard_dir,
         units_dir=units_dir,
+        stat_tables_dir=stat_tables_dir,
     )
     geometry = manifest["geometry"]
     typer.echo(f"atlas bundle for {manifest['release']} -> {out_dir / manifest['release']}")
@@ -1187,6 +1192,85 @@ def spatial_space(
     typer.echo(f"wrote {landscape_dir / 'vectors'}")
 
 
+@spatial_app.command("formspace")
+def spatial_formspace(
+    landscape_dir: Annotated[Path, typer.Option(help="Landscape build folder.")] = Path(
+        "./data/build/landscape-form"
+    ),
+    spine_dir: Annotated[Path, typer.Option(help="Spine build folder.")] = Path(
+        "./data/build/geography-spine"
+    ),
+    out_dir: Annotated[Path, typer.Option(help="Output folder.")] = Path("./data/build/form"),
+) -> None:
+    """Build the proposed `form` and `context` place spaces and their QA (private)."""
+    import json as _json
+
+    import pandas as pd
+
+    from slf.spatial import formspace
+
+    observations = pd.read_parquet(landscape_dir / "observations.parquet")
+    geographies = pd.read_parquet(spine_dir / "geographies.parquet")
+    summaries = {}
+    for spec in formspace.SPECS.values():
+        space_dir = out_dir / spec.space_id
+        summaries[spec.space_id] = formspace.build(spec, observations, geographies, space_dir)
+        (space_dir / "qa.md").write_text(
+            formspace.render_qa(spec, summaries[spec.space_id]), encoding="utf-8"
+        )
+        for level, info in summaries[spec.space_id]["levels"].items():
+            typer.echo(
+                f"{spec.space_id} {level}: {info['places']} places, {info['axes_retained']} axes, "
+                f"{info['variance_explained_retained']:.1%} of variance, "
+                f"{len(info['excluded'])} excluded"
+            )
+    cross = {
+        level: formspace.cross_space(
+            out_dir / "form", out_dir / "context", "form_v0.1", "context_v0.1", level
+        )
+        for level in ("ds",)
+    }
+    (out_dir / "cross_space.json").write_text(_json.dumps(cross, indent=1) + "\n")
+    typer.echo(f"form vs context distance rank correlation: {cross}")
+    typer.echo(f"wrote {out_dir}")
+
+
+@spatial_app.command("featurespace")
+def spatial_featurespace(
+    spine_dir: Annotated[Path, typer.Option(help="Spine build folder.")] = Path(
+        "./data/build/geography-spine"
+    ),
+    features_dir: Annotated[Path, typer.Option(help="Landscape build `features/` folder.")] = Path(
+        "./data/build/landscape-form/features"
+    ),
+    out_dir: Annotated[Path, typer.Option(help="Output folder.")] = Path(
+        "./data/build/form-features"
+    ),
+    data_root: Annotated[
+        list[Path] | None, typer.Option(help="Data roots holding raw/ (repeatable).")
+    ] = None,
+    limit_batches: Annotated[
+        int | None, typer.Option(help="Smoke test: read only this many 250,000-row batches.")
+    ] = None,
+) -> None:
+    """Build the private per-feature `form-feature` and `context-feature` spaces (preview only)."""
+    from slf.spatial import build, featurespace
+
+    summary = featurespace.build(
+        data_root or [Path("./data")],
+        build.load_zones(spine_dir),
+        features_dir,
+        out_dir,
+        limit_batches,
+    )
+    for space_id, info in summary["spaces"].items():
+        typer.echo(
+            f"{space_id}: {info['features_in_space']:,} features, {info['axes_retained']} axes, "
+            f"{info['variance_explained_retained']:.1%} of variance"
+        )
+    typer.echo(f"wrote {out_dir}")
+
+
 @spatial_app.command("findings")
 def spatial_findings(
     landscape_dir: Annotated[Path, typer.Option(help="Landscape build folder.")] = Path(
@@ -1252,6 +1336,36 @@ def grid_popweights(
 
     summary = grid_weights.build(spine_dir, worldpop_tif, census_parquet, out_dir)
     typer.echo(json.dumps(summary, indent=2, default=str))
+
+
+@grid_app.command("covers")
+def grid_covers(
+    weights_parquet: Annotated[
+        Path, typer.Option(help="gn_h3r10_popweights_2024.parquet (`slf grid popweights`).")
+    ],
+    la_relations: Annotated[Path | None, typer.Option(help="la_relations_internal.csv.")] = None,
+    moh_relations: Annotated[
+        Path | None, typer.Option(help="health_relations_internal.csv.")
+    ] = None,
+    spine_dir: Annotated[Path, typer.Option(help="Geography spine build folder.")] = Path(
+        "./data/build/geography-spine"
+    ),
+    catalog_dir: Annotated[Path, typer.Option(help="Catalogue folder.")] = Path("../catalog"),
+    out_dir: Annotated[Path, typer.Option(help="Output folder.")] = Path(
+        "./data/build/grid-covers"
+    ),
+) -> None:
+    """Cell covers (footprint to H3 r10 cells with fractions) per footprint family (G07)."""
+    from slf import covers
+
+    internal = {
+        k: v for k, v in {"la": la_relations, "moh": moh_relations}.items() if v is not None
+    }
+    typer.echo(
+        json.dumps(
+            covers.build(spine_dir, weights_parquet, catalog_dir, out_dir, internal), indent=2
+        )
+    )
 
 
 @app.command("resolve")
@@ -1407,3 +1521,43 @@ def hazard_access_checks(
     for c in checks:
         typer.echo(f"{c.id}: {c.result}")
     typer.echo(f"report -> {path}")
+
+
+stat_app = typer.Typer(help="Statistical tables (HIES, LFS, paddy).", no_args_is_help=True)
+app.add_typer(stat_app, name="stat-tables")
+
+
+@stat_app.command("build")
+def stat_tables_build(
+    raw_root: Annotated[Path, typer.Option(help="Folder holding raw/<source>/<dataset>/.")] = Path(
+        "./data/raw"
+    ),
+    catalog_root: Annotated[Path, typer.Option(help="Catalogue folder.")] = Path("../catalog"),
+    spine_dir: Annotated[Path, typer.Option(help="Geography spine build folder.")] = Path(
+        "./data/build/geography-spine"
+    ),
+    pages_dir: Annotated[
+        Path, typer.Option(help="PDF text per page: <dir>/<pdf name>/page-NNN.txt")
+    ] = Path("./data/build/stat-tables/pdf-pages"),
+    out_dir: Annotated[Path, typer.Option(help="Output folder.")] = Path(
+        "./data/build/stat-tables"
+    ),
+) -> None:
+    """Ingest HIES 2019 poverty, LFS 2024 district and paddy tables into private observations."""
+    from slf import stat_tables
+
+    results = stat_tables.build_all(
+        raw_root=raw_root,
+        catalog_root=catalog_root,
+        spine_dir=spine_dir,
+        pages_dir=pages_dir,
+        out_dir=out_dir,
+    )
+    for res, _ in results:
+        failed = [n for n, ok, _ in res.checks if not ok]
+        typer.echo(
+            f"{res.dataset_id}: {len(res.rows)} observations, {len(res.unmatched)} unmatched, "
+            f"{len(res.checks) - len(failed)}/{len(res.checks)} checks passed"
+        )
+        for n in failed:
+            typer.echo(f"  FAILED: {n}", err=True)
