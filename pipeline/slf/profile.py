@@ -336,16 +336,24 @@ def overlap(a: np.ndarray, b: np.ndarray) -> np.ndarray:
 
 
 def axis_label(f: Fit, j: int) -> str:
-    """A mechanical draft label from the strongest loadings; the lead writes the real one."""
+    """A mechanical draft label from the strongest loadings; the lead writes the real one.
+
+    Like typology names (D-054), labels never name an ethnic group or religion: those inputs
+    still shape the axis and stay in its loadings, but are left out of the words.
+    """
     col = f.loadings[:, j]
     order = np.argsort(-col)
-    high = [INPUT_LABELS[f.columns[i]] for i in order if col[i] >= LOADING_MIN][:2]
-    low = [INPUT_LABELS[f.columns[i]] for i in order[::-1] if col[i] <= -LOADING_MIN][:2]
+    strong = [i for i in range(len(col)) if abs(col[i]) >= LOADING_MIN]
+    nameable = [i for i in order if f.columns[i] not in IDENTITY]
+    high = [INPUT_LABELS[f.columns[i]] for i in nameable if col[i] >= LOADING_MIN][:2]
+    low = [INPUT_LABELS[f.columns[i]] for i in nameable[::-1] if col[i] <= -LOADING_MIN][:2]
     parts = []
     if high:
         parts.append("higher " + " and ".join(high))
     if low:
         parts.append("lower " + " and ".join(low))
+    if any(f.columns[i] in IDENTITY for i in strong):
+        parts.append("also ethnic group and religion shares (not named, D-054)")
     return "; ".join(parts) or "no strong loadings"
 
 

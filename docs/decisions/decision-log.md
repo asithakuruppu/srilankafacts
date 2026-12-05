@@ -671,6 +671,14 @@ These were stated by you or are standing rules in [brainstorm-decisions.md](../b
 - **Consequences:** no Aswesuma data until the Board replies.
 - **Revisit when:** the Board replies or publishes aggregates.
 
+## D-065: Web performance budget v1 (from Q02); tiles (G04) are the next step to meet it
+- **Status:** Accepted · 2026-12-06 (lead: "go with your recommendations on the review queue items", LA-009; the budget is the one proposed in Q02, 2026-11-12 §6)
+- **Context:** No budget was ever agreed (W01 did not write one). On a throttled phone profile the atlas settles in 17.7 s with 3.2 MB, and selecting a GN takes about 44 s with 8.5 MB ([Q02 2026-11-18](../qa/performance-2026-11-18.md)). Ordinary pages already load in about 2 s with about 300 KB.
+- **Decision:** the budget in [docs/design/performance-budget.md](../design/performance-budget.md) applies to every page. Measured with Lighthouse mobile: LCP ≤ 2.5 s, CLS ≤ 0.1, TBT ≤ 300 ms. At most 160 KB of compressed JS on first load, map excluded. The map chunk loads only when the map is visible. At most 150 KB of data per view. The atlas map currently breaks the data-per-view line. The next agent task to fix that is PMTiles or vector tiles for GN geometry (G04), with GN values split by district. New map layers wait until then.
+- **Alternatives:** a looser atlas-only budget (rejected: it would hide the slow GN view); no budget until real user data exists (rejected: Q02 shows the problem now).
+- **Consequences:** Q02 runs are judged against these numbers. Lighthouse CI is not added, because CI is manual-only for cost. Measure by hand before releases.
+- **Revisit when:** real-user timings exist after launch, or G04 lands.
+
 
 ---
 
