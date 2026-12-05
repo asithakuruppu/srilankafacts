@@ -1246,7 +1246,7 @@ function LandscapeLens(props: Props) {
           </ol>
           <p className="atlas-note">
             Distance in the <code>{similarFile.space_id}</code> space v{similarFile.space_version}{" "}
-            (terrain, land cover and change; D-045, proposed). Axis names are machine drafts.
+            (terrain, land cover and change; D-045). Axis names are machine drafts.
           </p>
         </section>
       ) : null}

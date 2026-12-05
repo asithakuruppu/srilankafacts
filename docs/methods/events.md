@@ -1,6 +1,6 @@
 # Method: events layer and place timelines
 
-Status: **local preview, 2026-11-18** · Decision: D-052 (Proposed) · Code: `pipeline/slf/events.py` (`uv run slf events`)
+Status: **local preview, 2026-11-18** · Decision: D-052 (Accepted) · Code: `pipeline/slf/events.py` (`uv run slf events`)
 
 Legend: ✅ verified directly · 🟡 from a secondary source · ❌ not found · ❓ assumption.
 

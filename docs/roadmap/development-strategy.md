@@ -1,6 +1,6 @@
 # Development strategy
 
-Status: **proposed** · 2026-11-07 · Assumes: **one product/research lead (you), not coding day to day, working with AI agents; self-funded; no institutional relationships yet** (your answers, 2026-11-07).
+Status: **proposed** · 2026-11-07 · Progress against the stages: [§10](#10-progress-against-the-stages-checked-2026-12-05) · Assumes: **one product/research lead (you), not coding day to day, working with AI agents; self-funded; no institutional relationships yet** (your answers, 2026-11-07).
 
 ---
 
@@ -258,13 +258,32 @@ The largest real cost is **your time**. The plan assumes 20–40 focused hours p
 
 ## 9. First 30 days: concrete checklist
 
-1. [ ] Read the vision and decide the §10 questions; mark decisions in the decision log.
-2. [ ] Buy the domain(s). Check NIPO trademark search and business-name availability.
-3. [ ] Create the GitHub organisation and repository; run **F01** (bootstrap).
-4. [ ] Run **F02** (catalogue schemas), then **R01** for: COD-AB, DCS Census 2024, NSDI, OSM/Protomaps, Lanka Data Layer, nuuuwan census repository.
-5. [ ] Run **R02** on DCS Census 2024 and COD-AB; run **R04** to draft letters to DCS and the Survey Department; **send them yourself**.
-6. [ ] Run **R04** for a short note to Lanka Data Layer about the Ampara bug (with evidence from the audit); send it yourself.
-7. [ ] Run **G01** (spine v0), then **G02** and **G03** in parallel sessions.
-8. [ ] Review the QA report; do a 1-hour QGIS spot-check with the project file the agent prepares.
-9. [ ] Start **W01** (design system spike) in parallel once the spine exists.
-10. [ ] Hold a Stage 0 retrospective (**M02**): re-estimate Stage 1 using real throughput.
+Status as of 2026-12-05 (evidence in brackets; ✅ seen in the repo, 🟡 reported by the lead, not checked by an agent):
+
+1. [x] Read the vision and decide the §10 questions; mark decisions in the decision log. ✅ (D-001 to D-015 Accepted in the decision log)
+2. [ ] Buy the domain(s). Check NIPO trademark search and business-name availability. **Open:** an interim domain (`kuruppu.xyz`) is in use; the name check is not done ([start here](../00-start-here.md)).
+3. [x] Create the GitHub organisation and repository; run **F01** (bootstrap). ✅
+4. [x] Run **F02** (catalogue schemas), then **R01** for: COD-AB, DCS Census 2024, NSDI, OSM/Protomaps, Lanka Data Layer, nuuuwan census repository. ✅ (`catalog/sources/`)
+5. [x] Run **R02** on DCS Census 2024 and COD-AB; run **R04** to draft letters to DCS and the Survey Department; **send them yourself**. 🟡 sent, reported by the lead 2026-11-12; no replies recorded ([outreach log](../outreach/log.md)).
+6. [x] Run **R04** for a short note to Lanka Data Layer about the Ampara bug (with evidence from the audit); send it yourself. 🟡 posted, reported by the lead 2026-11-12.
+7. [x] Run **G01** (spine v0), then **G02** and **G03** in parallel sessions. ✅
+8. [x] Review the QA report; do a 1-hour QGIS spot-check with the project file the agent prepares. 🟡 done, reported by the lead 2026-11-12 ([qgis-spot-check.md](../ops/qgis-spot-check.md)).
+9. [ ] Start **W01** (design system spike) in parallel once the spine exists. **Partly:** the web app has its styles and a measured performance budget proposal ([Q02](../qa/performance-2026-11-12.md)), but `docs/design/` does not exist and the budget is not confirmed by the lead.
+10. [x] Hold a Stage 0 retrospective (**M02**): re-estimate Stage 1 using real throughput. ✅ ([retro](retros/stage-0-2026-11-08.md))
+
+---
+
+## 10. Progress against the stages (checked 2026-12-05)
+
+This section records where the repository stands against the exit criteria in §2. The stage plans above are unchanged. Evidence: `main` at PR #114, the [decision log](../decisions/decision-log.md), the [lead approvals log](../decisions/lead-approvals-log.md) and the [review queue](../qa/review-queue-2026-11-18.md).
+
+| Stage | Exit criteria met | Not met |
+|---|---|---|
+| 0 Foundations | Spine v0 with QA; DS/GN discrepancies listed; letters sent (🟡 lead); repo, CI and catalogue working (CI now manual only) | Name check and charter; Stage 0 has not formally exited |
+| 1A Private preview | Gate met 2026-11-12 (Q01 provisional, LA-002) | — |
+| 1B Public beta | Rights position recorded as D-030 (non-commercial); free hosting prepared (D-053, D-054) | Not deployed; Q01 full pass; 42 DCS crosswalk items and Kalmunai; soft-launch users; customer discovery |
+| 2 Every geography, over time | Built privately: ED and PD results (D-039, D-046); LA and MOH profiles from gig-data, flagged (D-055, D-057); district history and 2012→2024 DS comparison (private, D-038); MCP server; embeds; SQL explorer; typology, trajectory, text and composite spaces; H3 grid and population weights (D-048, D-056) | Official LA and MOH GN lists; embeds used by an outlet; newsletter; a paid pilot |
+| 3 Beyond the census | Built privately: Stage 3 p-coded indicators (D-050), HeiGIT and DesInventar (#102, #107), HIES, LFS, paddy and vital statistics (#104, #114), freshness monitor, landscape, events, `form` and `context` spaces | "30–50 *verified* indicators": none is human-verified yet; Sinhala/Tamil pages wait for translators (D-012); most rights unclear |
+| 4 Services and institution | — | No revenue, MoU or data feed |
+
+Stages 2 and 3 were built ahead of the 1B public beta at the lead's instruction of 2026-11-17 (review moved to the end), so the order in §4 ("public beta, then G05 and A01") no longer matches what happened. The remaining work for every stage is mainly verification, rights and outreach.

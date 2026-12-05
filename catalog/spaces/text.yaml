@@ -1,5 +1,5 @@
 # The `text` space v0.1: place names as character n-gram vectors, for search
-# (Phase 3, D-047 Proposed). No model download.
+# (Phase 3, D-047 Accepted). No model download.
 id: text
 version: "0.1"
 title: Place names (character n-grams, English, Sinhala, Tamil)
@@ -16,7 +16,7 @@ transformations:
   - "query scored by cosine; a place scores its best name; ties by level (coarser first), then id"
   - "aliases: none held (alt_names is empty in the spine)"
 excludes: [ethnicity, religion]
-status: proposed
+status: active
 method_notes: >
   Derived from names in the release's admin.json. Used only to rank search results: exact,
   prefix, word and substring matches keep their tiers; the cosine (worth up to 100 points) orders
