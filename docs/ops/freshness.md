@@ -1,6 +1,6 @@
 # Freshness monitor and release calendar (D05)
 
-Status: **local, detection only** · 2026-11-18 · Decision: D-050 (Proposed)
+Status: **local, detection only** · 2026-11-18 · Decision: D-050 (Accepted)
 
 ## Run it
 

@@ -84,3 +84,13 @@ Every approval the lead gives on a corrections entry, a QA sheet or a data judge
 - **Evidence:** [docs/qa/form-context-2026-11-21.md](../qa/form-context-2026-11-21.md); PR 105.
 - **Lead's words:** "Per-feature form and context - build. permission pending. if not we can remove this. approve both"
 - **How to reverse:** an LA entry withdrawing it; set the two space files back to `status: proposed`.
+
+## LA-008: Accept the 13 Proposed decisions as recommended in the review queue
+
+- **Date:** 2026-12-05
+- **Approved by:** Shamil Asitha Kuruppu (lead)
+- **What:** D-043 to D-052, D-056, D-059 and D-060 move from Proposed to Accepted, each on the terms the review queue recommended: D-045 and D-049 for the preview only (named features stay out of releases); D-047 with the renamed type names (D-054); D-044 with the licence items of review queue §3 still open; D-056 without web adoption until the bundle-size check. The space recipes these decisions define (`landscape` under D-045; `typology`, `trajectory`, `composite` and `text` under D-047) are set to `status: active`.
+- **Scope:** Decision status only. Nothing is published or deployed by this entry; D-030, D-038 and D-054 still decide what may be public, and the trajectory space stays private. Machine-drafted axis and type names are not approved by this entry (review queue §2). The per-feature `form-feature` and `context-feature` spaces stay proposed (LA-007).
+- **Evidence:** [docs/qa/review-queue-2026-11-18.md](../qa/review-queue-2026-11-18.md) §1 and §1b; PR 127.
+- **Lead's words:** "13 decisions are still Proposed: D-043 to D-052, D-056, D-059 and D-060 do the recommended ones"
+- **How to reverse:** an LA entry withdrawing it; set the decision statuses and the five space files back to `proposed`.
