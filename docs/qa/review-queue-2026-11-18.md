@@ -4,7 +4,7 @@ On 2026-11-17 the lead asked for every coding stage of the roadmap to be built, 
 
 **Update 2026-11-19:** the lead accepted the agent's recommendations on the four launch items (LA-006, D-054): typology names no longer use ethnic group or religion; the 2012 comparison stays private and is left out of public builds; share-alike layers stay under their own licences; a public release is built for the site. A free deploy is prepared (D-053, `docs/ops/deploy.md`); deploying is the lead's step.
 
-**Status check 2026-12-05:** rows that later PRs (#92 to #114) changed are marked "Update" with the PR or decision; struck-through rows are done. Decisions recorded after this queue was written are in §1b. **Update 2026-12-05:** the lead accepted every decision in §1 and §1b on the recommended terms (LA-008); none is Proposed now. **Update 2026-12-06:** the lead accepted the agent's recommendations for §2 to §6 (LA-009); each item below says what was done. What is left: the person-only checks, machine-drafted wording, sending letters, and the deploy.
+**Status check 2026-12-05:** rows that later PRs (#92 to #114) changed are marked "Update" with the PR or decision; struck-through rows are done. Decisions recorded after this queue was written are in §1b. **Update 2026-12-05:** the lead accepted every decision in §1 and §1b on the recommended terms (LA-008); none is Proposed now. **Update 2026-12-06:** the lead accepted the agent's recommendations for §2 to §6 (LA-009); each item below says what was done. What is left: the person-only checks, the Sinhala and Tamil translations, sending letters, and the deploy (type and axis names approved, LA-010).
 
 **How to use it:** work top to bottom. Each item says what to look at and the agent's recommendation. Record outcomes in `docs/decisions/lead-approvals-log.md` (approvals) or the decision log (status changes).
 
@@ -43,6 +43,7 @@ On 2026-11-17 the lead asked for every coding stage of the roadmap to be built, 
 - Sinhala and Tamil interface drafts (25 strings each): `docs/translation/request-si.csv`, `request-ta.csv`. They show only when a visitor opts in, under a banner. Needs a translator per D-012.
 - All panel, legend and page wording added in Phases 1 to 8 (neutral-tone check, especially Elections and the typology).
 - **Update 2026-12-06 (LA-009):** agent neutral-tone pass. The five type names and the landscape axes use only age, sex, size, housing and land inputs ✅. One DS profile axis label named a religion and an ethnic group, so labels now leave identity inputs unnamed, as D-054 does for type names (takes effect at the next `slf profile build`). All of this is still machine-drafted and waits for the lead's reading (AGENTS rule 7).
+- **Update 2026-12-06 (LA-010):** the lead approved the five type names and the profile and landscape axis labels as they stand (22 texts, `catalog/labels/approved-labels.yaml`). The site now marks those labels approved. Any label whose text changes in a rebuild shows as a draft again. The Sinhala and Tamil drafts still need a translator.
 
 ## 3. Rights and licences
 

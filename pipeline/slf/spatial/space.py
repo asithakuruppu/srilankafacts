@@ -18,7 +18,7 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
-from slf import profile
+from slf import label_approvals, profile
 
 SPACE_ID = "landscape"
 SPACE_VERSION = "0.1"
@@ -148,7 +148,9 @@ def build(
                         "indicator_id": column,
                         "loading": float(load[i]),
                         "draft_label": draft,
-                        "label_status": "machine_generated_draft",
+                        "label_status": label_approvals.status(
+                            SPACE_ID, SPACE_VERSION, label, j + 1, draft
+                        ),
                         "space_id": SPACE_ID,
                         "space_version": SPACE_VERSION,
                     }
