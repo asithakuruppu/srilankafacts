@@ -1,0 +1,44 @@
+id: wsf-evolution
+source: dlr
+title: 'DLR World Settlement Footprint Evolution v1, 1985-2015 (2x2 degree GeoTIFF tiles covering Sri Lanka)'
+landing_page: https://geoservice.dlr.de/web/datasets/wsf_evo
+pipeline_module: slf.spatial.build
+schedule: manual
+geography_scheme: grid
+geography_vintage: null
+reference_period: '2015'
+rights: inherit
+spatial:
+  support: grid
+  scheme: grid
+  level: null
+  vintage: null
+  coverage: LK
+  measured_in: null
+  positional_accuracy: null
+  crs_source: EPSG:4326
+  resolution: about 30 m (0.000269 degree)
+  information_unit: grid-30m
+  information_count: 5
+  derived_by: zonal_area_v1 (docs/methods/landscape.md)
+indicators:
+- wsf_measured_area
+- wsf_settlement_area
+- wsf_settlement_share
+cross_checks: []
+status: active
+notes: >-
+  Integrated 2026-12-05. Five tiles held (78_6, 78_8, 80_4, 80_6, 80_8; there is no 78_4 tile, which would
+  be open sea). Read from the files: EPSG:4326, 0.000269 degree pixels, int32, values 0 or 1985-2015 (year
+  of first settlement detection), no nodata flag. DLR says 0 is "no data"; in practice it also stands for
+  "not settled", so the two cannot be told apart and the measured area is all area inside the tiles.
+  1985 holds everything settled by 1985. The files run about 0.01 degree past their nominal 2x2 degree cell,
+  so neighbouring tiles overlap; only pixels whose centre lies in the tile's own cell are counted (without
+  this, the overlap was counted twice and the measured area was 1.9% too large). National settled area
+  inside GN polygons: 121,924 ha in 1985 and 216,289 ha in 2015 (1.85% and 3.28% of the measured area,
+  65,983 km² against the spine's 65,977 km²). A second built-up claim beside GHSL (D-019) under
+  its own indicator ids, because the quantities differ: GHS-BUILT-S gives 36,805 ha of building surface in
+  1985 and 79,422 ha in 2015, so WSF is 2.7 to 3.3 times larger. DLR gives no accuracy figures on the dataset page and warns that quality drops where
+  Landsat scenes are few. The two northern tiles (78_8, 80_8) record no new settlement at all in 1986-1989,
+  which looks like missing imagery rather than no growth ❓; read single-year steps before 2000 with care. The IDC (input data consistency) layer is
+  not held.

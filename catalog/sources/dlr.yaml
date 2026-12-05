@@ -1,0 +1,17 @@
+# Reviewed 2026-12-05. Licence read on the dataset page on that date.
+id: dlr
+name: 'German Aerospace Center (DLR), Earth Observation Center: World Settlement Footprint'
+publisher_type: academic
+homepage: https://geoservice.dlr.de/web/datasets/wsf_evo
+contact: null
+access_classes:
+- download_table
+rights:
+  status: open
+  licence: CC BY 4.0
+  commercial_reuse: 'yes'
+  attribution: '© 2024 DLR. World Settlement Footprint (WSF) Evolution; Marconcini et al., GI_Forum 2021'
+  evidence:
+  - 'https://geoservice.dlr.de/web/datasets/wsf_evo (fields "License: CC-BY-4.0" and "Attribution: © 2024 DLR", read 2026-12-05)'
+  last_reviewed: '2026-12-05'
+notes: 'Research product of DLR/EOC Land Surface Dynamics; no numeric accuracy figures on the dataset page.'

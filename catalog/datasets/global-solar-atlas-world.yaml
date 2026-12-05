@@ -1,0 +1,43 @@
+id: global-solar-atlas-world
+source: global-solar-atlas
+title: 'Global Solar Atlas 2.0 world GIS layers: PV power potential and air temperature (GeoTIFF, files dated 2026-04)'
+landing_page: https://globalsolaratlas.info/download/world
+pipeline_module: slf.spatial.build
+schedule: manual
+geography_scheme: grid
+geography_vintage: null
+reference_period: '2025'
+rights: inherit
+spatial:
+  support: grid
+  scheme: grid
+  level: null
+  vintage: null
+  coverage: LK
+  measured_in: null
+  positional_accuracy: null
+  crs_source: EPSG:4326
+  resolution: 30 arc-seconds (about 1 km)
+  information_unit: grid-1km
+  information_count: null
+  derived_by: zonal_mean_v1 (docs/methods/landscape.md)
+indicators:
+- solar_pv_potential_mean
+- air_temperature_mean
+cross_checks: []
+status: active
+notes: >-
+  Integrated 2026-12-05 from two world zips (PVOUT LTAy_AvgDailyTotals, 361.7 MB; TEMP LTAy, 225.7 MB).
+  Read from the files: EPSG:4326, 0.008333 degree (30 arc-second) cells, float32; PVOUT has NaN as no
+  data over sea, TEMP has no nodata flag. The ISO metadata (dated 2026-04) gives PVOUT in kWh/kWp as a
+  daily average "covering the period from 1994/1999/2005/2007/2018/2019 (depending on the region) to
+  2025" (which start year applies to Sri Lanka is not stated ❓), and TEMP in °C for 1994-2025 (©
+  ECMWF, NASA and Solargis). The download page's note that country data "represent period up to 2018"
+  refers to the country packages, not these layers. The GHI layer (2.5 GB) was not fetched; PVOUT is
+  computed from irradiation at optimum tilt and temperature. Each cell is split into 100 sub-cells
+  shared by centre, so a GN division carries the information of the ~1 km cell around it. National
+  results: PV potential 4.18 kWh/kWp per day (districts 3.82-4.39), air temperature 26.1 °C (districts
+  20.3-27.7, GN 16.0-27.9). Cross-check: on the 96,823 cells over 79-82 E, 5-10 N held by both, this
+  layer's PVOUT averages 4.226 against 4.134 (yearly sum / 365.25) in the 2017 Sri Lanka package
+  (global-solar-atlas-lk), +2.2%, correlation 0.99; the two use different periods and model versions.
+  Not compared with ground stations or the Department of Meteorology. Modelled values, not measurements.

@@ -1,0 +1,35 @@
+id: eog-vnl-annual-v22
+source: eog
+title: 'EOG VIIRS Nighttime Lights (VNL) annual composites v2.2, global'
+landing_page: https://eogdata.mines.edu/products/vnl/
+pipeline_module: null
+schedule: manual
+geography_scheme: grid
+geography_vintage: null
+reference_period: null
+rights: inherit
+spatial:
+  support: grid
+  scheme: grid
+  level: null
+  vintage: null
+  coverage: LK
+  measured_in: null
+  positional_accuracy: null
+  crs_source: unconfirmed
+  resolution: 15 arc-seconds (about 500 m)
+  information_unit: grid-500m
+  information_count: null
+  derived_by: null
+indicators: []
+cross_checks: []
+status: proposed
+notes: >-
+  HELD BACK 2026-12-05, nothing downloaded. Licence confirmed: EOG's licence PDF names "VIIRS nighttime
+  lights (VNL)" among its CC BY 4.0 datasets and lists the annual VNL paper (Elvidge et al. 2021) among
+  the VNL citations; it also requires a marking notice on every derived product and the EOG logo on
+  large-format renditions. Access is the blocker: https://eogdata.mines.edu/nighttime_light/annual/v22/
+  redirects to an EOG sign-in (eogauth.mines.edu). Creating that account is the lead's step; agents do
+  not create accounts or enter passwords. The product page says the v2 series spans "2012* to 2020";
+  which years v2.2 covers is not confirmed (the v2.2 readme is a PPTX that was not read) ❓. Resolution
+  from the product page (15 arc-seconds); CRS not read from a file.

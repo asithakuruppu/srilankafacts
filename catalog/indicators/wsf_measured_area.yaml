@@ -1,0 +1,20 @@
+id: wsf_measured_area
+name: "Area with settlement footprint data (WSF Evolution)"
+short_name: "Area with settlement footprint data (WSF Evolution)"
+topic: [landscape, change]
+measure_type: count
+unit: hectares
+universe: land_area_measured
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: neutral
+distribution: api
+decimals: 1
+sensitivity: public
+definition: >
+  Ground area of the place covered by World Settlement Footprint Evolution pixels. The denominator
+  for the WSF settlement share. WSF does not separate 'no settlement' from 'no data' (both are 0),
+  so this is all area inside the tiles.
+source_definition_ref: "wsf-evolution (catalog/datasets/wsf-evolution.yaml)"
+methodology_notes: docs/methods/landscape.md
