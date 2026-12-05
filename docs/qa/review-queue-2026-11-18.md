@@ -4,7 +4,7 @@ On 2026-11-17 the lead asked for every coding stage of the roadmap to be built, 
 
 **Update 2026-11-19:** the lead accepted the agent's recommendations on the four launch items (LA-006, D-054): typology names no longer use ethnic group or religion; the 2012 comparison stays private and is left out of public builds; share-alike layers stay under their own licences; a public release is built for the site. A free deploy is prepared (D-053, `docs/ops/deploy.md`); deploying is the lead's step.
 
-**Status check 2026-12-05:** rows that later PRs (#92 to #114) changed are marked "Update" with the PR or decision; struck-through rows are done. Decisions recorded after this queue was written are in §1b. Still Proposed in the decision log: D-043 to D-052, D-056, D-059, D-060.
+**Status check 2026-12-05:** rows that later PRs (#92 to #114) changed are marked "Update" with the PR or decision; struck-through rows are done. Decisions recorded after this queue was written are in §1b. **Update 2026-12-05:** the lead accepted every decision in §1 and §1b on the recommended terms (LA-008); none is Proposed now. §2 to §7 remain.
 
 **How to use it:** work top to bottom. Each item says what to look at and the agent's recommendation. Record outcomes in `docs/decisions/lead-approvals-log.md` (approvals) or the decision log (status changes).
 
@@ -30,11 +30,11 @@ On 2026-11-17 the lead asked for every coding stage of the roadmap to be built, 
 |---|---|---|---|
 | D-053, D-054 | Accepted 2026-11-19 (LA-006) | Free static hosting; the four launch decisions | The deploy itself is the lead's step (`docs/ops/deploy.md`) |
 | D-055 | Accepted 2026-11-21 | LA and MOH pages render only from a publishable composition (#103) | — |
-| D-056 | **Proposed** | WorldPop population weights at H3 r9/r10, local only (#106) | Whether `/area` adopts them after the bundle-size check |
+| D-056 | Accepted 2026-12-05 (LA-008) | WorldPop population weights at H3 r9/r10, local only (#106) | Whether `/area` adopts them after the bundle-size check |
 | D-057 | Accepted 2026-11-21 | gig-data LA and MOH memberships in the non-commercial preview, flagged (#108) | Coverage gaps: 423 GNs in no LA, 986 in no MOH area |
 | D-058 | Accepted 2026-11-21 (LA-007) | Building form, GHSL height, CTrees biomass; `form` and `context` spaces (#105) | — |
-| D-059 | **Proposed** | OpenStreetMap basemap from the public tile server (#111) | Tile-server usage policy if the site gets traffic |
-| D-060 | **Proposed** | `/resolution` "Finest view" page and resolution manifest (#113) | Native raster tiles deferred |
+| D-059 | Accepted 2026-12-05 (LA-008) | OpenStreetMap basemap from the public tile server (#111) | Tile-server usage policy if the site gets traffic |
+| D-060 | Accepted 2026-12-05 (LA-008) | `/resolution` "Finest view" page and resolution manifest (#113) | Native raster tiles deferred |
 | D-061 to D-064 | Accepted 2026-11-22 | Vital statistics under D-030 terms; CROPIX internal only; exam results as aggregates only; Aswesuma counts only (#114) | Two letters drafted, not sent (§6) |
 
 ## 2. Wording and labels written by machine

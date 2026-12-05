@@ -1,6 +1,6 @@
 # Method: `typology` v1.0, types of DS division
 
-Status: **built locally, private preview** · 2026-11-17 · Decision: D-047 (Proposed) · Code:
+Status: **built locally, private preview** · 2026-11-17 · Decision: D-047 (Accepted) · Code:
 `pipeline/slf/spaces.py` (`build_typology`), command `uv run slf profile spaces` · Catalogue:
 `catalog/spaces/typology.yaml` · QA: [typology-v1.0.md](../qa/typology-v1.0.md)
 
