@@ -94,3 +94,13 @@ Every approval the lead gives on a corrections entry, a QA sheet or a data judge
 - **Evidence:** [docs/qa/review-queue-2026-11-18.md](../qa/review-queue-2026-11-18.md) §1 and §1b; PR 127.
 - **Lead's words:** "13 decisions are still Proposed: D-043 to D-052, D-056, D-059 and D-060 do the recommended ones"
 - **How to reverse:** an LA entry withdrawing it; set the decision statuses and the five space files back to `proposed`.
+
+## LA-009: Solar Atlas terms accepted for the preview; EOG account; no GHI layer for now
+
+- **Date:** 2026-12-05
+- **Approved by:** Shamil Asitha Kuruppu (lead)
+- **What:** The three questions from PR 129 are decided as the agent recommended. (1) The Global Solar Atlas terms, CC BY 4.0 with the mandatory WIPO mediation and UNCITRAL arbitration clause, are accepted for the non-commercial preview; they are reviewed again before any paid product. (2) The lead will create a free EOG account so that the annual VIIRS night lights (VNL v2.2, CC BY 4.0) can be downloaded; until then `eog-vnl-annual-v22` stays `proposed` and nothing is held. (3) The world GHI layer (2.5 GB) is not fetched for now; PV power potential covers its use.
+- **Scope:** These three items only. Creating the EOG account, and its password, are the lead's steps; agents do not create accounts or sign in. Nothing is published by this entry.
+- **Evidence:** PR 129 report; [docs/qa/solar-wsf-2026-12-05.md](../qa/solar-wsf-2026-12-05.md); `catalog/sources/global-solar-atlas.yaml`, `catalog/sources/eog.yaml`.
+- **Lead's words:** "Go with your recommendations; do the next item"
+- **How to reverse:** an LA entry withdrawing it; the Solar Atlas indicators can be dropped from the atlas export by removing their lens group.
