@@ -756,7 +756,11 @@ function ProfileLens(props: Props & { place: Place | null }) {
         points. The squared distance is a sum over axes, so each axis&apos;s share is exact.
       </p>
       <p className="atlas-note">
-        {file.note} Axis names are machine-drafted and not yet reviewed. See{" "}
+        {file.note}{" "}
+        {file.axes.every((axis) => axis.label_status === "human_approved")
+          ? "Axis names were approved by the lead."
+          : "Some axis names are machine-drafted and not yet reviewed."}{" "}
+        See{" "}
         <Link href="/methods">methods</Link>.
       </p>
     </details>
@@ -867,7 +871,7 @@ function ProfileLens(props: Props & { place: Place | null }) {
             <caption>Where the distance comes from, axis by axis</caption>
             <thead>
               <tr>
-                <th scope="col">Axis (draft name)</th>
+                <th scope="col">Axis</th>
                 <th scope="col">Positions</th>
                 <th scope="col">Share</th>
               </tr>
@@ -974,7 +978,8 @@ function ProfileLens(props: Props & { place: Place | null }) {
               <span className="axis-name">
                 {axis.draft_label}
                 <small>
-                  {Math.round(axis.variance_explained * 100)}% of variance · draft name
+                  {Math.round(axis.variance_explained * 100)}% of variance
+                  {axis.label_status === "human_approved" ? "" : " · draft name"}
                 </small>
               </span>
               <AxisBar value={vector[i]} other={compareVector?.[i]} min={ranges[i].min} max={ranges[i].max} />
@@ -1246,7 +1251,7 @@ function LandscapeLens(props: Props) {
           </ol>
           <p className="atlas-note">
             Distance in the <code>{similarFile.space_id}</code> space v{similarFile.space_version}{" "}
-            (terrain, land cover and change; D-045). Axis names are machine drafts.
+            (terrain, land cover and change; D-045).
           </p>
         </section>
       ) : null}

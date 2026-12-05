@@ -104,3 +104,13 @@ Every approval the lead gives on a corrections entry, a QA sheet or a data judge
 - **Evidence:** [docs/qa/review-queue-2026-11-18.md](../qa/review-queue-2026-11-18.md); this PR's report.
 - **Lead's words:** "go with your recommendations on the review queue items"
 - **How to reverse:** an LA entry withdrawing it; D-065 back to Proposed; drop the issue form and the axis-label rule.
+
+## LA-010: Approve the type names and axis labels as they stand
+
+- **Date:** 2026-12-06
+- **Approved by:** Shamil Asitha Kuruppu (lead)
+- **What:** The five typology type names (`typology` v1.0) and the retained axis labels of `profile` v0.3 (GN 3, DS 5) and `landscape` v0.1 (GN 5, DS 4), 22 texts in all, are approved as they stand, after the agent's neutral-tone pass (review queue §2). The exact texts are in `catalog/labels/approved-labels.yaml`. `profile` DS axis 4 is approved in its D-054 wording ("higher share aged 0-14; also ethnic group and religion shares (not named, D-054)"). The built files still carry the older wording, so that axis stays a draft until the next `slf profile build`. The composite space reuses the profile labels.
+- **Scope:** Only these texts. Generated labels are marked `human_approved` only when space, version, level, number and text all match (`slf/label_approvals.py`). A label that changes in a rebuild, a new space version, the `form` and `context` space labels, and the Sinhala and Tamil interface drafts all stay machine drafts.
+- **Evidence:** [docs/qa/typology-v1.0.md](../qa/typology-v1.0.md), [docs/qa/profile-space-v0.3.md](../qa/profile-space-v0.3.md), [docs/qa/landscape-2026-11-17.md](../qa/landscape-2026-11-17.md); review queue §2; this PR. Checked against the current build files: 21 of 22 match, and the 22nd is DS axis 4 as explained above.
+- **Lead's words:** "approve the type and axis names as they stand"
+- **How to reverse:** an LA entry withdrawing it; delete the rows from `catalog/labels/approved-labels.yaml`.

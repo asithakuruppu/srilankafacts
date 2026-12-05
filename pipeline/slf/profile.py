@@ -22,6 +22,7 @@ import numpy as np
 import pandas as pd
 import yaml
 
+from slf import label_approvals
 from slf.enrich import load_neighbours
 from slf.schemas import VectorSpace
 
@@ -646,7 +647,11 @@ def write_outputs(result: ProfileResult) -> None:
                         "indicator_id": col,
                         "loading": float(f.loadings[c, j]),
                         "draft_label": axis_label(f, j) if j in f.retained else None,
-                        "label_status": LABEL_STATUS if j in f.retained else None,
+                        "label_status": label_approvals.status(
+                            SPACE_ID, SPACE_VERSION, level, j + 1, axis_label(f, j)
+                        )
+                        if j in f.retained
+                        else None,
                         "space_id": SPACE_ID,
                         "space_version": SPACE_VERSION,
                     }

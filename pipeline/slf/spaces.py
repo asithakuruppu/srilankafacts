@@ -33,6 +33,7 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
+from slf import label_approvals
 from slf import profile as pf
 
 SEED = 20261117
@@ -258,7 +259,9 @@ def build_typology(f: pf.Fit, out_dir: Path, runs: int = BOOTSTRAP_RUNS) -> dict
             {
                 "type": j + 1,
                 "draft_name": name,
-                "label_status": LABEL_STATUS,
+                "label_status": label_approvals.status(
+                    TYPOLOGY_ID, TYPOLOGY_VERSION, "ds", j + 1, name
+                ),
                 "size": len(members),
                 "centre": [round(float(v), DECIMALS) for v in centres[j]],
                 "inputs_sd": inputs[:6] + inputs[-6:],
@@ -434,7 +437,14 @@ def build_composite(f: pf.Fit, out_dir: Path) -> dict[str, Any]:
     rebuilt_error = float(np.abs(contrib.sum(axis=1) - f.scores).max())
     contrib = np.round(contrib, DECIMALS)
     axes = [
-        {"axis": int(j) + 1, "draft_label": pf.axis_label(f, int(j)), "label_status": LABEL_STATUS}
+        {
+            "axis": int(j) + 1,
+            "draft_label": pf.axis_label(f, int(j)),
+            # the composite axes are the profile axes, so the profile approvals apply
+            "label_status": label_approvals.status(
+                pf.SPACE_ID, pf.SPACE_VERSION, "ds", int(j) + 1, pf.axis_label(f, int(j))
+            ),
+        }
         for j in f.retained
     ]
     payload = {
