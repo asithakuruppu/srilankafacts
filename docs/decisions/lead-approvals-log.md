@@ -94,3 +94,13 @@ Every approval the lead gives on a corrections entry, a QA sheet or a data judge
 - **Evidence:** [docs/qa/review-queue-2026-11-18.md](../qa/review-queue-2026-11-18.md) §1 and §1b; PR 127.
 - **Lead's words:** "13 decisions are still Proposed: D-043 to D-052, D-056, D-059 and D-060 do the recommended ones"
 - **How to reverse:** an LA entry withdrawing it; set the decision statuses and the five space files back to `proposed`.
+
+## LA-009: Act on the agent's recommendations for the rest of the review queue
+
+- **Date:** 2026-12-06
+- **Approved by:** Shamil Asitha Kuruppu (lead)
+- **What:** Each open item in review queue §2 to §6 is settled as the agent recommended. Rights (§3): Census 2024, DCS vital statistics and the A02 set stay unchanged until DCS replies. The 2012 history stays private under D-038/D-054, so D-030 is not extended. Share-alike layers stay under their own licences, as already decided in D-054. Overture stays counts only. Copernicus DEM: the licence PDF was read in full (non-commercial for general users; `catalog/sources/copernicus.yaml`). Letters for official LA and MOH GN lists and for data.gov.lk terms are drafted, not sent. Performance (§5): D-065 adopts the Q02 budget, with tiles (G04) next. §6: the "report a problem" channel is a GitHub issue form. There is no scheduled freshness workflow; `slf freshness --probe` is run by hand each month. §4: the cut-short Sinhala and Tamil names come from COD-AB itself ([QA](../qa/si-ta-names-cod-ab-2026-12-06.md)). §2: profile axis labels stop naming ethnic groups and religions, following the D-054 rule for type names.
+- **Scope:** Not covered: approval of any machine-drafted wording. The type and axis names stay labelled as machine drafts (AGENTS rule 7). Checks only a person can do (Q01, flood and rainfall spot checks, the 42 crosswalk items, similar-place judgement, device and accessibility passes), sending letters, and deploying all stay with the lead.
+- **Evidence:** [docs/qa/review-queue-2026-11-18.md](../qa/review-queue-2026-11-18.md); this PR's report.
+- **Lead's words:** "go with your recommendations on the review queue items"
+- **How to reverse:** an LA entry withdrawing it; D-065 back to Proposed; drop the issue form and the axis-label rule.

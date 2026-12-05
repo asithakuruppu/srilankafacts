@@ -97,6 +97,8 @@ cd pipeline/data/build/releases/v2026.11.19 && gh release create data-v2026.11.1
 ```
 
 Their sha256 hashes are in `deploy/build/large-files.tsv` and the release's `CHECKSUMS.sha256`.
+
+**Disk note (2026-12-05):** in the lead's `deploy` worktree, `web/out` and `deploy/build` are symlinks to `/Volumes/Earth for Air/srilankafacts-data/offline/deploy-worktree/` (moved to free laptop disk; sha256-verified, manifests beside them). Mount the drive before building or deploying; the paths in `wrangler.jsonc` and `stage-data-site.mjs` are unchanged.
 The download address base is
 `https://github.com/asithakuruppu/srilankafacts/releases/download/data-v2026.11.19`.
 
@@ -117,7 +119,7 @@ cd ..
 The build ends with a line such as
 `static site: 6840 files, 962.0 MB, largest 16.1 MB; public release v2026.11.19`. It fails if the
 site would break the free plan's limits. If that line says `PRIVATE PREVIEW`, stop: the build
-read a preview release. Optional: set `NEXT_PUBLIC_REPORT_URL` to show a "report a problem" link.
+read a preview release. Set `NEXT_PUBLIC_REPORT_URL` to `https://github.com/asithakuruppu/srilankafacts/issues/new?template=report-a-problem.yml` to show the "report a problem" link (channel chosen 2026-12-06, LA-009: a GitHub issue form, free and public, with a note asking people not to include personal information). Unset hides the link.
 
 ### 6. Deploy the website
 

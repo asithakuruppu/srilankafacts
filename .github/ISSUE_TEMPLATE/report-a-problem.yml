@@ -1,0 +1,28 @@
+name: Report a problem with a number or page
+description: A value looks wrong, a source link is broken, or a page does not work.
+title: "[Problem] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. Please do not include personal information about yourself or anyone else.
+        Corrections are logged publicly with their evidence (docs/corrections/log.yaml).
+  - type: input
+    id: page
+    attributes:
+      label: Page address
+      description: The link to the page where you saw the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What looks wrong
+      description: The place, the indicator and the value you saw.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: What you expected, and your source (if any)
+      description: For example, a table and page number in an official publication.

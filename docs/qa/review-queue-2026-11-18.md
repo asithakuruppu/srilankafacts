@@ -4,7 +4,7 @@ On 2026-11-17 the lead asked for every coding stage of the roadmap to be built, 
 
 **Update 2026-11-19:** the lead accepted the agent's recommendations on the four launch items (LA-006, D-054): typology names no longer use ethnic group or religion; the 2012 comparison stays private and is left out of public builds; share-alike layers stay under their own licences; a public release is built for the site. A free deploy is prepared (D-053, `docs/ops/deploy.md`); deploying is the lead's step.
 
-**Status check 2026-12-05:** rows that later PRs (#92 to #114) changed are marked "Update" with the PR or decision; struck-through rows are done. Decisions recorded after this queue was written are in §1b. **Update 2026-12-05:** the lead accepted every decision in §1 and §1b on the recommended terms (LA-008); none is Proposed now. §2 to §7 remain.
+**Status check 2026-12-05:** rows that later PRs (#92 to #114) changed are marked "Update" with the PR or decision; struck-through rows are done. Decisions recorded after this queue was written are in §1b. **Update 2026-12-05:** the lead accepted every decision in §1 and §1b on the recommended terms (LA-008); none is Proposed now. **Update 2026-12-06:** the lead accepted the agent's recommendations for §2 to §6 (LA-009); each item below says what was done. What is left: the person-only checks, machine-drafted wording, sending letters, and the deploy.
 
 **How to use it:** work top to bottom. Each item says what to look at and the agent's recommendation. Record outcomes in `docs/decisions/lead-approvals-log.md` (approvals) or the decision log (status changes).
 
@@ -42,20 +42,21 @@ On 2026-11-17 the lead asked for every coding stage of the roadmap to be built, 
 - Typology type names (5), landscape and profile axis names: `docs/qa/typology-v1.0.md`, `docs/qa/landscape-2026-11-17.md`, `docs/qa/profile-space-v0.3.md`.
 - Sinhala and Tamil interface drafts (25 strings each): `docs/translation/request-si.csv`, `request-ta.csv`. They show only when a visitor opts in, under a banner. Needs a translator per D-012.
 - All panel, legend and page wording added in Phases 1 to 8 (neutral-tone check, especially Elections and the typology).
+- **Update 2026-12-06 (LA-009):** agent neutral-tone pass. The five type names and the landscape axes use only age, sex, size, housing and land inputs ✅. One DS profile axis label named a religion and an ethnic group, so labels now leave identity inputs unnamed, as D-054 does for type names (takes effect at the next `slf profile build`). All of this is still machine-drafted and waits for the lead's reading (AGENTS rule 7).
 
 ## 3. Rights and licences
 
 | Item | Status | Recommendation |
 |---|---|---|
 | Census 2024 (DCS) | D-030 non-commercial; no reply from DCS | Unchanged; blocks the CC BY evaluation set |
-| Census history (2012 mirror) | Private under D-038 | Decide whether to extend D-030; the Change lens and trajectory stay private until then |
-| Copernicus DEM | Catalogue says "public licence", commercial use unknown | Record the licence text and evidence |
-| healthsites.io (ODbL), HeiGIT (CC BY-SA), UNOSAT (CC BY-SA) | Share-alike | Decide whether share-alike outputs may sit in releases |
-| Overture places (CDLA) and buildings (ODbL) | Counts only | Keep counts only |
-| nuuuwan gig-data (LA and MOH) | No licence; memberships published in the non-commercial preview, flagged (D-057) | Ask for an official GN list per LA and MOH area |
+| Census history (2012 mirror) | Private under D-038 | **Decided 2026-12-06 (LA-009):** not extended; stays private until DCS answers the 2012 letter |
+| Copernicus DEM | **Done 2026-12-06:** licence PDF read in full; general users non-commercial only, reselling banned, roll-ups allowed for public non-commercial display with the credit | `commercial_reuse: no` recorded with evidence |
+| healthsites.io (ODbL), HeiGIT (CC BY-SA), UNOSAT (CC BY-SA) | Share-alike | **Decided** (D-054, LA-006): allowed, each under its own licence |
+| Overture places (CDLA) and buildings (ODbL) | Counts only | **Decided 2026-12-06:** keep counts only |
+| nuuuwan gig-data (LA and MOH) | No licence; memberships published in the non-commercial preview, flagged (D-057) | Ask for an official GN list per LA and MOH area. **Drafted 2026-12-06**, not sent ([draft](../outreach/2026-12-06-la-moh-official-gn-lists.md)) |
 | DCS vital statistics | D-061: D-030 terms (non-commercial, attribution, notice) | Unchanged until DCS replies |
 | CROPIX (Department of Agriculture) | No terms found; internal crosswalk only (D-062) | Send the drafted terms request |
-| data.gov.lk topics | Held pending permission (#93, #94) | Decide whether to ask the portal for terms |
+| data.gov.lk topics | Held pending permission (#93, #94) | **Decided 2026-12-06:** ask. Drafted, not sent ([draft](../outreach/2026-12-06-data-gov-lk-reuse-terms.md)) |
 | A02 evaluation set | Kept local | Publish only when DCS terms allow |
 
 ## 4. Data checks only a person can do
@@ -64,21 +65,21 @@ On 2026-11-17 the lead asked for every coding stage of the roadmap to be built, 
 - Spot-check five flood shares against Disaster Management Centre reports, and 2025 rainfall against the Department of Meteorology (`docs/methods/events.md`, `docs/methods/subnational.md`).
 - Name 5 places to judge similar-place lists (open under LA-003).
 - 42 DCS crosswalk items and Kalmunai (DCS 5224) (unchanged).
-- Some Sinhala and Tamil district names in the spine look cut short (for example "නුවරඑළිය දිස්ත්‍ර", "நுவரேலியா மாவட்டம"); check against the source.
+- ~~Some Sinhala and Tamil district names in the spine look cut short; check against the source.~~ **Done 2026-12-06:** the cut is in COD-AB itself, a 50-byte field: all 25 Sinhala district names, 15 Tamil ones and 863 Sinhala GN names are at the limit; Tamil GN names are empty ([QA](si-ta-names-cod-ab-2026-12-06.md)). Fix later through `overrides/` from an official list.
 
 ## 5. Product and design review
 
 - The whole atlas on a real phone and in Safari and Firefox (only headless Chromium was used).
-- Performance: on a throttled phone profile the atlas settles in 17.7 s and a GN selection takes about 44 s (`docs/qa/performance-2026-11-18.md`). Decide the budget, then PMTiles (G04).
+- Performance: on a throttled phone profile the atlas settles in 17.7 s and a GN selection takes about 44 s (`docs/qa/performance-2026-11-18.md`). **Decided 2026-12-06:** budget D-065 ([performance-budget.md](../design/performance-budget.md)); PMTiles (G04) is the next agent task.
 - Accessibility: contrast, keyboard use of the map and area tool, screen readers (`docs/qa/accessibility-2026-11-18.md`).
 - Screenshots of every new view: `docs/qa/screenshots/*-2026-11-18-*.png`.
 
 ## 6. Outward-facing steps left to the lead (agents may not do these)
 
 - Hosting: prepared on free plans (D-053). The lead creates the Cloudflare account and runs the steps in `docs/ops/deploy.md`.
-- A "report a problem" channel (set `NEXT_PUBLIC_REPORT_URL`).
-- A scheduled alert workflow for new source editions (D-050).
-- Translators, a GIS reviewer, letters to DCS (2012 GN file, reuse terms) and for official LA and MOH GN lists.
+- A "report a problem" channel: **chosen 2026-12-06**, a GitHub issue form (`.github/ISSUE_TEMPLATE/report-a-problem.yml`). The lead sets `NEXT_PUBLIC_REPORT_URL` at deploy (`docs/ops/deploy.md`).
+- ~~A scheduled alert workflow for new source editions (D-050).~~ **Decided 2026-12-06:** none (CI cost); run `slf freshness --probe` by hand each month (`docs/ops/freshness.md`).
+- Translators, a GIS reviewer, letters to DCS (2012 GN file, reuse terms) and for official LA and MOH GN lists (now drafted), and the data.gov.lk terms request (drafted).
 - Two drafts of 2026-11-22, not sent: Department of Agriculture on CROPIX reuse terms (D-062) and the Welfare Benefits Board on Aswesuma counts (D-064) (`docs/outreach/log.md`).
 
 ## 7. Not built, and why
