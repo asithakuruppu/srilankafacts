@@ -1,0 +1,35 @@
+# Reviewed 2026-12-05. Terms of use read in full in a browser on that date (page last amended 2019-09-11).
+id: global-solar-atlas
+name: 'Global Solar Atlas 2.0 (Solargis s.r.o. for the World Bank Group, ESMAP funding)'
+publisher_type: international
+homepage: https://globalsolaratlas.info
+contact: null
+access_classes:
+- download_table
+rights:
+  status: permitted_with_conditions
+  licence: CC BY 4.0 with a mandatory WIPO mediation and UNCITRAL arbitration clause
+  commercial_reuse: 'yes'
+  attribution: >-
+    Data obtained from the "Global Solar Atlas 2.0, a free, web-based application is developed and operated
+    by the company Solargis s.r.o. on behalf of the World Bank Group, utilizing Solargis data, with funding
+    provided by the Energy Sector Management Assistance Program (ESMAP). For additional information:
+    https://globalsolaratlas.info
+  evidence:
+  - >-
+    https://globalsolaratlas.info/support/terms-of-use (read 2026-12-05): "The Works are licensed under the
+    Creative Commons 4.0 Attribution International license, CC BY 4.0, except where expressly stated that
+    another license applies, with the following mandatory and binding addition": disputes go to WIPO
+    mediation, then, after 45 days, binding UNCITRAL arbitration with a sole arbitrator, in English, seated
+    where the licensor has its headquarters.
+  - >-
+    https://globalsolaratlas.info/download/sri-lanka (read 2026-12-05): maps and GIS data "are provided
+    under CC BY 4.0 license with the following mandatory and binding addition"; country GIS data "last
+    updated in 2019 and represent period up to 2018".
+  last_reviewed: '2026-12-05'
+notes: >-
+  Conditions beyond CC BY: (1) the mediation and arbitration clause binds anyone using the Works; (2) no
+  use of World Bank or Solargis logos and no suggestion of endorsement; (3) the terms forbid robots or
+  automatic means to access the GSA App or copy its material. The single country GIS package was fetched
+  once from the download button's own URL; no scraping of the app or its map API. The lead should know the
+  arbitration clause exists before any commercial use.

@@ -295,3 +295,43 @@ def test_every_share_names_components_that_exist():
             assert spec.numerator in layers.SPECS and spec.denominator in layers.SPECS
         text = layers.indicator_yaml(spec)
         assert text.startswith(f"id: {spec.id}\n")
+
+
+def test_wsf_settled_area_accumulates_by_year(tmp_path):
+    # western zone: half settled in 1990, half in 2010; eastern zone: settled in 2015 only
+    data = np.zeros((10, 20), dtype=np.int32)
+    data[:5, :10] = 1990
+    data[5:, :10] = 2010
+    data[:, 10:] = 2015
+    lut, n_classes = build.wsf_classes()
+    reducer = build._WsfClasses(2, lut, n_classes)
+    with _raster(tmp_path / "w.tif", data, west=80.0, north=7.1, pixel=0.01) as dataset:
+        zonal.walk([dataset], _zones(), reducer)
+    table = reducer.table()
+    by_year = build.wsf_cumulative(table)
+    measured = table.sum(axis=1)
+    assert by_year[1985][0] == 0
+    assert by_year[1990][0] == pytest.approx(measured[0] / 2, rel=1e-3)
+    assert by_year[2009][0] == pytest.approx(measured[0] / 2, rel=1e-3)
+    assert by_year[2010][0] == pytest.approx(measured[0], rel=1e-6)
+    assert by_year[2014][1] == 0
+    assert by_year[2015][1] == pytest.approx(measured[1], rel=1e-6)
+
+
+def test_wsf_tile_name_gives_the_south_west_corner():
+    assert build.wsf_tile_box("WSFevolution_v1_80_6.tif") == (80, 6, 82, 8)
+    assert build.wsf_tile_box("WSFevolution_v1_-82_42.tif") == (-82, 42, -80, 44)
+    assert build.wsf_tile_box("README.txt") is None
+
+
+def test_wsf_pixels_outside_the_tile_cell_are_not_counted(tmp_path):
+    # a tile whose nominal cell ends at 80.1 E but whose file runs on to 80.2 E (overlap)
+    data = np.full((10, 20), 2000, dtype=np.int32)
+    lut, n_classes = build.wsf_classes()
+    reducer = build._WsfClasses(2, lut, n_classes)
+    reducer.box = (79.0, 6.0, 80.1, 8.0)
+    with _raster(tmp_path / "w.tif", data, west=80.0, north=7.1, pixel=0.01) as dataset:
+        zonal.walk([dataset], _zones(), reducer)
+    table = reducer.table()
+    assert table[0].sum() > 0  # western zone lies inside the cell
+    assert table[1].sum() == 0  # eastern zone lies in the overlap strip

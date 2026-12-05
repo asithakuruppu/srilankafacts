@@ -40,12 +40,14 @@ GROUPS: list[tuple[str, list[str]]] = [
         "Built-up and settlement",
         [
             "built_up_surface_share",
+            "wsf_settlement_share",
             "settlement_urban_share",
             "settlement_urban_centre_share",
             "buildings_mapped",
             "building_footprint_mean",
         ],
     ),
+    ("Sun and temperature", ["solar_pv_potential_mean", "air_temperature_mean"]),
     (
         "Facilities and mapped places",
         [

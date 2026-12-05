@@ -42,6 +42,7 @@ from slf.spatial.layers import (
     SOIL_DEPTHS,
     SPECS,
     WORLDCOVER_CLASSES,
+    WSF_YEARS,
 )
 
 VINTAGE = "cod-ab-v03"
@@ -429,6 +430,113 @@ def soil(roots: list[Path], zones: zonal.Zones) -> Layer:
     return layer
 
 
+def wsf_classes() -> tuple[np.ndarray, int]:
+    """LUT for WSF Evolution: 0 -> class 0, year Y (1985-2015) -> class Y - 1984."""
+    lut = np.zeros(65536, dtype=np.int64)
+    for year in WSF_YEARS:
+        lut[year] = year - WSF_YEARS[0] + 1
+    return lut, len(WSF_YEARS) + 1
+
+
+def wsf_cumulative(table: np.ndarray) -> dict[int, np.ndarray]:
+    """Settled area by the end of each year from a (zones, classes) table of wsf_classes."""
+    running = np.cumsum(table[:, 1:], axis=1)
+    return {year: running[:, k] for k, year in enumerate(WSF_YEARS)}
+
+
+def wsf_tile_box(name: str) -> tuple[float, float, float, float] | None:
+    """(west, south, east, north) of a WSF Evolution tile's nominal 2x2 degree cell.
+
+    The name gives the south-west corner (WSFevolution_v1_80_6 covers 80-82 E, 6-8 N). The files
+    extend about 0.01 degree beyond the cell on every side, so neighbouring tiles overlap.
+    """
+    m = re.search(r"WSFevolution_v1_(-?\d+)_(-?\d+)", name)
+    if m is None:
+        return None
+    lon, lat = int(m.group(1)), int(m.group(2))
+    return (lon, lat, lon + 2, lat + 2)
+
+
+class _WsfClasses(zonal.ClassAreas):
+    """ClassAreas for WSF Evolution's int32 year raster (values 0 or 1985-2015).
+
+    Only pixels whose centre lies in ``box`` (the tile's nominal cell) count, so the overlap
+    between neighbouring tiles is read once.
+    """
+
+    box: tuple[float, float, float, float] | None = None
+
+    def __call__(self, labels: np.ndarray, arrays: list[np.ndarray], areas: np.ndarray) -> None:
+        a = arrays[0]
+        a = np.where((a >= 0) & (a < 65536), a, 0).astype(np.int64)
+        if self.box is not None:
+            transform = self.pixel[0]  # type: ignore[attr-defined]
+            rows, cols = labels.shape
+            x = transform.c + (np.arange(cols) + 0.5) * transform.a
+            y = transform.f + (np.arange(rows) + 0.5) * transform.e
+            west, south, east, north = self.box
+            inside = ((y >= south) & (y < north))[:, None] & ((x >= west) & (x < east))[None, :]
+            labels = np.where(inside, labels, 0)
+        super().__call__(labels, [a], areas)
+
+
+def settlement_footprint(roots: list[Path], zones: zonal.Zones) -> Layer:
+    files = held_files(roots, "dlr", "wsf-evolution")
+    lut, n_classes = wsf_classes()
+    reducer = _WsfClasses(len(zones), lut, n_classes)
+    layer = Layer(
+        "wsf-evolution",
+        files,
+        "grid-30m",
+        f"DLR World Settlement Footprint Evolution v1, {len(files)} 2x2 degree GeoTIFF tiles in "
+        "EPSG:4326 (about 30 m pixels, band 1 = year of first settlement detection 1985-2015, "
+        "0 = not settled or no data); pixels whose centre is inside the place and inside the "
+        "tile's nominal 2x2 degree cell (tiles overlap by about 0.01 degree)",
+    )
+    for held in files:
+        reducer.box = wsf_tile_box(held.path.name)
+        if reducer.box is None:
+            layer.notes.append(f"WSF {held.path.name}: tile name not understood; file skipped")
+            continue
+        with open_raster(held) as dataset:
+            layer.blocks += zonal.walk([dataset], zones, reducer)
+    table = reducer.table()
+    layer.sums = {"wsf_measured": table.sum(axis=1)}
+    for year, area in wsf_cumulative(table).items():
+        layer.sums[f"wsf_{year}"] = area
+    return layer
+
+
+# Global Solar Atlas world layers: zip name fragment -> (sum key, GeoTIFF inside the zip)
+SOLAR_LAYERS = {"PVOUT": "pvout", "TEMP": "temp"}
+
+
+def solar(roots: list[Path], zones: zonal.Zones) -> Layer:
+    files = held_files(roots, "global-solar-atlas", "global-solar-atlas-world")
+    layer = Layer(
+        "global-solar-atlas-world",
+        files,
+        "grid-1km",
+        "Global Solar Atlas 2.0 world GIS layers (Solargis, files dated 2026-04), GeoTIFF in "
+        "EPSG:4326, 30 arc-second cells (about 1 km), float32, NaN = no data; each cell split "
+        "into 100 sub-cells and shared between places by sub-cell centre",
+    )
+    for tag, key in SOLAR_LAYERS.items():
+        held = next((f for f in files if f"World_{tag}_" in f.path.name), None)
+        if held is None:
+            layer.notes.append(f"solar {tag}: zip not held; layer skipped")
+            continue
+        with zipfile.ZipFile(held.path) as archive:
+            tif = next(n for n in archive.namelist() if n.endswith(f"/{tag}.tif"))
+        reducer = zonal.Moments(len(zones), valid=np.isfinite)
+        with rasterio.open(f"zip://{held.path}!{tif}") as dataset:
+            layer.blocks += zonal.walk([dataset], zones, reducer, upsample=10, block=512)
+        layer.sums[f"{key}_wsum"] = reducer.weighted[1:]
+        layer.sums[f"{key}_area"] = reducer.area[1:]
+        layer.sums[f"{key}_nodata"] = reducer.invalid_area[1:]
+    return layer
+
+
 class _Int16Classes(zonal.ClassAreas):
     """ClassAreas for signed 16-bit class rasters (negative no-data becomes a high index)."""
 
@@ -769,6 +877,43 @@ def emit_all(layers: dict[str, Layer], h: Hierarchy) -> pd.DataFrame:
                     **soil_obs,
                 )
 
+    w = layers["settlement_footprint"]
+    measured = h.total(w.sums["wsf_measured"])
+    for year in WSF_YEARS:
+        obs = dict(
+            period=str(year),
+            start=f"{year}-01-01",
+            end=f"{year}-12-31",
+            time_support="observed_around",
+        )
+        loc = f"{w.locator}; pixels with a year of {year} or earlier"
+        settled = h.total(w.sums[f"wsf_{year}"])
+        out.add(w, "wsf_measured_area", measured / HA, locator=loc, **obs)
+        out.add(w, "wsf_settlement_area", settled / HA, locator=loc, **obs)
+        out.add(w, "wsf_settlement_share", _ratio(settled, measured, 100), locator=loc, **obs)
+
+    sun = layers["solar"]
+    obs = dict(period="2025", start="1994-01-01", end="2025-12-31", time_support="interval_mean")
+    solar_periods: dict[str, tuple[str, str]] = {
+        "pvout": ("solar_pv_potential_mean", "1994/1999/2005/2007/2018/2019 (by region) to 2025"),
+        "temp": ("air_temperature_mean", "1994-2025"),
+    }
+    for raster_name, (solar_id, years) in solar_periods.items():
+        if f"{raster_name}_wsum" not in sun.sums:
+            continue
+        out.add(
+            sun,
+            solar_id,
+            _ratio(
+                h.total(sun.sums[f"{raster_name}_wsum"]), h.total(sun.sums[f"{raster_name}_area"])
+            ),
+            locator=f"{sun.locator}; {raster_name.upper()}.tif; long-term average, period {years} "
+            "per the file's ISO metadata",
+            how="area-weighted mean over GN divisions",
+            collection_method="model",
+            **obs,
+        )
+
     frame = pd.concat(out.frames, ignore_index=True)
     frame["note_ids"] = [[] for _ in range(len(frame))]
     frame["release"] = None
@@ -825,6 +970,8 @@ LAYER_BUILDERS = {
     "soil": soil,
     "building_height": building_height,
     "biomass": biomass,
+    "settlement_footprint": settlement_footprint,
+    "solar": solar,
 }
 
 
@@ -867,6 +1014,8 @@ LAYER_SOURCES = {
     "soil": ("mendeley-soil", "lk-soil-property-maps"),
     "building_height": ("ghsl", "ghsl-building-height"),
     "biomass": ("ctrees", "ctrees-aboveground-biomass"),
+    "settlement_footprint": ("dlr", "wsf-evolution"),
+    "solar": ("global-solar-atlas", "global-solar-atlas-world"),
 }
 
 MEASURED = {
@@ -879,6 +1028,8 @@ MEASURED = {
     "rainfall": "rain_area_2020",
     "canopy_height": "canopy_area",
     "biomass": "agb_area",
+    "settlement_footprint": "wsf_measured",
+    "solar": "pvout_area",
 }
 
 WIDE = [
@@ -905,6 +1056,10 @@ WIDE = [
     ("mangrove_extent_area", "2020"),
     ("canopy_height_mean", "2026"),
     ("canopy_15m_share", "2026"),
+    ("wsf_settlement_share", "1985"),
+    ("wsf_settlement_share", "2015"),
+    ("solar_pv_potential_mean", "2025"),
+    ("air_temperature_mean", "2025"),
 ]
 
 
@@ -1256,6 +1411,49 @@ def render_qa(
                 f"| {epoch} | {national('built_up_surface_area', str(epoch)):,.0f} "
                 f"| {national('built_up_surface_share', str(epoch)):.3f} |"
             )
+    lines += [
+        "",
+        "### Settlement extent (WSF Evolution) beside GHSL built-up surface, LK",
+        "",
+        "Two claims about built-up land (D-019), with different definitions: WSF marks whole 30 m "
+        "pixels as settled, GHS-BUILT-S estimates building surface inside 100 m cells.",
+        "",
+        "| Year | WSF settled (ha) | WSF share (%) | GHSL built-up surface (ha) | WSF / GHSL |",
+        "|---|---:|---:|---:|---:|",
+    ]
+    for year in (1985, 1990, 1995, 2000, 2005, 2010, 2015):
+        wsf_ha = national("wsf_settlement_area", str(year))
+        ghsl = (
+            national("built_up_surface_area", str(year))
+            if f"built_{year}" in layers["built_up"].sums
+            else float("nan")
+        )
+        lines.append(
+            f"| {year} | {wsf_ha:,.0f} | {national('wsf_settlement_share', str(year)):.3f} "
+            f"| {ghsl:,.0f} | {wsf_ha / ghsl:.2f} |"
+        )
+    sun_rows: Any = frame[
+        frame.indicator_id.isin(["solar_pv_potential_mean", "air_temperature_mean"])
+    ]
+    if len(sun_rows):
+        lines += [
+            "",
+            "### Solar potential and air temperature (Global Solar Atlas), by level",
+            "",
+            "| Indicator | Level | Places | Min | Median | Max | No value |",
+            "|---|---|---:|---:|---:|---:|---:|",
+        ]
+        for indicator in ("solar_pv_potential_mean", "air_temperature_mean"):
+            rows: Any = sun_rows[sun_rows.indicator_id == indicator]
+            for level in (0, 2, 4):
+                at: Any = rows[rows.geography_id.map(lambda g: h.level.get(g)) == level]
+                v = at.value.dropna()
+                if len(at) == 0:
+                    continue
+                lines.append(
+                    f"| {indicator} | {level} | {len(at):,} | {v.min():.2f} | {v.median():.2f} "
+                    f"| {v.max():.2f} | {int(at.value.isna().sum())} |"
+                )
     lines += ["", "## 4. Internal consistency", ""]
     slugs = [slug for slug, _ in WORLDCOVER_CLASSES.values()]
     class_sum = sum(wc[f"wc_{s}"] for s in slugs) + wc["wc_other"]

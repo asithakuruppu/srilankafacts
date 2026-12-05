@@ -40,6 +40,7 @@ LOSS_YEARS = tuple(range(2001, 2025))
 RAIN_YEARS = tuple(range(1981, 2026))
 RAIN_NORMAL = (1991, 2020)
 GMW_YEARS = (1996, 2010, 2020)
+WSF_YEARS = tuple(range(1985, 2016))
 SOIL_DEPTHS = ("0-5", "5-15", "15-30", "30-60", "60-100")  # centimetres; file suffix SL1..SL5
 # slug -> (name, unit, decimals, map file prefix, error-map file prefix or None, what it is)
 SOIL: dict[str, tuple[str, str, int, str, str | None, str]] = {
@@ -566,6 +567,71 @@ def indicator_specs() -> list[IndicatorSpec]:
                     aggregation="none",
                 )
             )
+    wsf = "wsf-evolution"
+    s += [
+        _area(
+            "wsf_measured_area",
+            "Area with settlement footprint data (WSF Evolution)",
+            wsf,
+            "Ground area of the place covered by World Settlement Footprint Evolution pixels. "
+            "The denominator for the WSF settlement share. WSF does not separate 'no settlement' "
+            "from 'no data' (both are 0), so this is all area inside the tiles.",
+            topic=("landscape", "change"),
+        ),
+        _area(
+            "wsf_settlement_area",
+            "Settlement extent (WSF Evolution)",
+            wsf,
+            "Ground area of 30 m pixels that DLR's World Settlement Footprint Evolution marks as "
+            "settled by the end of the year (first detection in that year or earlier, 1985-2015), "
+            "from Landsat-5/7 imagery. 1985 includes everything settled by 1985. A second "
+            "built-up claim beside GHSL's built-up surface: WSF maps settled pixels, GHSL "
+            "estimates building surface within 100 m cells, so the two are not expected to agree.",
+            topic=("landscape", "change"),
+        ),
+        _share(
+            "wsf_settlement_share",
+            "Settlement extent share (WSF Evolution)",
+            wsf,
+            "wsf_settlement_area",
+            "wsf_measured_area",
+            "Share of the place's area in 30 m pixels marked as settled by the end of the year in "
+            "World Settlement Footprint Evolution (1985-2015).",
+            topic=("landscape", "change"),
+        ),
+    ]
+    gsa = "global-solar-atlas-world"
+    solar_note = (
+        "Long-term yearly average from the Global Solar Atlas 2.0 world layer (Solargis model, "
+        "updated 2026, period up to 2025), area-weighted over the cells inside the place. A "
+        "model of the solar resource, not a measurement at the place."
+    )
+    s += [
+        IndicatorSpec(
+            "solar_pv_potential_mean",
+            "Solar PV power potential",
+            gsa,
+            "mean",
+            "kWh/kWp per day",
+            2,
+            "Electricity a ground-mounted PV system at optimum tilt would produce per kilowatt "
+            f"of peak capacity, as a daily average. {solar_note}",
+            topic=("landscape", "climate"),
+            aggregation="none",
+        ),
+        IndicatorSpec(
+            "air_temperature_mean",
+            "Air temperature, long-term average",
+            gsa,
+            "mean",
+            "degrees Celsius",
+            1,
+            "Average air temperature at 2 m above ground, from the meteorological model "
+            f"behind the Global Solar Atlas. {solar_note}",
+            topic=("landscape", "climate"),
+            aggregation="none",
+        ),
+    ]
     return s
 
 
