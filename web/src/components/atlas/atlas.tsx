@@ -24,7 +24,7 @@ import {
   loadUnits,
 } from "@/lib/atlas/data";
 import { ELECTION_MEASURES, formatTotal, indexElectoral, measureValues } from "@/lib/atlas/elections";
-import { FINEST_MIN_ZOOM, finestActive, isShowing, recommendView } from "@/lib/atlas/finest";
+import { FINEST_MIN_ZOOM, finestActive, isShowing, recommendView, scaleSteps } from "@/lib/atlas/finest";
 import { distancesFrom, indexProfile, nearest } from "@/lib/atlas/profile";
 import {
   DETAIL_ZOOM,
@@ -514,13 +514,19 @@ export default function Atlas({
     if (finest && raster && tileset && indicator) {
       const chosen = tileset.classes.filter((item) => raster.classes.includes(item.slug));
       const others = chosen.length < tileset.classes.length;
+      const zoomedOut =
+        zoom < FINEST_MIN_ZOOM
+          ? ` Zoomed out, each pixel shows the ${tileset.scale ? "average" : "most common class"} around it.`
+          : "";
       return {
         title: indicator.short,
-        note: `Finest view · ${tileset.pixel_m} m pixels · ${tileset.title} · a modelled classification of satellite images, not a survey.${zoom < FINEST_MIN_ZOOM ? " Zoomed out, each pixel shows the most common class around it." : ""} The side panel gives area totals.`,
-        entries: [
-          ...chosen.map((item) => ({ color: item.color, label: item.label })),
-          ...(others ? [{ color: "rgba(140, 140, 140, 0.25)", label: "other classes" }] : []),
-        ],
+        note: `Finest view · ${tileset.pixel_m >= 1000 ? `${tileset.pixel_m / 1000} km` : `${tileset.pixel_m} m`} pixels · ${tileset.title}, ${tileset.year} · ${tileset.note}.${zoomedOut}`,
+        entries: tileset.scale
+          ? scaleSteps(tileset.scale)
+          : [
+              ...chosen.map((item) => ({ color: item.color, label: item.label })),
+              ...(others ? [{ color: "rgba(140, 140, 140, 0.25)", label: "other classes" }] : []),
+            ],
       };
     }
     if (pinned === "finest" && !tileset && rasterLens) {
@@ -535,6 +541,7 @@ export default function Atlas({
         ? {
             url: `finest://${tileset.id}/${activeId}/{z}/{x}/{y}`,
             attribution: tileset.attribution ?? tileset.title,
+            maxZoom: tileset.max_zoom,
           }
         : null,
     [activeId, finest, raster, tileset],

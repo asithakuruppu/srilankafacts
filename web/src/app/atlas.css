@@ -169,6 +169,8 @@ body:has(.atlas) .preview-banner .shell {
 
 .atlas-top {
   top: var(--gap);
+  /* The open layer picker covers the legend, not the other way round. */
+  z-index: 6;
   right: calc(var(--panel-width) + 2 * var(--gap));
   flex-wrap: wrap;
 }

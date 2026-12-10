@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { classPalette, finestActive, isShowing, OTHER_CLASS, recommendView, tileFile, type Tileset } from "@/lib/atlas/finest";
+import { classPalette, finestActive, isShowing, OTHER_CLASS, recommendView, scaleSteps, tileFile, type Tileset } from "@/lib/atlas/finest";
 
 const set = {
   region_min_zoom: 12,
@@ -45,5 +45,24 @@ describe("finest view rules", () => {
     expect(recommendView(false, ["ed"])).toBeNull();
     expect(isShowing("gn", false, "gn")).toBe(true);
     expect(isShowing("finest", false, "gn")).toBe(false);
+  });
+});
+
+describe("value layers", () => {
+  const scaled = {
+    ...set,
+    classes: [],
+    scale: { lo: 0, hi: 254, unit: "m", colors: ["#000000", "#ffffff"] },
+  } as Tileset;
+
+  it("spreads the colour ramp over codes 1 to 255 and leaves 0 clear", () => {
+    const palette = classPalette(scaled, []);
+    expect([...palette.slice(0, 4)]).toEqual([0, 0, 0, 0]);
+    expect([...palette.slice(4, 8)]).toEqual([0, 0, 0, 255]);
+    expect([...palette.slice(1020, 1024)]).toEqual([255, 255, 255, 255]);
+  });
+
+  it("labels the ramp with the values it stands for", () => {
+    expect(scaleSteps(scaled.scale!).map((step) => step.label)).toEqual(["0 m", "254 m or more"]);
   });
 });

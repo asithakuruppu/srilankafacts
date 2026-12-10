@@ -1108,7 +1108,7 @@ def tiles_build(
             f"{qa['bytes_total'] / 1e6:.0f} MB, largest {qa['largest_file_bytes'] / 1e6:.1f} MB; "
             f"{qa['pixels_equal_to_source']}/{qa['pixels_checked']} sampled pixels equal the source"
         )
-        typer.echo(f"area shares %: {qa['area_share_pct']}")
+        typer.echo(f"  {qa.get('area_share_pct') or {'mean': qa['mean']}}")
 
 
 spatial_app = typer.Typer(

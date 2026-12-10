@@ -67,3 +67,23 @@ def test_public_bundle_leaves_out_tiles_without_rights(tmp_path):
     assert private["tilesets"] == ["unknown-set"]
     assert public["tilesets"] == [] and "unknown-set" in public["left_out"]
     assert not (tmp_path / "public" / "tiles").exists()
+
+
+def test_every_tileset_indicator_is_a_real_indicator():
+    from slf.spatial.layers import SPECS
+
+    for spec in tiles.TILESETS.values():
+        unknown = [i for i in spec.indicators if i not in SPECS]
+        assert not unknown, f"{spec.id}: {unknown}"
+
+
+def test_value_codes_round_trip_and_keep_no_data():
+    values = np.array([[0.0, 50.0, 100.0, 200.0, np.nan]], np.float32)
+    codes = tiles.encode_values(values, 0, 100)
+    assert codes.tolist() == [[1, 128, 255, 255, 0]]
+    assert abs(tiles.decode_values(codes, 0, 100)[0, 1] - 50) < 0.2
+
+
+def test_mean_downsample_skips_no_data():
+    array = np.array([[10, 20, 0, 0], [0, 30, 0, 0]], np.uint8)
+    assert tiles.mean_downsample(array).tolist() == [[20, 0]]
