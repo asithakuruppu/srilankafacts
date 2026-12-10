@@ -279,6 +279,22 @@ body:has(.atlas) .preview-banner .shell {
   white-space: nowrap;
 }
 
+.atlas .atlas-recommend {
+  min-height: 36px;
+  padding: 0.4rem 0.8rem;
+  background: var(--surface);
+  border: var(--border);
+  border-left: 4px solid var(--gamboge);
+  box-shadow: var(--float-shadow);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.atlas .atlas-recommend:hover {
+  background: var(--surface-2);
+}
+
 .atlas-zoom button {
   width: 36px;
   padding: 0;

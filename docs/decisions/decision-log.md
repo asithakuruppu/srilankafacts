@@ -715,3 +715,14 @@ These were stated by you or are standing rules in [brainstorm-decisions.md](../b
 - **Consequences:**
 - **Revisit when:**
 ```
+
+---
+
+## D-067: Native-resolution raster tiles in the atlas, split by region; a recommended view per dataset
+- **Status:** Accepted · 2026-12-11 (lead: show native 10 m tree cover, use original data at the finest resolution, hold downloads over 5 GB, split files over 25 MiB by region and load them only when well zoomed in; approved the plan). Amends D-060, which had deferred native raster tiles.
+- **Context:** A district average of tree cover says little when the source is 10 m. Only per-GN sums had been kept and no tile stack existed.
+- **Decision:** `slf tiles build` cuts held raster snapshots into PMTiles holding class codes: one overview file (zoom 6-11, majority resample) and region files (zoom 12-14) per zoom-9 map square, split again if a file would pass 25 MiB. The browser colours the pixels, so one tileset serves all indicators of a dataset. The atlas has a Finest button, turns it on in Auto from zoom 11, and offers "Recommended: ..." when another view suits the dataset better (native pixels if held, else the finest area level published). New dependency: `pmtiles` (Python and npm), the tile format the architecture already names. A public bundle includes a tileset only with open or conditional rights.
+- **Alternatives:** GN polygons for the whole island (declined by the lead); loose tile files (about as many requests, far more files than the hosting limit allows for later layers); one archive per layer (passes 25 MiB).
+- **Consequences:** first tileset is ESA WorldCover 2021 (51 MB, 23 region files, largest 5.5 MB). Other held rasters and finer originals follow one at a time. Downloads over 5 GB wait for the lead. Pixels are a modelled classification and are labelled so.
+- **Revisit when:** a layer's tiles outgrow free hosting, or vector tiles (G04) change the map stack.
+

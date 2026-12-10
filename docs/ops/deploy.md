@@ -67,7 +67,7 @@ before publishing.
 uv run slf atlas export --public --release-dir data/build/releases/v2026.11.19 \
   --profile-dir data/build/profile-v03 --spaces-dir data/build/spaces --grid-dir data/build/grid \
   --landscape-dir data/build/landscape --subnational-dir data/build/subnational \
-  --events-dir data/build/events --out-dir data/build/atlas-public
+  --events-dir data/build/events --tiles-dir data/build/tiles --out-dir data/build/atlas-public
 cd ..
 ```
 

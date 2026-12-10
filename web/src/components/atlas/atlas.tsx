@@ -20,9 +20,11 @@ import {
   loadLandscapeValues,
   loadLevelValues,
   loadProfile,
+  loadTiles,
   loadUnits,
 } from "@/lib/atlas/data";
 import { ELECTION_MEASURES, formatTotal, indexElectoral, measureValues } from "@/lib/atlas/elections";
+import { FINEST_MIN_ZOOM, finestActive, isShowing, recommendView } from "@/lib/atlas/finest";
 import { distancesFrom, indexProfile, nearest } from "@/lib/atlas/profile";
 import {
   DETAIL_ZOOM,
@@ -103,9 +105,10 @@ export default function Atlas({
     lens: LENS_IDS.includes(params.get("lens") as Lens) ? (params.get("lens") as Lens) : "geography",
     // An id not in the census list may be a Stage 3 indicator, known once extra/ loads.
     indicator: params.get("ind") ?? defaultIndicator,
-    level: MAP_LEVELS.includes(params.get("level") as AdminMapLevel)
-      ? (params.get("level") as MapLevel)
-      : null,
+    level:
+      params.get("level") === "finest" || MAP_LEVELS.includes(params.get("level") as AdminMapLevel)
+        ? (params.get("level") as MapLevel | "finest")
+        : null,
     measure: ELECTION_MEASURES.some((m) => m.id === params.get("m"))
       ? (params.get("m") as keyof ElectionTotals)
       : ("turnout" as keyof ElectionTotals),
@@ -117,7 +120,7 @@ export default function Atlas({
   const [lens, setLens] = useState<Lens>(initial.lens);
   const [indicatorId, setIndicatorId] = useState(initial.indicator);
   const [landscapeId, setLandscapeId] = useState<string>(initial.landscape ?? DEFAULT_LANDSCAPE);
-  const [pinned, setPinned] = useState<MapLevel | null>(initial.level);
+  const [pinned, setPinned] = useState<MapLevel | "finest" | null>(initial.level);
   const [compareId, setCompareId] = useState<string | null>(initial.compare);
   const [measure, setMeasure] = useState<keyof ElectionTotals>(initial.measure);
   const [zoom, setZoom] = useState(6.5);
@@ -250,10 +253,21 @@ export default function Atlas({
   }, [indicator, lens]);
 
   const autoLevel = levelForZoom(zoom, available);
+  // Native pixels, where the dataset in view has them. Without them "finest" means GN.
+  const tiles = useLoaded(meta.tiles ? loadTiles : null, `tiles|${meta.tiles}`);
+  const rasterLens = lens === "geography" || lens === "landscape";
+  const raster = rasterLens ? tiles?.indicators[activeId] : undefined;
+  const tileset = raster ? tiles?.tilesets[raster.tileset] : undefined;
+  const finest = finestActive(pinned, zoom, Boolean(tileset));
+  const pinnedLevel: MapLevel | null = pinned === "finest" ? (tileset ? null : "gn") : pinned;
   const level: MapLevel =
-    pinned && available.includes(pinned) && !(pinned === "gn" && zoom < DETAIL_ZOOM)
-      ? pinned
+    pinnedLevel && available.includes(pinnedLevel) && !(pinnedLevel === "gn" && zoom < DETAIL_ZOOM)
+      ? pinnedLevel
       : autoLevel;
+  // Offered once the tile list is known, so the suggestion does not change under the reader.
+  const recommended =
+    rasterLens && indicator && (!meta.tiles || tiles) ? recommendView(Boolean(tileset), available) : null;
+  const suggestion = recommended && !isShowing(recommended, finest, level) ? recommended : null;
 
   // Values of the indicator, per level, loaded when a level is needed.
   const load = (name: LevelName) =>
@@ -495,6 +509,37 @@ export default function Atlas({
     };
   }, [change, election, indicator, landscapeIndicator, lens, level, measure, meta.change, meta.electoral, meta.landscape, meta.profile, nameOf, profile, profileSubject, theme, values]);
 
+  // The legend describes what is drawn: pixel classes in the finest view, area values otherwise.
+  const shownLegend = useMemo<Legend>(() => {
+    if (finest && raster && tileset && indicator) {
+      const chosen = tileset.classes.filter((item) => raster.classes.includes(item.slug));
+      const others = chosen.length < tileset.classes.length;
+      return {
+        title: indicator.short,
+        note: `Finest view · ${tileset.pixel_m} m pixels · ${tileset.title} · a modelled classification of satellite images, not a survey.${zoom < FINEST_MIN_ZOOM ? " Zoomed out, each pixel shows the most common class around it." : ""} The side panel gives area totals.`,
+        entries: [
+          ...chosen.map((item) => ({ color: item.color, label: item.label })),
+          ...(others ? [{ color: "rgba(140, 140, 140, 0.25)", label: "other classes" }] : []),
+        ],
+      };
+    }
+    if (pinned === "finest" && !tileset && rasterLens) {
+      return { ...legend, note: `${legend.note} · no finer layer is held for this dataset` };
+    }
+    return legend;
+  }, [finest, indicator, legend, pinned, raster, rasterLens, tileset, zoom]);
+
+  const finestLayer = useMemo(
+    () =>
+      finest && raster && tileset
+        ? {
+            url: `finest://${tileset.id}/${activeId}/{z}/{x}/{y}`,
+            attribution: tileset.attribution ?? tileset.title,
+          }
+        : null,
+    [activeId, finest, raster, tileset],
+  );
+
   const flyTo = useCallback(
     (id: string) => {
       if (!units) {
@@ -695,9 +740,9 @@ export default function Atlas({
     setSelectedId(ed ? ed.id : null);
   }
 
-  const pinLevel = (next: MapLevel | null) => {
+  const pinLevel = (next: MapLevel | "finest" | null) => {
     setPinned(next);
-    if (next === "gn" && zoom < LEVEL_MIN_ZOOM.gn) {
+    if ((next === "gn" || (next === "finest" && !tileset)) && zoom < LEVEL_MIN_ZOOM.gn) {
       mapRef.current?.zoomTo(LEVEL_MIN_ZOOM.gn + 0.1);
     }
   };
@@ -708,7 +753,8 @@ export default function Atlas({
         ref={mapRef}
         theme={theme}
         level={level}
-        colors={colors}
+        colors={finest ? null : colors}
+        finest={finestLayer}
         selected={selected}
         dimOutside={dimOutside}
         highlight={highlight}
@@ -826,14 +872,19 @@ export default function Atlas({
             ) : null}
           </div>
         ) : null}
+        {suggestion ? (
+          <button type="button" className="atlas-recommend" onClick={() => pinLevel(suggestion)}>
+            Recommended: {suggestion === "finest" ? "finest view" : LEVEL_PLURAL_TEXT[suggestion]}
+          </button>
+        ) : null}
       </div>
 
       <div className="atlas-bottom">
         <div className="atlas-legend" aria-label="Map legend">
-          <p className="atlas-legend-title">{legend.title}</p>
-          {legend.entries.length > 0 ? (
+          <p className="atlas-legend-title">{shownLegend.title}</p>
+          {shownLegend.entries.length > 0 ? (
             <ul className="atlas-ramp">
-              {legend.entries.map((entry, i) => (
+              {shownLegend.entries.map((entry, i) => (
                 <li key={i}>
                   <span className="atlas-swatch" style={{ background: entry.color }} />
                   <span>{entry.label}</span>
@@ -841,7 +892,7 @@ export default function Atlas({
               ))}
             </ul>
           ) : null}
-          <p className="atlas-legend-note">{legend.note}</p>
+          <p className="atlas-legend-note">{shownLegend.note}</p>
         </div>
 
         <div className="atlas-scale" role="group" aria-label="Geographic scale">
@@ -860,7 +911,7 @@ export default function Atlas({
               type="button"
               disabled={!available.includes(item)}
               aria-pressed={pinned === item}
-              className={`${level === item ? "is-current" : ""} ${pinned === item ? "is-active" : ""}`}
+              className={`${level === item && !finest ? "is-current" : ""} ${pinned === item ? "is-active" : ""}`}
               title={
                 available.includes(item)
                   ? `Show ${LEVEL_PLURAL_TEXT[item]}`
@@ -871,6 +922,20 @@ export default function Atlas({
               {LEVEL_SHORT[item].replace(" division", "")}
             </button>
           ))}
+          <button
+            type="button"
+            disabled={!rasterLens}
+            aria-pressed={pinned === "finest"}
+            className={`${finest ? "is-current" : ""} ${pinned === "finest" ? "is-active" : ""}`}
+            title={
+              tileset
+                ? `Show the ${tileset.pixel_m} m source pixels`
+                : "No finer layer for this dataset: GN divisions are the finest it knows"
+            }
+            onClick={() => pinLevel(pinned === "finest" ? null : "finest")}
+          >
+            Finest
+          </button>
           <span className="atlas-scale-sep" aria-hidden="true" />
           {SCHEMES.map((scheme) => {
             const drawable = scheme.drawable && (scheme.id !== "ed" || Boolean(meta.electoral));
