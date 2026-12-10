@@ -30,7 +30,7 @@ notes: >-
   the VNL citations; it also requires a marking notice on every derived product and the EOG logo on
   large-format renditions. Access is the blocker: https://eogdata.mines.edu/nighttime_light/annual/v22/
   redirects to an EOG sign-in (eogauth.mines.edu). Creating that account is the lead's step; agents do
-  not create accounts or enter passwords. Lead decision 2026-12-05 (LA-009): the lead will create a free
+  not create accounts or enter passwords. Lead decision 2026-12-05 (LA-011): the lead will create a free
   EOG account; the dataset stays proposed until files can be fetched. The product page says the v2 series spans "2012* to 2020";
   which years v2.2 covers is not confirmed (the v2.2 readme is a PPTX that was not read) ❓. Resolution
   from the product page (15 arc-seconds); CRS not read from a file.

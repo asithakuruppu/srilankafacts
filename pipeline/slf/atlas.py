@@ -27,6 +27,8 @@ import pandas as pd
 import shapely
 from shapely.geometry.base import BaseGeometry
 
+from slf import label_approvals
+
 CRS_METRIC = 5235
 CRS_PUBLISH = 4326
 OVERVIEW_TOLERANCE_M = 150.0
@@ -722,7 +724,14 @@ def build_profile(profile_dir: Path, out_dir: Path) -> dict[str, Any]:
                 "axis": axis,
                 "variance_explained": round(float(group[0]["variance_explained"]), 5),
                 "draft_label": str(group[0]["draft_label"]),
-                "label_status": str(group[0]["label_status"]),
+                # approvals recorded after the build apply at export too (LA-010)
+                "label_status": label_approvals.status(
+                    str(group[0]["space_id"]),
+                    str(group[0]["space_version"]),
+                    "ds",
+                    axis,
+                    str(group[0]["draft_label"]),
+                ),
                 "loadings": [
                     [str(row["indicator_id"]), round(float(row["loading"]), 4)]
                     for row in ordered[:6]

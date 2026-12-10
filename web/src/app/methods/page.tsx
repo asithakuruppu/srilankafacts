@@ -290,8 +290,9 @@ export default function MethodsPage() {
           </li>
           <li>
             <strong>Types.</strong> Five groups of DS divisions that are close in the profile space
-            (k-means, chosen for stability). The names are machine drafts awaiting review. A type
-            is a grouping, not a ranking.
+            (k-means, chosen for stability). The lead approved the names on 2026-12-06. A name that
+            changes in a later rebuild shows as a draft until it is approved again. A type is a
+            grouping, not a ranking.
           </li>
           <li>
             <strong>Trajectory.</strong> How divisions changed between the 2012 and 2024 censuses

@@ -380,7 +380,7 @@ export default function SpaceExplorer({ spaces }: { spaces: Flags }) {
         <label>
           <span>Colour by</span>
           <select value={colourBy} onChange={(e) => setColourBy(e.target.value as "type" | "distance")}>
-            <option value="type">Type (machine-drafted groups)</option>
+            <option value="type">Type (k-means groups)</option>
             <option value="distance">Distance from the selected place</option>
           </select>
         </label>
@@ -495,9 +495,11 @@ export default function SpaceExplorer({ spaces }: { spaces: Flags }) {
         <section className="space-types" aria-label="Types">
           <h2>Types of DS division</h2>
           <p className="small muted">
-            {typology.k} groups from {typology.method.toLowerCase()} Names are machine drafts
-            ({typology.types[0]?.label_status.replaceAll("_", " ")}), awaiting review. Numbered
-            by size; the order is not a ranking.
+            {typology.k} groups from {typology.method.toLowerCase()}{" "}
+            {typology.types.every((t) => t.label_status === "human_approved")
+              ? "Names approved by the lead."
+              : `Names are machine drafts (${typology.types[0]?.label_status.replaceAll("_", " ")}), awaiting review.`}{" "}
+            Numbered by size; the order is not a ranking.
           </p>
           <ul className="space-type-list">
             {typology.types.map((t) => (
@@ -590,7 +592,8 @@ export default function SpaceExplorer({ spaces }: { spaces: Flags }) {
                 <ul className="small muted">
                   {composite!.axes.map((axis, i) => (
                     <li key={axis.axis}>
-                      Axis {axis.axis} ({axis.draft_label}, machine draft): {pct(reasons.shares!.axis[i])}
+                      Axis {axis.axis} ({axis.draft_label}
+                      {axis.label_status === "human_approved" ? "" : ", machine draft"}): {pct(reasons.shares!.axis[i])}
                     </li>
                   ))}
                 </ul>

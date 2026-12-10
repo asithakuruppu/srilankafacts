@@ -268,7 +268,7 @@ Status as of 2026-12-05 (evidence in brackets; ✅ seen in the repo, 🟡 report
 6. [x] Run **R04** for a short note to Lanka Data Layer about the Ampara bug (with evidence from the audit); send it yourself. 🟡 posted, reported by the lead 2026-11-12.
 7. [x] Run **G01** (spine v0), then **G02** and **G03** in parallel sessions. ✅
 8. [x] Review the QA report; do a 1-hour QGIS spot-check with the project file the agent prepares. 🟡 done, reported by the lead 2026-11-12 ([qgis-spot-check.md](../ops/qgis-spot-check.md)).
-9. [ ] Start **W01** (design system spike) in parallel once the spine exists. **Partly:** the web app has its styles and a measured performance budget proposal ([Q02](../qa/performance-2026-11-12.md)), but `docs/design/` does not exist and the budget is not confirmed by the lead.
+9. [ ] Start **W01** (design system spike) in parallel once the spine exists. **Partly:** the web app has its styles, and the performance budget is agreed (D-065, [performance-budget.md](../design/performance-budget.md), 2026-12-06); other design notes are not written.
 10. [x] Hold a Stage 0 retrospective (**M02**): re-estimate Stage 1 using real throughput. ✅ ([retro](retros/stage-0-2026-11-08.md))
 
 ---
