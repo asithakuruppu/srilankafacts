@@ -34,6 +34,18 @@ GROUPS: list[tuple[str, list[str]]] = [
             "land_cover_mangrove_share",
         ],
     ),
+    (
+        "Land cover, yearly (Impact Observatory)",
+        [
+            "io_land_cover_trees_share",
+            "io_land_cover_crops_share",
+            "io_land_cover_rangeland_share",
+            "io_land_cover_built_share",
+            "io_land_cover_bare_share",
+            "io_land_cover_water_share",
+            "io_land_cover_flooded_vegetation_share",
+        ],
+    ),
     ("Trees", ["tree_cover_2000_share", "tree_cover_loss_total_share"]),
     ("Water", ["surface_water_permanent_share", "surface_water_ever_share"]),
     (
