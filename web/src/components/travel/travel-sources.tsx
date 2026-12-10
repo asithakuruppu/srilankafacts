@@ -2,9 +2,17 @@ import type { TravelMeta } from "@/lib/travel/types";
 
 const ASSUMPTION_LABELS: [string, string, (v: unknown) => string][] = [
   ["car_kmh_by_road_class", "Car speed by road class", (v) =>
-    Object.entries(v as Record<string, number>)
-      .map(([k, s]) => `${k.replace(/_/g, " ")} ${s} km/h`)
+    typeof v === "string"
+      ? v
+      : Object.entries(v as Record<string, number>)
+          .map(([k, s]) => `${k.replace(/_/g, " ")} ${s} km/h`)
+          .join(" · ")],
+  ["speed_limit_kmh_outside_inside_towns", "Speed limits (outside / inside towns)", (v) =>
+    Object.entries(v as Record<string, [number, number]>)
+      .map(([k, [o, i]]) => `${k.replace(/_/g, " ")} ${o}/${i}`)
       .join(" · ")],
+  ["speed_limit_source", "Where the limits come from", String],
+  ["built_up_areas", "Inside a town", String],
   ["car_maxspeed", "Speed limits", String],
   ["traffic", "Traffic", String],
   ["bus_roads", "Buses run on", String],
@@ -18,8 +26,10 @@ const ASSUMPTION_LABELS: [string, string, (v: unknown) => string][] = [
   ["off_network_walk", "Getting to the first road", String],
   ["timetables", "Timetables", String],
   ["departure_min", "Before the first flight", (v) => `${v} min (check-in and security)`],
-  ["flight_kmh", "Flight speed", (v) => `${v} km/h over the great-circle distance`],
-  ["flight_fixed_min", "Per flight, added", (v) => `${v} min (take-off and landing)`],
+  ["flight_time", "Flight time", String],
+  ["taxi_min", "Taxi allowance per observed flight", (v) => `${v} min`],
+  ["flight_rule_kmh", "Unobserved routes: speed", (v) => `${v} km/h over the great-circle distance`],
+  ["flight_rule_fixed_min", "Unobserved routes: per flight, added", (v) => `${v} min`],
   ["connection_min", "Each connection", (v) => `${v} min`],
   ["arrival_min", "After landing", (v) => `${v} min`],
   ["ground_kmh", "Road from the arrival airport", (v) => `${v} km/h`],
@@ -37,9 +47,20 @@ export default function TravelSources({ meta }: { meta: TravelMeta }) {
       <p className="finest-badge">
         <strong>Modelled, not measured.</strong> These are estimates from open road, rail and flight networks with the
         stated speeds and waits. They are not timetables or measured journey times. Sri Lanka has no open bus or rail
-        timetable data (D-052), so public transport times are rough estimates. There is no traffic and no service
-        frequency.
+        timetable data (D-052), so public transport times are rough estimates. Car speeds include typical traffic as
+        fitted to published trip times, but not the time of day; there is no service frequency.
       </p>
+      {meta.calibration?.holdout?.n ? (
+        <p>
+          <strong>
+            Car times checked against {meta.calibration.holdout.n} published trip times the fit did not use; typical error{" "}
+            {Math.round(meta.calibration.holdout.median_abs_error_min ?? 0)} min
+          </strong>{" "}
+          (median; 9 in 10 within {Math.round(meta.calibration.holdout.p90_abs_error_min ?? 0)} min). Another{" "}
+          {meta.calibration.fit.n} trips were used to fit the speeds. The trip times are travel-guide figures, claimed by
+          their sources and not measured by us: <code>{meta.calibration.trips_source.split(" ")[0]}</code>.
+        </p>
+      ) : null}
       <h3>Data sources</h3>
       <div className="table-scroll">
         <table>

@@ -37,9 +37,30 @@ export type TravelMeta = {
   sources: TravelSource[];
   checks: { to: string; lon: number; lat: number; car_s: number; transit_s: number }[];
   /** Map labels: OpenStreetMap place=city|town nodes, cities first, then by population. */
-  places?: { name: string; lon: number; lat: number; kind: "city" | "town" }[];
+  places?: { name: string; lon: number; lat: number; kind: "city" | "town" | "suburb" | "village" }[];
   sizes: Record<string, number>;
+  /** Shaded relief PNGs (decoration only): grid of each, or null when not built. */
+  relief?: { lk?: ReliefGrid | null; world?: ReliefGrid | null };
+  calibration?: {
+    factors: Record<string, number>;
+    method: string;
+    fit: ErrorSummary;
+    holdout: ErrorSummary;
+    compare_routing_engine: ErrorSummary;
+    trips_source: string;
+  };
 };
+
+export type ErrorSummary = {
+  n: number;
+  median_abs_error_min: number | null;
+  p90_abs_error_min: number | null;
+  median_relative_error: number | null;
+};
+
+/** A greyscale relief image on a lon/lat grid; row 0 at the north edge (`lat1`). */
+export type ReliefGrid = { lon0: number; lat1: number; step: number; ncols: number; nrows: number; source: string };
+export type Relief = ReliefGrid & { shade: Uint8ClampedArray };
 
 export type WorldFile = {
   grid: { lon0: number; lat0: number; step: number; ncols: number; nrows: number };
@@ -50,6 +71,12 @@ export type WorldFile = {
   /** Layout of `world.bin`: `minutes` and `airport` (uint16 per grid cell; 65535 = none). */
   layout: LayoutEntry[];
   colombo_to_cmb_min: number;
+  /** Door-to-door = departure_offset_min + CMB take-off to landing + arrival_min + road leg. */
+  departure_offset_min?: number;
+  departure_min?: number;
+  arrival_min?: number;
+  ground_kmh?: number;
+  ground_detour?: number;
   /** [name, country, lon, lat, Natural Earth scalerank], major cities first. */
   cities?: [string, string, number, number, number][];
 };

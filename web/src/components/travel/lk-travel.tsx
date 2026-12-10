@@ -12,9 +12,10 @@ import { useTheme } from "@/lib/atlas/use-theme";
 import { formatMinutes, makeScale, rampCss, rampRgb, scaleT, type Palette } from "@/lib/travel/colors";
 import { isolines } from "@/lib/travel/contours";
 import { unpack } from "@/lib/travel/decode";
-import { cellRaster, paint, smooth } from "@/lib/travel/raster";
+import { cellRaster, paint, paintRelief, paintStripes, smooth } from "@/lib/travel/raster";
+import { loadRelief } from "@/lib/travel/relief";
 import { busNodes, findCell, timesFromCell, type CellLinks, type Graph } from "@/lib/travel/route";
-import type { Mode, TravelMeta } from "@/lib/travel/types";
+import type { Mode, Relief, TravelMeta } from "@/lib/travel/types";
 
 import CartogramCanvas, { type Outline } from "./cartogram-canvas";
 import TravelLegend from "./legend";
@@ -24,9 +25,10 @@ import Segmented from "./segmented";
 const BASE = "/release/travel";
 const EMPTY = { type: "FeatureCollection" as const, features: [] };
 type Style = "15" | "30" | "60" | "gradient";
-type View = "map" | "cartogram";
+type View = "map" | "cartogram" | "centred";
 
-type Loaded = { graph: Graph; links: CellLinks; hasBus: Uint8Array; outline: Outline };
+/** `farGrid`: 1 for grid cells more than 5 km from any mapped road (hatched), by grid index. */
+type Loaded = { graph: Graph; links: CellLinks; hasBus: Uint8Array; outline: Outline; farGrid: Uint8Array | null };
 
 async function load(meta: TravelMeta): Promise<Loaded> {
   const [graphBuf, gridBuf, outline] = await Promise.all([
@@ -60,7 +62,12 @@ async function load(meta: TravelMeta): Promise<Loaded> {
     walkS: c.walk_s as Uint16Array,
     unreachable: meta.unreachable_node,
   };
-  return { graph, links, hasBus: busNodes(graph), outline };
+  let farGrid: Uint8Array | null = null;
+  if (c.far) {
+    farGrid = new Uint8Array(meta.grid.ncols * meta.grid.nrows);
+    for (let i = 0; i < links.cell.length; i++) if (c.far[i]) farGrid[links.cell[i]] = 1;
+  }
+  return { graph, links, hasBus: busNodes(graph), outline, farGrid };
 }
 
 /** The land cell at (lon, lat), else the nearest land cell within `reach` cells, else -1. */
@@ -123,6 +130,23 @@ export default function LkTravel({
   const [view, setView] = useState<View>("map");
   const [basemap, setBasemapState] = useState<Basemap>("plain");
   const [hover, setHover] = useState<{ lon: number; lat: number; minutes: number } | null>(null);
+  const [terrain, setTerrain] = useState(false);
+  const [showLabels, setShowLabels] = useState(true);
+  const [showBorders, setShowBorders] = useState(true);
+  useEffect(() => {
+    const map = mapRef.current;
+    if (mapReady && map?.getLayer("outline")) map.setLayoutProperty("outline", "visibility", showBorders ? "visible" : "none");
+  }, [mapReady, showBorders]);
+  const [relief, setRelief] = useState<Relief | null>(null);
+
+  // Relief is loaded only when the terrain view is first switched on
+  useEffect(() => {
+    const grid = meta.relief?.lk;
+    if (!terrain || relief || !grid) return;
+    loadRelief(`${BASE}/lk_relief.png`, grid)
+      .then(setRelief)
+      .catch(() => setTerrain(false));
+  }, [terrain, relief, meta]);
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- storage is only readable after hydration
@@ -165,6 +189,7 @@ export default function LkTravel({
     // The farthest place reached, labelled first so it always shows
     let far = -1;
     for (let i = 0; i < seconds.length; i++) {
+      if (data.farGrid?.[data.links.cell[i]]) continue; // off-road guesses are not "farthest"
       if (Number.isFinite(seconds[i]) && (far < 0 || seconds[i] > seconds[far])) far = i;
     }
     const farthest: MapLabel[] = [];
@@ -242,6 +267,17 @@ export default function LkTravel({
           ],
         });
         map.addLayer({ id: "tt", type: "raster", source: "tt", paint: { "raster-resampling": "nearest", "raster-fade-duration": 0 } });
+        map.addSource("far", {
+          type: "image",
+          url: blank.toDataURL(),
+          coordinates: [
+            [79.4, 9.95],
+            [82.1, 9.95],
+            [82.1, 5.8],
+            [79.4, 5.8],
+          ],
+        });
+        map.addLayer({ id: "far", type: "raster", source: "far", paint: { "raster-resampling": "nearest", "raster-fade-duration": 0 } });
         map.addSource("outline", { type: "geojson", data: EMPTY });
         map.addLayer({
           id: "outline",
@@ -308,12 +344,21 @@ export default function LkTravel({
     if (!map || !mapReady || !raster || !scale || !data) return;
     const nodata = rampRgbFromHex(tokens.nodata);
     const alpha = basemap === "osm" ? 190 : 255;
-    const { canvas, coordinates } = paint(raster, (v) => {
-      if (!Number.isFinite(v)) return [nodata[0], nodata[1], nodata[2], alpha];
-      const [r, g, b] = rampRgb(scaleT(v, scale), theme, palette);
-      return [r, g, b, alpha];
-    });
+    const { canvas, coordinates } =
+      terrain && relief
+        ? paintRelief(raster, relief, (v) => rampRgb(scaleT(v, scale), theme, palette), nodata, alpha)
+        : paint(raster, (v) => {
+            if (!Number.isFinite(v)) return [nodata[0], nodata[1], nodata[2], alpha];
+            const [r, g, b] = rampRgb(scaleT(v, scale), theme, palette);
+            return [r, g, b, alpha];
+          });
     (map.getSource("tt") as ImageSource).updateImage({ url: canvas.toDataURL(), coordinates });
+    const farGrid = data.farGrid;
+    if (farGrid) {
+      const ink = theme === "dark" ? [238, 240, 246, 200] : [10, 14, 26, 170];
+      const stripes = paintStripes(raster, (cell) => farGrid[cell] === 1, ink as [number, number, number, number]);
+      (map.getSource("far") as ImageSource).updateImage({ url: stripes.canvas.toDataURL(), coordinates: stripes.coordinates });
+    }
     // Steps only: lines on whole hours, from a lightly smoothed copy, so they read as isochrones.
     // The gradient view has no lines.
     const hours = scale.banded ? scale.edges.filter((e) => e % 60 === 0).slice(0, 24) : [];
@@ -326,11 +371,11 @@ export default function LkTravel({
         geometry: { type: "Point", coordinates: [originPoint.lon, originPoint.lat] },
       });
     }
-  }, [mapReady, raster, scale, theme, tokens, basemap, data, originPoint, palette]);
+  }, [mapReady, raster, scale, theme, tokens, basemap, data, originPoint, palette, terrain, relief]);
 
   useEffect(() => {
-    if (mapReady) labelRef.current?.set(labels);
-  }, [mapReady, labels]);
+    if (mapReady) labelRef.current?.set(showLabels ? labels : []);
+  }, [mapReady, labels, showLabels]);
 
   const changeBasemap = (next: Basemap) => {
     setBasemapState(next);
@@ -369,17 +414,31 @@ export default function LkTravel({
           value={view}
           options={[
             ["map", "Map"],
-            ["cartogram", "Distance cartogram"],
+            ["cartogram", "Travel-time cartogram"],
+            ["centred", "Centred (km)"],
           ]}
           onChange={setView}
         />
+        <div className="travel-toggles" role="group" aria-label="Layers">
+          {meta.relief?.lk ? (
+            <label>
+              <input type="checkbox" checked={terrain} onChange={(e) => setTerrain(e.target.checked)} /> Terrain
+            </label>
+          ) : null}
+          <label>
+            <input type="checkbox" checked={showLabels} onChange={(e) => setShowLabels(e.target.checked)} /> Labels
+          </label>
+          <label>
+            <input type="checkbox" checked={showBorders} onChange={(e) => setShowBorders(e.target.checked)} /> Borders
+          </label>
+        </div>
         {data ? (
           <label className="travel-pick">
             Start from{" "}
             <select
               value=""
               onChange={(e) => {
-                const place = [...meta.checks.map((c) => ({ name: c.to, lon: c.lon, lat: c.lat })), ...(meta.places ?? [])].find(
+                const place = [...meta.checks.map((c) => ({ name: c.to, lon: c.lon, lat: c.lat })), ...(meta.places ?? []).filter((p) => p.kind === "city" || p.kind === "town")].find(
                   (c) => c.name === e.target.value,
                 );
                 if (place) {
@@ -389,7 +448,7 @@ export default function LkTravel({
               }}
             >
               <option value="">a town…</option>
-              {[...new Set([...meta.checks.map((c) => c.to), ...(meta.places ?? []).map((p) => p.name)])]
+              {[...new Set([...meta.checks.map((c) => c.to), ...(meta.places ?? []).filter((p) => p.kind === "city" || p.kind === "town").map((p) => p.name)])]
                 .sort((a, b) => a.localeCompare(b))
                 .map((name) => (
                   <option key={name} value={name}>
@@ -424,20 +483,33 @@ export default function LkTravel({
         </div>
       ) : raster && scale && originPoint && data ? (
         <CartogramCanvas
+          key={view}
           raster={raster}
           origin={originPoint}
-          outline={data.outline}
+          outline={showBorders ? data.outline : null}
           color={colorCss}
           nodata={tokens.nodata}
           ink={theme === "dark" ? "#eef0f6" : "#0a0e1a"}
-          ringStep={60}
+          ringStep={view === "centred" ? 25 : style === "gradient" ? 60 : Number(style)}
           fitMinutes={scale.max}
           densifyDeg={0.05}
-          smoothCells={4}
-          labels={labels}
+          smoothCells={view === "centred" ? 0 : 4}
+          labels={showLabels ? labels : []}
           halo={tokens.sea}
-          label={`Distance cartogram of Sri Lanka: travel time ${modeLabel} from ${fmtCoord(originPoint)}`}
+          radius={view === "centred" ? "distance" : "time"}
+          relief={terrain ? relief : null}
+          label={
+            view === "centred"
+              ? `Sri Lanka centred on ${fmtCoord(originPoint)}, true distance, coloured by travel time ${modeLabel}`
+              : `Travel-time cartogram of Sri Lanka: travel time ${modeLabel} from ${fmtCoord(originPoint)}`
+          }
         />
+      ) : null}
+      {data?.farGrid && view === "map" ? (
+        <p className="travel-note">
+          Hatched: more than 5 km from any mapped road, or more than 1 h from the main road network along tracks and
+          minor roads. Times there are rough: a straight-line walk to the nearest road, then the slow road.
+        </p>
       ) : null}
       {scale ? (
         <TravelLegend scale={scale} theme={theme} palette={palette} nodata={tokens.nodata} title={`Travel time ${modeLabel}`} />

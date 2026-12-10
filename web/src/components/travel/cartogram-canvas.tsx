@@ -6,7 +6,8 @@ import { distanceBearing, medianSpeed, polar } from "@/lib/travel/cartogram";
 import { formatMinutes } from "@/lib/travel/colors";
 import { declutter, textWidth } from "@/lib/travel/labels";
 import { sample, smooth } from "@/lib/travel/raster";
-import type { Raster } from "@/lib/travel/types";
+import { FLAT } from "@/lib/travel/relief";
+import type { Raster, Relief } from "@/lib/travel/types";
 
 import type { MapLabel } from "./map-labels";
 
@@ -37,6 +38,7 @@ export default function CartogramCanvas({
   labels = [],
   halo,
   radius = "time",
+  relief = null,
   label,
 }: {
   raster: Raster;
@@ -65,6 +67,8 @@ export default function CartogramCanvas({
    * is then in km and `fitMinutes` is ignored.
    */
   radius?: "time" | "distance";
+  /** Shaded relief warped through the same mapping as the times (terrain view), or null. */
+  relief?: Relief | null;
   label: string;
 }) {
   const wrap = useRef<HTMLDivElement>(null);
@@ -158,8 +162,41 @@ export default function CartogramCanvas({
       const [x, y] = polar(byDistance ? dist : (Number.isFinite(t) ? t : dist / speed) * speed, bearing);
       return { ...l, x, y };
     });
-    return { speed: byDistance ? 1 : speed, cx, cy, cw, lines, placed };
-  }, [raster, origin, outline, densifyDeg, smoothCells, outlineSmoothCells, labels, radius]);
+    // Relief samples: each relief pixel on land with a time, moved like the cells around it
+    let rx: Float32Array | null = null;
+    let ry: Float32Array | null = null;
+    let rs: Uint8Array | null = null;
+    if (relief) {
+      const stride = Math.max(1, Math.ceil(Math.sqrt((relief.ncols * relief.nrows) / 2_500_000)));
+      const xs: number[] = [];
+      const ys: number[] = [];
+      const ss: number[] = [];
+      for (let r = 0; r < relief.nrows; r += stride) {
+        const lat = relief.lat1 - (r + 0.5) * relief.step;
+        const tr = Math.floor((lat - lat0) / step);
+        if (tr < 0 || tr >= nrows) continue;
+        for (let c = 0; c < relief.ncols; c += stride) {
+          const sh = relief.shade[r * relief.ncols + c];
+          if (!sh) continue;
+          const lon = relief.lon0 + (c + 0.5) * relief.step;
+          const tc = Math.floor((lon - lon0) / step);
+          if (tc < 0 || tc >= ncols) continue;
+          const t = values[tr * ncols + tc];
+          if (!Number.isFinite(t)) continue;
+          const [dist, bearing] = distanceBearing(origin.lon, origin.lat, lon, lat);
+          const [x, y] = polar(byDistance ? dist : t * speed, bearing);
+          xs.push(x);
+          ys.push(y);
+          ss.push(sh);
+        }
+      }
+      rx = Float32Array.from(xs);
+      ry = Float32Array.from(ys);
+      rs = Uint8Array.from(ss);
+    }
+    const reliefKm = relief ? relief.step * 111 * Math.max(1, Math.ceil(Math.sqrt((relief.ncols * relief.nrows) / 2_500_000))) : 0;
+    return { speed: byDistance ? 1 : speed, cx, cy, cw, lines, placed, rx, ry, rs, reliefKm };
+  }, [raster, origin, outline, densifyDeg, smoothCells, outlineSmoothCells, labels, radius, relief]);
 
   // Fit of the drawn shape (places within `fitMinutes`, and the origin) to the canvas
   const layout = useMemo(() => {
@@ -260,6 +297,42 @@ export default function CartogramCanvas({
           target.fill();
           target.stroke();
         }
+      }
+      // Terrain: shadows and highlights splatted over the cells at each relief sample's place
+      const { rx, ry, rs, reliefKm } = geometry;
+      if (rx && ry && rs && rx.length) {
+        const W = Math.round(size.w * dpr);
+        const H = Math.round(size.h * dpr);
+        const img = new ImageData(W, H);
+        const d = img.data;
+        const sz = Math.max(1, Math.min(8, Math.ceil(reliefKm * k * view.s * dpr)));
+        for (let i = 0; i < rx.length; i++) {
+          const px = Math.floor(X(rx[i]) * dpr);
+          const py = Math.floor(Y(ry[i]) * dpr);
+          if (px < -sz || py < -sz || px >= W || py >= H) continue;
+          const sh = rs[i];
+          const dark = sh < FLAT;
+          const a = dark ? ((FLAT - sh) / FLAT) * 230 : ((sh - FLAT) / (255 - FLAT)) * 150;
+          const v = dark ? 0 : 255;
+          for (let yy = py; yy < py + sz; yy++) {
+            if (yy < 0 || yy >= H) continue;
+            for (let xx = px; xx < px + sz; xx++) {
+              if (xx < 0 || xx >= W) continue;
+              const o = (yy * W + xx) * 4;
+              d[o] = v;
+              d[o + 1] = v;
+              d[o + 2] = v;
+              d[o + 3] = a;
+            }
+          }
+        }
+        const layer = document.createElement("canvas");
+        layer.width = W;
+        layer.height = H;
+        layer.getContext("2d")?.putImageData(img, 0, 0);
+        target.setTransform(1, 0, 0, 1, 0, 0);
+        target.drawImage(layer, 0, 0);
+        target.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
       target.strokeStyle = ink;
       target.globalAlpha = outlineAlpha;
@@ -448,7 +521,7 @@ export default function CartogramCanvas({
       <p className="travel-note">
         {radius === "distance"
           ? `True distance from the centre (azimuthal equidistant projection), coloured by modelled travel time. Rings every ${(ringStep * Math.max(1, Math.ceil(20015 / ringStep / 8))).toLocaleString("en")} km.`
-          : `Distance from the centre shows modelled travel time, not kilometres. Direction is kept. Rings every ${formatMinutes(ringStep * Math.max(1, Math.ceil(fitMinutes / ringStep / 8)))}.`}{" "}
+          : `Travel-time cartogram: distance from the centre is modelled travel time, not kilometres, and every ring is an isochrone. Direction is kept. Rings every ${formatMinutes(ringStep * Math.max(1, Math.ceil(fitMinutes / ringStep / 8)))}.`}{" "}
         Scroll, pinch or use the buttons to zoom; drag to move; double-click to reset.
       </p>
     </div>

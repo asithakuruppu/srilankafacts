@@ -1,0 +1,30 @@
+id: map-friction-2019
+source: malaria-atlas
+title: Global friction surface 2019 (motorized), Malaria Atlas Project
+landing_page: https://data.malariaatlas.org
+pipeline_module: slf.travel_time
+schedule: manual
+geography_scheme: null
+geography_vintage: null
+reference_period: '2019'
+rights: inherit
+spatial:
+  support: grid
+  scheme: null
+  level: null
+  vintage: null
+  coverage: world
+  measured_in: null
+  positional_accuracy: null
+  crs_source: EPSG:4326
+  resolution: 30 arc-seconds (about 1 km)
+  information_unit: null
+  information_count: null
+  derived_by: null
+indicators: []
+cross_checks: []
+status: proposed
+notes: >
+  Minutes needed to cross one metre of land, per 1 km pixel, from roads, railways, waterways, land
+  cover, slope and borders (Weiss et al. 2018, 2020). A model, not measured journeys. Downloaded as
+  30-degree tiles from MAP's WCS service. Used for the ground leg after landing on the world map.

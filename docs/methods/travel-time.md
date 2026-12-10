@@ -1,80 +1,72 @@
 # Method: travel time (D-066)
 
-**Everything here is modelled, not measured.** The times are estimates from open road, rail and flight networks with stated speeds and waits. They are not timetables or measured journeys. The page labels them that way.
+**Everything here is modelled, not measured.** The times are estimates from open road, rail and flight networks. Car speeds are fitted to published trip times; bus, rail and airport allowances are stated assumptions. None of it is a timetable or a measured journey, and the page says so.
 
-Code: `pipeline/slf/travel_time.py` (`slf travel-time build`). Browser: `web/src/lib/travel/`, `web/src/components/travel/`. Page: `/travel`.
+Code: `pipeline/slf/travel_time.py`, `travel_speeds.py` and `travel_relief.py` (`slf travel-time build`). Browser: `web/src/lib/travel/`, `web/src/components/travel/`. Page: `/travel`.
 
 ## Inputs
 
 | Input | Catalogue | Licence | Used for |
 |---|---|---|---|
-| OpenStreetMap extract for Sri Lanka (Geofabrik `sri-lanka-latest.osm.pbf`) | `osm-sri-lanka` | ODbL 1.0 | Roads, railways, stations, ferries; city and town labels |
-| OurAirports `airports.csv` | `ourairports` | Public domain | Airport positions, towns |
-| OpenFlights `routes.dat` (last updated June 2014) | `openflights-routes` | ODbL 1.0 | Which airports have non-stop flights between them |
-| Natural Earth 1:50m countries and land, 1:110m populated places | `natural-earth` | Public domain | World land cells; country borders and names (click lookup); major city labels |
+| OpenStreetMap extract for Sri Lanka (Geofabrik `sri-lanka-latest.osm.pbf`) | `osm-sri-lanka` | ODbL 1.0 | Roads, railways, stations, ferries, built-up land use; place labels |
+| Published trip times, `catalog/references/lk-trip-times.csv` (91 rows) | references | single facts, each cited | Fitting and checking car speeds |
+| OpenSky Network flight list, November 2019 (record v21.09) | `opensky-flightlist` | CC BY 4.0 (this version; later versions are non-commercial) | Which routes were flown, and their airborne times |
+| OpenFlights `routes.dat` (June 2014) | `openflights-routes` | ODbL 1.0 | Routes at airports OpenSky did not cover (CMB is one) |
+| OurAirports `airports.csv` | `ourairports` | Public domain | Airport positions and codes |
+| Natural Earth: 1:50m countries and land, 1:10m populated places, 1:50m shaded relief | `natural-earth` | Public domain | World land cells, borders, city labels, world terrain |
+| Copernicus DEM GLO-30 (12 tiles, already held) | `copernicus-dem-glo30` | ESA licence, non-commercial; published only as a 330 m hillshade | Sri Lanka terrain shading |
 | Geography spine (COD-AB) | existing | see catalogue | Sri Lanka land mask; district outlines |
 
-Each input is a snapshot under `raw/` with its URL, retrieval time and sha256. The page lists all five with licence, download date and a short hash.
+Each input is a snapshot under `raw/` with its URL, retrieval time and sha256; the page lists them. The Malaria Atlas Project 2019 friction surface (`map-friction-2019`, CC BY 4.0) is being snapshotted for the ground leg abroad but is **not used yet**.
 
 ## Sri Lanka
 
-1. **Network.** The OSM ways are kept as follows:
-   - Roads by `highway` class. Classes that are not part of the routable network are dropped and counted in the QA report.
-   - `railway=rail`, except yards, sidings, spurs and crossovers.
-   - `route=ferry`.
-   - Ways are split at every junction and their lengths summed (haversine).
-2. **Speeds.**
-   - Cars: motorway 90, trunk 60, primary 50, secondary 40, tertiary 35, unclassified and residential 25, service, track and living street 15 km/h; links slower. A tagged `maxspeed` can lower these, never raise them. One-way tags are honoured. There is no traffic.
-   - Walking: 4.5 km/h on anything walkable (not expressways).
-   - Ferries: 12 km/h plus a 30 min wait.
-3. **Public transport (no timetables exist, D-052).**
-   - Buses run on tertiary and bigger roads, expressways included, at 0.65 × car speed. Boarding costs a 10 min wait.
-   - Trains run at 45 km/h on average, stops included. Boarding is allowed only at OSM `railway=station|halt` nodes (snapped to the line within 300 m) and costs 15 min. Each station has a walking link to the nearest main road, up to 1 km.
-   - Getting off is free. The search is layered: on foot, on a bus, on a train.
-   - There are no frequencies and no operating hours. These times are a rough lower bound for a well-connected trip, not a journey planner.
-4. **Browser graph.**
-   - Main roads, railways and ferries, with chains of degree-2 nodes contracted. A node is kept at least every 1 km, and wherever the usable modes change.
-   - 26,916 nodes, 65,861 directed edges, uint16 seconds per mode.
-5. **Display grid.**
-   - 0.01° cells (about 1.1 km) whose centres fall on land in the spine's country polygon.
-   - Each cell stores its nearest graph node and the time to reach it. That time is a straight-line walk to the nearest road at 4.5 km/h, plus the fastest way along the *full* OSM network to the main graph: by car for car mode, on foot for public transport.
-   - Cells more than 5 km from any road are "not reached" (1,119 of 54,116).
-6. **In the browser.**
-   - Clicking a cell runs Dijkstra from its node (car), or the layered search (public transport).
-   - Time to a cell = the access leg from the clicked cell + the network time + that cell's access leg. Access legs are treated as the same in both directions (an assumption).
-   - The clicked position is never sent anywhere.
-
-**Display.**
-- Steps of 15 min, 30 min or 1 h, or a gradient, each in one of two palettes. "Blue" is single-hue. "Multi-hue" uses viridis stops, with lightness falling steadily from near to far.
-- In the step views, isolines are drawn on whole hours from a lightly smoothed copy, 2 cells across. The gradient view has no lines. The cells themselves are never smoothed.
-- City and town labels come from OSM `place=city|town` nodes: cities first, then by tagged population, 45 at most. Labels are hidden where they would overlap. Each label shows the time to its cell.
-- The farthest reached cell is always labelled, in the accent colour, with its time and the nearest labelled town. It is often a cell deep in a national park, far from any road, so the access leg dominates.
+1. **Network.** OSM roads by `highway` class, `railway=rail` (no yards or sidings), `route=ferry`; ways are split at every junction.
+2. **Car speeds** (`travel_speeds.py`):
+   - speed = min(limit, tagged `maxspeed`) × factor[road group] ÷ sinuosity^winding ÷ (1 + congestion × urban), and the congestion term does not apply on expressways.
+   - Limits (km/h, outside / inside built-up areas): expressway 100/100, A and B roads 70/50 (the lead's figures, 🟡 not checked against the gazette), minor roads lower (assumptions).
+   - "Inside a town" = within about 100 m of OSM `landuse=residential|commercial|retail|industrial`.
+   - "Urban" = street length within about 1.5 km ÷ 20 km per km² (about central Colombo), capped at 1. It stands in for traffic.
+   - Sinuosity = path length ÷ straight distance of each road piece, capped at 3; it slows winding hill roads.
+3. **Calibration.**
+   - Six parameters (four group factors, winding, congestion) are fitted by least squares on log time with a soft-L1 loss (errors beyond about 20% count less, because some guide figures pad for stops) and a weak pull towards the starting values. Routes are re-found four times as the speeds change.
+   - Trips are split into **fit** and **holdout** halves; the holdout error is what the page publishes. Two interchange-to-interchange expressway times (newspaper figures) carry weight 4, because they pin the expressway speed alone.
+   - Times from a routing-engine page (OSRM output) are kept as **compare** only: a check against another model, not against reality.
+   - Results of the current build: see "Calibration" in the QA report (`data/build/travel-time/qa.md`) and `travel.json` → `calibration`.
+4. **Public transport (no timetables, D-052).** Buses on tertiary roads and above at 0.65 × car speed with a 10 min wait per boarding; trains at 45 km/h between OSM stations with a 15 min wait; walking at 4.5 km/h. No frequencies, no hours.
+5. **Browser graph.** Main roads, railways and ferries, degree-2 chains contracted; uint16 seconds per mode.
+6. **Display grid and coverage.**
+   - 0.01° cells; a cell is land if its centre or any of four inner points (±0.3 cell) is inside the country, so coastal and lagoon-edge cells are kept.
+   - Each cell snaps to the nearest point **on a road line** (sample points every 100 m along every usable segment, not just junctions), in the largest connected piece of the network for that mode, up to 25 km away. The access walk may not cross the sea.
+   - Cells more than 5 km from any mapped road are hatched on the map, and the "Farthest" label ignores them.
+   - Counts of land cells, unreached cells and hatched cells are in the QA report.
+7. **In the browser.** Clicking runs Dijkstra (car) or the layered walk/bus/train search; the clicked place is never sent anywhere.
 
 ## World
 
-- **Start.** Colombo (Fort) to CMB by the Sri Lanka car graph (about 44 min), plus 2 h before departure.
-- **Flights.** Each flight takes great-circle distance / 800 km/h + 30 min. Each connection adds 2 h. The fastest chain is found by Dijkstra over OpenFlights 2014 non-stop routes whose IATA codes match OurAirports (97 route airports did not match and are listed in QA).
-- **Arrival.** 1 h after landing, then road from the arrival airport at 60 km/h over 1.3 × the straight-line distance, up to 1,500 km. The fastest airport wins.
-- **Cells.** 0.25° land cells (Natural Earth 1:50m land, 60° S to 85° N), shipped as a binary raster (`world.bin`). Inside Sri Lanka, the road model is used instead: the median of the 0.01° cells.
-- **On the page.** Hovering or clicking shows the country (point in polygon on Natural Earth 1:50m), the time, the airport chain and the road distance. Labels are Natural Earth 1:110m populated places (243 major cities, the biggest first), each with its time. The map zooms to level 7.
+- **Flights.** Routes observed in November 2019 by the OpenSky Network (scheduled flights with a flight number, at least 4 in the month), plus OpenFlights 2014 routes where OpenSky did not cover one of the two airports. OpenSky has no data at CMB, so every first leg from Colombo comes from OpenFlights.
+- **Flight time.** Observed median airborne time + 20 min taxi where the pair was seen; otherwise a rule fitted to observed flights (distance ÷ about 860 km/h + about 40 min; values in QA). Each connection adds 2 h.
+- **Allowances.** 2 h at CMB before take-off; 1 h after landing. Road at 60 km/h over 1.3 × straight-line distance from the arrival airport (up to 1,500 km).
+- **What the page shows.**
+  - City labels (✈): **airport to airport**, take-off at CMB to landing at the airport that serves the city, connections included.
+  - Colours: from take-off at CMB by default (flights, then road), or **door to door** from central Colombo (road to CMB, the 2 h, the flights, the 1 h, the road), by a switch.
+  - Clicking a place shows the breakdown of both.
+- **Cells.** 0.25° land cells (Natural Earth 1:50m land).
 
-## Distance cartogram
+## Views
 
-- Each point keeps its compass bearing from the origin. Its distance from the centre becomes its travel time × the median ground speed, so a typical place stays roughly where the map puts it. This is an azimuthal equidistant layout with radius = time.
-- Cells are drawn as quads from their displaced corners. Corner times are the mean of the four cells around each corner, and positions use times smoothed over 4 cells for Sri Lanka and 2 for the world, so access-leg noise does not turn into spikes. Colours use the unsmoothed times.
-- Borders are displaced vertex by vertex. Segments that jump (around the antipode) are not drawn.
-- Rings mark every hour (Sri Lanka) or every 6 h (world).
-- **Centred on Sri Lanka** (world only): the same drawing with the radius set to the true great-circle distance from Colombo instead of the time. This is an azimuthal equidistant projection, coloured by modelled time, with rings every 2,000 km or more.
-- Both canvas views zoom (wheel, pinch, buttons) and pan (drag). The cells are redrawn sharply at each zoom, and more labels appear as space allows.
+- **Map**, **Travel-time cartogram** and **Centred (km)** on both tabs.
+- *Travel-time cartogram:* each point keeps its bearing from the origin; its distance from the centre is its travel time × the median ground speed, so every ring is an isochrone. Positions use lightly smoothed times; colours do not.
+- *Centred (km):* the same drawing with the radius set to true great-circle distance (azimuthal equidistant), coloured by time.
+- **Terrain** (switch): shaded relief, loaded only when switched on. Sri Lanka: Copernicus DEM averaged to 0.003°, hillshade (sun 315°, 45° high, vertical exaggeration ×4). World: Natural Earth shaded relief averaged to 0.125°. In the cartograms the relief is moved with the same mapping as the times. It is decoration only; no time depends on it.
+- **Labels** (switch): more places appear as you zoom in (Sri Lanka: OSM cities, towns, suburbs and villages, up to 1,500; world: Natural Earth 1:10m populated places, up to 4,000). Labels that would overlap are hidden, in priority order.
 
 ## Known gaps and biases
 
-- There is no traffic, no congestion and no road condition. Real car times are longer, especially near Colombo.
-- Public transport has no frequencies, no timetables and no operating hours. The real waits and the real network differ, because buses also run on many minor roads that are not modelled.
-- The flight network is from 2014. Routes have changed since, and the times ignore schedules and layover lengths.
-- Ground legs abroad are straight-line × 1.3 at 60 km/h, ignoring borders, seas and terrain.
-- The town coordinates in the QA table are approximate (they are only used for the plausibility table and the place picker).
+- Car times reflect typical traffic as the guide figures describe it, not the time of day. Trips from Colombo south along Galle Road (Kalutara) and to the north (Jaffna, Mannar, Vavuniya) come out slower than the guides say; the per-trip errors are in the QA report.
+- The trip times are travel-guide and newspaper figures (🟡 claimed by their sources), not measurements; two of them are pre-opening projections.
+- Public transport has no frequencies, timetables or hours.
+- Ground legs abroad are straight-line × 1.3 at 60 km/h until the friction surface is used.
+- First legs from CMB use the 2014 route list.
 
-**Information floor.**
-- Sri Lanka: 0.01° cells, with the network as mapped in OpenStreetMap on 2026-11-17.
-- World: 0.25° cells, with the 2014 route network.
+**Information floor.** Sri Lanka: 0.01° cells; network as mapped in OpenStreetMap on the snapshot date. World: 0.25° cells; routes as observed in November 2019 (OpenFlights 2014 at uncovered airports).

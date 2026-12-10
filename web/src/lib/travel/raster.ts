@@ -122,3 +122,120 @@ export function smooth(raster: Raster, radius = 2): Raster {
   }
   return { ...raster, values: out };
 }
+
+const mercYr = (lat: number) => Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360));
+const invMercYr = (y: number) => (360 / Math.PI) * Math.atan(Math.exp(y)) - 90;
+
+/**
+ * Paint travel times shaded by relief at the relief's own resolution (finer than the time cells),
+ * in Web Mercator rows for MapLibre's image source. Times come from the nearest time cell; pixels
+ * with no relief data (sea) or no time are left transparent, except `nodata` for land without a time.
+ */
+export function paintRelief(
+  raster: Raster,
+  relief: { lon0: number; lat1: number; step: number; ncols: number; nrows: number; shade: Uint8ClampedArray },
+  color: (value: number) => [number, number, number] | null,
+  nodata: [number, number, number],
+  alpha = 255,
+  strength = 0.75,
+): { canvas: HTMLCanvasElement; coordinates: [[number, number], [number, number], [number, number], [number, number]] } {
+  const { ncols, nrows, lon0, lat1, step, shade } = relief;
+  const lat0 = lat1 - nrows * step;
+  const lon1 = lon0 + ncols * step;
+  const height = Math.round(nrows * 1.2);
+  const canvas = document.createElement("canvas");
+  canvas.width = ncols;
+  canvas.height = height;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) throw new Error("no 2D canvas");
+  const image = ctx.createImageData(ncols, height);
+  const y0 = mercYr(lat0);
+  const y1 = mercYr(lat1);
+  const cache = new Map<number, [number, number, number] | null>();
+  for (let py = 0; py < height; py++) {
+    const lat = invMercYr(y1 - ((py + 0.5) / height) * (y1 - y0));
+    const rr = Math.floor((lat1 - lat) / step);
+    if (rr < 0 || rr >= nrows) continue;
+    const tr = Math.floor((lat - raster.lat0) / raster.step);
+    for (let c = 0; c < ncols; c++) {
+      const s = shade[rr * ncols + c];
+      if (!s) continue;
+      const lon = lon0 + (c + 0.5) * step;
+      const tc = Math.floor((lon - raster.lon0) / raster.step);
+      const v = tr >= 0 && tc >= 0 && tr < raster.nrows && tc < raster.ncols ? raster.values[tr * raster.ncols + tc] : Number.NaN;
+      let rgb: [number, number, number] | null;
+      if (Number.isNaN(v)) continue;
+      if (!Number.isFinite(v)) rgb = nodata;
+      else {
+        rgb = cache.get(v) ?? null;
+        if (!cache.has(v)) {
+          rgb = color(v);
+          cache.set(v, rgb);
+        }
+      }
+      if (!rgb) continue;
+      const f = 1 + strength * ((s - 181) / 181);
+      const o = (py * ncols + c) * 4;
+      image.data[o] = Math.min(255, rgb[0] * f);
+      image.data[o + 1] = Math.min(255, rgb[1] * f);
+      image.data[o + 2] = Math.min(255, rgb[2] * f);
+      image.data[o + 3] = alpha;
+    }
+  }
+  ctx.putImageData(image, 0, 0);
+  return {
+    canvas,
+    coordinates: [
+      [lon0, lat1],
+      [lon1, lat1],
+      [lon1, lat0],
+      [lon0, lat0],
+    ],
+  };
+}
+
+/** Diagonal stripes over flagged cells (for "far from any mapped road"), at `px` pixels per cell. */
+export function paintStripes(
+  raster: Raster,
+  flagged: (cell: number) => boolean,
+  rgba: [number, number, number, number],
+  px = 4,
+): { canvas: HTMLCanvasElement; coordinates: [[number, number], [number, number], [number, number], [number, number]] } {
+  const { ncols, nrows, lon0, lat0, step } = raster;
+  const lat1 = lat0 + nrows * step;
+  const lon1 = lon0 + ncols * step;
+  const w = ncols * px;
+  const h = Math.round(nrows * px * 1.02);
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) throw new Error("no 2D canvas");
+  const image = ctx.createImageData(w, h);
+  const y0 = mercYr(lat0);
+  const y1 = mercYr(lat1);
+  for (let py = 0; py < h; py++) {
+    const lat = invMercYr(y1 - ((py + 0.5) / h) * (y1 - y0));
+    const r = Math.floor((lat - lat0) / step);
+    if (r < 0 || r >= nrows) continue;
+    for (let x = 0; x < w; x++) {
+      if ((x + py) % 5 !== 0) continue;
+      if (!flagged(r * ncols + Math.floor(x / px))) continue;
+      const o = (py * w + x) * 4;
+      image.data[o] = rgba[0];
+      image.data[o + 1] = rgba[1];
+      image.data[o + 2] = rgba[2];
+      image.data[o + 3] = rgba[3];
+    }
+  }
+  ctx.putImageData(image, 0, 0);
+  return {
+    canvas,
+    coordinates: [
+      [lon0, lat1],
+      [lon1, lat1],
+      [lon1, lat0],
+      [lon0, lat0],
+    ],
+  };
+}
