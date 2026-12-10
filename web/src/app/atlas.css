@@ -1081,6 +1081,42 @@ body:has(.atlas) .preview-banner .shell {
   stroke-width: 1.4;
 }
 
+/* A second source: dashed line, open ring around the first source's dot. */
+.series-other .series-line {
+  stroke: var(--ink);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+
+.series-other .series-dot {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1;
+}
+
+.series-legend {
+  list-style: none;
+  margin: 0.3rem 0;
+  padding: 0;
+  display: grid;
+  gap: 0.2rem;
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+.series-legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.series-legend svg {
+  width: 24px;
+  height: 10px;
+  flex: none;
+  overflow: visible;
+}
+
 /* No-JavaScript and no-bundle summary. */
 
 .atlas-summary {
