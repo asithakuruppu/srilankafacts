@@ -41,6 +41,18 @@ RAIN_YEARS = tuple(range(1981, 2026))
 RAIN_NORMAL = (1991, 2020)
 GMW_YEARS = (1996, 2010, 2020)
 WSF_YEARS = tuple(range(1985, 2016))
+IO_YEARS = tuple(range(2017, 2025))
+# Impact Observatory 10 m annual land use / land cover (v02) class values -> our class slugs.
+# 0 is no data, 9 snow/ice (counted as mapped, reported in QA), 10 clouds (not mapped).
+IO_CLASSES: dict[int, tuple[str, str]] = {
+    1: ("water", "Water"),
+    2: ("trees", "Trees"),
+    4: ("flooded_vegetation", "Flooded vegetation"),
+    5: ("crops", "Crops"),
+    7: ("built", "Built area"),
+    8: ("bare", "Bare ground"),
+    11: ("rangeland", "Rangeland"),
+}
 SOIL_DEPTHS = ("0-5", "5-15", "15-30", "30-60", "60-100")  # centimetres; file suffix SL1..SL5
 # slug -> (name, unit, decimals, map file prefix, error-map file prefix or None, what it is)
 SOIL: dict[str, tuple[str, str, int, str, str | None, str]] = {
@@ -600,6 +612,46 @@ def indicator_specs() -> list[IndicatorSpec]:
             topic=("landscape", "change"),
         ),
     ]
+    io = "io-lulc-annual-v02"
+    io_note = (
+        "Impact Observatory, Microsoft and Esri 10 m annual land use / land cover (v02), a "
+        "deep-learning classification of each year's Sentinel-2 scenes. A yearly claim beside "
+        "ESA WorldCover 2021 (D-019) with different classes; a satellite classification, not a "
+        "land-use survey. The source gives an average accuracy of over 75%, so small year-to-year "
+        "changes may be classification noise."
+    )
+    s.append(
+        _area(
+            "io_land_cover_mapped_area",
+            "Area with yearly land-cover data (Impact Observatory)",
+            io,
+            "Ground area of the place covered by classified pixels of the year's map (not no "
+            f"data and not cloud). The denominator for the yearly land-cover shares. {io_note}",
+            topic=("landscape", "change"),
+        )
+    )
+    for slug, label in IO_CLASSES.values():
+        s.append(
+            _area(
+                f"io_land_cover_{slug}_area",
+                f"Land cover, yearly: {label.lower()} (Impact Observatory)",
+                io,
+                f"Ground area classified as '{label}' in the year's map. {io_note}",
+                topic=("landscape", "change"),
+            )
+        )
+        s.append(
+            _share(
+                f"io_land_cover_{slug}_share",
+                f"Land cover share, yearly: {label.lower()} (Impact Observatory)",
+                io,
+                f"io_land_cover_{slug}_area",
+                "io_land_cover_mapped_area",
+                f"Share of the place's mapped area classified as '{label}' in the year's map. "
+                f"{io_note}",
+                topic=("landscape", "change"),
+            )
+        )
     gsa = "global-solar-atlas-world"
     solar_note = (
         "Long-term yearly average from the Global Solar Atlas 2.0 world layer (Solargis model, "

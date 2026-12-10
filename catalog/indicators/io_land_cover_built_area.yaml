@@ -1,0 +1,22 @@
+id: io_land_cover_built_area
+name: "Land cover, yearly: built area (Impact Observatory)"
+short_name: "Land cover, yearly: built area (Impact Observatory)"
+topic: [landscape, change]
+measure_type: count
+unit: hectares
+universe: land_area_measured
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: neutral
+distribution: api
+decimals: 1
+sensitivity: public
+definition: >
+  Ground area classified as 'Built area' in the year's map. Impact Observatory, Microsoft and Esri
+  10 m annual land use / land cover (v02), a deep-learning classification of each year's
+  Sentinel-2 scenes. A yearly claim beside ESA WorldCover 2021 (D-019) with different classes; a
+  satellite classification, not a land-use survey. The source gives an average accuracy of over
+  75%, so small year-to-year changes may be classification noise.
+source_definition_ref: "io-lulc-annual-v02 (catalog/datasets/io-lulc-annual-v02.yaml)"
+methodology_notes: docs/methods/landscape.md
