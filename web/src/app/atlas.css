@@ -1588,3 +1588,57 @@ body:has(.atlas) .preview-banner .shell {
 .finest-controls { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; margin-bottom: 0.5rem; }
 .finest-canvas { height: 60vh; min-height: 320px; border-radius: 6px; overflow: hidden; }
 .finest-badge { padding: 0.4rem 0.6rem; border-left: 3px solid #f2b400; background: rgba(242, 180, 0, 0.12); }
+
+/* Travel time (/travel, D-066) */
+.travel-tabs { display: flex; gap: 0; border-bottom: var(--border-rule); margin: 1rem 0 0.75rem; }
+.travel-tabs button { font: inherit; font-weight: 600; padding: 0.5rem 1rem; border: 0; border-bottom: 3px solid transparent; background: transparent; color: var(--muted); cursor: pointer; }
+.travel-tabs button.is-active { color: var(--ink); border-bottom-color: var(--accent); }
+.travel-tabs button:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+.travel-controls { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; align-items: flex-end; margin-bottom: 0.5rem; }
+.travel-segmented { display: flex; flex-direction: column; gap: 0.2rem; }
+.travel-segmented-label { font-size: 0.75rem; color: var(--muted); }
+.travel-segmented [role="radiogroup"] { display: flex; flex-wrap: wrap; border: var(--border); background: var(--surface); }
+.travel-segmented button { font: inherit; font-size: 0.85rem; padding: 6px 10px; border: 0; background: transparent; color: var(--ink); cursor: pointer; }
+.travel-segmented button.is-active { background: var(--ink); color: var(--surface); }
+.travel-segmented button:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+.travel-pick { font-size: 0.85rem; display: flex; flex-direction: column; gap: 0.2rem; color: var(--muted); }
+.travel-pick select { font: inherit; padding: 5px 6px; border: var(--border); background: var(--surface); color: var(--ink); }
+.travel-status { margin: 0.25rem 0 0.5rem; font-size: 0.9rem; }
+.travel-map-wrap { position: relative; }
+.travel-map { height: 68vh; min-height: 340px; border: var(--border); }
+.travel-map-world { height: 56vh; }
+.travel-hover { position: absolute; left: 12px; bottom: 12px; z-index: 3; max-width: calc(100% - 24px); padding: 6px 10px; background: var(--surface); border: var(--border); font-size: 0.85rem; pointer-events: none; }
+.travel-cartogram { display: flex; flex-direction: column; align-items: center; border: var(--border); background: var(--map-bg); padding: 0.5rem; }
+.travel-cartogram canvas { display: block; }
+.travel-note { font-size: 0.8rem; color: var(--muted); margin: 0.25rem 0 0; text-align: center; }
+.travel-legend { margin: 0.75rem 0; font-size: 0.85rem; }
+.travel-legend figcaption { font-weight: 600; margin-bottom: 0.3rem; }
+.travel-legend ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 0.9rem; }
+.travel-legend li { display: flex; align-items: center; gap: 0.35rem; }
+.travel-legend .swatch, .travel-legend p .swatch { display: inline-block; width: 14px; height: 14px; border: 1px solid var(--line); vertical-align: middle; }
+.travel-legend .gradient { height: 12px; max-width: 520px; border: 1px solid var(--line); }
+.travel-legend .ticks { position: relative; height: 1.3rem; max-width: 520px; }
+.travel-legend .ticks span { position: absolute; transform: translateX(-50%); font-size: 0.75rem; white-space: nowrap; }
+.travel-legend .ticks span:first-child { transform: none; }
+.travel-table { margin: 0.5rem 0 1rem; border-collapse: collapse; font-size: 0.9rem; }
+.travel-table caption { text-align: left; font-weight: 600; padding-bottom: 0.3rem; }
+.travel-table th, .travel-table td { text-align: left; padding: 0.25rem 1rem 0.25rem 0; border-bottom: var(--border); }
+.travel-sources { margin-top: 2rem; }
+.travel-sources table { border-collapse: collapse; font-size: 0.85rem; width: 100%; }
+.travel-sources th, .travel-sources td { text-align: left; vertical-align: top; padding: 0.35rem 0.75rem 0.35rem 0; border-bottom: var(--border); }
+.travel-sources .table-scroll { overflow-x: auto; }
+.travel-assumptions { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.4rem 1.5rem; font-size: 0.85rem; }
+.travel-assumptions dt { font-weight: 600; }
+.travel-assumptions dd { margin: 0; color: var(--muted); }
+.travel-label { display: flex; align-items: center; gap: 4px; font-size: 12px; line-height: 1; white-space: nowrap; pointer-events: none; color: var(--ink); text-shadow: 0 0 3px var(--surface), 0 0 3px var(--surface), 0 0 2px var(--surface); }
+.travel-label .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 1.5px var(--surface); flex: none; }
+.travel-label.is-strong .name { font-weight: 700; }
+.travel-label .time { font-variant-numeric: tabular-nums; color: var(--ink); opacity: 0.85; }
+.travel-popup-note { font-size: 0.75rem; color: #474e61; }
+.maplibregl-popup-content { font: inherit; font-size: 0.85rem; color: #0a0e1a; }
+.travel-label.is-highlight .dot { width: 10px; height: 10px; background: #f2b400; box-shadow: 0 0 0 2px var(--ink); }
+.travel-label.is-highlight .name { font-weight: 700; }
+.travel-cartogram-stage { position: relative; }
+.travel-zoom { position: absolute; top: 8px; right: 8px; display: flex; flex-direction: column; gap: 2px; }
+.travel-zoom button { width: 30px; height: 30px; font-size: 16px; line-height: 1; border: 1px solid var(--line, #8888); background: var(--surface, #fff); color: var(--ink, #111); cursor: pointer; }
+.travel-zoom button:disabled { opacity: 0.4; cursor: default; }

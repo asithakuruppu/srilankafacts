@@ -479,3 +479,23 @@ test("finest view lists datasets by resolution, when the bundle has the manifest
   test.skip((await table.count()) === 0, "bundle has no resolution manifest");
   await expect(table.getByRole("row").nth(1)).toBeVisible();
 });
+
+test("travel time routes in the browser and cites its sources, when the build has the files", async ({ page }) => {
+  await page.goto("/travel");
+  await expect(page.getByRole("heading", { level: 1, name: /how long does it take/i })).toBeVisible();
+  const sources = page.getByRole("heading", { name: "Sources and method" });
+  test.skip((await sources.count()) === 0, "build has no travel-time files");
+  for (const name of [/OpenStreetMap extract/, /OurAirports/, /OpenFlights/, /Natural Earth 1:110m/]) {
+    await expect(page.getByRole("link", { name }).first()).toBeVisible();
+  }
+  // Sri Lanka: the table fills once the network is routed from Colombo
+  await expect(page.getByRole("table", { name: /six towns/i })).toContainText(/Kandy\s*\d+ h/);
+  await page.getByRole("radio", { name: "Public transport" }).click();
+  await expect(page.getByText(/by public transport \(modelled\)/).first()).toBeVisible();
+  await page.getByRole("radio", { name: "Distance cartogram" }).click();
+  await expect(page.getByText(/Distance from the centre shows modelled travel time/)).toBeVisible();
+  // World tab
+  await page.getByRole("tab", { name: "World" }).click();
+  await expect(page.getByText(/June 2014/).first()).toBeVisible();
+  await expect(page.getByText("48 h or more")).toBeVisible();
+});

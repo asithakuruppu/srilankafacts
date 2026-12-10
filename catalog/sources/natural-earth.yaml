@@ -1,0 +1,18 @@
+# Reviewed 2026-12-10. Licence text read at the evidence URL on that date.
+id: natural-earth
+name: Natural Earth
+publisher_type: community
+homepage: https://www.naturalearthdata.com
+contact: null
+access_classes:
+- download_table
+rights:
+  status: open
+  licence: Public-Domain
+  commercial_reuse: 'yes'
+  attribution: Made with Natural Earth
+  evidence:
+  - 'https://www.naturalearthdata.com/about/terms-of-use/ ("All versions of Natural Earth raster +
+    vector map data found on this website are in the public domain", read 2026-12-10)'
+  last_reviewed: '2026-12-10'
+notes: Small-scale world land and country outlines. Used for the world travel-time map (D-066).

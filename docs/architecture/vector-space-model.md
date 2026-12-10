@@ -83,6 +83,8 @@ Each space has an id, a version, a recipe (inputs, transformations, weights), a 
 | `context` | Features; v0.1 built for **places** from aggregates | Surroundings: density, canopy, distances to road, coast and facilities, land-cover mix | Euclidean on standardised | 3 |
 | `composite` | Places | Weighted combination of the above, chosen by the user | Weighted sum of per-space distances | 2 |
 
+Note (2026-12-10, D-066): `slf travel-time build` now produces a routable Sri Lanka graph and a 0.01° grid of modelled travel times. That is the ledger side the `access` space can later be built from (for example, time from each cell to the nearest hospital). The space itself is not built yet.
+
 `composite` is where your concept becomes a user experience: sliders for *where*, *who lives here*, *what the land looks like* and *how far from services*, and the space reshapes as you move them.
 
 ---
