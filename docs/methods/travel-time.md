@@ -59,6 +59,7 @@ Each input is a snapshot under `raw/` with its URL, retrieval time and sha256; t
 - *Travel-time cartogram:* each point keeps its bearing from the origin; its distance from the centre is its travel time × the median ground speed, so every ring is an isochrone. Positions use lightly smoothed times; colours do not.
 - *Centred (km):* the same drawing with the radius set to true great-circle distance (azimuthal equidistant), coloured by time.
 - **Terrain** (switch): shaded relief, loaded only when switched on. Sri Lanka: Copernicus DEM averaged to 0.003°, hillshade (sun 315°, 45° high, vertical exaggeration ×4). World: Natural Earth shaded relief averaged to 0.125°. In the cartograms the relief is moved with the same mapping as the times. It is decoration only; no time depends on it.
+- **Street basemap without labels (D-067):** with Labels on, the Sri Lanka map's "OpenStreetMap" option draws Protomaps vector tiles (OSM, ODbL; files `lk-z0-12.pmtiles` and `lk-z13.pmtiles` from the 2026-12-10 planet build) with every label layer removed, so only our place names and times show. With Labels off it shows the standard OSM raster tiles and their own names. The world map has no street basemap.
 - **Labels** (switch): more places appear as you zoom in (Sri Lanka: OSM cities, towns, suburbs and villages, up to 1,500; world: Natural Earth 1:10m populated places, up to 4,000). Labels that would overlap are hidden, in priority order.
 
 ## Known gaps and biases

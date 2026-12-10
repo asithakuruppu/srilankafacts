@@ -174,6 +174,29 @@ for (const candidate of travelCandidates) {
   }
 }
 
+// Street basemap without labels (D-067): the newest Protomaps extract held under raw/, two PMTiles
+// files under the 25 MiB static file limit. Optional: without it the travel map keeps OSM raster.
+const basemapRoot = path.resolve(process.cwd(), "../pipeline/data/raw/protomaps/protomaps-basemap");
+let basemap = null;
+if (fs.existsSync(basemapRoot)) {
+  const stamps = fs.readdirSync(basemapRoot).filter((d) => /^\d{8}T\d{6}Z$/.test(d)).sort();
+  for (const stamp of stamps.reverse()) {
+    const dir = path.join(basemapRoot, stamp);
+    const files = ["lk-z0-12.pmtiles", "lk-z13.pmtiles"];
+    if (!files.every((f) => fs.existsSync(path.join(dir, f)))) continue;
+    fs.mkdirSync(path.join(out, "basemap"), { recursive: true });
+    // Linked, not copied: the files sit on the data drive and the laptop disk is small. Builds that
+    // copy public/ follow the link.
+    for (const f of files) {
+      const target = path.join(out, "basemap", f);
+      fs.rmSync(target, { force: true });
+      fs.symlinkSync(fs.realpathSync(path.join(dir, f)), target);
+    }
+    basemap = stamp;
+    break;
+  }
+}
+
 fs.writeFileSync(
   path.join(out, "meta.json"),
   JSON.stringify(
@@ -208,6 +231,7 @@ if (fs.existsSync(calendarSource)) {
 }
 console.log(atlas ? "atlas bundle: copied" : "atlas bundle: none (plain boundary map)");
 console.log(travel ? "travel time: copied" : "travel time: none");
+console.log(basemap ? `street basemap: linked (${basemap})` : "street basemap: none");
 console.log(
   `search index: ${searchIndex.length} places, ${size(path.resolve(process.cwd(), "public/search-index.json"))}`,
 );

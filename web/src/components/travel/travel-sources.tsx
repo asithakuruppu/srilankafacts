@@ -95,6 +95,21 @@ export default function TravelSources({ meta }: { meta: TravelMeta }) {
               </tr>
             ))}
             <tr>
+              <td>
+                <a href="https://docs.protomaps.com/basemaps/downloads" rel="noopener">
+                  Protomaps basemap tiles for Sri Lanka
+                </a>
+                <br />
+                <span className="muted">Protomaps © OpenStreetMap</span>
+              </td>
+              <td>Street map under the Sri Lanka map (OpenStreetMap option, labels on); drawn without its own labels</td>
+              <td>ODbL 1.0</td>
+              <td>2026-12-10 planet build</td>
+              <td>
+                <code>lk-z0-12.pmtiles</code>, <code>lk-z13.pmtiles</code>
+              </td>
+            </tr>
+            <tr>
               <td>Sri Lanka Facts geography spine (UN OCHA COD-AB boundaries)</td>
               <td>Which cells are land; district outlines</td>
               <td>See the data page</td>

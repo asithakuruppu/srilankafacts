@@ -14,6 +14,7 @@ import { isolines } from "@/lib/travel/contours";
 import { unpack } from "@/lib/travel/decode";
 import { cellRaster, paint, paintRelief, paintStripes, smooth } from "@/lib/travel/raster";
 import { loadRelief } from "@/lib/travel/relief";
+import { addStreets, registerPmtiles, showStreets } from "@/lib/travel/streets";
 import { busNodes, findCell, timesFromCell, type CellLinks, type Graph } from "@/lib/travel/route";
 import type { Mode, Relief, TravelMeta } from "@/lib/travel/types";
 
@@ -133,6 +134,16 @@ export default function LkTravel({
   const [terrain, setTerrain] = useState(false);
   const [showLabels, setShowLabels] = useState(true);
   const [showBorders, setShowBorders] = useState(true);
+  const streetIds = useRef<string[]>([]);
+  // "OpenStreetMap" basemap: with our labels on, the street map without labels (D-067); with them
+  // off, the OSM raster tiles and their own names. The raster's labels cannot be hidden.
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!mapReady || !map) return;
+    const streets = basemap === "osm" && showLabels && streetIds.current.length > 0;
+    showStreets(map, streetIds.current, streets);
+    if (map.getLayer("osm")) map.setLayoutProperty("osm", "visibility", basemap === "osm" && !streets ? "visible" : "none");
+  }, [mapReady, basemap, showLabels]);
   useEffect(() => {
     const map = mapRef.current;
     if (mapReady && map?.getLayer("outline")) map.setLayoutProperty("outline", "visibility", showBorders ? "visible" : "none");
@@ -236,8 +247,13 @@ export default function LkTravel({
         setError("This browser cannot draw WebGL maps. The cartogram view and the table still work.");
         return;
       }
-      const { Map: MapLibrary, Marker, setWorkerUrl } = await import("maplibre-gl");
+      const { Map: MapLibrary, Marker, setWorkerUrl, addProtocol } = await import("maplibre-gl");
       setWorkerUrl("/release/maplibre-gl-worker.mjs");
+      // Street basemap without labels (D-067), used when our own labels are on
+      const hasStreets = await fetch("/release/basemap/lk-z0-12.pmtiles", { method: "HEAD" })
+        .then((r) => r.ok)
+        .catch(() => false);
+      if (hasStreets) await registerPmtiles(addProtocol as never);
       if (cancelled || !container.current) return;
       const t = MAP_TOKENS[theme];
       const map = new MapLibrary({
@@ -267,6 +283,7 @@ export default function LkTravel({
           ],
         });
         map.addLayer({ id: "tt", type: "raster", source: "tt", paint: { "raster-resampling": "nearest", "raster-fade-duration": 0 } });
+        streetIds.current = hasStreets ? addStreets(map, "/release/basemap", theme, "tt") : [];
         map.addSource("far", {
           type: "image",
           url: blank.toDataURL(),
@@ -343,7 +360,7 @@ export default function LkTravel({
     const map = mapRef.current;
     if (!map || !mapReady || !raster || !scale || !data) return;
     const nodata = rampRgbFromHex(tokens.nodata);
-    const alpha = basemap === "osm" ? 190 : 255;
+    const alpha = basemap === "osm" ? 150 : 255;
     const { canvas, coordinates } =
       terrain && relief
         ? paintRelief(raster, relief, (v) => rampRgb(scaleT(v, scale), theme, palette), nodata, alpha)
