@@ -1274,12 +1274,44 @@ body:has(.atlas) .preview-banner .shell {
   }
 
   body:has(.atlas) .header-inner {
-    flex-wrap: nowrap;
     min-height: 46px;
+  }
+}
+
+/* One header row where it fits. Below 621px the brand, language, theme and search together
+   are wider than the screen, so the search and theme switch take a second row. */
+@media (min-width: 621px) and (max-width: 899px) {
+  body:has(.atlas) .header-inner {
+    flex-wrap: nowrap;
   }
 
   body:has(.atlas) .search {
     width: 140px;
+  }
+}
+
+@media (max-width: 620px) {
+  body:has(.atlas) .header-inner {
+    row-gap: 0.3rem;
+  }
+
+  body:has(.atlas) .language-switch {
+    margin-left: auto;
+  }
+
+  /* The 34px is the theme switch and the 1rem the header's column gap. */
+  body:has(.atlas) .search {
+    width: calc(100% - 34px - 1rem);
+  }
+
+  body:has(.atlas) .theme-toggle {
+    order: 3;
+  }
+
+  body:has(.atlas) .search-results {
+    left: 0;
+    right: auto;
+    width: calc(100vw - 1.8rem);
   }
 }
 
