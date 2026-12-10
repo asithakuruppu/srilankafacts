@@ -151,6 +151,22 @@ test("atlas: search selects the place on the map", async ({ page }) => {
   ).toHaveText("Kandy");
 });
 
+for (const width of [320, 375]) {
+  test(`atlas: nothing scrolls sideways on a ${width}px phone`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 740 });
+    test.skip(!(await hasAtlas(page)), "no atlas bundle for this release");
+    const search = page.getByRole("combobox", { name: "Search for a place" });
+    await expect(search).toBeInViewport({ ratio: 1 });
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(overflow).toBe(0);
+    // The results list must open on screen too.
+    await search.fill("Colombo");
+    await expect(page.getByRole("option").first()).toBeInViewport({ ratio: 1 });
+  });
+}
+
 test("explore page has a table that works without the map", async ({ page }) => {
   await page.goto("/explore?indicator=population_total&level=district");
   await expect(page.getByRole("heading", { name: "Census Atlas 2024" })).toBeVisible();
