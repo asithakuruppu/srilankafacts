@@ -177,12 +177,17 @@ export function Scatter({
   );
 }
 
-/** Census population series as a line with a dot per census. */
+export type SeriesPoint = { year: number; value: number; source?: string };
+
+/**
+ * Census population series: a line with a dot per census. Points are grouped by `source` and
+ * each source gets its own line, so two sources reporting the same year both stay visible.
+ */
 export function Series({
   points,
   format,
 }: {
-  points: { year: number; value: number }[];
+  points: SeriesPoint[];
   format: (value: number) => string;
 }) {
   const width = 340;
@@ -191,35 +196,118 @@ export function Series({
   if (points.length < 2) {
     return null;
   }
-  const minYear = points[0].year;
-  const maxYear = points[points.length - 1].year;
+  const sorted = [...points].sort((a, b) => a.year - b.year);
+  // Sources in the order the caller gave them, which fixes each one's line style.
+  const sources = [...new Set(points.map((p) => p.source ?? ""))];
+  const first = sorted[0];
+  const last = sorted[sorted.length - 1];
   const maxValue = Math.max(...points.map((p) => p.value));
-  const x = (year: number) => pad.l + ((year - minYear) / (maxYear - minYear)) * (width - pad.l - pad.r);
+  const x = (year: number) =>
+    pad.l + ((year - first.year) / (last.year - first.year)) * (width - pad.l - pad.r);
   const y = (value: number) => height - pad.b - (value / maxValue) * (height - pad.t - pad.b);
-  const path = points.map((p, i) => `${i === 0 ? "M" : "L"}${x(p.year).toFixed(1)} ${y(p.value).toFixed(1)}`).join(" ");
-  const first = points[0];
-  const last = points[points.length - 1];
   return (
-    <svg
-      className="series"
-      viewBox={`0 0 ${width} ${height}`}
-      role="img"
-      aria-label={`Population at each census from ${first.year} (${format(first.value)}) to ${last.year} (${format(last.value)})`}
-    >
-      <line className="series-axis" x1={pad.l} x2={width - pad.r} y1={height - pad.b} y2={height - pad.b} />
-      <path className="series-line" d={path} />
-      {points.map((p) => (
-        <circle key={p.year} className="series-dot" cx={x(p.year)} cy={y(p.value)} r={2.4}>
-          <title>{`${p.year}: ${format(p.value)}`}</title>
-        </circle>
-      ))}
-      <text className="strip-tick" x={pad.l} y={height - 5}>
-        {first.year}
-      </text>
-      <text className="strip-tick" x={width - pad.r} y={height - 5} textAnchor="end">
-        {last.year}
-      </text>
-    </svg>
+    <>
+      <svg
+        className="series"
+        viewBox={`0 0 ${width} ${height}`}
+        role="img"
+        aria-label={`Population at each census from ${first.year} (${format(first.value)}) to ${last.year} (${format(last.value)})`}
+      >
+        <line className="series-axis" x1={pad.l} x2={width - pad.r} y1={height - pad.b} y2={height - pad.b} />
+        {sources.map((source, index) => {
+          const own = sorted.filter((p) => (p.source ?? "") === source);
+          const path = own
+            .map((p, i) => `${i === 0 ? "M" : "L"}${x(p.year).toFixed(1)} ${y(p.value).toFixed(1)}`)
+            .join(" ");
+          return (
+            <g key={source} className={index === 0 ? undefined : "series-other"}>
+              <path className="series-line" d={path} />
+              {own.map((p) => (
+                <circle
+                  key={p.year}
+                  className="series-dot"
+                  cx={x(p.year)}
+                  cy={y(p.value)}
+                  r={index === 0 ? 2.4 : 4.2}
+                >
+                  <title>{`${p.year}: ${format(p.value)}${source ? ` (${source})` : ""}`}</title>
+                </circle>
+              ))}
+            </g>
+          );
+        })}
+        <text className="strip-tick" x={pad.l} y={height - 5}>
+          {first.year}
+        </text>
+        <text className="strip-tick" x={width - pad.r} y={height - 5} textAnchor="end">
+          {last.year}
+        </text>
+      </svg>
+      {sources.length > 1 ? (
+        <ul className="series-legend">
+          {sources.map((source, index) => (
+            <li key={source}>
+              <svg viewBox="0 0 24 10" aria-hidden="true" className={index === 0 ? undefined : "series-other"}>
+                <line className="series-line" x1={0} x2={24} y1={5} y2={5} />
+                <circle className="series-dot" cx={12} cy={5} r={index === 0 ? 2.4 : 4.2} />
+              </svg>
+              {source}
+            </li>
+          ))}
+        </ul>
+      ) : null}
+    </>
+  );
+}
+
+export type CensusRow = {
+  year: number;
+  population: number | null;
+  source: string;
+  page?: string | null;
+};
+
+/** Every census figure with its source. A year published by two tables gets a row for each. */
+export function CensusTable({
+  rows,
+  format,
+}: {
+  rows: CensusRow[];
+  format: (value: number) => string;
+}) {
+  const sorted = [...rows].sort((a, b) => a.year - b.year);
+  const repeated = [...new Set(sorted.filter((r, i) => r.year === sorted[i - 1]?.year).map((r) => r.year))];
+  return (
+    <>
+      <table className="mini-table">
+        <caption className="visually-hidden">Population at each census</caption>
+        <thead>
+          <tr>
+            <th scope="col">Census</th>
+            <th scope="col">Population</th>
+            <th scope="col">Source</th>
+          </tr>
+        </thead>
+        <tbody>
+          {sorted.map((row) => (
+            <tr key={`${row.year}|${row.source}`}>
+              <th scope="row">{row.year}</th>
+              <td>{row.population === null ? "–" : format(row.population)}</td>
+              <td>
+                {row.source}
+                {row.page ? `, p. ${row.page}` : ""}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      {repeated.length > 0 ? (
+        <p className="atlas-note">
+          More than one source table reports {repeated.join(", ")}, with different figures. All are
+          shown.
+        </p>
+      ) : null}
+    </>
   );
 }
 
