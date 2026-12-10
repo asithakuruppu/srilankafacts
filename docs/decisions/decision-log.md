@@ -680,6 +680,27 @@ These were stated by you or are standing rules in [brainstorm-decisions.md](../b
 - **Revisit when:** real-user timings exist after launch, or G04 lands.
 
 
+## D-066: Travel-time page: in-browser routing on an OSM graph, modelled public transport, a 2014 world flight model, and a data-budget exception
+- **Status:** Proposed · 2026-12-10 (agent proposal, following the lead's request for an isochrone map with Sri Lanka and World tabs; amends D-065 for `/travel` only if accepted)
+- **Context:** The lead asked for travel-time maps from free data: Sri Lanka (click a place, colour by time by car or public transport, steps or gradient) and the world (fastest trip from Colombo, flights included), each with a distance-cartogram view and every source cited. Hosting is static and free (D-003, D-015, D-053), so no routing server or API can be used. No open bus or rail timetable exists (D-052). The repo already held the Geofabrik OSM extract (ODbL). OurAirports (public domain), OpenFlights routes (ODbL, last updated June 2014) and Natural Earth (public domain) were added to the catalogue. Their licence pages were read on 2026-12-10 ✅.
+- **Decision:**
+  1. `slf travel-time build` (`pipeline/slf/travel_time.py`) builds a routing graph of main roads (tertiary and above), railways, stations and ferries (26,916 nodes; 793 KB raw). It also builds a 0.01° land grid linked to that graph through the full OSM road network (54,116 cells; 649 KB raw). The browser runs Dijkstra on them, so the clicked place never leaves the browser (as D-059 requires for basemap clicks).
+  2. Public transport is **modelled and labelled as such**: buses on main roads at 0.65 × car speed, trains at 45 km/h between stations, walking at 4.5 km/h, a 10 min wait per bus boarding and 15 min per train boarding. There is no traffic and no service frequency.
+  3. The world map is static: Colombo to CMB by the road graph, 2 h before departure, flights at 800 km/h great-circle plus 30 min each, 2 h per connection, 1 h after landing, then road at 60 km/h × 1.3 detour (at most 1,500 km). Airport links come from OpenFlights 2014 non-stop routes. The page shows that vintage.
+  4. Labels: OSM `place=city|town` nodes for Sri Lanka (cities first, then by tagged population, 45 at most) plus the farthest reached place, and Natural Earth populated places for world cities, drawn as HTML markers. No font server is used.
+  5. The derived files are ODbL and public-domain inputs. They are kept in their own folder (`travel/`) with their own attribution, and public bundles may carry them (D-054 pattern).
+  6. **Exception to D-065:** `/travel` downloads about 0.8 MB compressed for the Sri Lanka tab and about 0.8 MB for the World tab (0.25° raster 432 KB gz, 1:50m borders 314 KB gz). Both exceed the 150 KB per-view data line, and in-browser routing cannot fit inside it. The files load only on that page and only for the open tab.
+- **Alternatives:**
+  - A hosted router (OSRM, Valhalla, the ORS API): rejected. It needs a server or sends clicks to a third party (D-053, D-059).
+  - Precomputed isochrones per origin: rejected. They would be far larger than the graph and fix the origins in advance.
+  - The Malaria Atlas Project travel-time surface: rejected. It covers access to cities only and cannot start from an arbitrary click.
+  - Omitting public transport until timetables exist: possible, but the lead asked for it. It is shown with a clear "modelled" label.
+- **Consequences:**
+  - Times are plausibility-level only. QA sanity times from Colombo: Kandy 1 h 57 min by car and 3 h 12 min by public transport; Jaffna 6 h 34 min by car and 9 h 34 min by public transport. They are not checked against any reference ❓.
+  - The world map reflects 2014 routes.
+  - A new runtime dependency: `osmium` (pyosmium 4.4) in the pipeline only.
+- **Revisit when:** a bus or rail timetable with clear rights appears (D-052); a fresher open flight-route set with a clear licence is found (AeroSCOPE 2019 is a candidate, licence unverified); a server exists (S01); or G04 tiles change the data budget.
+
 ---
 
 ## Template

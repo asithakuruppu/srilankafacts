@@ -271,6 +271,24 @@ export default function MethodsPage() {
         </section>
       </div>
 
+      <section className="section" id="travel-time">
+        <h2>Travel time</h2>
+        <p>
+          <Link href="/travel">Travel time</Link> is modelled, not measured (D-066). For Sri Lanka, a
+          routing network is built from OpenStreetMap: main roads, railways, stations and ferries. A
+          stated speed is set for each road class, and every 1 km cell is linked to that network
+          through the full road map. Your browser then works out the fastest route from the place you
+          pick. Nothing is sent to a server. Public transport has no open timetable data anywhere in
+          Sri Lanka (D-052). It is modelled as buses on main roads at a share of car speed, trains
+          between stations at an average speed, walking elsewhere, and a fixed wait each time a bus or
+          train is boarded. The world map starts in Colombo. It goes by road to the airport, then takes
+          the fastest chain of flights on the OpenFlights route network (last updated June 2014), then
+          goes by road from the arrival airport. Flight times come from great-circle distance. Every
+          speed, wait and source, with its licence and download date, is listed on the page. The full
+          method is in <code>docs/methods/travel-time.md</code>.
+        </p>
+      </section>
+
       <section className="section" id="similarity">
         <h2>Similarity, types and search</h2>
         <p>

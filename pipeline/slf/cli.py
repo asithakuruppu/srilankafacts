@@ -1024,6 +1024,10 @@ def atlas_export(
         Path | None,
         typer.Option(help="Stat-tables build folder (`slf stat-tables build`); private only."),
     ] = None,
+    travel_time_dir: Annotated[
+        Path | None,
+        typer.Option(help="Travel-time build folder (`slf travel-time build`, D-066)."),
+    ] = None,
     out_dir: Annotated[Path, typer.Option(help="Output folder.")] = Path("./data/build/atlas"),
     public: Annotated[
         bool,
@@ -1053,6 +1057,7 @@ def atlas_export(
         hazard_dir=hazard_dir,
         units_dir=units_dir,
         stat_tables_dir=stat_tables_dir,
+        travel_time_dir=travel_time_dir,
     )
     geometry = manifest["geometry"]
     typer.echo(f"atlas bundle for {manifest['release']} -> {out_dir / manifest['release']}")
@@ -1070,6 +1075,7 @@ def atlas_export(
     typer.echo(f"landscape: {manifest['landscape']}")
     typer.echo(f"features: {manifest['features']}")
     typer.echo(f"extra: {manifest['extra']}")
+    typer.echo(f"travel: {manifest['travel']}")
 
 
 spatial_app = typer.Typer(
@@ -1316,6 +1322,40 @@ def grid_build(
     summary = grid.build(spine_dir, out_dir, resolution)
     for key, value in summary.items():
         typer.echo(f"{key}: {value}")
+
+
+travel_app = typer.Typer(
+    help="Modelled travel time: Sri Lanka road/rail graph and world map (D-066).",
+    no_args_is_help=True,
+)
+app.add_typer(travel_app, name="travel-time")
+
+
+@travel_app.command("build")
+def travel_time_build(
+    spine_dir: Annotated[Path, typer.Option(help="Geography spine build folder.")] = Path(
+        "./data/build/geography-spine"
+    ),
+    out_dir: Annotated[Path, typer.Option(help="Output folder.")] = Path(
+        "./data/build/travel-time"
+    ),
+) -> None:
+    """Build the browser routing graph, display grid and world travel-time map."""
+    from slf import travel_time
+
+    summary = travel_time.build(from_env(), spine_dir, out_dir)
+    for key in (
+        "graph_nodes",
+        "graph_edges",
+        "grid_cells_land",
+        "unreachable_car",
+        "unreachable_walk",
+        "airports_reached",
+        "world_cells_reached",
+        "sizes_bytes",
+    ):
+        typer.echo(f"{key}: {summary[key]}")
+    typer.echo(f"QA: {out_dir / 'qa.md'}")
 
 
 @grid_app.command("popweights")

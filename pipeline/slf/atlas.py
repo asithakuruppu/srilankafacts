@@ -984,6 +984,7 @@ def export(
     hazard_dir: Path | None = None,
     units_dir: Path | None = None,
     stat_tables_dir: Path | None = None,
+    travel_time_dir: Path | None = None,
 ) -> dict[str, Any]:
     """Write the bundle. `public=True` builds the bundle for a public site: it needs a
     publishable release and leaves out the private parts (D-038 change and trajectory, D-049
@@ -1083,5 +1084,14 @@ def export(
         manifest["resolution"] = atlas_resolution.build(catalog_dir, target)
     else:
         manifest["resolution"] = {"available": False, "reason": "no --catalog-dir given"}
+    # Modelled travel time (D-066). ODbL (OSM, OpenFlights) and public-domain inputs; the files
+    # sit in their own folder with their own attribution, so public bundles may carry them
+    # (D-054 pattern).
+    if travel_time_dir is not None:
+        from slf import travel_time
+
+        manifest["travel"] = travel_time.web_files(travel_time_dir, target)
+    else:
+        manifest["travel"] = {"available": False, "reason": "no --travel-time-dir given"}
     _dump(target / "manifest.json", manifest)
     return manifest
