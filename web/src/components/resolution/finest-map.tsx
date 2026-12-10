@@ -8,6 +8,7 @@ import { useEffect, useRef, useState } from "react";
 import { MAP_TOKENS } from "@/components/atlas/atlas-map";
 import type { GridFile } from "@/lib/atlas/area";
 import { loadDetail, loadFeatures, loadJson, loadUnits } from "@/lib/atlas/data";
+import { useMapPalette } from "@/lib/atlas/use-map-palette";
 import { useTheme } from "@/lib/atlas/use-theme";
 
 const EMPTY = { type: "FeatureCollection" as const, features: [] };
@@ -21,6 +22,7 @@ type Layers = { gn: boolean; grid: boolean; features: boolean };
  */
 export default function FinestMap({ hasGrid, hasFeatures }: { hasGrid: boolean; hasFeatures: boolean }) {
   const theme = useTheme();
+  const mapPalette = useMapPalette();
   const container = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
   const [ready, setReady] = useState(false);
@@ -95,6 +97,16 @@ export default function FinestMap({ hasGrid, hasFeatures }: { hasGrid: boolean; 
     // The map is created once; the theme only sets its first colours.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!ready || !map) {
+      return;
+    }
+    const classic = mapPalette === "classic";
+    map.setPaintProperty("grid-dots", "circle-color", classic ? "#f03b20" : "#3d7be0");
+    map.setPaintProperty("feature-dots", "circle-color", classic ? "#1a9641" : "#d4572a");
+  }, [mapPalette, ready]);
 
   useEffect(() => {
     const map = mapRef.current;

@@ -103,11 +103,9 @@ const fmtCoord = (p: { lon: number; lat: number }) => `${p.lat.toFixed(3)}° N, 
 export default function LkTravel({
   meta,
   palette,
-  paletteControl,
 }: {
   meta: TravelMeta;
   palette: Palette;
-  paletteControl: React.ReactNode;
 }) {
   const theme = useTheme();
   const tokens = MAP_TOKENS[theme];
@@ -363,7 +361,6 @@ export default function LkTravel({
           ]}
           onChange={setStyle}
         />
-        {paletteControl}
         <Segmented
           label="View"
           value={view}
