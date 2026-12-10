@@ -1,0 +1,43 @@
+id: io-lulc-annual-v02
+source: impact-observatory
+title: 'Impact Observatory 10 m Annual Land Use Land Cover (9-class) v02, 2017-2024 (UTM zone 44 tiles 44N and 44P)'
+landing_page: https://registry.opendata.aws/io-lulc/
+pipeline_module: slf.spatial.build
+schedule: manual
+geography_scheme: grid
+geography_vintage: null
+reference_period: '2024'
+rights: inherit
+spatial:
+  support: grid
+  scheme: grid
+  level: null
+  vintage: null
+  coverage: LK
+  measured_in: null
+  positional_accuracy: null
+  crs_source: EPSG:32644
+  resolution: 10 m
+  information_unit: grid-10m
+  information_count: null
+  derived_by: zonal_area_v1 (docs/methods/landscape.md)
+indicators:
+- io_land_cover_mapped_area
+- io_land_cover_water_area
+- io_land_cover_water_share
+- io_land_cover_trees_area
+- io_land_cover_trees_share
+- io_land_cover_flooded_vegetation_area
+- io_land_cover_flooded_vegetation_share
+- io_land_cover_crops_area
+- io_land_cover_crops_share
+- io_land_cover_built_area
+- io_land_cover_built_share
+- io_land_cover_bare_area
+- io_land_cover_bare_share
+- io_land_cover_rangeland_area
+- io_land_cover_rangeland_share
+cross_checks: []
+status: active
+notes: >-
+  PLACEHOLDER

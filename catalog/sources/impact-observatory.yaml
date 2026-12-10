@@ -1,0 +1,22 @@
+# Reviewed 2026-12-05. Licence read on the AWS Open Data registry entry, IO's global maps page and the IO STAC collection on that date.
+id: impact-observatory
+name: 'Impact Observatory, with Microsoft and Esri: 10 m Annual Land Use Land Cover (9-class)'
+publisher_type: commercial
+homepage: https://www.impactobservatory.com/global_maps
+contact: null
+access_classes:
+- download_table
+rights:
+  status: open
+  licence: CC BY 4.0
+  commercial_reuse: 'yes'
+  attribution: 'Impact Observatory, Microsoft and Esri, 10m Annual Land Use Land Cover (9-class) v02, CC BY 4.0'
+  evidence:
+  - 'https://github.com/awslabs/open-data-registry/blob/main/datasets/io-lulc.yaml (managed by Impact Observatory): "License: CC BY 4.0", read 2026-12-05'
+  - 'https://www.impactobservatory.com/global_maps: "Global maps are released open source (CC BY 4.0) in partnership with Esri and Microsoft", read 2026-12-05'
+  - 'https://api.impactobservatory.com/stac-aws/collections/io-10m-annual-lulc: description "All years are available under a Creative Commons BY-4.0"; its machine field says "license": "proprietary", which contradicts the text (read 2026-12-05)'
+  last_reviewed: '2026-12-05'
+notes: >-
+  The files are in the public S3 bucket io-10m-annual-lulc (us-west-2), fetched over plain HTTPS without an
+  account. The STAC "license" field ("proprietary") disagrees with its own description and with the
+  registry entry and IO's page, which all say CC BY 4.0; recorded as open on those three statements ❓.

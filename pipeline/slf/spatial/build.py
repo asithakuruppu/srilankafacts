@@ -34,6 +34,8 @@ from slf.spatial.layers import (
     GHSL_EPOCHS,
     GMW_YEARS,
     HA,
+    IO_CLASSES,
+    IO_YEARS,
     LOSS_YEARS,
     RAIN_NORMAL,
     RAIN_YEARS,
@@ -507,6 +509,124 @@ def settlement_footprint(roots: list[Path], zones: zonal.Zones) -> Layer:
     return layer
 
 
+# Impact Observatory annual land cover: class index layout of io_classes()
+IO_SNOW, IO_CLOUDS, IO_NODATA, IO_OTHER = range(len(IO_CLASSES), len(IO_CLASSES) + 4)
+# UTM latitude bands of the IO tile names (each band spans 8 degrees)
+UTM_BANDS = "CDEFGHJKLMNPQRSTUVWX"
+
+
+def io_classes() -> tuple[np.ndarray, int]:
+    """LUT for IO land cover: IO_CLASSES in order, then snow/ice, clouds, no data, other."""
+    lut = np.full(256, IO_OTHER, dtype=np.int64)
+    for i, value in enumerate(IO_CLASSES):
+        lut[value] = i
+    lut[9] = IO_SNOW
+    lut[10] = IO_CLOUDS
+    lut[0] = IO_NODATA
+    return lut, IO_OTHER + 1
+
+
+def io_tile(name: str) -> tuple[int, float, float, int] | None:
+    """(UTM zone, south, north latitude of its band, year) from a name such as 44N_2024.tif."""
+    m = re.match(r"(\d{2})([C-X])_(\d{4})", name)
+    if m is None or m.group(2) not in UTM_BANDS:
+        return None
+    south = -80.0 + 8.0 * UTM_BANDS.index(m.group(2))
+    return int(m.group(1)), south, south + 8.0, int(m.group(3))
+
+
+def parallel_northing(crs: Any, lat: float, xs: np.ndarray) -> np.ndarray:
+    """Northing of the parallel ``lat`` at each easting in ``xs`` (a projected CRS).
+
+    In UTM a parallel is a curve (about 1 km higher at the zone's edges than on its central
+    meridian at 8 degrees north), so the band edge is traced and interpolated.
+    """
+    from pyproj import Transformer
+
+    to_map = Transformer.from_crs("EPSG:4326", crs, always_xy=True)
+    to_geo = Transformer.from_crs(crs, "EPSG:4326", always_xy=True)
+    centre = float(to_geo.transform(500_000.0, 0.0)[0])  # the zone's central meridian
+    lons = np.arange(centre - 9.0, centre + 9.001, 0.005)
+    ex, ny = to_map.transform(lons, np.full(lons.size, lat))
+    return np.interp(xs, np.asarray(ex), np.asarray(ny))
+
+
+class _IoYears:
+    """Class areas of several co-registered yearly IO rasters, read with one rasterisation.
+
+    Only pixels whose centre lies inside the tile's latitude band (``band`` = south, north) count,
+    so rows a tile carries past its band edge are not read twice.
+    """
+
+    def __init__(self, n_zones: int, n_years: int) -> None:
+        lut, n_classes = io_classes()
+        self.years = [zonal.ClassAreas(n_zones, lut, n_classes) for _ in range(n_years)]
+        self.slots: list[int] = []
+        self.crs: Any = None
+        self.band: tuple[float, float] | None = None
+
+    def __call__(self, labels: np.ndarray, arrays: list[np.ndarray], areas: np.ndarray) -> None:
+        if self.band is not None:
+            transform = self.pixel[0]  # type: ignore[attr-defined]
+            rows, cols = labels.shape
+            x = transform.c + (np.arange(cols) + 0.5) * transform.a
+            y = transform.f + (np.arange(rows) + 0.5) * transform.e
+            low = parallel_northing(self.crs, self.band[0], x)
+            high = parallel_northing(self.crs, self.band[1], x)
+            inside = (y[:, None] >= low[None, :]) & (y[:, None] < high[None, :])
+            labels = np.where(inside, labels, 0)
+        for slot, array in zip(self.slots, arrays, strict=True):
+            self.years[slot](labels, [array], areas)
+
+
+def land_cover_yearly(roots: list[Path], zones: zonal.Zones) -> Layer:
+    files = held_files(roots, "impact-observatory", "io-lulc-annual-v02")
+    reducer = _IoYears(len(zones), len(IO_YEARS))
+    layer = Layer(
+        "io-lulc-annual-v02",
+        files,
+        "grid-10m",
+        f"Impact Observatory 10 m annual land use / land cover v02, {len(files)} UTM zone 44 "
+        "tiles (one per latitude band and year), band 1 (class value); pixels whose centre is "
+        "inside the place and inside the tile's latitude band",
+    )
+    tiles: dict[tuple[int, float, float], dict[int, Held]] = {}
+    for held in files:
+        parsed = io_tile(held.path.name)
+        if parsed is None or parsed[3] not in IO_YEARS:
+            layer.notes.append(f"IO {held.path.name}: tile name or year not understood; skipped")
+            continue
+        zone, south, north, year = parsed
+        tiles.setdefault((zone, south, north), {})[year] = held
+    for (_zone, south, north), by_year in sorted(tiles.items()):
+        with ExitStack() as stack:
+            opened = {y: stack.enter_context(open_raster(h)) for y, h in sorted(by_year.items())}
+            # years on one grid are walked together; any year on another grid gets its own walk
+            groups: dict[tuple[Any, Any], list[int]] = {}
+            for year, ds in opened.items():
+                groups.setdefault((ds.transform, ds.shape), []).append(year)
+            for years in groups.values():
+                first = opened[years[0]]
+                reducer.crs = first.crs
+                reducer.band = (south, north)
+                reducer.slots = [IO_YEARS.index(y) for y in years]
+                layer.blocks += zonal.walk([opened[y] for y in years], zones, reducer)
+    for k, year in enumerate(IO_YEARS):
+        table = reducer.years[k].table()
+        for i, (slug, _) in enumerate(IO_CLASSES.values()):
+            layer.sums[f"io_{year}_{slug}"] = table[:, i]
+        layer.sums[f"io_{year}_snow"] = table[:, IO_SNOW]
+        layer.sums[f"io_{year}_clouds"] = table[:, IO_CLOUDS]
+        layer.sums[f"io_{year}_nodata"] = table[:, IO_NODATA]
+        layer.sums[f"io_{year}_other"] = table[:, IO_OTHER]
+        layer.sums[f"io_{year}_mapped"] = (
+            table[:, : len(IO_CLASSES)].sum(axis=1) + table[:, IO_SNOW] + table[:, IO_OTHER]
+        )
+        layer.sums[f"io_{year}_all"] = table.sum(axis=1)
+    layer.sums["io_measured"] = layer.sums[f"io_{IO_YEARS[-1]}_all"]
+    return layer
+
+
 # Global Solar Atlas world layers: zip name fragment -> (sum key, GeoTIFF inside the zip)
 SOLAR_LAYERS = {"PVOUT": "pvout", "TEMP": "temp"}
 
@@ -914,6 +1034,25 @@ def emit_all(layers: dict[str, Layer], h: Hierarchy) -> pd.DataFrame:
             **obs,
         )
 
+    lc = layers["land_cover_yearly"]
+    for year in IO_YEARS:
+        if f"io_{year}_mapped" not in lc.sums or not lc.sums[f"io_{year}_all"].any():
+            continue
+        obs = dict(
+            period=str(year),
+            start=f"{year}-01-01",
+            end=f"{year}-12-31",
+            time_support="observed_around",
+        )
+        mapped = h.total(lc.sums[f"io_{year}_mapped"])
+        loc = f"{lc.locator}; {year} files"
+        out.add(lc, "io_land_cover_mapped_area", mapped / HA, locator=loc, **obs)
+        for value, (slug, _) in IO_CLASSES.items():
+            a = h.total(lc.sums[f"io_{year}_{slug}"])
+            cl = f"{loc}; class value {value}"
+            out.add(lc, f"io_land_cover_{slug}_area", a / HA, locator=cl, **obs)
+            out.add(lc, f"io_land_cover_{slug}_share", _ratio(a, mapped, 100), locator=cl, **obs)
+
     frame = pd.concat(out.frames, ignore_index=True)
     frame["note_ids"] = [[] for _ in range(len(frame))]
     frame["release"] = None
@@ -972,6 +1111,7 @@ LAYER_BUILDERS = {
     "biomass": biomass,
     "settlement_footprint": settlement_footprint,
     "solar": solar,
+    "land_cover_yearly": land_cover_yearly,
 }
 
 
@@ -1016,6 +1156,7 @@ LAYER_SOURCES = {
     "biomass": ("ctrees", "ctrees-aboveground-biomass"),
     "settlement_footprint": ("dlr", "wsf-evolution"),
     "solar": ("global-solar-atlas", "global-solar-atlas-world"),
+    "land_cover_yearly": ("impact-observatory", "io-lulc-annual-v02"),
 }
 
 MEASURED = {
@@ -1030,6 +1171,7 @@ MEASURED = {
     "biomass": "agb_area",
     "settlement_footprint": "wsf_measured",
     "solar": "pvout_area",
+    "land_cover_yearly": "io_measured",
 }
 
 WIDE = [
@@ -1060,6 +1202,11 @@ WIDE = [
     ("wsf_settlement_share", "2015"),
     ("solar_pv_potential_mean", "2025"),
     ("air_temperature_mean", "2025"),
+    ("io_land_cover_trees_share", "2017"),
+    ("io_land_cover_trees_share", "2024"),
+    ("io_land_cover_built_share", "2017"),
+    ("io_land_cover_built_share", "2024"),
+    ("io_land_cover_crops_share", "2024"),
 ]
 
 
@@ -1454,6 +1601,66 @@ def render_qa(
                     f"| {indicator} | {level} | {len(at):,} | {v.min():.2f} | {v.median():.2f} "
                     f"| {v.max():.2f} | {int(at.value.isna().sum())} |"
                 )
+    lc = layers.get("land_cover_yearly")
+    if lc is not None and lc.sums.get("io_measured") is not None and lc.sums["io_measured"].any():
+        io_slugs = [slug for slug, _ in IO_CLASSES.values()]
+        lines += [
+            "",
+            "### Yearly land cover (Impact Observatory), LK, share of mapped area (%)",
+            "",
+            "A yearly claim beside ESA WorldCover 2021 (D-019) with different classes. Clouds and "
+            "no data are left out of the mapped area; snow/ice and unknown values stay in it.",
+            "",
+            "| Year | " + " | ".join(io_slugs) + " | Mapped (km²) | Clouds (km²) | No data (km²) "
+            "| Snow/ice (km²) | Other (km²) |",
+            "|---|" + "---:|" * (len(io_slugs) + 5),
+        ]
+        for year in IO_YEARS:
+            if not lc.sums[f"io_{year}_all"].any():
+                continue
+            shares = " | ".join(
+                f"{national(f'io_land_cover_{s}_share', str(year)):.2f}" for s in io_slugs
+            )
+            km2 = [
+                lc.sums[f"io_{year}_{k}"].sum() / 1e6
+                for k in ("mapped", "clouds", "nodata", "snow", "other")
+            ]
+            lines.append(f"| {year} | {shares} | " + " | ".join(f"{v:,.2f}" for v in km2) + " |")
+        pairs = [
+            ("trees", "tree"),
+            ("crops", "cropland"),
+            ("built", "built_up"),
+            ("water", "water"),
+            ("bare", "bare"),
+        ]
+        lines += [
+            "",
+            "2021 beside ESA WorldCover 2021 (nearest classes; IO rangeland roughly matches "
+            "WorldCover shrubland plus grassland, IO flooded vegetation roughly wetland plus "
+            "mangroves):",
+            "",
+            "| Class | IO 2021 share (%) | WorldCover 2021 share (%) |",
+            "|---|---:|---:|",
+        ]
+        for io_slug, wc_slug in pairs:
+            lines.append(
+                f"| {io_slug} / {wc_slug} | {national(f'io_land_cover_{io_slug}_share', '2021'):.2f} "
+                f"| {national(f'land_cover_{wc_slug}_share', '2021'):.2f} |"
+            )
+        wc_range = national("land_cover_shrubland_share", "2021") + national(
+            "land_cover_grassland_share", "2021"
+        )
+        wc_wet = national("land_cover_wetland_share", "2021") + national(
+            "land_cover_mangrove_share", "2021"
+        )
+        lines.append(
+            f"| rangeland / shrubland + grassland "
+            f"| {national('io_land_cover_rangeland_share', '2021'):.2f} | {wc_range:.2f} |"
+        )
+        lines.append(
+            f"| flooded_vegetation / wetland + mangrove "
+            f"| {national('io_land_cover_flooded_vegetation_share', '2021'):.2f} | {wc_wet:.2f} |"
+        )
     lines += ["", "## 4. Internal consistency", ""]
     slugs = [slug for slug, _ in WORLDCOVER_CLASSES.values()]
     class_sum = sum(wc[f"wc_{s}"] for s in slugs) + wc["wc_other"]
