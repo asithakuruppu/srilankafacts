@@ -56,7 +56,7 @@ export default function ResolutionPage() {
       )}
       <p className="muted">
         {meta?.tiles
-          ? "The atlas shows ESA WorldCover land cover at its 10 m pixels (pick a land-cover layer, then Finest). Other raster layers, such as canopy height, are still summarised per GN division."
+          ? "The atlas shows most raster layers, such as land cover, canopy height and terrain, at their source pixels: pick the layer, then Finest. Soil maps and rainfall are still area figures only."
           : "Raster layers such as 10 m land cover and canopy height are summarised per GN division in this build."}
       </p>
     </section>

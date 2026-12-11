@@ -132,7 +132,13 @@ for (const candidate of atlasCandidates) {
     console.warn(`atlas bundle at ${candidate} is for ${manifest.release}; ignored`);
     continue;
   }
-  fs.cpSync(candidate, path.join(out, "atlas"), { recursive: true });
+  // The bundle can be large (map tiles). SLF_LINK_ATLAS=1 links to it where it is, for example
+  // on an external drive, instead of copying it here. Local development only.
+  if (process.env.SLF_LINK_ATLAS === "1") {
+    fs.symlinkSync(candidate, path.join(out, "atlas"), "dir");
+  } else {
+    fs.cpSync(candidate, path.join(out, "atlas"), { recursive: true });
+  }
   atlas = {
     profile: Boolean(manifest.profile?.available),
     change: Boolean(manifest.change?.available),

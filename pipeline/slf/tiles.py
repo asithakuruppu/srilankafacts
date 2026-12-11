@@ -15,7 +15,7 @@ import math
 import struct
 import zlib
 from collections.abc import Iterable
-from dataclasses import dataclass
+from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
@@ -27,10 +27,13 @@ from pmtiles.tile import Compression, TileType, zxy_to_tileid
 from pmtiles.writer import Writer
 from rasterio.features import geometry_mask
 from rasterio.transform import from_bounds
-from rasterio.warp import Resampling, reproject, transform_bounds
+from rasterio.warp import Resampling, reproject, transform, transform_bounds
+from rasterio.windows import Window
+from rasterio.windows import from_bounds as window_from_bounds
 
-from slf.spatial.build import Held, digest, held_files
-from slf.spatial.layers import WORLDCOVER_CLASSES
+from slf.spatial.build import digest, held_files
+from slf.tile_layers import TILESETS as TILESETS
+from slf.tile_layers import TilesetSpec
 
 TILE = 256
 MERCATOR = 20037508.342789244  # half the width of EPSG:3857 in metres
@@ -39,57 +42,6 @@ MAX_ZOOM = 14  # about 9.5 m per pixel at 7° N
 REGION_MIN_ZOOM = 12  # region files hold this zoom and closer
 REGION_ZOOM = 9  # one region is one tile of this zoom, about 75 km across
 MAX_FILE_BYTES = 25 * 1024 * 1024  # Cloudflare's free-plan limit per file
-
-# The ESA WorldCover v200 legend colours.
-WORLDCOVER_COLORS = {
-    "tree": "#006400",
-    "shrubland": "#ffbb22",
-    "grassland": "#ffff4c",
-    "cropland": "#f096ff",
-    "built_up": "#fa0000",
-    "bare": "#b4b4b4",
-    "water": "#0064c8",
-    "wetland": "#0096a0",
-    "mangrove": "#00cf75",
-}
-
-
-@dataclass(frozen=True)
-class TilesetSpec:
-    id: str
-    source: str
-    dataset: str
-    title: str
-    year: str
-    pixel_m: int
-    classes: dict[int, tuple[str, str]]  # value -> (slug, label)
-    colors: dict[str, str]
-    #: indicator id -> the class slugs it is about
-    indicators: dict[str, list[str]]
-    locator: str
-
-
-def _worldcover_indicators() -> dict[str, list[str]]:
-    slugs = [slug for slug, _ in WORLDCOVER_CLASSES.values()]
-    out = {f"land_cover_{slug}_{kind}": [slug] for slug in slugs for kind in ("share", "area")}
-    out["land_cover_mapped_area"] = slugs
-    return out
-
-
-TILESETS: dict[str, TilesetSpec] = {
-    "esa-worldcover-2021": TilesetSpec(
-        id="esa-worldcover-2021",
-        source="esa",
-        dataset="esa-worldcover-2021",
-        title="ESA WorldCover 2021 v200 land cover",
-        year="2021",
-        pixel_m=10,
-        classes=WORLDCOVER_CLASSES,
-        colors=WORLDCOVER_COLORS,
-        indicators=_worldcover_indicators(),
-        locator="ESA WorldCover 2021 v200 map, band 1 (class value), nearest source pixel",
-    ),
-}
 
 
 def tile_bounds(z: int, x: int, y: int) -> tuple[float, float, float, float]:
@@ -107,6 +59,32 @@ def tile_range(z: int, bounds: tuple[float, float, float, float]) -> Iterable[tu
     for x in range(int((west + MERCATOR) // size), int((east + MERCATOR) // size) + 1):
         for y in range(int((MERCATOR - north) // size), int((MERCATOR - south) // size) + 1):
             yield x, y
+
+
+def mean_downsample(array: np.ndarray) -> np.ndarray:
+    """Halve a value raster: the mean of the non-zero values of each 2x2 block (0 if all 0)."""
+    total = np.zeros((array.shape[0] // 2, array.shape[1] // 2), dtype=np.uint16)
+    count = np.zeros(total.shape, dtype=np.uint8)
+    for row in (0, 1):
+        for col in (0, 1):
+            part = array[row::2, col::2]
+            total += part
+            count += part > 0
+    return ((total + count // 2) // np.maximum(count, 1)).astype(np.uint8)
+
+
+def encode_values(values: np.ndarray, lo: float, hi: float) -> np.ndarray:
+    """Spread lo..hi over 1..255 (values outside are clipped); NaN becomes 0, no data."""
+    out = np.zeros(values.shape, dtype=np.uint8)
+    for start in range(0, values.shape[0], 1024):  # in strips: the arrays are large
+        part = values[start : start + 1024]
+        scaled = 1 + np.rint((np.clip(part, lo, hi) - lo) / (hi - lo) * 254)
+        out[start : start + 1024] = np.where(np.isnan(part), 0, scaled).astype(np.uint8)
+    return out
+
+
+def decode_values(codes: np.ndarray, lo: float, hi: float) -> np.ndarray:
+    return lo + (codes.astype(np.float64) - 1) / 254 * (hi - lo)
 
 
 def majority_downsample(array: np.ndarray) -> np.ndarray:
@@ -227,34 +205,104 @@ def country_geometry(spine_dir: Path) -> Any:
     return shapely.union_all(np.asarray(rows.to_crs(3857).geometry.values, dtype=object))
 
 
-def render_region(files: list[Held], country: Any, z: int, x: int, y: int) -> np.ndarray:
-    """The source classes of one region at MAX_ZOOM, 0 outside Sri Lanka."""
-    size = TILE * 2 ** (MAX_ZOOM - z)
+def read_window(source: Any, bounds: tuple[float, float, float, float], halo: int) -> Window | None:
+    """The window of a source that covers EPSG:4326 bounds, padded, or None if outside it."""
+    left, bottom, right, top = transform_bounds("EPSG:4326", source.crs, *bounds, densify_pts=21)
+    wanted = window_from_bounds(left, bottom, right, top, source.transform)
+    pad = halo + 2
+    col0 = max(math.floor(wanted.col_off) - pad, 0)
+    row0 = max(math.floor(wanted.row_off) - pad, 0)
+    col1 = min(math.ceil(wanted.col_off + wanted.width) + pad, source.width)
+    row1 = min(math.ceil(wanted.row_off + wanted.height) + pad, source.height)
+    if col1 <= col0 or row1 <= row0:
+        return None
+    return Window(col0, row0, col1 - col0, row1 - row0)  # type: ignore[call-arg]
+
+
+def render_region(
+    spec: TilesetSpec,
+    groups: list[list[str]],
+    country: Any,
+    z: int,
+    x: int,
+    y: int,
+) -> np.ndarray:
+    """One region at the tileset's finest zoom, 0 / NaN outside Sri Lanka and where no data."""
+    size = TILE * 2 ** (spec.max_zoom - z)
     bounds = tile_bounds(z, x, y)
-    transform = from_bounds(*bounds, size, size)
-    array = np.zeros((size, size), dtype=np.uint8)
-    west, south, east, north = transform_bounds("EPSG:3857", "EPSG:4326", *bounds)
-    for held in files:
-        with rasterio.open(held.path) as source:
-            b = source.bounds
-            if b.left >= east or b.right <= west or b.bottom >= north or b.top <= south:
+    dst = from_bounds(*bounds, size, size)
+    classes = spec.kind == "classes"
+    array = (
+        np.zeros((size, size), dtype=np.uint8)
+        if classes
+        else np.full((size, size), np.nan, dtype=np.float32)
+    )
+    lonlat = transform_bounds("EPSG:3857", "EPSG:4326", *bounds)
+    nodata = 0 if classes else np.nan
+    for group in groups:
+        sources = [rasterio.open(uri) for uri in group]
+        try:
+            window = read_window(sources[0], lonlat, spec.halo)
+            if window is None:
                 continue
+            if spec.average_nodata is not None:
+                reproject(
+                    rasterio.band(sources[0], 1),
+                    array,
+                    src_nodata=spec.average_nodata,
+                    dst_transform=dst,
+                    dst_crs="EPSG:3857",
+                    dst_nodata=nodata,
+                    resampling=Resampling.average,
+                    init_dest_nodata=False,
+                )
+                continue
+            arrays = [s.read(1, window=window) for s in sources]
+            src_transform = sources[0].window_transform(window)
             reproject(
-                rasterio.band(source, 1),
+                spec.convert(arrays, src_transform, sources[0].crs),
                 array,
-                src_nodata=0,
-                dst_transform=transform,
+                src_transform=src_transform,
+                src_crs=sources[0].crs,
+                src_nodata=nodata,
+                dst_transform=dst,
                 dst_crs="EPSG:3857",
+                dst_nodata=nodata,
                 resampling=Resampling.nearest,
                 init_dest_nodata=False,
             )
-    outside = geometry_mask([country], out_shape=array.shape, transform=transform)
-    array[outside] = 0
+        finally:
+            for source in sources:
+                source.close()
+    outside = geometry_mask([country], out_shape=array.shape, transform=dst)
+    array[outside] = nodata
     return array
 
 
+def auto_range(
+    spec: TilesetSpec, groups: list[list[str]], bounds: tuple[float, float, float, float]
+) -> tuple[float, float]:
+    """The 1st and 99th percentile of the source values over the country's bounding box."""
+    found = []
+    for group in groups:
+        with rasterio.open(group[0]) as source:
+            window = read_window(source, bounds, 0)
+            if window is None:
+                continue
+            values = spec.convert(
+                [source.read(1, window=window)], source.window_transform(window), source.crs
+            )
+            found.append(values[np.isfinite(values)])
+    low, high = np.percentile(np.concatenate(found), [1, 99])
+    return (
+        spec.lo if spec.lo is not None else math.floor(low * 10) / 10,
+        spec.hi if spec.hi is not None else math.ceil(high * 10) / 10,
+    )
+
+
 def check_pixels(
-    files: list[Held],
+    spec: TilesetSpec,
+    groups: list[list[str]],
     z: int,
     x: int,
     y: int,
@@ -262,7 +310,10 @@ def check_pixels(
     count: int,
     rng: np.random.Generator,
 ) -> tuple[int, int]:
-    """Compare rendered pixels with the source value at each pixel centre: (checked, equal)."""
+    """Compare tile codes with the source value at each pixel centre: (checked, equal). Not
+    possible where a value comes from neighbouring pixels (slope) or an average."""
+    if spec.halo or spec.average_nodata is not None:
+        return 0, 0
     rows, cols = np.nonzero(array)
     if not len(rows):
         return 0, 0
@@ -271,17 +322,30 @@ def check_pixels(
     step = (east - west) / array.shape[1]
     mx = west + (cols[pick] + 0.5) * step
     my = north - (rows[pick] + 0.5) * step
-    lon = np.degrees(mx / 6378137.0)
-    lat = np.degrees(2 * np.arctan(np.exp(my / 6378137.0)) - math.pi / 2)
-    found = np.zeros(len(pick), dtype=np.uint8)
-    for held in files:
-        with rasterio.open(held.path) as source:
-            b = source.bounds
-            inside = (lon >= b.left) & (lon < b.right) & (lat > b.bottom) & (lat <= b.top)
-            if inside.any():
-                points = list(zip(lon[inside], lat[inside], strict=True))
-                found[inside] = [value[0] for value in source.sample(points)]
-    return len(pick), int((found == array[rows[pick], cols[pick]]).sum())
+    classes = spec.kind == "classes"
+    found = np.zeros(len(pick)) if classes else np.full(len(pick), np.nan)
+    for group in groups:
+        sources = [rasterio.open(uri) for uri in group]
+        try:
+            xs, ys = transform("EPSG:3857", sources[0].crs, mx.tolist(), my.tolist())[:2]
+            b = sources[0].bounds
+            px, py = np.asarray(xs), np.asarray(ys)
+            inside = (px >= b.left) & (px < b.right) & (py > b.bottom) & (py <= b.top)
+            if not inside.any():
+                continue
+            points = list(zip(px[inside], py[inside], strict=True))
+            arrays = [np.array([v[0] for v in s.sample(points)]).reshape(-1, 1) for s in sources]
+            value = spec.convert(arrays, sources[0].transform, sources[0].crs).ravel()
+            has = value != 0 if classes else np.isfinite(value)
+            found[np.flatnonzero(inside)[has]] = value[has]
+        finally:
+            for source in sources:
+                source.close()
+    expected = array[rows[pick], cols[pick]]
+    if not classes:
+        assert spec.lo is not None and spec.hi is not None
+        found = encode_values(found.reshape(-1, 1).astype(np.float32), spec.lo, spec.hi).ravel()
+    return len(pick), int((found == expected).sum())
 
 
 def build_tileset(
@@ -299,6 +363,15 @@ def build_tileset(
             if hashlib.file_digest(handle, "sha256").hexdigest() != held.sha256:
                 raise ValueError(f"{held.path.name} does not match its recorded sha256")
     country = country_geometry(spine_dir)
+    groups = spec.uris(files)
+    classes = spec.kind == "classes"
+    if not classes:
+        lonlat = transform_bounds("EPSG:3857", "EPSG:4326", *country.bounds)
+        lo, hi = (spec.lo, spec.hi)
+        if lo is None or hi is None:
+            lo, hi = auto_range(spec, groups, lonlat)
+        spec = replace(spec, lo=lo, hi=hi)
+    shrink = majority_downsample if classes else mean_downsample
     target = out_dir / spec.id
     target.mkdir(parents=True, exist_ok=True)
     for stale in target.glob("*.pmtiles"):
@@ -308,7 +381,7 @@ def build_tileset(
     regions: list[dict[str, Any]] = []
     overview: dict[tuple[int, int], np.ndarray] = {}  # tiles of the finest overview zoom
     top = REGION_MIN_ZOOM - 1
-    areas: dict[int, float] = {}
+    areas = np.zeros(256)  # ground area (m²) per tile code
     checked = equal = 0
     wanted = only_regions or [
         (x, y)
@@ -316,26 +389,32 @@ def build_tileset(
         if country.intersects(shapely.box(*tile_bounds(REGION_ZOOM, x, y)))
     ]
     for x, y in wanted:
-        array = render_region(files, country, REGION_ZOOM, x, y)
+        array = render_region(spec, groups, country, REGION_ZOOM, x, y)
+        if not classes:
+            assert spec.lo is not None and spec.hi is not None
+            array = encode_values(array, spec.lo, spec.hi)
         if not array.any():
             continue
-        n, same = check_pixels(files, REGION_ZOOM, x, y, array, 500, rng)
+        n, same = check_pixels(spec, groups, REGION_ZOOM, x, y, array, 500, rng)
         checked, equal = checked + n, equal + same
-        # Ground area per class: a mercator pixel's ground area shrinks with cos² of latitude.
+        # Ground area per code: a mercator pixel's ground area shrinks with cos² of latitude.
         west, _, east, north = tile_bounds(REGION_ZOOM, x, y)
         step = (east - west) / array.shape[1]
         my = north - (np.arange(array.shape[0]) + 0.5) * step
         weight = (step / np.cosh(my / 6378137.0)) ** 2
-        for value in spec.classes:
-            areas[value] = areas.get(value, 0.0) + float(
-                ((array == value).sum(axis=1) * weight).sum()
+        for row in range(0, array.shape[0], 512):
+            strip = array[row : row + 512]
+            areas += np.bincount(
+                strip.ravel(),
+                weights=np.repeat(weight[row : row + 512], strip.shape[1]),
+                minlength=256,
             )
         tiles: dict[tuple[int, int, int], bytes] = {}
-        for z in range(MAX_ZOOM, top - 1, -1):
+        for z in range(spec.max_zoom, top - 1, -1):
             x0, y0 = x << (z - REGION_ZOOM), y << (z - REGION_ZOOM)
             if z >= REGION_MIN_ZOOM:
                 tiles |= split_tiles(array, z, x0, y0)
-                array = majority_downsample(array)
+                array = shrink(array)
             else:
                 for row in range(array.shape[0] // TILE):
                     for col in range(array.shape[1] // TILE):
@@ -354,36 +433,48 @@ def build_tileset(
             canvas = parents.setdefault((x // 2, y // 2), np.zeros((2 * TILE, 2 * TILE), np.uint8))
             r, c = (y % 2) * TILE, (x % 2) * TILE
             canvas[r : r + TILE, c : c + TILE] = part
-        level = {key: majority_downsample(canvas) for key, canvas in parents.items()}
+        level = {key: shrink(canvas) for key, canvas in parents.items()}
     write_pmtiles(target / "overview.pmtiles", low, metadata)
     overview_entry = _file_entry(target / "overview.pmtiles")
     if overview_entry["bytes"] > MAX_FILE_BYTES:
         raise ValueError(f"{spec.id}: the overview file passes {MAX_FILE_BYTES} bytes")
 
-    total = sum(areas.values())
+    total = float(areas[1:].sum())
+    summary: dict[str, Any] = {}
+    if spec.classes is not None:
+        summary["area_share_pct"] = {
+            slug: round(100 * float(areas[v]) / total, 2) for v, (slug, _) in spec.classes.items()
+        }
+    else:
+        assert spec.lo is not None and spec.hi is not None
+        codes = np.arange(1, 256)
+        summary["mean"] = round(
+            float((decode_values(codes, spec.lo, spec.hi) * areas[1:]).sum() / total), 3
+        )
+        summary["share_at_top_pct"] = round(100 * float(areas[255]) / total, 3)
     result = {
         "id": spec.id,
         "dataset_id": spec.dataset,
         "title": spec.title,
         "year": spec.year,
         "pixel_m": spec.pixel_m,
+        "kind": spec.kind,
+        "note": spec.note,
         "min_zoom": MIN_ZOOM,
-        "max_zoom": MAX_ZOOM,
+        "max_zoom": spec.max_zoom,
         "region_min_zoom": REGION_MIN_ZOOM,
         "classes": [
             {"value": value, "slug": slug, "label": label, "color": spec.colors[slug]}
-            for value, (slug, label) in spec.classes.items()
+            for value, (slug, label) in (spec.classes or {}).items()
         ],
+        "scale": None
+        if classes
+        else {"lo": spec.lo, "hi": spec.hi, "unit": spec.unit, "colors": spec.ramp},
         "indicators": spec.indicators,
         "locator": spec.locator,
         "snapshot_sha256": digest(files),
         "files": [
-            {
-                "name": f.path.name,
-                "sha256": f.sha256,
-                "url": f.url,
-                "retrieved_at": f.retrieved_at,
-            }
+            {"name": f.path.name, "sha256": f.sha256, "url": f.url, "retrieved_at": f.retrieved_at}
             for f in files
         ],
         "overview": overview_entry,
@@ -391,10 +482,7 @@ def build_tileset(
         "qa": {
             "pixels_checked": checked,
             "pixels_equal_to_source": equal,
-            "area_km2": {spec.classes[v][0]: round(a / 1e6, 1) for v, a in sorted(areas.items())},
-            "area_share_pct": {
-                spec.classes[v][0]: round(100 * a / total, 2) for v, a in sorted(areas.items())
-            },
+            **summary,
             "bytes_total": overview_entry["bytes"] + sum(r["bytes"] for r in regions),
             "largest_file_bytes": max([overview_entry["bytes"], *(r["bytes"] for r in regions)]),
         },

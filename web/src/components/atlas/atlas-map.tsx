@@ -106,7 +106,7 @@ type Props = {
   /** Named public features of the district in view, drawn from zoom 11. */
   points?: FeaturePoint[] | null;
   /** Native-resolution raster tiles drawn over the area fills (D-067). */
-  finest?: { url: string; attribution: string } | null;
+  finest?: { url: string; attribution: string; maxZoom: number } | null;
 };
 
 const EMPTY = { type: "FeatureCollection" as const, features: [] };
@@ -722,6 +722,7 @@ const AtlasMap = forwardRef<AtlasMapHandle, Props>(function AtlasMap(props, ref)
   const { theme, level, colors, selected, dimOutside, highlight, units, points } = props;
   const finestUrl = props.finest?.url ?? null;
   const finestCredit = props.finest?.attribution ?? "";
+  const finestMaxZoom = props.finest?.maxZoom ?? 14;
 
   // Native pixels sit above the area fills and below hover, borders and outlines.
   useEffect(() => {
@@ -729,21 +730,22 @@ const AtlasMap = forwardRef<AtlasMapHandle, Props>(function AtlasMap(props, ref)
     if (!map || !ready) {
       return;
     }
-    const existing = map.getSource("finest") as RasterTileSource | undefined;
-    if (!finestUrl) {
-      if (existing) {
-        map.removeLayer("finest");
-        map.removeSource("finest");
-      }
-    } else if (existing) {
+    let existing = map.getSource("finest") as RasterTileSource | undefined;
+    // A source's zoom range and credit are fixed, so another tileset needs a new source.
+    if (existing && (!finestUrl || existing.maxzoom !== finestMaxZoom || existing.attribution !== finestCredit)) {
+      map.removeLayer("finest");
+      map.removeSource("finest");
+      existing = undefined;
+    }
+    if (existing && finestUrl) {
       existing.setTiles([finestUrl]);
-    } else {
+    } else if (finestUrl) {
       map.addSource("finest", {
         type: "raster",
         tiles: [finestUrl],
         tileSize: 256,
         minzoom: 6,
-        maxzoom: 14,
+        maxzoom: finestMaxZoom,
         bounds: [79.4, 5.8, 82.1, 9.95],
         attribution: finestCredit,
       });
@@ -752,7 +754,7 @@ const AtlasMap = forwardRef<AtlasMapHandle, Props>(function AtlasMap(props, ref)
         "ov-hover",
       );
     }
-  }, [finestCredit, finestUrl, ready]);
+  }, [finestCredit, finestMaxZoom, finestUrl, ready]);
 
   // Named public features of the district in view.
   useEffect(() => {

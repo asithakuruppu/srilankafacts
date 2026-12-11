@@ -8,6 +8,9 @@ import type { AdminMapLevel, MapLevel } from "@/lib/atlas/scale";
 export type TileClass = { value: number; slug: string; label: string; color: string };
 export type Region = { z: number; x: number; y: number; file: string; bytes: number };
 
+/** Value layers spread lo..hi over codes 1..255; the ramp colours are evenly spaced stops. */
+export type Scale = { lo: number; hi: number; unit: string; colors: string[] };
+
 export type Tileset = {
   id: string;
   title: string;
@@ -18,6 +21,10 @@ export type Tileset = {
   /** Region files hold this tile zoom and closer; the overview file holds the rest. */
   region_min_zoom: number;
   classes: TileClass[];
+  /** Null for class layers. */
+  scale?: Scale | null;
+  /** What kind of reading this is, in plain words. */
+  note: string;
   overview: { file: string; bytes: number };
   regions: Region[];
   licence: string | null;
@@ -45,12 +52,36 @@ export function tileFile(set: Tileset, z: number, x: number, y: number): string 
   return region?.file ?? null;
 }
 
-/** RGBA for each of the 256 pixel values: chosen classes in colour, no data transparent. */
+const rgb = (color: string) => {
+  const hex = parseInt(color.slice(1), 16);
+  return [hex >> 16, (hex >> 8) & 255, hex & 255];
+};
+
+/** Legend steps of a value layer: one per ramp colour, the outer ones saying they are open. */
+export function scaleSteps(scale: Scale): { color: string; label: string }[] {
+  const last = scale.colors.length - 1;
+  return scale.colors.map((color, i) => {
+    const value = +(scale.lo + ((scale.hi - scale.lo) * i) / last).toFixed(1);
+    return { color, label: `${value} ${scale.unit}${i === last ? " or more" : ""}` };
+  });
+}
+
+/** RGBA for each of the 256 pixel values: chosen classes (or the value ramp), 0 transparent. */
 export function classPalette(set: Tileset, slugs: string[]): Uint8ClampedArray {
   const palette = new Uint8ClampedArray(256 * 4);
+  if (set.scale) {
+    const stops = set.scale.colors.map(rgb);
+    for (let code = 1; code < 256; code += 1) {
+      const at = ((code - 1) / 254) * (stops.length - 1);
+      const low = Math.min(Math.floor(at), stops.length - 2);
+      const mix = at - low;
+      const mixed = stops[low].map((v, i) => v + (stops[low + 1][i] - v) * mix);
+      palette.set([...mixed, 255], code * 4);
+    }
+    return palette;
+  }
   for (const item of set.classes) {
-    const hex = parseInt(item.color.slice(1), 16);
-    const rgba = slugs.includes(item.slug) ? [hex >> 16, (hex >> 8) & 255, hex & 255, 255] : OTHER_CLASS;
+    const rgba = slugs.includes(item.slug) ? [...rgb(item.color), 255] : OTHER_CLASS;
     palette.set(rgba, item.value * 4);
   }
   return palette;
