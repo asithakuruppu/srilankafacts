@@ -1675,6 +1675,11 @@ blockquote {
     padding-right: 0.9rem;
   }
 
+  /* Brand, language and the two map and theme buttons must share one row. */
+  .header-inner {
+    column-gap: 0.5rem;
+  }
+
   .brand small {
     display: none;
   }

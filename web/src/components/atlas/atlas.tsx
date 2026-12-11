@@ -28,15 +28,11 @@ import { FINEST_MIN_ZOOM, finestActive, isShowing, recommendView, scaleSteps } f
 import { distancesFrom, indexProfile, nearest } from "@/lib/atlas/profile";
 import {
   DETAIL_ZOOM,
-  DIVERGING,
   LEVEL_MIN_ZOOM,
   MAP_LEVELS,
-  PROXIMITY,
   SCHEMES,
-  SEQUENTIAL,
   childLevel,
   levelForZoom,
-  rampFor,
   zoomBand,
   type AdminMapLevel,
   type MapLevel,
@@ -57,6 +53,8 @@ import {
 import { useLoaded } from "@/lib/atlas/use-loaded";
 import { formatValue } from "@/lib/format";
 import { buildHierarchy, type HierarchyRow } from "@/lib/hierarchy";
+import { changeColors, proximityColors, sequentialColors, subjectColor } from "@/lib/atlas/palettes";
+import { useMapPalette } from "@/lib/atlas/use-map-palette";
 import { useTheme } from "@/lib/atlas/use-theme";
 import type { MessageKey } from "@/lib/i18n/messages";
 import { useLocale } from "@/lib/i18n/use-locale";
@@ -95,6 +93,7 @@ export default function Atlas({
   const params = useSearchParams();
   const mapRef = useRef<AtlasMapHandle | null>(null);
   const theme = useTheme();
+  const mapPalette = useMapPalette();
   const { t } = useLocale();
   const viewport = useViewport();
 
@@ -341,7 +340,7 @@ export default function Atlas({
           legend: { title: indicator?.short ?? "", note: `Loading ${LEVEL_PLURAL_TEXT[level]}…`, entries: [] },
         };
       }
-      const ramp = rampFor(SEQUENTIAL, theme);
+      const ramp = sequentialColors(mapPalette, theme, indicator.id);
       const breaks = quantileBreaks([...map.values()], 5);
       const palette =
         breaks.length === 4 ? ramp : ramp.filter((_, i) => i % 2 === 0).slice(0, breaks.length + 1);
@@ -377,7 +376,7 @@ export default function Atlas({
           legend: { title: "Profile", note: meta.profile ? "Loading the profile space…" : "No profile space in this build.", entries: [] },
         };
       }
-      const ramp = rampFor(PROXIMITY, theme);
+      const ramp = proximityColors(mapPalette, theme);
       const version = `profile space v${profile.file.space_version}`;
       if (profileSubject) {
         const distances = distancesFrom(profile, profileSubject) ?? new Map<string, number>();
@@ -386,7 +385,7 @@ export default function Atlas({
         for (const [id, value] of distances) {
           colours.set(id, ramp[Math.min(classIndex(value, breaks), 4)]);
         }
-        colours.set(profileSubject, theme === "dark" ? "#8da6ff" : "#1c3fae");
+        colours.set(profileSubject, subjectColor(mapPalette, theme));
         return {
           colors: colours,
           legend: {
@@ -399,7 +398,7 @@ export default function Atlas({
           },
         };
       }
-      const sequential = rampFor(SEQUENTIAL, theme);
+      const sequential = sequentialColors(mapPalette, theme, "profile_distance");
       const colours = new Map<string, string>();
       profile.file.ids.forEach((id, i) => {
         const percentile = profile.file.percentile[i];
@@ -426,7 +425,7 @@ export default function Atlas({
           legend: { title: "Change", note: meta.change ? "Loading census change…" : "No census history in this build.", entries: [] },
         };
       }
-      const ramp = rampFor(DIVERGING, theme);
+      const ramp = changeColors(mapPalette, theme);
       const growth = change.ds.map((row) => row.growth_pct).filter((v): v is number => v !== null);
       const breaks = divergingBreaks(growth);
       const colours = new Map<string, string>();
@@ -469,7 +468,7 @@ export default function Atlas({
         };
       }
       const map = measureValues(election, chosen.id);
-      const ramp = rampFor(SEQUENTIAL, theme);
+      const ramp = sequentialColors(mapPalette, theme, chosen.id);
       const breaks = quantileBreaks([...map.values()], 5);
       const palette =
         breaks.length === 4 ? ramp : ramp.filter((_, i) => i % 2 === 0).slice(0, breaks.length + 1);
@@ -507,7 +506,7 @@ export default function Atlas({
         entries: [],
       },
     };
-  }, [change, election, indicator, landscapeIndicator, lens, level, measure, meta.change, meta.electoral, meta.landscape, meta.profile, nameOf, profile, profileSubject, theme, values]);
+  }, [change, election, indicator, landscapeIndicator, lens, level, mapPalette, measure, meta.change, meta.electoral, meta.landscape, meta.profile, nameOf, profile, profileSubject, theme, values]);
 
   // The legend describes what is drawn: pixel classes in the finest view, area values otherwise.
   const shownLegend = useMemo<Legend>(() => {

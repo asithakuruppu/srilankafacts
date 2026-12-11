@@ -119,11 +119,9 @@ export function describePoint(data: Loaded, lon: number, lat: number): { title: 
 export default function WorldTravel({
   meta,
   palette,
-  paletteControl,
 }: {
   meta: TravelMeta;
   palette: Palette;
-  paletteControl: React.ReactNode;
 }) {
   const theme = useTheme();
   const tokens = MAP_TOKENS[theme];
@@ -294,7 +292,6 @@ export default function WorldTravel({
   return (
     <div className="travel-panel">
       <div className="travel-controls">
-        {paletteControl}
         <Segmented
           label="View"
           value={view}

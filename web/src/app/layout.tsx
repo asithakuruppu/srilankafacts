@@ -44,11 +44,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${archivo.variable} ${plexMono.variable}`} suppressHydrationWarning>
       <head>
-        {/* Apply a saved theme before first paint, so the page does not flash. */}
+        {/* Apply a saved theme and map palette before first paint, so the page does not flash. */}
         <script
           dangerouslySetInnerHTML={{
             __html:
-              'try{var t=localStorage.getItem("slf-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}',
+              'try{var t=localStorage.getItem("slf-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;if(localStorage.getItem("slf-map-palette")==="classic")document.documentElement.dataset.mapPalette="classic"}catch(e){}',
           }}
         />
       </head>

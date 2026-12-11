@@ -6,9 +6,11 @@ import { useCallback, useMemo, useState } from "react";
 import AtlasMap from "@/components/atlas/atlas-map";
 import { classIndex, quantileBreaks } from "@/lib/atlas/context";
 import { loadLevelValues, loadUnits } from "@/lib/atlas/data";
-import { MAP_LEVELS, rampFor, SEQUENTIAL, type AdminMapLevel } from "@/lib/atlas/scale";
+import { MAP_LEVELS, type AdminMapLevel } from "@/lib/atlas/scale";
 import { LEVEL_PLURAL, type AtlasIndicator } from "@/lib/atlas/types";
 import { useLoaded } from "@/lib/atlas/use-loaded";
+import { sequentialColors } from "@/lib/atlas/palettes";
+import { useMapPalette } from "@/lib/atlas/use-map-palette";
 import { useTheme } from "@/lib/atlas/use-theme";
 import { formatValue } from "@/lib/format";
 
@@ -16,6 +18,7 @@ import { formatValue } from "@/lib/format";
 export default function EmbedMap({ indicators, release, citation }: { indicators: AtlasIndicator[]; release: string; citation: string }) {
   const params = useSearchParams();
   const theme = useTheme();
+  const mapPalette = useMapPalette();
   const indicator = indicators.find((item) => item.id === params.get("ind")) ?? indicators.find((item) => item.id === "population_density") ?? indicators[0];
   const asked = params.get("level") as AdminMapLevel | null;
   const level: AdminMapLevel =
@@ -30,7 +33,7 @@ export default function EmbedMap({ indicators, release, citation }: { indicators
     if (!values || !indicator) {
       return { colors: null, entries: [] as { color: string; label: string }[] };
     }
-    const ramp = rampFor(SEQUENTIAL, theme);
+    const ramp = sequentialColors(mapPalette, theme, indicator.id);
     const breaks = quantileBreaks([...values.values()], 5);
     const palette = breaks.length === 4 ? ramp : ramp.filter((_, i) => i % 2 === 0).slice(0, breaks.length + 1);
     const map = new Map<string, string>();
@@ -45,7 +48,7 @@ export default function EmbedMap({ indicators, release, citation }: { indicators
         label: breaks.length === 0 ? "all equal" : i === 0 ? `under ${fmt(breaks[0])}` : i === breaks.length ? `${fmt(breaks[i - 1])}+` : `${fmt(breaks[i - 1])}–${fmt(breaks[i])}`,
       })),
     };
-  }, [indicator, theme, values]);
+  }, [indicator, mapPalette, theme, values]);
 
   const nameOf = useCallback((id: string) => units?.[id]?.n ?? id, [units]);
   const parentOf = useCallback((id: string) => units?.[id]?.p ?? null, [units]);
