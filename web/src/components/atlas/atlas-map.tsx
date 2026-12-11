@@ -3,7 +3,7 @@
 import "maplibre-gl/dist/maplibre-gl.css";
 
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from "react";
-import type { GeoJSONSource, Map as MapLibreMap } from "maplibre-gl";
+import type { GeoJSONSource, Map as MapLibreMap, RasterTileSource } from "maplibre-gl";
 
 import BasemapSwitch from "@/components/atlas/basemap-switch";
 import {
@@ -24,6 +24,7 @@ import {
   loadOutlines,
   loadOverview,
 } from "@/lib/atlas/data";
+import { loadFinestTile } from "@/lib/atlas/finest-tiles";
 import { DETAIL_ZOOM, LEVEL_MIN_ZOOM, LEVEL_RANK, type MapLevel } from "@/lib/atlas/scale";
 import type {
   AreaProps,
@@ -104,6 +105,8 @@ type Props = {
   onError: (message: string) => void;
   /** Named public features of the district in view, drawn from zoom 11. */
   points?: FeaturePoint[] | null;
+  /** Native-resolution raster tiles drawn over the area fills (D-067). */
+  finest?: { url: string; attribution: string } | null;
 };
 
 const EMPTY = { type: "FeatureCollection" as const, features: [] };
@@ -457,8 +460,9 @@ const AtlasMap = forwardRef<AtlasMapHandle, Props>(function AtlasMap(props, ref)
         void loadOverview().catch(() => undefined);
         void loadMesh().catch(() => undefined);
         void loadOutlines().catch(() => undefined);
-        const { Map: MapLibrary, setWorkerUrl } = await import("maplibre-gl");
+        const { Map: MapLibrary, setWorkerUrl, addProtocol } = await import("maplibre-gl");
         setWorkerUrl("/release/maplibre-gl-worker.mjs");
+        addProtocol("finest", loadFinestTile);
         if (cancelled || !container.current) {
           return;
         }
@@ -716,6 +720,39 @@ const AtlasMap = forwardRef<AtlasMapHandle, Props>(function AtlasMap(props, ref)
   }, []);
 
   const { theme, level, colors, selected, dimOutside, highlight, units, points } = props;
+  const finestUrl = props.finest?.url ?? null;
+  const finestCredit = props.finest?.attribution ?? "";
+
+  // Native pixels sit above the area fills and below hover, borders and outlines.
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !ready) {
+      return;
+    }
+    const existing = map.getSource("finest") as RasterTileSource | undefined;
+    if (!finestUrl) {
+      if (existing) {
+        map.removeLayer("finest");
+        map.removeSource("finest");
+      }
+    } else if (existing) {
+      existing.setTiles([finestUrl]);
+    } else {
+      map.addSource("finest", {
+        type: "raster",
+        tiles: [finestUrl],
+        tileSize: 256,
+        minzoom: 6,
+        maxzoom: 14,
+        bounds: [79.4, 5.8, 82.1, 9.95],
+        attribution: finestCredit,
+      });
+      map.addLayer(
+        { id: "finest", type: "raster", source: "finest", paint: { "raster-resampling": "nearest" } },
+        "ov-hover",
+      );
+    }
+  }, [finestCredit, finestUrl, ready]);
 
   // Named public features of the district in view.
   useEffect(() => {

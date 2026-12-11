@@ -55,8 +55,9 @@ export default function ResolutionPage() {
         <p className="muted">This build has no atlas bundle, so there is no map.</p>
       )}
       <p className="muted">
-        Raster layers such as 10 m land cover and canopy height are summarised per GN division today; showing them at native
-        resolution needs a tile stack that is not built yet.
+        {meta?.tiles
+          ? "The atlas shows ESA WorldCover land cover at its 10 m pixels (pick a land-cover layer, then Finest). Other raster layers, such as canopy height, are still summarised per GN division."
+          : "Raster layers such as 10 m land cover and canopy height are summarised per GN division in this build."}
       </p>
     </section>
   );

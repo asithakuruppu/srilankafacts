@@ -149,6 +149,7 @@ for (const candidate of atlasCandidates) {
     grid: Boolean(manifest.grid?.available),
     landscape: Boolean(manifest.landscape?.available),
     features: Boolean(manifest.features?.available),
+    tiles: Boolean(manifest.tiles?.available),
     extra: Boolean(manifest.extra?.available),
     events: Boolean(manifest.extra?.timelines?.fires || manifest.extra?.timelines?.storms),
     clusters: manifest.clusters?.indicators ?? 0,
