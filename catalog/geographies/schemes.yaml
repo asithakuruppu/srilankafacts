@@ -77,3 +77,15 @@ schemes:
     nests_in_admin: unknown  # joined via GN-to-cell weights and zonal statistics
     derived: true
     stage: "2+"
+  - id: commuting-zone
+    name: Commuting zones (modelled)
+    authority: Data for Good at Meta
+    id_prefix: FBCZ-          # Meta's own zone ids (fbcz_id, e.g. Asia355); no stable national code
+    levels:
+      - {level: 0, id: zone, name: Commuting zone}
+    nests_in_admin: "no"     # zones cross district borders; district overlap shares are context only
+    derived: true
+    stage: "3+"
+    notes: >
+      Modelled from Facebook users with location services on (March 2023, 15 Sri Lanka zones). Not an
+      official unit; never joined to admin units by name (Rule 5). See catalog/datasets/meta-commuting-zones.yaml.

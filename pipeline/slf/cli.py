@@ -1028,6 +1028,10 @@ def atlas_export(
         Path | None,
         typer.Option(help="Travel-time build folder (`slf travel-time build`, D-066)."),
     ] = None,
+    commuting_dir: Annotated[
+        Path | None,
+        typer.Option(help="Commuting-zones build folder (`slf commuting-zones`)."),
+    ] = None,
     out_dir: Annotated[Path, typer.Option(help="Output folder.")] = Path("./data/build/atlas"),
     public: Annotated[
         bool,
@@ -1058,6 +1062,7 @@ def atlas_export(
         units_dir=units_dir,
         stat_tables_dir=stat_tables_dir,
         travel_time_dir=travel_time_dir,
+        commuting_dir=commuting_dir,
     )
     geometry = manifest["geometry"]
     typer.echo(f"atlas bundle for {manifest['release']} -> {out_dir / manifest['release']}")
@@ -1503,6 +1508,25 @@ def events_build(
     from slf import events
 
     summary = events.build(raw_root, spine_dir, out_dir)
+    typer.echo(json.dumps(summary, indent=2)[:3000])
+
+
+@app.command("commuting-zones")
+def commuting_zones_build(
+    raw_root: Annotated[Path, typer.Option(help="Folder holding raw/<source>/<dataset>/.")] = Path(
+        "./data/raw"
+    ),
+    spine_dir: Annotated[Path, typer.Option(help="Geography spine build folder.")] = Path(
+        "./data/build/geography-spine"
+    ),
+    out_dir: Annotated[Path, typer.Option(help="Output folder.")] = Path(
+        "./data/build/commuting-zones"
+    ),
+) -> None:
+    """Commuting zones from Data for Good at Meta (snapshot first: `slf spatial snapshot`)."""
+    from slf import commuting_zones
+
+    summary = commuting_zones.build(raw_root, spine_dir, out_dir)
     typer.echo(json.dumps(summary, indent=2)[:3000])
 
 
