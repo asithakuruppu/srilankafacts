@@ -1,0 +1,35 @@
+id: meta-commuting-zones
+source: meta-data-for-good
+title: 'Commuting zones: Sri Lanka (Data for Good at Meta, March 2023)'
+landing_page: https://data.humdata.org/dataset/commuting-zones
+pipeline_module: slf.commuting_zones
+schedule: manual
+geography_scheme: commuting-zone
+geography_vintage: meta-2023-03
+reference_period: '2023-03'
+rights: inherit
+spatial:
+  support: area
+  scheme: commuting-zone
+  level: zone
+  vintage: meta-2023-03
+  coverage: LK
+  measured_in: null
+  positional_accuracy: unconfirmed
+  crs_source: unconfirmed
+  resolution: null
+  information_unit: facebook-users-location-services
+  information_count: 15
+  derived_by: null
+indicators: []
+cross_checks: []
+status: active
+notes: >
+  15 Sri Lanka zones in a 6,541-row world file (snapshot sha256 b8c14552…, retrieved 2026-12-20).
+  Zones, not flows: no commuter counts and no origin-destination pairs. Meta models them from
+  Facebook users with location services on, so the sample is not the population. Zone names are
+  Meta's labels; for example the "Colombo" zone is mostly Gampaha district by area, and Dehiwala
+  and Moratuwa fall in the "Panadura" zone (G-checked by overlay, 2026-12-21). Our own layer adds
+  area in EPSG:5235 and district overlap shares; it is context only (golden rule 13). The CSV
+  header states WGS84-style coordinates but no CRS is declared in it, so the CRS is unconfirmed ❓.
+  HDX names the licence "CC BY" with no version; 4.0 assumed ❓ (docs/research/rights/meta-commuting-zones.md).
