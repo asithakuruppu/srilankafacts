@@ -1,0 +1,21 @@
+# Reviewed 2026-12-11. Licence read in MAP's Google Earth Engine catalogue entry on that date.
+id: malaria-atlas
+name: Malaria Atlas Project
+publisher_type: academic
+homepage: https://malariaatlas.org
+contact: null
+access_classes:
+- api
+rights:
+  status: permitted_with_conditions
+  licence: CC-BY-4.0
+  commercial_reuse: 'yes'
+  attribution: 'Malaria Atlas Project; Weiss, D.J. et al. (2020) Global maps of travel time to healthcare
+    facilities. Nature Medicine 26, 1835-1838'
+  evidence:
+  - 'https://developers.google.com/earth-engine/datasets/catalog/projects_malariaatlasproject_assets_accessibility_friction_surface_2019_v5_1
+    (licence: Creative Commons Attribution 4.0, read 2026-12-11)'
+  last_reviewed: '2026-12-11'
+notes: >
+  The licence is stated in MAP's own Earth Engine asset entry; the MAP data portal itself is a
+  JavaScript application and was not read. Lead to confirm (D-066).

@@ -177,3 +177,71 @@ def test_select_places_cities_first_and_inside() -> None:
     out = tt.select_places(places, country)
     assert [p["name"] for p in out] == ["City B", "Town A", "Town C"]
     assert set(out[0]) == {"name", "lon", "lat", "kind"}
+
+
+def test_merge_routes_keeps_gaps_and_drops_unseen() -> None:
+    obs = tt.ObservedFlights(
+        pairs={("SIN", "DXB")},
+        minutes={("SIN", "DXB"): 420.0},
+        covered={"SIN", "DXB", "LHR"},
+        rule=(860.0, 40.0),
+        stats={},
+    )
+    merged, stats = tt.merge_routes(obs, {("CMB", "SIN"), ("SIN", "LHR"), ("SIN", "DXB")})
+    # CMB is not covered by OpenSky, so its 2014 route stays; SIN-LHR was coverable and unseen
+    assert merged == {("SIN", "DXB"), ("CMB", "SIN")}
+    assert stats["routes_openflights_dropped_not_seen"] == 1
+
+
+def test_land_cells_keeps_coastal_cells() -> None:
+    from shapely.geometry import box
+
+    country = box(0.0, 0.0, 1.0, 1.0)
+    # centre just outside the coast, but an inner point is on land
+    cx = np.array([0.5, 1.002, 1.2])
+    cy = np.array([0.5, 0.5, 0.5])
+    assert tt.land_cells(country, cx, cy, 0.01).tolist() == [True, True, False]
+
+
+def test_hillshade_flat_and_slope() -> None:
+    from slf.travel_relief import FLAT, hillshade
+
+    flat = hillshade(np.zeros((5, 5)), (30.0, 30.0))
+    assert np.allclose(flat, np.sin(np.radians(45)))
+    assert round(1 + flat[2, 2] * 254) == FLAT
+    # ground rising to the east faces away from a north-west sun: darker than flat
+    east = hillshade(np.tile(np.arange(5.0) * 30, (5, 1)), (30.0, 30.0))
+    assert east[2, 2] < flat[2, 2]
+
+
+def test_speed_limits_inside_and_outside_towns() -> None:
+    from slf import travel_speeds as ts
+
+    assert ts.group_of("motorway") == "expressway"
+    assert ts.group_of("trunk") == "A road"
+    assert ts.LIMIT_KMH["primary"] == (70, 50)
+    assert ts.LIMIT_KMH["motorway"] == (100, 100)
+
+
+def test_trip_weights_default_to_one(tmp_path: Path) -> None:
+    from slf import travel_speeds as ts
+
+    p = tmp_path / "t.csv"
+    p.write_text(
+        "trip_id,origin_lon,origin_lat,dest_lon,dest_lat,minutes,use,weight\n"
+        "a,79.8,6.9,80.0,7.0,30,fit,\nb,79.8,6.9,80.0,7.0,20,fit,4\n"
+    )
+    rows = ts.read_trips(p)
+    assert [r["weight"] for r in rows] == [1.0, 4.0]
+
+
+def test_published_trip_table_is_well_formed() -> None:
+    from slf import travel_speeds as ts
+
+    rows = ts.read_trips(tt.TRIPS_CSV)
+    assert len({r["trip_id"] for r in rows}) == len(rows)
+    for r in rows:
+        assert r["use"] in {"fit", "holdout", "compare"}
+        assert r["source_url"].startswith("http")
+        assert 79.4 < r["origin_lon"] < 82.1 and 5.8 < r["dest_lat"] < 9.95
+    assert sum(r["use"] == "holdout" for r in rows) >= 20

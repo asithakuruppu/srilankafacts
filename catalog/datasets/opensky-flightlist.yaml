@@ -1,0 +1,32 @@
+id: opensky-flightlist
+source: opensky
+title: OpenSky Network flight list, November 2019 (observed flights, CC BY version 21.09)
+landing_page: https://zenodo.org/records/5557026
+pipeline_module: slf.travel_time
+schedule: manual
+geography_scheme: null
+geography_vintage: null
+reference_period: 2019-11
+rights: inherit
+spatial:
+  support: line
+  scheme: null
+  level: null
+  vintage: null
+  coverage: world
+  measured_in: null
+  positional_accuracy: null
+  crs_source: EPSG:4326
+  resolution: null
+  information_unit: null
+  information_count: null
+  derived_by: null
+indicators: []
+cross_checks: []
+status: proposed
+notes: >
+  One row per flight seen by OpenSky receivers: origin and destination airport (ICAO, inferred from
+  the trajectory), first and last seen times. Used for which airport pairs are flown and the median
+  observed flight time per pair. Coverage depends on receivers, so some regions are thin; origin or
+  destination is empty when no airport could be inferred. November 2019 is the last full month
+  before the pandemic.

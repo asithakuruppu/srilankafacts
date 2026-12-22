@@ -1,16 +1,23 @@
-# Seed entry (F02). Status of rights is checked by R02; never invent licences or contacts.
+# Reviewed 2026-12-11. Licence statements read in the Protomaps docs (downloads page) and the basemaps README on that date.
 id: protomaps
-name: Protomaps
-publisher_type: commercial
+name: Protomaps (basemap tiles built from OpenStreetMap)
+publisher_type: community
 homepage: https://protomaps.com
 contact: null
-access_classes: [download_table]
+access_classes:
+- api
 rights:
-  status: unclear
-  licence: null
-  commercial_reuse: unknown
-  attribution: null
-  evidence: []
-  last_reviewed: 2026-11-07
+  status: permitted_with_conditions
+  licence: ODbL-1.0
+  commercial_reuse: 'yes'
+  attribution: Protomaps © OpenStreetMap
+  evidence:
+  - 'https://docs.protomaps.com/basemaps/downloads (the planet PMTiles archive is an Open Database License
+    Produced Work of OpenStreetMap; OpenStreetMap attribution required; read 2026-12-11)'
+  - 'https://github.com/protomaps/basemaps (code BSD-3, map design CC0; credit to Protomaps requested,
+    not required; read 2026-12-11 via search summary)'
+  last_reviewed: '2026-12-11'
 notes: >
-  Basemap builds derived from OpenStreetMap; terms of the build itself to be checked in R02.
+  Extracts are cut by us with the go-pmtiles tool (v1.31.2, sha256 of the macOS arm64 zip matches GitHub's
+  published digest) from a dated daily planet build, using HTTP range requests. The extract is a Produced
+  Work; OSM attribution goes on every map that shows it.

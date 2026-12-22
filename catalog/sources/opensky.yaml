@@ -1,0 +1,25 @@
+# Reviewed 2026-12-11. Licence read in the Zenodo record's metadata and description on that date.
+id: opensky
+name: The OpenSky Network
+publisher_type: community
+homepage: https://opensky-network.org
+contact: null
+access_classes:
+- download_table
+rights:
+  status: permitted_with_conditions
+  licence: CC-BY-4.0
+  commercial_reuse: 'yes'
+  attribution: 'Matthias Schäfer, Martin Strohmeier, Vincent Lenders, Ivan Martinovic, Matthias Wilhelm
+    and Xavier Olive: The OpenSky Network, "Crowdsourced air traffic data from The OpenSky Network
+    2020" (Zenodo, version 21.09, doi:10.5281/zenodo.5557026), CC BY 4.0'
+  evidence:
+  - 'https://zenodo.org/records/5557026 (metadata licence "cc-by-4.0"; description "License: Creative
+    Commons CC-BY", read 2026-12-11)'
+  - 'https://zenodo.org/records/7923702 (version 23.00 of the same record: licence "other-nc" with
+    a LICENSE.txt limited to non-profit research and education; not used)'
+  last_reviewed: '2026-12-11'
+notes: >
+  Only version 21.09 (and other versions labelled CC BY) is used. Later versions of the record switched
+  to OpenSky's non-commercial data agreement. A CC BY grant cannot be withdrawn for copies released
+  under it, but the lead should confirm this reading (D-066).

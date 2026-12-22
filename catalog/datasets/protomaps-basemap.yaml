@@ -1,0 +1,30 @@
+id: protomaps-basemap
+source: protomaps
+title: Protomaps basemap tiles for Sri Lanka (vector, zoom 0-13, from the 2026-12-10 planet build)
+landing_page: https://docs.protomaps.com/basemaps/downloads
+pipeline_module: null
+schedule: manual
+geography_scheme: null
+geography_vintage: null
+reference_period: '2026-12-10'
+rights: inherit
+spatial:
+  support: line
+  scheme: null
+  level: null
+  vintage: null
+  coverage: LK
+  measured_in: null
+  positional_accuracy: null
+  crs_source: EPSG:3857
+  resolution: null
+  information_unit: null
+  information_count: null
+  derived_by: null
+indicators: []
+cross_checks: []
+status: proposed
+notes: >
+  Two PMTiles files (zoom 0-12 and zoom 13, about 18 MB each so each stays under the 25 MiB static file
+  limit of D-053), cut to the COD-AB outline buffered 0.05°. Drawn under the travel map without its label
+  layers, so only our own labels show (D-067). A street basemap only: no value on the site depends on it.

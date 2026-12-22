@@ -36,6 +36,22 @@ from typing import Any
 import numpy as np
 
 from slf.storage import LocalStorage, Storage
+from slf.travel_relief import lk_relief, world_relief_from_zip
+from slf.travel_speeds import (
+    LIMIT_KMH,
+    LIMIT_SOURCE,
+    apply_speeds,
+    calibrate,
+    cmr_speed_check,
+    in_town,
+    read_built_up,
+    read_trips,
+    segment_speeds,
+    sinuosity,
+    urban_intensity,
+)
+
+TRIPS_CSV = Path(__file__).resolve().parents[2] / "catalog" / "references" / "lk-trip-times.csv"
 
 NO = 65535  # "not allowed" in the uint16 second arrays
 
@@ -83,9 +99,13 @@ RAIL_WAIT_S = 15 * 60
 STATION_SNAP_M = 300.0
 STATION_LINK_M = 1000.0
 GRID_STEP = 0.01
-SNAP_MAX_M = 5000.0
+SNAP_MAX_M = 25000.0  # cells further than this from any usable road stay unreached
+FAR_M = 5000.0  # cells further than this are flagged "far from any mapped road"
+FAR_ACCESS_S = 3600.0  # ... and so are cells whose own access leg (walk + minor roads) exceeds 1 h
+SAMPLE_M = 100.0  # spacing of the snapping points along roads
 CHAIN_BREAK_M = 1000.0  # keep a graph node at least every ~1 km along main roads
 
+TAXI_MIN = 20.0  # added to observed airborne time (first to last seen) for gate to gate; assumption
 FLIGHT_KMH = 800.0
 FLIGHT_FIXED_MIN = 30.0
 CONNECTION_MIN = 120.0
@@ -109,12 +129,16 @@ ASSUMPTIONS: dict[str, Any] = {
     "walk_kmh": WALK_KMH,
     "ferry_kmh": FERRY_KMH,
     "ferry_wait_min": FERRY_WAIT_S / 60,
-    "off_network_walk": f"straight line at {WALK_KMH} km/h to the nearest road, up to "
-    f"{SNAP_MAX_M / 1000:.0f} km",
-    "traffic": "none (free-flow speeds)",
+    "off_network_walk": f"straight line at {WALK_KMH} km/h to the nearest point on a road, up "
+    f"to {SNAP_MAX_M / 1000:.0f} km; cells more than {FAR_M / 1000:.0f} km from any mapped road, "
+    f"or more than {FAR_ACCESS_S / 3600:.0f} h from the main network by their own access leg, "
+    "are hatched",
+    "traffic": "typical traffic folded into the fitted factors and a congestion term that "
+    "grows with street density (not on expressways); no time-of-day",
     "timetables": "none: no open bus or rail timetable exists for Sri Lanka (D-052)",
-    "flight_kmh": FLIGHT_KMH,
-    "flight_fixed_min": FLIGHT_FIXED_MIN,
+    "flight_time": "observed median airborne time (OpenSky, November 2019) + taxi allowance "
+    "where the pair was observed; otherwise a distance rule fitted to observed flights",
+    "taxi_min": TAXI_MIN,
     "connection_min": CONNECTION_MIN,
     "departure_min": DEPARTURE_MIN,
     "arrival_min": ARRIVAL_MIN,
@@ -128,11 +152,45 @@ SOURCES = {
     "osm": ("osm", "osm-sri-lanka", "sri-lanka-latest.osm.pbf"),
     "airports": ("ourairports", "ourairports", "airports.csv"),
     "routes": ("openflights", "openflights-routes", "routes.dat"),
+    "opensky": ("opensky", "opensky-flightlist", "flightlist_20191101_20191130.csv.gz"),
     "ne_countries": ("natural-earth", "natural-earth", "ne_50m_admin_0_countries.zip"),
     "ne_land": ("natural-earth", "natural-earth", "ne_50m_land.zip"),
     "ne_places": ("natural-earth", "natural-earth", "ne_110m_populated_places.zip"),
 }
+# Used when snapshotted; the build goes on without them
+WORLD_CITY_LIMIT = 4000
+
+SOURCES_OPTIONAL = {
+    "ne_places_10m": ("natural-earth", "natural-earth", "ne_10m_populated_places_simple.zip"),
+    "ne_relief": ("natural-earth", "natural-earth", "SR_50M.zip"),
+}
 SOURCE_INFO = {
+    "ne_places_10m": {
+        "title": "Natural Earth 1:10m populated places (simple)",
+        "publisher": "Natural Earth",
+        "licence": "Public domain",
+        "attribution": "Made with Natural Earth",
+        "landing": "https://www.naturalearthdata.com/",
+        "used_for": "City labels on the world map and cartograms (more appear as you zoom in)",
+    },
+    "ne_relief": {
+        "title": "Natural Earth 1:50m shaded relief",
+        "publisher": "Natural Earth",
+        "licence": "Public domain",
+        "attribution": "Made with Natural Earth",
+        "landing": "https://www.naturalearthdata.com/",
+        "used_for": "Terrain shading on the world terrain views (decoration only)",
+    },
+    "dem": {
+        "title": "Copernicus DEM GLO-30",
+        "publisher": "European Space Agency / Copernicus (via AWS Open Data)",
+        "licence": "ESA licence for Copernicus Contributing Mission data: non-commercial; "
+        "published here only as a 330 m shaded relief (an Altered Product, §3.8.1.7)",
+        "attribution": "© DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 "
+        "provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+        "landing": "https://registry.opendata.aws/copernicus-dem/",
+        "used_for": "Terrain shading on the Sri Lanka terrain views (decoration only)",
+    },
     "ne_places": {
         "title": "Natural Earth 1:110m populated places",
         "publisher": "Natural Earth",
@@ -164,7 +222,19 @@ SOURCE_INFO = {
         "licence": "ODbL 1.0",
         "attribution": "OpenFlights (openflights.org)",
         "landing": "https://openflights.org/data.php",
-        "used_for": "Which airports have direct flights between them (2014 network)",
+        "used_for": "Direct routes only where OpenSky did not cover one of the two airports "
+        "(coverage gaps, including Colombo); 2014 network",
+    },
+    "opensky": {
+        "title": "OpenSky Network flight list, November 2019 (version 21.09)",
+        "publisher": "The OpenSky Network (Schäfer, Strohmeier, Lenders, Martinovic, Wilhelm, "
+        "Olive)",
+        "licence": "CC BY 4.0",
+        "attribution": "The OpenSky Network, Crowdsourced air traffic data 2020, version 21.09 "
+        "(doi:10.5281/zenodo.5557026)",
+        "landing": "https://zenodo.org/records/5557026",
+        "used_for": "Observed routes (flown at least weekly in November 2019) and observed flight "
+        "times; the distance rule for other flights is fitted to them",
     },
     "ne_countries": {
         "title": "Natural Earth 1:50m admin-0 countries",
@@ -209,6 +279,21 @@ def latest_snapshot(storage: Storage, source: str, dataset: str, filename: str) 
     meta = json.loads(storage.get(sorted(metas)[-1]))
     return Snap(
         meta["key"], meta["url"], meta["retrieved_at"], meta["sha256"], meta["licence_note"]
+    )
+
+
+def _tiles_snap(storage: Storage, keys: list[str]) -> Snap:
+    """One source entry for a set of tile snapshots: the earliest retrieval, and a sha256 over
+    the tiles' own sha256 values (each tile keeps its own .meta.json)."""
+    metas = [json.loads(storage.get(f"{k}.meta.json")) for k in keys]
+    joined = "".join(sorted(m["sha256"] for m in metas)).encode()
+    first = min(metas, key=lambda m: m["retrieved_at"])
+    return Snap(
+        f"{keys[0].rsplit('/', 2)[0]}/ ({len(keys)} tiles)",
+        "https://registry.opendata.aws/copernicus-dem/",
+        first["retrieved_at"],
+        hashlib.sha256(joined).hexdigest(),
+        first.get("licence_note", ""),
     )
 
 
@@ -264,6 +349,8 @@ class WayRule:
     major: bool
     oneway: int  # 0 both, 1 forward, -1 backward (for cars and buses)
     kind: str  # road | rail | ferry
+    cls: str = ""  # OSM highway value
+    cap: float | None = None  # tagged maxspeed, km/h
 
 
 def way_rule(tags: dict[str, str]) -> WayRule | None:
@@ -277,10 +364,10 @@ def way_rule(tags: dict[str, str]) -> WayRule | None:
     if hw is None or (hw not in CAR_KMH and hw not in WALK_ONLY):
         return None
     car: float | None = CAR_KMH.get(hw)
-    if car is not None:
-        cap = parse_maxspeed(tags.get("maxspeed"))
-        if cap is not None and 5 <= cap < car:
-            car = cap
+    cap = parse_maxspeed(tags.get("maxspeed"))
+    cap = cap if cap is not None and cap >= 5 else None
+    if car is not None and cap is not None and cap < car:
+        car = cap
     no_motor = {"no", "private"}
     if tags.get("access") in no_motor and tags.get("motor_vehicle") not in {"yes", "designated"}:
         car = None
@@ -299,7 +386,7 @@ def way_rule(tags: dict[str, str]) -> WayRule | None:
         oneway = -1
     if car is None and not walk:
         return None
-    return WayRule(car, walk, hw in MAJOR, oneway, "road")
+    return WayRule(car, walk, hw in MAJOR, oneway, "road", hw, cap)
 
 
 @dataclass
@@ -316,6 +403,10 @@ class Segments:
     rail: list[float] = field(default_factory=list)
     major: list[bool] = field(default_factory=list)
     length: list[float] = field(default_factory=list)
+    cls: list[str] = field(default_factory=list)  # highway value, or "" for rail and ferry
+    cap: list[float] = field(default_factory=list)  # tagged maxspeed km/h, nan when none
+    mx: list[float] = field(default_factory=list)  # midpoint of the stretch (lon, lat)
+    my: list[float] = field(default_factory=list)
 
 
 INF = math.inf
@@ -350,8 +441,9 @@ class Network:
     lat: np.ndarray
     seg: Segments
     stations: list[tuple[str, float, float]]  # name, lon, lat
-    places: list[dict[str, Any]]  # OSM place=city|town nodes: name, lon, lat, kind, population
+    places: list[dict[str, Any]]  # OSM place nodes (PLACE_KINDS): name, lon, lat, kind, population
     stats: dict[str, Any]
+    samples: np.ndarray = field(default_factory=lambda: np.zeros((0, 4)))  # see read_osm
 
 
 def read_osm(path: Path) -> Network:
@@ -375,7 +467,7 @@ def read_osm(path: Path) -> Network:
     for obj in processor:
         tags = {t.k: t.v for t in obj.tags}
         if isinstance(obj, osmium.osm.Node):
-            if tags.get("place") in {"city", "town"} and (tags.get("name:en") or tags.get("name")):
+            if tags.get("place") in PLACE_KINDS and (tags.get("name:en") or tags.get("name")):
                 pop = re.sub(r"[^0-9]", "", tags.get("population", ""))
                 places.append(
                     {
@@ -415,6 +507,9 @@ def read_osm(path: Path) -> Network:
     lon: list[float] = []
     lat: list[float] = []
     seg = Segments()
+    # Points every SAMPLE_M along each segment (interior only), so cells snap to the road line
+    # rather than only to its junctions: segment index, fraction along, lon, lat.
+    samples: list[np.ndarray] = []
 
     def node(ref: int, x: float, y: float) -> int:
         i = index.get(ref)
@@ -436,6 +531,12 @@ def read_osm(path: Path) -> Network:
                 a = node(int(refs[start]), float(lons[start]), float(lats[start]))
                 b = node(int(refs[k]), float(lons[k]), float(lats[k]))
                 if a != b:
+                    if acc > SAMPLE_M:
+                        samples.append(
+                            _samples(
+                                len(seg.u), lons[start : k + 1], lats[start : k + 1], steps[start:k]
+                            )
+                        )
                     cf, cb, bf, bb, w, r = segment_times(rule, acc)
                     seg.u.append(a)
                     seg.v.append(b)
@@ -447,6 +548,11 @@ def read_osm(path: Path) -> Network:
                     seg.rail.append(r)
                     seg.major.append(rule.major)
                     seg.length.append(acc)
+                    seg.cls.append(rule.cls)
+                    seg.cap.append(rule.cap if rule.cap is not None else math.nan)
+                    mid = (start + k) // 2
+                    seg.mx.append(float(lons[mid]))
+                    seg.my.append(float(lats[mid]))
                 start = k
                 acc = 0.0
     stats = {
@@ -465,7 +571,18 @@ def read_osm(path: Path) -> Network:
         stations,
         places,
         stats,
+        np.vstack(samples) if samples else np.zeros((0, 4)),
     )
+
+
+def _samples(seg_index: int, lons: np.ndarray, lats: np.ndarray, steps: np.ndarray) -> np.ndarray:
+    """Interior points every SAMPLE_M along one segment: rows of (segment, fraction, lon, lat)."""
+    cum = np.concatenate([[0.0], np.cumsum(steps)])
+    total = float(cum[-1])
+    at = np.arange(SAMPLE_M, total, SAMPLE_M)
+    x = np.interp(at, cum, lons)
+    y = np.interp(at, cum, lats)
+    return np.column_stack([np.full(len(at), seg_index, dtype=float), at / total, x, y])
 
 
 # --- Browser graph (main roads, rail, ferries; degree-2 chains contracted) ----------------------
@@ -743,6 +860,7 @@ class Grid:
     car_s: np.ndarray  # uint16
     walk_node: np.ndarray
     walk_s: np.ndarray
+    far: np.ndarray = field(default_factory=lambda: np.zeros(0, dtype=np.uint8))  # > FAR_M
 
 
 def _access(
@@ -768,9 +886,84 @@ def _access(
     return dist, which
 
 
+def main_component(g: Graph, mode: str) -> np.ndarray:
+    """Nodes in the largest connected piece of the browser graph for a mode (car, or transit:
+    walk, bus and rail edges together). Cells snap only to these, so a click never starts on a
+    fragment of main road that is joined to the rest only by minor roads."""
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+
+    n = len(g.lon)
+    src = np.repeat(np.arange(n), np.diff(g.offsets.astype(np.int64)))
+    tgt = g.targets.astype(np.int64)
+    ok = g.car != NO if mode == "car" else (g.walk != NO) | (g.bus != NO) | (g.rail != NO)
+    mat = coo_matrix((np.ones(int(ok.sum())), (src[ok], tgt[ok])), shape=(n, n))
+    _, label = connected_components(mat, directed=False)
+    sizes = np.bincount(label)
+    return label == int(np.argmax(sizes))
+
+
+def land_cells(country: Any, cx: np.ndarray, cy: np.ndarray, step: float) -> np.ndarray:
+    """A cell is land when its centre or any of four inner points is on land, so coastal and
+    lagoon-edge cells are kept."""
+    from shapely import contains_xy
+
+    land = np.zeros(len(cx), dtype=bool)
+    for dx, dy in [(0, 0), (-0.3, -0.3), (0.3, -0.3), (-0.3, 0.3), (0.3, 0.3)]:
+        land |= contains_xy(country, cx + dx * step, cy + dy * step)
+    return land
+
+
+def snap_points(
+    net: Network, dist: np.ndarray, which: np.ndarray, w: np.ndarray
+) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+    """Points on usable roads (junctions plus SAMPLE_M points along segments) with the seconds
+    from each to the browser graph and the graph node reached: lon, lat, seconds, node."""
+    s = net.seg
+    u = np.array(s.u, dtype=np.int64)
+    v = np.array(s.v, dtype=np.int64)
+    ok = np.isfinite(w)
+    ends = np.unique(np.concatenate([u[ok], v[ok]]))
+    lon = [net.lon[ends]]
+    lat = [net.lat[ends]]
+    secs = [dist[ends]]
+    node = [which[ends]]
+    if len(net.samples):
+        sm = net.samples
+        e = sm[:, 0].astype(np.int64)
+        keep = ok[e]
+        e, f = e[keep], sm[keep, 1]
+        via_u = dist[u[e]] + f * w[e]
+        via_v = dist[v[e]] + (1 - f) * w[e]
+        lon.append(sm[keep, 2])
+        lat.append(sm[keep, 3])
+        secs.append(np.minimum(via_u, via_v))
+        node.append(np.where(via_u <= via_v, which[u[e]], which[v[e]]))
+    lo, la, se, no = (np.concatenate(x) for x in (lon, lat, secs, node))
+    good = np.isfinite(se) & (no >= 0)
+    return lo[good], la[good], se[good], no[good]
+
+
+def _walk_on_land(
+    country: Any, cx: np.ndarray, cy: np.ndarray, px: np.ndarray, py: np.ndarray, d_m: np.ndarray
+) -> np.ndarray:
+    """False where a straight access walk longer than 1 km leaves the land (plus ~300 m)."""
+    from shapely import contains, linestrings
+
+    ok = np.ones(len(cx), dtype=bool)
+    long = np.flatnonzero(np.isfinite(d_m) & (d_m > 1000))
+    if len(long):
+        lines = linestrings(
+            np.stack(
+                [np.column_stack([cx[long], px[long]]), np.column_stack([cy[long], py[long]])], -1
+            )
+        )
+        ok[long] = contains(country.buffer(0.003), lines)
+    return ok
+
+
 def build_grid(net: Network, g: Graph, country: Any) -> tuple[Grid, dict[str, Any]]:
     from scipy.spatial import KDTree
-    from shapely import contains_xy
 
     minx, miny, maxx, maxy = country.bounds
     lon0 = math.floor(minx / GRID_STEP) * GRID_STEP
@@ -780,7 +973,7 @@ def build_grid(net: Network, g: Graph, country: Any) -> tuple[Grid, dict[str, An
     cols, rows = np.meshgrid(np.arange(ncols), np.arange(nrows))
     cx = lon0 + (cols.ravel() + 0.5) * GRID_STEP
     cy = lat0 + (rows.ravel() + 0.5) * GRID_STEP
-    land = contains_xy(country, cx, cy)
+    land = land_cells(country, cx, cy, GRID_STEP)
     cell = np.flatnonzero(land).astype(np.uint32)
     cx, cy = cx[land], cy[land]
 
@@ -792,29 +985,47 @@ def build_grid(net: Network, g: Graph, country: Any) -> tuple[Grid, dict[str, An
             has["car"][k] = bool(np.any(g.car[lo:hi] != NO))
             has["walk"][k] = bool(np.any(g.bus[lo:hi] != NO))  # bus stops: any bus-road node
     out: dict[str, tuple[np.ndarray, np.ndarray]] = {}
+    far = np.zeros(len(cell), dtype=bool)
     stats: dict[str, Any] = {"grid_cells_land": len(cell)}
     s = net.seg
     for mode in ("car", "walk"):
-        dist, which = _access(net, g, mode, has[mode])
-        # nodes usable for snapping: touched by a segment usable in this mode
+        main = main_component(g, mode)
+        stats[f"graph_main_share_{mode}"] = round(float(main.mean()), 4)
+        dist, which = _access(net, g, mode, has[mode] & main)
         w = np.minimum(np.array(s.car_f), np.array(s.car_b)) if mode == "car" else np.array(s.walk)
-        ok = np.isfinite(w)
-        usable = np.unique(np.concatenate([np.array(s.u)[ok], np.array(s.v)[ok]]))
-        usable = usable[np.isfinite(dist[usable])]
-        tree = KDTree(_to_xy(net.lon[usable], net.lat[usable]))
-        d_m, idx = tree.query(_to_xy(cx, cy))
-        near = usable[idx]
-        secs = d_m / (WALK_KMH / 3.6) + dist[near]
-        node = which[near]
-        bad = (d_m > SNAP_MAX_M) | (node < 0) | ~np.isfinite(secs) | (secs >= NO)
+        plon, plat, psec, pnode = snap_points(net, dist, which, w)
+        tree = KDTree(_to_xy(plon, plat))
+        d_m, idx = tree.query(_to_xy(cx, cy), distance_upper_bound=SNAP_MAX_M)
+        hit = np.isfinite(d_m)
+        idx = np.where(hit, idx, 0)
+        secs = np.where(hit, d_m / (WALK_KMH / 3.6) + psec[idx], np.inf)
+        node = np.where(hit, pnode[idx], -1)
+        # A long straight walk must stay on land: no walking across the sea to an island
+        hit &= _walk_on_land(country, cx, cy, plon[idx], plat[idx], d_m)
+        bad = ~hit | (node < 0) | ~np.isfinite(secs) | (secs >= NO)
         node_u = np.where(bad, 0xFFFFFFFF, node).astype(np.uint32)
         secs_u = np.where(bad, NO, np.round(np.nan_to_num(secs, posinf=NO))).astype(np.uint16)
         out[mode] = (node_u, secs_u)
+        if mode == "car":
+            far = hit & ((d_m > FAR_M) | (secs > FAR_ACCESS_S))
         stats[f"unreachable_{mode}"] = int(bad.sum())
-        stats[f"unreachable_{mode}_far_from_road"] = int((d_m > SNAP_MAX_M).sum())
+        stats[f"unreachable_{mode}_far_from_road"] = int((~hit).sum())
+        stats[f"unreachable_{mode}_cells"] = [
+            [round(float(x), 3), round(float(y), 3)] for x, y in zip(cx[bad], cy[bad], strict=True)
+        ][:200]
+        stats[f"far_{mode}"] = int((hit & ((d_m > FAR_M) | (secs > FAR_ACCESS_S))).sum())
         stats[f"access_{mode}_median_min"] = round(float(np.median(secs[~bad])) / 60, 1)
     grid = Grid(
-        lon0, lat0, GRID_STEP, ncols, nrows, cell, out["car"][0], out["car"][1], *out["walk"]
+        lon0,
+        lat0,
+        GRID_STEP,
+        ncols,
+        nrows,
+        cell,
+        out["car"][0],
+        out["car"][1],
+        *out["walk"],
+        far=far.astype(np.uint8),
     )
     return grid, stats
 
@@ -863,6 +1074,7 @@ class Airport:
     lat: float
     country: str
     municipality: str = ""
+    icao: str = ""
 
 
 def read_airports(data: bytes) -> dict[str, Airport]:
@@ -884,6 +1096,7 @@ def read_airports(data: bytes) -> dict[str, Airport]:
             float(row["latitude_deg"]),
             row["iso_country"],
             row.get("municipality") or "",
+            (row.get("icao_code") or row.get("gps_code") or "").strip(),
         )
     return out
 
@@ -899,13 +1112,110 @@ def read_routes(data: bytes) -> set[tuple[str, str]]:
     return pairs
 
 
-def flight_minutes(a: Airport, b: Airport) -> float:
+def flight_minutes(a: Airport, b: Airport, rule: tuple[float, float] | None = None) -> float:
+    """Gate-to-gate minutes from great-circle distance: km / speed + fixed minutes."""
+    kmh, fixed = rule or (FLIGHT_KMH, FLIGHT_FIXED_MIN)
     km = float(haversine_m(a.lon, a.lat, b.lon, b.lat)) / 1000
-    return km / FLIGHT_KMH * 60 + FLIGHT_FIXED_MIN
+    return km / kmh * 60 + fixed
+
+
+OPENSKY_MIN_FLIGHTS = 4  # flights in the month for a pair to count as a route (about weekly)
+
+
+@dataclass
+class ObservedFlights:
+    pairs: set[tuple[str, str]]  # IATA codes, flown at least OPENSKY_MIN_FLIGHTS times
+    minutes: dict[tuple[str, str], float]  # median airborne minutes per pair
+    covered: set[str]  # IATA codes of airports OpenSky saw at least one flight at
+    rule: tuple[float, float]  # fitted (km/h, fixed minutes) for gate-to-gate time
+    stats: dict[str, Any]
+
+
+def read_opensky(path: Path, airports: dict[str, Airport]) -> ObservedFlights:
+    """Observed scheduled flights (flight number present, origin and destination inferred by
+    OpenSky) in one month: which pairs are flown, the median airborne time, and a fitted
+    distance rule for pairs without an observation."""
+    import pandas as pd
+
+    # pandas' stubs do not follow these column operations; treat the frame as Any
+    df: Any = pd.read_csv(
+        path,
+        usecols=["number", "origin", "destination", "firstseen", "lastseen"],
+        dtype=str,
+    )
+    to_iata = {a.icao: c for c, a in airports.items() if a.icao}
+    both: Any = pd.concat([df["origin"], df["destination"]])
+    seen: Any = both.dropna().map(to_iata).dropna()
+    covered = set(seen.unique().tolist())
+    ok = df["number"].notna() & df["origin"].notna() & df["destination"].notna()
+    df = df[ok & (df["origin"] != df["destination"])].copy()
+    df["a"] = df["origin"].map(to_iata)
+    df["b"] = df["destination"].map(to_iata)
+    df = df.dropna(subset=["a", "b"])
+    dur = (
+        pd.to_datetime(df["lastseen"], utc=True) - pd.to_datetime(df["firstseen"], utc=True)
+    ).dt.total_seconds() / 60
+    df["min"] = dur
+    df = df[(df["min"] > 10) & (df["min"] < 20 * 60)]
+    g: Any = df.groupby(["a", "b"])["min"].agg(["size", "median"])
+    g = g[g["size"] >= OPENSKY_MIN_FLIGHTS]
+    pairs = {(str(a), str(b)) for a, b in g.index}
+    minutes = {(str(a), str(b)): float(m) for (a, b), m in g["median"].items()}
+    # Fit gate-to-gate = km / v + fixed on observed pairs (robust: least absolute deviation)
+    km = np.array(
+        [
+            float(haversine_m(airports[a].lon, airports[a].lat, airports[b].lon, airports[b].lat))
+            / 1000
+            for a, b in minutes
+        ]
+    )
+    obs = np.array(list(minutes.values())) + TAXI_MIN
+    rule = _fit_flight_rule(km, obs)
+    resid = obs - (km / rule[0] * 60 + rule[1])
+    stats = {
+        "opensky_flights_scheduled_with_both_ends": len(df),
+        "opensky_route_pairs": len(pairs),
+        "opensky_airports_covered": len(covered),
+        "flight_rule_kmh": round(rule[0], 1),
+        "flight_rule_fixed_min": round(rule[1], 1),
+        "flight_rule_median_abs_error_min": round(float(np.median(np.abs(resid))), 1),
+    }
+    return ObservedFlights(pairs, minutes, covered, rule, stats)
+
+
+def _fit_flight_rule(km: np.ndarray, minutes: np.ndarray) -> tuple[float, float]:
+    from scipy.optimize import least_squares
+
+    def resid(x: np.ndarray) -> np.ndarray:
+        return minutes - (km / x[0] * 60 + x[1])
+
+    res = least_squares(resid, np.array([800.0, 30.0]), loss="soft_l1", f_scale=10.0)
+    return float(res.x[0]), float(res.x[1])
+
+
+def merge_routes(
+    observed: ObservedFlights, openflights: set[tuple[str, str]]
+) -> tuple[set[tuple[str, str]], dict[str, int]]:
+    """Observed 2019 pairs, plus 2014 OpenFlights pairs where OpenSky did not cover at least one
+    of the two airports (a coverage gap, not a closed route; CMB is one such airport). Pairs
+    between two covered airports that OpenSky did
+    not see flown are dropped as probably discontinued."""
+    gap = {(a, b) for a, b in openflights if a not in observed.covered or b not in observed.covered}
+    merged = observed.pairs | gap
+    return merged, {
+        "routes_observed_2019": len(observed.pairs),
+        "routes_from_openflights_2014_coverage_gap": len(gap - observed.pairs),
+        "routes_openflights_dropped_not_seen": len(openflights - merged),
+        "routes_total": len(merged),
+    }
 
 
 def airport_arrivals(
-    airports: dict[str, Airport], pairs: set[tuple[str, str]], origin: str, start_min: float
+    airports: dict[str, Airport],
+    pairs: set[tuple[str, str]],
+    origin: str,
+    start_min: float,
+    observed: ObservedFlights | None = None,
 ) -> dict[str, tuple[float, int, str]]:
     """Fastest arrival (minutes from leaving the origin city), legs and previous airport."""
     out_edges: dict[str, list[str]] = {}
@@ -920,7 +1230,12 @@ def airport_arrivals(
             continue
         wait = 0.0 if a == origin else CONNECTION_MIN
         for b in out_edges.get(a, []):
-            nt = t + wait + flight_minutes(airports[a], airports[b])
+            seen = observed.minutes.get((a, b)) if observed else None
+            if seen is not None:
+                leg = seen + TAXI_MIN
+            else:
+                leg = flight_minutes(airports[a], airports[b], observed.rule if observed else None)
+            nt = t + wait + leg
             if b not in best or nt < best[b][0]:
                 best[b] = (nt, legs + 1, a)
                 heapq.heappush(heap, (nt, legs + 1, b))
@@ -1107,6 +1422,7 @@ def grid_arrays(grid: Grid, n_nodes: int) -> list[tuple[str, np.ndarray]]:
         ("walk_node", nodes(grid.walk_node)),
         ("car_s", grid.car_s),
         ("walk_s", grid.walk_s),
+        ("far", grid.far.astype(np.uint8)),
     ]
 
 
@@ -1121,11 +1437,14 @@ CHECK_PLACES = {
 }
 
 
-PLACE_LIMIT = 45
+PLACE_LIMIT = 1500
+PLACE_KINDS = ("city", "town", "suburb", "village")  # label priority, most important first
 
 
 def select_places(places: list[dict[str, Any]], country: Any) -> list[dict[str, Any]]:
-    """Labels for the map: OSM cities first, then towns by tagged population (then name)."""
+    """Labels for the map in priority order: OSM cities, towns, suburbs, then villages, each by
+    tagged population (then name). The page shows the first ones at low zoom and more as the
+    reader zooms in, so the order matters more than the count."""
     from shapely import contains_xy
 
     inside = [p for p in places if bool(contains_xy(country, p["lon"], p["lat"]))]
@@ -1133,7 +1452,7 @@ def select_places(places: list[dict[str, Any]], country: Any) -> list[dict[str, 
     out: list[dict[str, Any]] = []
     order = sorted(
         inside,
-        key=lambda p: (p["kind"] != "city", -(p["population"] or 0), p["name"]),
+        key=lambda p: (PLACE_KINDS.index(p["kind"]), -(p["population"] or 0), p["name"]),
     )
     for p in order:
         if p["name"] in seen:
@@ -1164,7 +1483,21 @@ def build(storage: Storage, spine_dir: Path, out_dir: Path) -> dict[str, Any]:
 
     with tempfile.TemporaryDirectory() as td:
         tmp = Path(td)
-        net = read_osm(local_path(storage, snaps["osm"].key, tmp))
+        pbf = local_path(storage, snaps["osm"].key, tmp)
+        net = read_osm(pbf)
+        # Speeds by road class, in or out of built-up areas, fitted to published trip times
+        built = read_built_up(pbf)
+        urban = urban_intensity(net)
+        # In town: inside mapped built-up land, or where streets are dense
+        town = in_town(net, built)  # OSM built-up land use; denser streets add congestion
+        trips = read_trips(TRIPS_CSV)
+        calib = calibrate(net, town, trips, urban)
+        curvy = sinuosity(net)
+        speeds = segment_speeds(net, town, calib["factors"], curvy, urban)
+        apply_speeds(net, speeds, BUS_FACTOR)
+        calib["check_cmr_speed"] = cmr_speed_check(net, speeds, urban)
+        calib["built_up_polygons"] = len(built)
+        calib["segments_in_town_share"] = round(float(town.mean()), 3)
         g, gstats = build_graph(net)
         grid, grid_stats = build_grid(net, g, country)
 
@@ -1192,13 +1525,23 @@ def build(storage: Storage, spine_dir: Path, out_dir: Path) -> dict[str, Any]:
         to_cmb_min = float(from_colombo["car"][cmb_i]) / 60
 
         airports = read_airports(storage.get(snaps["airports"].key))
-        pairs = read_routes(storage.get(snaps["routes"].key))
+        openflights = read_routes(storage.get(snaps["routes"].key))
+        observed = read_opensky(local_path(storage, snaps["opensky"].key, tmp), airports)
+        pairs, route_stats = merge_routes(observed, openflights)
         codes_in_routes = {c for p in pairs for c in p}
         unmatched = sorted(codes_in_routes - set(airports))
-        arrivals = airport_arrivals(airports, pairs, ORIGIN_AIRPORT, to_cmb_min + DEPARTURE_MIN)
+        arrivals = airport_arrivals(
+            airports, pairs, ORIGIN_AIRPORT, to_cmb_min + DEPARTURE_MIN, observed
+        )
         land = read_zip_shapes(storage.get(snaps["ne_land"].key), tmp)
         countries = read_zip_shapes(storage.get(snaps["ne_countries"].key), tmp)
+        try:  # the detailed 1:10m set (more labels as the reader zooms in), else 1:110m
+            snaps["ne_places"] = latest_snapshot(storage, *SOURCES_OPTIONAL["ne_places_10m"])
+            SOURCE_INFO["ne_places"] = SOURCE_INFO["ne_places_10m"]
+        except FileNotFoundError:
+            pass
         cities = read_zip_shapes(storage.get(snaps["ne_places"].key), tmp)
+        cities.columns = [c.upper() if c != "geometry" else c for c in cities.columns]
         lk_min = from_colombo["car"] / 60
         cells, codes, wstats = world_cells(land, airports, arrivals, country, (cx_, cy_, lk_min))
 
@@ -1209,6 +1552,18 @@ def build(storage: Storage, spine_dir: Path, out_dir: Path) -> dict[str, Any]:
     grid_bin, grid_layout = _pack(grid_arrays(grid, len(g.lon)))
     (web / "lk_graph.bin").write_bytes(graph_bin)
     (web / "lk_grid.bin").write_bytes(grid_bin)
+    relief: dict[str, Any] = {}
+    with tempfile.TemporaryDirectory() as td:
+        png, relief["lk"] = lk_relief(storage, Path(td), country.bounds, country)
+        (web / "lk_relief.png").write_bytes(png)
+        snaps["dem"] = _tiles_snap(storage, relief["lk"].pop("tile_keys"))
+        try:
+            sr = latest_snapshot(storage, *SOURCES_OPTIONAL["ne_relief"])
+            png, relief["world"] = world_relief_from_zip(local_path(storage, sr.key, Path(td)))
+            (web / "world_relief.png").write_bytes(png)
+            snaps["ne_relief"] = sr
+        except FileNotFoundError:
+            relief["world"] = None  # not snapshotted yet: the world terrain view is hidden
     lk_outline = outline_geojson(districts, ["geography_id"], 0.004, 4)
     (web / "lk_outline.json").write_text(json.dumps(lk_outline, separators=(",", ":")))
     names = countries.rename(
@@ -1238,6 +1593,14 @@ def build(storage: Storage, spine_dir: Path, out_dir: Path) -> dict[str, Any]:
         "via": [arrivals[c][2] for c in codes],
         "layout": world_layout,
         "colombo_to_cmb_min": round(to_cmb_min, 1),
+        # Door-to-door minutes = departure_offset_min + (take-off at CMB to landing, incl.
+        # connections) + arrival_min + road leg. The page subtracts the two allowances and the
+        # road to CMB to show times from CMB take-off.
+        "departure_offset_min": round(to_cmb_min + DEPARTURE_MIN, 1),
+        "departure_min": DEPARTURE_MIN,
+        "arrival_min": ARRIVAL_MIN,
+        "ground_kmh": GROUND_KMH,
+        "ground_detour": GROUND_DETOUR,
         # [name, country, lon, lat, scalerank], major cities first (Natural Earth)
         "cities": [
             [
@@ -1247,9 +1610,9 @@ def build(storage: Storage, spine_dir: Path, out_dir: Path) -> dict[str, Any]:
                 round(float(r.geometry.y), 4),
                 int(r.SCALERANK),
             ]
-            for r in cities.sort_values(
-                ["SCALERANK", "POP_MAX"], ascending=[True, False]
-            ).itertuples()
+            for r in cities.sort_values(["SCALERANK", "POP_MAX"], ascending=[True, False])
+            .head(WORLD_CITY_LIMIT)
+            .itertuples()
         ],
     }
     (web / "world.json").write_text(json.dumps(world, separators=(",", ":")))
@@ -1286,11 +1649,37 @@ def build(storage: Storage, spine_dir: Path, out_dir: Path) -> dict[str, Any]:
         "unreachable_node": int(np.iinfo(_node_dtype(len(g.lon))).max),
         "information_floor": {
             "lk": f"{GRID_STEP}° cells (about 1.1 km); network from OpenStreetMap roads and "
-            "railways; speeds and waits are assumptions, not measurements",
-            "world": f"{WORLD_STEP}° cells; airport links from OpenFlights (June 2014); flight "
-            "and ground times from straight-line distance",
+            "railways; car speeds fitted to published trip times, bus and rail speeds and waits "
+            "are assumptions, not measurements",
+            "world": f"{WORLD_STEP}° cells; routes observed in November 2019 (OpenSky) plus "
+            "OpenFlights 2014 where OpenSky did not cover one of the two airports; ground "
+            "times from straight-line distance",
         },
-        "assumptions": ASSUMPTIONS,
+        "relief": relief,
+        "assumptions": {
+            **ASSUMPTIONS,
+            "flight_rule_kmh": round(observed.rule[0], 1),
+            "flight_rule_fixed_min": round(observed.rule[1], 1),
+            "car_kmh_by_road_class": "speed limit x fitted factor (see calibration)",
+            "speed_limit_kmh_outside_inside_towns": LIMIT_KMH,
+            "speed_limit_source": LIMIT_SOURCE,
+            "built_up_areas": "OpenStreetMap landuse residential, commercial, retail, industrial "
+            "(buffered about 100 m)",
+        },
+        "calibration": {
+            "factors": calib["factors"],
+            "method": "speed = limit x factor per road group / sinuosity ** winding / "
+            "(1 + congestion x "
+            "street density within ~1.5 km relative to central Colombo, not on expressways); "
+            "fitted "
+            "(least squares on log time) to published trip times, checked on trips the fit did "
+            "not use",
+            "fit": calib["fit"],
+            "holdout": calib["holdout"],
+            "compare_routing_engine": calib["compare"],
+            "trips_source": "catalog/references/lk-trip-times.csv (travel-guide figures, "
+            "claimed by source, include typical traffic and stops)",
+        },
         "sources": sources,
         "checks": checks,
         "places": places,
@@ -1305,11 +1694,15 @@ def build(storage: Storage, spine_dir: Path, out_dir: Path) -> dict[str, Any]:
         **{k: v for k, v in wstats.items() if k != "world_grid"},
         "airports_with_iata": len(airports),
         "route_pairs_nonstop": len(pairs),
+        **route_stats,
+        **observed.stats,
+        "cmb_covered_by_opensky": ORIGIN_AIRPORT in observed.covered,
         "route_airports_unmatched": len(unmatched),
         "airports_reached": len(arrivals),
         "colombo_to_cmb_min": round(to_cmb_min, 1),
         "sizes_bytes": sizes,
         "checks": checks,
+        "calibration": calib,
     }
     (out_dir / "summary.json").write_text(json.dumps(summary, indent=1))
     (out_dir / "qa.md").write_text(qa_markdown(summary, unmatched, snaps))
@@ -1343,8 +1736,15 @@ def qa_markdown(summary: dict[str, Any], unmatched: list[str], snaps: dict[str, 
         f"- Edges clipped at 18 h: {summary['edges_clipped_at_18h']}.",
         f"- Land cells ({GRID_STEP}°): {summary['grid_cells_land']:,}. Unreachable by car: "
         f"{summary['unreachable_car']:,} ({summary['unreachable_car_far_from_road']:,} more than "
-        f"{SNAP_MAX_M / 1000:.0f} km from a road); by public transport: "
-        f"{summary['unreachable_walk']:,}.",
+        f"{SNAP_MAX_M / 1000:.0f} km from a road, or only across water); by public transport: "
+        f"{summary['unreachable_walk']:,}. Cells more than {FAR_M / 1000:.0f} km from any "
+        f"usable road, or more than {FAR_ACCESS_S / 3600:.0f} h from the main network by their "
+        f"own access leg (hatched on the page): "
+        f"{summary['far_car']:,}.",
+        f"- Cells snap to the nearest point on a usable road (points every {SAMPLE_M:.0f} m), and "
+        f"only to the largest connected piece of the main-road graph: car "
+        f"{summary['graph_main_share_car']:.1%} of graph nodes, public transport "
+        f"{summary['graph_main_share_walk']:.1%}.",
         f"- Median access leg from a cell to the browser graph: car "
         f"{summary['access_car_median_min']} min, walk to a bus road "
         f"{summary['access_walk_median_min']} min.",
@@ -1373,7 +1773,18 @@ def qa_markdown(summary: dict[str, Any], unmatched: list[str], snaps: dict[str, 
         "## World",
         "",
         f"- Airports with an IATA code (OurAirports): {summary['airports_with_iata']:,}; "
-        f"non-stop route pairs (OpenFlights 2014): {summary['route_pairs_nonstop']:,}.",
+        f"non-stop route pairs used: {summary['route_pairs_nonstop']:,} (observed by OpenSky in "
+        f"November 2019: {summary['routes_observed_2019']:,}; from OpenFlights 2014 where "
+        "OpenSky did not cover one of the two airports: "
+        f"{summary['routes_from_openflights_2014_coverage_gap']:,}; "
+        f"OpenFlights pairs dropped because both airports were covered but the route was not seen: "
+        f"{summary['routes_openflights_dropped_not_seen']:,}).",
+        f"- OpenSky airports covered: {summary['opensky_airports_covered']:,}. Colombo (CMB) "
+        f"covered: {summary['cmb_covered_by_opensky']}.",
+        f"- Flight time: observed median airborne time + {TAXI_MIN:.0f} min where a pair was "
+        f"observed; otherwise km / {summary['flight_rule_kmh']} km/h + "
+        f"{summary['flight_rule_fixed_min']} min, fitted to observed pairs (median error "
+        f"{summary['flight_rule_median_abs_error_min']} min).",
         "- Route airports with no OurAirports match (dropped): "
         f"{summary['route_airports_unmatched']}"
         + (
@@ -1395,6 +1806,43 @@ def qa_markdown(summary: dict[str, Any], unmatched: list[str], snaps: dict[str, 
     ]
     for k, v in summary["sizes_bytes"].items():
         lines.append(f"| {k} | {v:,} |")
+    calib = summary.get("calibration")
+    if calib:
+        lines += ["", "## Car speed calibration", ""]
+        lines.append(
+            "Fitted factors: "
+            + ", ".join(f"{k} {v}" for k, v in calib["factors"].items())
+            + f". Speed limits: {LIMIT_SOURCE}"
+        )
+        lines += ["", "| Set | Trips | Median abs error (min) | 90th pct (min) | Median relative |"]
+        lines.append("|---|---:|---:|---:|---:|")
+        for name in ("fit", "holdout", "compare"):
+            e = calib[name]
+            lines.append(
+                f"| {name} | {e['n']} | {e['median_abs_error_min']} | {e['p90_abs_error_min']} "
+                f"| {e['median_relative_error']} |"
+            )
+        cmr = calib.get("check_cmr_speed")
+        if cmr:
+            lines += [
+                "",
+                f"Colombo check (A and B roads): model {cmr['cmr_model_kmh']} km/h in the "
+                f"metropolitan region and {cmr['cmc_model_kmh']} km/h in the city; published "
+                f"averages {cmr['published']['cmr_kmh']} and {cmr['published']['cmc_kmh']} km/h "
+                f"({cmr['published']['source']}).",
+            ]
+        lines += [
+            "",
+            "Per trip (minutes; compare = another routing model, not reality):",
+            "",
+            "| Trip | From | To | Set | Published | Model | Error |",
+            "|---|---|---|---|---:|---:|---:|",
+        ]
+        for r in sorted(calib["trips"], key=lambda r: r["error_min"]):
+            lines.append(
+                f"| {r['trip_id']} | {r['from']} | {r['to']} | {r['use']} | "
+                f"{r['published_min']:g} | {r['model_min']:g} | {r['error_min']:+g} |"
+            )
     return "\n".join(lines) + "\n"
 
 

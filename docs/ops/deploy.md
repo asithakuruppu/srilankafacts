@@ -14,6 +14,7 @@ Verification tags: ✅ checked by an agent on 2026-11-19 · 🟡 from the vendor
 | Website (`web/`, static export) | Cloudflare Worker `srilankafacts-site`, static assets only | 20,000 files, 25 MiB per file 🟡 | 6,840 files, 962 MB, largest 16.1 MB ✅ |
 | Data site (release API and downloads) | Cloudflare Worker `srilankafacts-data`, static assets only | the same 🟡 | 16,156 files, 1.03 GB, largest under 25 MiB ✅ |
 | Three large downloads | GitHub release of this public repository | 2 GiB per file 🟡 | 1.03 GB, 126 MB, 103 MB ✅ |
+| Street basemap for `/travel` (D-067) | inside the website, `release/basemap/` | 25 MiB per file 🟡 | two PMTiles files, 18.3 MB and 18.2 MB ✅. They need HTTP range requests; that Workers static assets serve `206 Partial Content` is 🟡 not tested on Cloudflare (it works on the dev server ✅). If it doesn't, the map falls back to OSM raster only after a code change. |
 | SQL engine for `/query` | jsDelivr's copy of `@duckdb/duckdb-wasm@1.32.0` | free public CDN 🟡 | 33 MB, loaded only on `/query` |
 
 Requests for static files are "free and unlimited" on Cloudflare's free plan (Workers static-assets
