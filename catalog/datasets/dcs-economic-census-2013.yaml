@@ -1,0 +1,35 @@
+id: dcs-economic-census-2013
+source: dcs
+title: "Economic Census 2013/14 (listing): non-agricultural establishments and persons engaged by DS division"
+landing_page: http://www.statistics.gov.lk/Economic/Non%20agri.pdf
+pipeline_module: slf.economic_census
+schedule: manual
+geography_scheme: admin
+geography_vintage: "2012"
+reference_period: "2013"
+rights: inherit
+spatial:
+  support: area
+  scheme: admin
+  level: ds
+  vintage: "2012"
+  coverage: LK
+  measured_in: null
+  positional_accuracy: null
+  crs_source: not_applicable
+  resolution: null
+  information_unit: ds-2012
+  information_count: 331
+  derived_by: null
+indicators:
+  - establishments_non_agricultural
+  - persons_engaged_non_agricultural
+cross_checks: []
+status: active
+notes: >
+  Annex tables A1 (i)-(ix), PDF pages 53-61: 25 districts, 331 DS rows. Counts non-agricultural
+  work where it is (the destination side of commuting), not commuting flows. Listing of
+  October/November 2013 on 2013 divisions. 330 rows join by the reviewed match file
+  catalog/geographies/name-matches/dcs-economic-census-2013-ds.csv; DCS 5224 Kalmunai has no spine
+  id (D-022) and is listed in the QA report. Rights unclear (catalog/sources/dcs.yaml) and no
+  publication decision (D-030/D-032 cover the census only), so the release builder refuses it.

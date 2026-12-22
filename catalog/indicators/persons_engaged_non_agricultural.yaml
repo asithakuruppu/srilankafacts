@@ -1,0 +1,18 @@
+id: persons_engaged_non_agricultural
+name: "Persons engaged in non-agricultural establishments (2013)"
+short_name: "Persons engaged"
+topic: [labour]
+measure_type: count
+unit: "persons"
+universe: persons
+numerator: null
+denominator: null
+aggregation: none
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Number of persons engaged in non-agricultural economic establishments located in the division. Counted in the listing phase of the Economic Census, October/November 2013, on the DS divisions of that year. Agriculture is excluded. It describes where activity is, not where workers live or how they travel.
+source_definition_ref: "Economic Census 2013/14, listing phase, annex tables A1"
+methodology_notes: docs/methods/economic-census-2013.md
