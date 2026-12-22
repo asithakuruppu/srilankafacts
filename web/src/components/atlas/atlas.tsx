@@ -779,6 +779,7 @@ export default function Atlas({
         }}
         onError={setMapError}
         points={featureFile?.points ?? null}
+        commuting
       />
 
       {mapError ? (
