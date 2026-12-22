@@ -1,0 +1,19 @@
+id: coconut_area
+name: "Closed-canopy coconut palm"
+short_name: "Closed-canopy coconut palm"
+topic: [landscape]
+measure_type: count
+unit: hectares
+universe: land_area_measured
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: neutral
+distribution: downloads_only
+decimals: 1
+sensitivity: public
+definition: >
+  Land classed as closed-canopy coconut palm in 2020 on a 20 m satellite map. Sparse palms and
+  mixed home gardens are missed, so it is lower than the area under coconut.
+source_definition_ref: "coconut-palm-2020 (catalog/datasets/coconut-palm-2020.yaml)"
+methodology_notes: docs/methods/research-layers.md

@@ -45,6 +45,7 @@ from slf.spatial.layers import (
     SPECS,
     WORLDCOVER_CLASSES,
     WSF_YEARS,
+    IndicatorSpec,
 )
 
 VINTAGE = "cod-ab-v03"
@@ -719,6 +720,7 @@ def _ratio(num: np.ndarray, den: np.ndarray, scale: float = 1.0) -> np.ndarray:
 class Emitter:
     hierarchy: Hierarchy
     frames: list[pd.DataFrame] = field(default_factory=list)
+    specs: dict[str, IndicatorSpec] = field(default_factory=lambda: SPECS)
 
     def add(
         self,
@@ -737,7 +739,7 @@ class Emitter:
         how: str = "zonal sum over GN divisions",
         breakdown: dict[str, str] | None = None,
     ) -> None:
-        spec = SPECS[indicator]
+        spec = self.specs[indicator]
         ids = self.hierarchy.ids[:first]
         values = values[:first]
         rounded = np.round(values.astype(np.float64), spec.decimals + 2)

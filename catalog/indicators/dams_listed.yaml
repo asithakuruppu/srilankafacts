@@ -1,0 +1,19 @@
+id: dams_listed
+name: "Dams listed"
+short_name: "Dams listed"
+topic: [water]
+measure_type: count
+unit: dams
+universe: mapped_features
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Dams listed in the Global Dam Tracker with a location inside the place. Mostly large dams;
+  village tanks are not covered.
+source_definition_ref: "global-dam-tracker (catalog/datasets/global-dam-tracker.yaml)"
+methodology_notes: docs/methods/research-layers.md

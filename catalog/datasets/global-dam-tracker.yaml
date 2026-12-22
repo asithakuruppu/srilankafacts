@@ -1,0 +1,30 @@
+id: global-dam-tracker
+source: zenodo
+title: "Global Dam Tracker v1: dams in Sri Lanka"
+landing_page: https://doi.org/10.5281/zenodo.7616852
+pipeline_module: slf.research_layers
+schedule: manual
+geography_scheme: admin
+geography_vintage: "cod-ab-v03"
+reference_period: null
+rights: inherit
+spatial:
+  support: point
+  scheme: admin
+  level: null
+  vintage: "cod-ab-v03"
+  coverage: LK
+  measured_in: null
+  positional_accuracy: null
+  crs_source: EPSG:4326
+  resolution: null
+  information_unit: null
+  information_count: null
+  derived_by: null
+indicators:
+  - dams_listed
+cross_checks: []
+status: active
+notes: >
+  75 dams, 11 without a location. Compiled from AQUASTAT and GRanD among others, whose own terms were not read.
+  Private; no publication decision. Method: docs/methods/research-layers.md.

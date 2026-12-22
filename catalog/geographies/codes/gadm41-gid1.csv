@@ -1,0 +1,26 @@
+geography_id,vintage,code_system,external_code,external_name,match_method,confidence,notes
+LK11,cod-ab-v03,gadm41-gid1,LKA.5_1,Colombo,name_and_parent,1.0,name equals the spine district name
+LK12,cod-ab-v03,gadm41-gid1,LKA.7_1,Gampaha,name_and_parent,1.0,name equals the spine district name
+LK13,cod-ab-v03,gadm41-gid1,LKA.10_1,Kalutara,name_and_parent,1.0,name equals the spine district name
+LK21,cod-ab-v03,gadm41-gid1,LKA.11_1,Kandy,name_and_parent,1.0,name equals the spine district name
+LK22,cod-ab-v03,gadm41-gid1,LKA.16_1,Matale,name_and_parent,1.0,name equals the spine district name
+LK23,cod-ab-v03,gadm41-gid1,LKA.20_1,Nuwara Eliya,name_and_parent,1.0,name equals the spine district name
+LK31,cod-ab-v03,gadm41-gid1,LKA.6_1,Galle,name_and_parent,1.0,name equals the spine district name
+LK32,cod-ab-v03,gadm41-gid1,LKA.17_1,Matara,name_and_parent,1.0,name equals the spine district name
+LK33,cod-ab-v03,gadm41-gid1,LKA.8_1,Hambantota,name_and_parent,1.0,name equals the spine district name
+LK41,cod-ab-v03,gadm41-gid1,LKA.9_1,Jaffna,name_and_parent,1.0,name equals the spine district name
+LK42,cod-ab-v03,gadm41-gid1,LKA.15_1,Mannar,name_and_parent,1.0,name equals the spine district name
+LK43,cod-ab-v03,gadm41-gid1,LKA.25_1,Vavuniya,name_and_parent,1.0,name equals the spine district name
+LK44,cod-ab-v03,gadm41-gid1,LKA.19_1,Mullaitivu,name_and_parent,1.0,name equals the spine district name
+LK45,cod-ab-v03,gadm41-gid1,LKA.13_1,Kilinochchi,name_and_parent,1.0,name equals the spine district name
+LK51,cod-ab-v03,gadm41-gid1,LKA.4_1,Batticaloa,name_and_parent,1.0,name equals the spine district name
+LK52,cod-ab-v03,gadm41-gid1,LKA.1_1,Ampara,name_and_parent,1.0,name equals the spine district name
+LK53,cod-ab-v03,gadm41-gid1,LKA.24_1,Trincomalee,name_and_parent,1.0,name equals the spine district name
+LK61,cod-ab-v03,gadm41-gid1,LKA.14_1,Kurunegala,name_and_parent,1.0,name equals the spine district name
+LK62,cod-ab-v03,gadm41-gid1,LKA.22_1,Puttalam,name_and_parent,1.0,name equals the spine district name
+LK71,cod-ab-v03,gadm41-gid1,LKA.2_1,Anuradhapura,name_and_parent,1.0,name equals the spine district name
+LK72,cod-ab-v03,gadm41-gid1,LKA.21_1,Polonnaruwa,name_and_parent,1.0,name equals the spine district name
+LK81,cod-ab-v03,gadm41-gid1,LKA.3_1,Badulla,name_and_parent,1.0,name equals the spine district name
+LK82,cod-ab-v03,gadm41-gid1,LKA.18_1,Moneragala,name_and_parent,1.0,spelling variant of Monaragala
+LK91,cod-ab-v03,gadm41-gid1,LKA.23_1,Ratnapura,name_and_parent,1.0,name equals the spine district name
+LK92,cod-ab-v03,gadm41-gid1,LKA.12_1,Kegalle,name_and_parent,1.0,name equals the spine district name

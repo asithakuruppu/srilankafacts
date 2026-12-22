@@ -1,0 +1,16 @@
+# Reviewed 2026-12-23. Licences read from the records; the depositors are named per dataset.
+id: copernicus-ems
+name: "Copernicus Emergency Management Service, Rapid Mapping"
+publisher_type: international
+homepage: https://rapidmapping.emergency.copernicus.eu
+contact: null
+access_classes: [download_table, api]
+rights:
+  status: unclear
+  licence: null
+  commercial_reuse: unknown
+  attribution: null
+  evidence: []
+  last_reviewed: 2026-12-23
+notes: >
+  The terms page could not be read (404), so rights stay unclear. Memo: docs/research/rights/research-layers.md.

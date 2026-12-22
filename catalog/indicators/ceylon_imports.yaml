@@ -1,0 +1,18 @@
+id: ceylon_imports
+name: "Imports of Ceylon"
+short_name: "Imports of Ceylon"
+topic: [economy]
+measure_type: currency
+unit: million US dollars
+universe: merchandise_trade
+numerator: null
+denominator: null
+aggregation: none
+higher_is: neutral
+distribution: downloads_only
+decimals: 2
+sensitivity: public
+definition: >
+  Yearly imports, 1825 to 1938, at current prices or 1913 prices.
+source_definition_ref: "ceylon-trade-1825-1938 (catalog/datasets/ceylon-trade-1825-1938.yaml)"
+methodology_notes: docs/methods/research-layers.md

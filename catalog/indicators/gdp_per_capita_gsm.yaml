@@ -1,0 +1,19 @@
+id: gdp_per_capita_gsm
+name: "GDP per person (machine-learning estimate)"
+short_name: "GDP per person (machine-learning estimate)"
+topic: [economy]
+measure_type: currency
+unit: 2015 US dollars per person
+universe: gross_regional_product
+numerator: null
+denominator: null
+aggregation: none
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Provincial GDP per person predicted by a model from night lights, building volume, land cover
+  and other data.
+source_definition_ref: "gsm-gdp (catalog/datasets/gsm-gdp.yaml)"
+methodology_notes: docs/methods/research-layers.md

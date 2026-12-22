@@ -1,0 +1,19 @@
+id: gdp_per_capita_ppp_modelled
+name: "GDP per person, PPP (gap-filled)"
+short_name: "GDP per person, PPP (gap-filled)"
+topic: [economy]
+measure_type: currency
+unit: 2021 international dollars per person
+universe: gross_regional_product
+numerator: null
+denominator: null
+aggregation: none
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Provincial GDP per person at purchasing power parity, partly interpolated between reported
+  years.
+source_definition_ref: "gdp-per-capita-downscaled (catalog/datasets/gdp-per-capita-downscaled.yaml)"
+methodology_notes: docs/methods/research-layers.md

@@ -1,0 +1,19 @@
+id: ditwah_flood_area
+name: "Flooded area seen (Copernicus)"
+short_name: "Flooded area seen (Copernicus)"
+topic: [hazard]
+measure_type: count
+unit: hectares
+universe: land_area_measured
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: worse
+distribution: downloads_only
+decimals: 1
+sensitivity: public
+definition: >
+  Area seen flooded, or with flood traces, in any Copernicus image after Cyclone Ditwah. Covers
+  the examined area only, and the flood peak may have passed.
+source_definition_ref: "emsr851-ditwah (catalog/datasets/emsr851-ditwah.yaml)"
+methodology_notes: docs/methods/research-layers.md

@@ -1,0 +1,18 @@
+id: human_water_body_area
+name: "Area of human-regulated water bodies"
+short_name: "Area of human-regulated water bodies"
+topic: [water]
+measure_type: count
+unit: hectares
+universe: land_area_measured
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: neutral
+distribution: downloads_only
+decimals: 1
+sensitivity: public
+definition: >
+  Greatest extent of human-regulated water bodies inside the place.
+source_definition_ref: "human-water-bodies (catalog/datasets/human-water-bodies.yaml)"
+methodology_notes: docs/methods/research-layers.md

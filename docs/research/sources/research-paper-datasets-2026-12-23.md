@@ -1,6 +1,8 @@
 # Datasets from research papers (scan of 2026-12-23)
 
-Datasets that researchers deposited alongside papers about Sri Lanka, plus global research datasets that cover it. It adds to the [November shortlist](new-source-candidates-2026-11-22.md), the [spatial catalogue](../spatial/discovery-catalogue.md) and the [literature scan](../literature-scan-2026-12-10.md). **Nothing was ingested, snapshotted or added to `catalog/`.**
+Datasets that researchers deposited alongside papers about Sri Lanka, plus global research datasets that cover it. It adds to the [November shortlist](new-source-candidates-2026-11-22.md), the [spatial catalogue](../spatial/discovery-catalogue.md) and the [literature scan](../literature-scan-2026-12-10.md). Nothing was ingested during the scan itself.
+
+**Update, later on 2026-12-23:** items 1 to 4 are now private builds ([research panels](../../methods/research-panels.md)). Most of sections 2 and 3 are too ([research layers](../../methods/research-layers.md), which also lists what could not be fetched).
 
 **Legend:** ✅ read or tested by me today · 🟡 stated by the source or a search result, not checked · ❌ not found or failed · ❓ assumption or open question.
 

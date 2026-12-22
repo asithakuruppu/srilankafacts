@@ -1,0 +1,31 @@
+id: moh-areas-puttalam
+source: mendeley
+title: "MOH, PHI and PHM areas of Puttalam district (University of Colombo, 2025)"
+landing_page: https://doi.org/10.17632/frj7sv7f85
+pipeline_module: slf.research_layers
+schedule: manual
+geography_scheme: admin
+geography_vintage: "cod-ab-v03"
+reference_period: null
+rights: inherit
+spatial:
+  support: area
+  scheme: admin
+  level: gn
+  vintage: "cod-ab-v03"
+  coverage: LK
+  measured_in: null
+  positional_accuracy: null
+  crs_source: EPSG:4326
+  resolution: null
+  information_unit: null
+  information_count: null
+  derived_by: null
+indicators: []
+cross_checks:
+  - upstream: moh-boundaries
+    note: "Candidate for one district only."
+status: active
+notes: >
+  Boundaries only, no indicator. Health lines are the ministry's; the deposit does not say who approved them.
+  Private; no publication decision. Method: docs/methods/research-layers.md.

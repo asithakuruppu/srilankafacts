@@ -1,0 +1,19 @@
+id: rainfall_erosivity
+name: "Rainfall erosivity"
+short_name: "Rainfall erosivity"
+topic: [landscape]
+measure_type: mean
+unit: MJ mm per ha per h
+universe: land_area_measured
+numerator: null
+denominator: null
+aggregation: none
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Erosive force of rain (R-factor), mean over the place, by month and for the year. Interpolated
+  worldwide from station records.
+source_definition_ref: "rainfall-erosivity-gloreda (catalog/datasets/rainfall-erosivity-gloreda.yaml)"
+methodology_notes: docs/methods/research-layers.md

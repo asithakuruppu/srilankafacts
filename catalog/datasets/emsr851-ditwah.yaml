@@ -1,0 +1,32 @@
+id: emsr851-ditwah
+source: copernicus-ems
+title: "Copernicus EMSR851: floods after Cyclone Ditwah, Sri Lanka"
+landing_page: https://rapidmapping.emergency.copernicus.eu/EMSR851
+pipeline_module: slf.research_layers
+schedule: manual
+geography_scheme: admin
+geography_vintage: "cod-ab-v03"
+reference_period: null
+rights: inherit
+spatial:
+  support: area
+  scheme: admin
+  level: gn
+  vintage: "cod-ab-v03"
+  coverage: LK
+  measured_in: null
+  positional_accuracy: null
+  crs_source: EPSG:4326
+  resolution: null
+  information_unit: grid-10m
+  information_count: null
+  derived_by: null
+indicators:
+  - ditwah_flood_mapped_area
+  - ditwah_flood_area
+  - ditwah_buildings_affected
+cross_checks: []
+status: active
+notes: >
+  23 products of 18 areas, images of 30 November to 26 December 2025. Six announced products have no file. Building points are counted by place and never published one by one (Rule 11).
+  Private; no publication decision. Method: docs/methods/research-layers.md.

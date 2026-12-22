@@ -1,0 +1,39 @@
+id: ceylon-population-1800-1938
+source: e-cienciadatos
+title: "Population of Ceylon, 1800-1938 (Federico and Tena-Junguito)"
+landing_page: https://doi.org/10.21950/3ESG3U
+pipeline_module: slf.research_layers
+schedule: manual
+geography_scheme: admin
+geography_vintage: "cod-ab-v03"
+reference_period: null
+rights:
+  status: open
+  licence: "CC BY 4.0"
+  commercial_reuse: "yes"
+  attribution: "Federico and Tena-Junguito, World Population Historical Database: Ceylon, doi:10.21950/3ESG3U"
+  evidence:
+    - "https://doi.org/10.21950/3ESG3U (licence on the record, read 2026-12-23)"
+  last_reviewed: 2026-12-23
+spatial:
+  support: area
+  scheme: admin
+  level: country
+  vintage: "cod-ab-v03"
+  coverage: LK
+  measured_in: null
+  positional_accuracy: null
+  crs_source: not_applicable
+  resolution: null
+  information_unit: admin-country
+  information_count: null
+  derived_by: null
+indicators:
+  - ceylon_population_estimate
+cross_checks:
+  - upstream: population-trajectory-1891-1946
+    note: "Expected to be higher; not compared by the build."
+status: active
+notes: >
+  Reconstruction that raises the colonial counts.
+  Private; no publication decision. Method: docs/methods/research-layers.md.

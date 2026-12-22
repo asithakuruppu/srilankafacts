@@ -1,0 +1,16 @@
+# Reviewed 2026-12-23. Licences read from the records; the depositors are named per dataset.
+id: figshare
+name: "Figshare: datasets deposited by researchers"
+publisher_type: academic
+homepage: https://figshare.com
+contact: null
+access_classes: [download_table, api]
+rights:
+  status: unclear
+  licence: null
+  commercial_reuse: unknown
+  attribution: null
+  evidence: []
+  last_reviewed: 2026-12-23
+notes: >
+  A repository: rights are recorded per dataset, and are unclear unless a dataset says otherwise. Memo: docs/research/rights/research-layers.md.

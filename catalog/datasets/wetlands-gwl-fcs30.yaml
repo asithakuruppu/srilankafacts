@@ -1,0 +1,39 @@
+id: wetlands-gwl-fcs30
+source: zenodo
+title: "GWL_FCS30 yearly global wetland maps, 30 m, 2000-2022 (Zhang et al.)"
+landing_page: https://doi.org/10.5281/zenodo.10068479
+pipeline_module: slf.research_layers
+schedule: manual
+geography_scheme: grid
+geography_vintage: null
+reference_period: null
+rights:
+  status: open
+  licence: "CC BY 4.0"
+  commercial_reuse: "yes"
+  attribution: "Zhang et al., GWL_FCS30, doi:10.5281/zenodo.10068479"
+  evidence:
+    - "https://doi.org/10.5281/zenodo.10068479 (licence on the record, read 2026-12-23)"
+  last_reviewed: 2026-12-23
+spatial:
+  support: grid
+  scheme: grid
+  level: null
+  vintage: null
+  coverage: LK
+  measured_in: null
+  positional_accuracy: null
+  crs_source: EPSG:4326
+  resolution: about 30 m
+  information_unit: grid-30m
+  information_count: null
+  derived_by: zonal_area_v1 (docs/methods/research-layers.md)
+indicators:
+  - wetland_area
+cross_checks:
+  - upstream: global-mangrove-watch
+    note: "Mangrove 23,624 ha against 17,333 ha in 2020: different methods."
+status: active
+notes: >
+  All 23 years held; 2000, 2005, 2010, 2015, 2020 and 2022 built. Class codes read from the authors script in the deposit. The authors ask scientific users to contact them first.
+  Private; no publication decision. Method: docs/methods/research-layers.md.

@@ -1,0 +1,19 @@
+id: ceylon_population_estimate
+name: "Population of Ceylon (historical estimate)"
+short_name: "Population of Ceylon (historical estimate)"
+topic: [population]
+measure_type: count
+unit: thousand persons
+universe: population
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Yearly population of the island, 1800 to 1938, as revised by Federico and Tena-Junguito. Higher
+  than the colonial counts by design.
+source_definition_ref: "ceylon-population-1800-1938 (catalog/datasets/ceylon-population-1800-1938.yaml)"
+methodology_notes: docs/methods/research-layers.md

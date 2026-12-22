@@ -1,0 +1,19 @@
+id: net_migration_modelled
+name: "Net migration (modelled)"
+short_name: "Net migration (modelled)"
+topic: [population]
+measure_type: ratio
+unit: persons per 1,000 people
+universe: population
+numerator: null
+denominator: null
+aggregation: none
+higher_is: neutral
+distribution: downloads_only
+decimals: 1
+sensitivity: public
+definition: >
+  Modelled net migration in the year: population change not explained by births and deaths, which
+  are themselves partly estimated.
+source_definition_ref: "net-migration-2000-2019 (catalog/datasets/net-migration-2000-2019.yaml)"
+methodology_notes: docs/methods/research-layers.md

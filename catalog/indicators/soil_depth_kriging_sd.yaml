@@ -1,0 +1,18 @@
+id: soil_depth_kriging_sd
+name: "Soil depth, kriging standard deviation"
+short_name: "Soil depth, kriging standard deviation"
+topic: [landscape, soil]
+measure_type: mean
+unit: source units (probably cm)
+universe: land_area_measured
+numerator: null
+denominator: null
+aggregation: none
+higher_is: neutral
+distribution: downloads_only
+decimals: 1
+sensitivity: public
+definition: >
+  Square root of the kriging variance of the soil depth map, mean over the place.
+source_definition_ref: "soil-depth (catalog/datasets/soil-depth.yaml)"
+methodology_notes: docs/methods/research-layers.md

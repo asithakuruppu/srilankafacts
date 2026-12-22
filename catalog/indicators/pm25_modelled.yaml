@@ -1,0 +1,19 @@
+id: pm25_modelled
+name: "Fine particles in air, PM2.5 (modelled)"
+short_name: "Fine particles in air, PM2.5 (modelled)"
+topic: [environment]
+measure_type: mean
+unit: micrograms per cubic metre
+universe: ambient_air
+numerator: null
+denominator: null
+aggregation: none
+higher_is: worse
+distribution: downloads_only
+decimals: 1
+sensitivity: public
+definition: >
+  Modelled PM2.5 in 2025, mean over the place, Western Province only. Trained on five ground
+  stations.
+source_definition_ref: "pm25-western-province (catalog/datasets/pm25-western-province.yaml)"
+methodology_notes: docs/methods/research-layers.md

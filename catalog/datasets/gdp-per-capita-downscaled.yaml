@@ -1,0 +1,37 @@
+id: gdp-per-capita-downscaled
+source: zenodo
+title: "GDP per person (PPP) by province, 1990-2024 (Kummu et al. 2025)"
+landing_page: https://doi.org/10.5281/zenodo.18429133
+pipeline_module: slf.research_layers
+schedule: manual
+geography_scheme: admin
+geography_vintage: "cod-ab-v03"
+reference_period: null
+rights:
+  status: open
+  licence: "CC BY 4.0"
+  commercial_reuse: "yes"
+  attribution: "Kummu, Kosonen and Masoumzadeh Sayyar 2025, doi:10.5281/zenodo.18429133"
+  evidence:
+    - "https://doi.org/10.5281/zenodo.18429133 (licence on the record, read 2026-12-23)"
+  last_reviewed: 2026-12-23
+spatial:
+  support: area
+  scheme: admin
+  level: province
+  vintage: "cod-ab-v03"
+  coverage: LK
+  measured_in: null
+  positional_accuracy: null
+  crs_source: not_applicable
+  resolution: null
+  information_unit: admin-province
+  information_count: null
+  derived_by: null
+indicators:
+  - gdp_per_capita_ppp_modelled
+cross_checks: []
+status: active
+notes: >
+  Years without a provincial report are filled in by the authors. DS values not ingested.
+  Private; no publication decision. Method: docs/methods/research-layers.md.
