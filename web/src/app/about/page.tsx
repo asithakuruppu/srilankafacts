@@ -43,7 +43,7 @@ export default function AboutPage() {
               number to see the workbook, row and snapshot it came from.
             </p>
             <div className="button-row">
-              <Link className="button" href="/">
+              <Link className="button" href="/?view=map">
                 Open the atlas
               </Link>
               <Link className="button button-quiet" href="/data">

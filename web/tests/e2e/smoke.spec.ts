@@ -14,7 +14,7 @@ test("about page states the promise and shows the national total", async ({ page
 // The atlas needs the bundle from `slf atlas export`; the CI fixture has none and shows the
 // plain summary instead. Each atlas test checks which one it got.
 async function hasAtlas(page: import("@playwright/test").Page): Promise<boolean> {
-  await page.goto("/");
+  await page.goto("/?view=map");
   return (await page.locator(".atlas").count()) > 0;
 }
 
@@ -514,4 +514,14 @@ test("travel time routes in the browser and cites its sources, when the build ha
   await page.getByRole("tab", { name: "World" }).click();
   await expect(page.getByText(/June 2014/).first()).toBeVisible();
   await expect(page.getByText("48 h or more")).toBeVisible();
+});
+
+test("home opens on the start page, which leads to the atlas", async ({ page }) => {
+  const dots = await page.request.get("/release/dots/index.json");
+  test.skip(!dots.ok(), "this build has no population dots");
+  await page.goto("/");
+  await expect(page.getByRole("heading", { level: 1, name: /One island/ })).toBeVisible();
+  await page.getByRole("link", { name: "Explore the map" }).first().click();
+  await expect(page).toHaveURL(/view=map/);
+  await expect(page.getByRole("group", { name: "Map style" })).toBeVisible();
 });

@@ -48,7 +48,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script
           dangerouslySetInnerHTML={{
             __html:
-              'try{var t=localStorage.getItem("slf-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;if(localStorage.getItem("slf-map-palette")==="classic")document.documentElement.dataset.mapPalette="classic"}catch(e){}',
+              'try{var t=localStorage.getItem("slf-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;var p=localStorage.getItem("slf-map-palette");if(p==="blue"||p==="classic")document.documentElement.dataset.mapPalette=p;var s=localStorage.getItem("slf-map-style");if(s==="3d"||s==="areas")document.documentElement.dataset.mapStyle=s}catch(e){}',
           }}
         />
       </head>

@@ -4,6 +4,9 @@ import { Suspense } from "react";
 
 import Atlas from "@/components/atlas/atlas";
 import MapView from "@/components/map-view";
+import Home from "@/components/start/home";
+import StartPage from "@/components/start/start-page";
+import { buildStory } from "@/lib/start-story";
 import type { AtlasIndicator, AtlasMeta } from "@/lib/atlas/types";
 import { formatValue } from "@/lib/format";
 import { groupIndicators } from "@/lib/indicator-groups";
@@ -18,6 +21,7 @@ import {
 } from "@/lib/release";
 
 import "./atlas.css";
+import "./start.css";
 
 export const metadata: Metadata = {
   title: "Sri Lanka Facts",
@@ -96,11 +100,22 @@ export default function HomePage() {
       group: group.label,
     })),
   );
-  return (
+  const atlas = (
     <>
       <h1 className="visually-hidden">Sri Lanka Facts: the atlas</h1>
+      <Atlas indicators={indicators} meta={meta} release={latest.release} />
+    </>
+  );
+  // Without the dot bundle (the CI fixture) the atlas stays the home page.
+  const story = buildStory();
+  return (
+    <>
       <Suspense fallback={<Summary withMap={false} heading="h2" />}>
-        <Atlas indicators={indicators} meta={meta} release={latest.release} />
+        {story ? (
+          <Home start={<StartPage {...story} />} atlas={atlas} />
+        ) : (
+          atlas
+        )}
       </Suspense>
       <noscript>
         <Summary withMap={false} heading="h2" />

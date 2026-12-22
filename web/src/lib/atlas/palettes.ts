@@ -1,13 +1,14 @@
 /**
  * Map colours, a site-wide choice next to the theme switch:
- * - "blue": the house ramps (one hue), the default.
+ * - "vivid": bright many-hue ramps, one family per kind of topic, the default (D-070).
+ * - "blue": the house ramps (one hue).
  * - "classic": the colours each kind of map traditionally uses (ColorBrewer ramps, terrain
  *   tints, the ESA WorldCover and Impact Observatory land cover hues, viridis where there is no
  *   convention). Colour is never a judgement: people topics get the neutral viridis ramp.
  */
 import { DIVERGING, PROXIMITY, rampFor, SEQUENTIAL } from "@/lib/atlas/scale";
 
-export type MapPalette = "blue" | "classic";
+export type MapPalette = "vivid" | "blue" | "classic";
 type Theme = "light" | "dark";
 
 export const MAP_PALETTE_KEY = "slf-map-palette";
@@ -85,8 +86,51 @@ export function classicRamp(id: string): string[] {
   return FAMILIES.find(([pattern]) => pattern.test(id))?.[1] ?? VIRIDIS;
 }
 
+type ThemeRamps = Record<Theme, string[]>;
+
+/** Low to high: deep to bright on a dark map, pale to deep on a light one. */
+const VIVID: Record<"heat" | "sea" | "leaf" | "rose" | "sky", ThemeRamps> = {
+  heat: {
+    dark: ["#6a3fc0", "#a93a86", "#d04c3f", "#f79a1e", "#fff07a"],
+    light: ["#fff0b8", "#ffb454", "#f4624f", "#b0237c", "#3d1478"],
+  },
+  sea: {
+    dark: ["#4a52c8", "#2f7fd6", "#1fa3b5", "#4fd39a", "#e8ff8f"],
+    light: ["#eafbc0", "#86e0a6", "#27b3b8", "#2467b3", "#27206e"],
+  },
+  leaf: {
+    dark: ["#2c7f86", "#27996a", "#45b25a", "#a5dd4b", "#f7ff9c"],
+    light: ["#f6fbb6", "#b5e25c", "#4fbb5c", "#178064", "#0d3b4a"],
+  },
+  rose: {
+    dark: ["#6440b8", "#9c3aa8", "#d6478b", "#ff9e7a", "#fff2c2"],
+    light: ["#ffe8cc", "#ffaa93", "#ee5a92", "#9c2c92", "#31126b"],
+  },
+  sky: {
+    dark: ["#4257c4", "#2479d8", "#19a7d8", "#66e3d0", "#f2ffd6"],
+    light: ["#e4fbd9", "#78dfd0", "#20a9dd", "#2160c2", "#241a70"],
+  },
+};
+
+function vividRamp(theme: Theme, id: string): string[] {
+  const family = /rainfall|flood|water|travel|access|nearest|evac/.test(id)
+    ? VIVID.sea
+    : /tree|forest|canopy|biomass|paddy|ndvi|land_cover|elevation|soil/.test(id)
+      ? VIVID.leaf
+      : /age_|sex_|household|housing|poverty|poor_|mpi|dengue|deaths|unemploy/.test(id)
+        ? VIVID.rose
+        : /sector|built|density|population|school|health|turnout|votes|electors/.test(id)
+          ? VIVID.sky
+          : VIVID.heat;
+  const fuel = /cooking|lighting|solar|fire|temperature/.test(id);
+  return (fuel ? VIVID.heat : family)[theme];
+}
+
 /** Five-class sequential ramp for an indicator. */
 export function sequentialColors(palette: MapPalette, theme: Theme, id: string): string[] {
+  if (palette === "vivid") {
+    return vividRamp(theme, id);
+  }
   if (palette === "blue") {
     return rampFor(SEQUENTIAL, theme);
   }
@@ -97,6 +141,11 @@ export function sequentialColors(palette: MapPalette, theme: Theme, id: string):
 
 /** Change over time: classic is red (fall) to blue (rise). */
 export function changeColors(palette: MapPalette, theme: Theme): string[] {
+  if (palette === "vivid") {
+    return theme === "dark"
+      ? ["#ff7a3d", "#a8562a", "#2f3650", "#2b6fb0", "#5fe0ff"]
+      : ["#e8590c", "#ffb184", "#eef0f4", "#86c5ff", "#2352d8"];
+  }
   return palette === "blue"
     ? rampFor(DIVERGING, theme)
     : ["#ca0020", "#f4a582", "#f7f7f7", "#92c5de", "#0571b0"];
@@ -107,6 +156,11 @@ export const CLASSIC_COMPARE = ["#e66101", "#fdb863", "#f7f7f7", "#b2abd2", "#5e
 
 /** Similarity, nearest first. */
 export function proximityColors(palette: MapPalette, theme: Theme): string[] {
+  if (palette === "vivid") {
+    return theme === "dark"
+      ? ["#fff07a", "#f79a1e", "#d04c3f", "#6b2a73", "#2b2466"]
+      : ["#3d1478", "#b0237c", "#f4624f", "#ffb454", "#fff0b8"];
+  }
   if (palette === "blue") {
     return rampFor(PROXIMITY, theme);
   }

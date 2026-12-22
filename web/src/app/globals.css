@@ -2193,3 +2193,79 @@ main:focus {
 .maplibregl-ctrl-attrib {
   font-size: 0.7rem;
 }
+
+/* The switch between population dots, peaks and filled areas, on every map. */
+.dot-switch {
+  position: absolute;
+  z-index: 3;
+  left: 10px;
+  top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgb(12 17 36 / 0.86);
+  color: #eef0f6;
+  font-size: 0.75rem;
+}
+
+.dot-switch button {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.25rem 0.7rem;
+  cursor: pointer;
+}
+
+.dot-switch button[aria-pressed="true"] {
+  background: linear-gradient(90deg, #ff5f6d, #ffc371);
+  color: #14081a;
+  font-weight: 700;
+}
+
+.dot-switch span {
+  padding: 0 0.5rem;
+  opacity: 0.65;
+  font-size: 0.66rem;
+}
+
+.atlas .dot-switch {
+  left: auto;
+  right: calc(var(--panel-width) + 2 * var(--gap));
+  top: 66px;
+}
+
+.atlas .dot-switch span {
+  display: none;
+}
+
+@media (max-width: 899px) {
+  .atlas .dot-switch {
+    right: 10px;
+    top: 112px;
+  }
+}
+
+.dot-legend {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  margin: 0 0 0.4rem;
+  font-size: 0.72rem;
+}
+
+.dot-legend i {
+  width: 18px;
+  height: 8px;
+  border-radius: 2px;
+}
+
+/* On a phone the map is small; the crowding ramp would cover the island. */
+@media (max-width: 899px) {
+  .atlas .atlas-legend:has(.dot-legend) {
+    display: none;
+  }
+}

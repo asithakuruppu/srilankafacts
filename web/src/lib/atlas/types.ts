@@ -78,6 +78,8 @@ export type AreaProps = {
   district: string;
   province: string;
   country: string;
+  /** Electoral district, on the DS overview when the bundle carries the scheme. */
+  ed?: string;
 };
 export type OutlineProps = { id: string; level: number };
 export type MeshProps = { rank: number };

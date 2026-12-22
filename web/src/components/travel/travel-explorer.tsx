@@ -13,7 +13,7 @@ type Tab = "lk" | "world";
 /** Two tabs, Sri Lanka and World, kept in the address as `?tab=`. */
 export default function TravelExplorer({ meta }: { meta: TravelMeta }) {
   const [tab, setTab] = useState<Tab>("lk");
-  const palette = useMapPalette() === "classic" ? "multi" : "blue";
+  const palette = useMapPalette() === "blue" ? "blue" : "multi";
 
   useEffect(() => {
     const wanted = new URLSearchParams(window.location.search).get("tab");

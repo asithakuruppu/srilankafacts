@@ -6,7 +6,7 @@ import { LOCALES, type Locale } from "@/lib/i18n/messages";
 import { useLocale } from "@/lib/i18n/use-locale";
 
 const LINKS = [
-  ["/", "nav.atlas"],
+  ["/?view=map", "nav.atlas"],
   ["/explore", "nav.tables"],
   ["/indicators", "nav.indicators"],
   ["/elections", "nav.elections"],

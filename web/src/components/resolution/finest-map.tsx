@@ -8,9 +8,11 @@ import { useEffect, useRef, useState } from "react";
 import { MAP_TOKENS } from "@/components/atlas/atlas-map";
 import type { GridFile } from "@/lib/atlas/area";
 import { loadDetail, loadFeatures, loadJson, loadUnits } from "@/lib/atlas/data";
+import PopulationDots from "@/components/dots/population-dots";
 import { useMapPalette } from "@/lib/atlas/use-map-palette";
 import { useTheme } from "@/lib/atlas/use-theme";
 
+const GN_FILLS = ["gn-fill"];
 const EMPTY = { type: "FeatureCollection" as const, features: [] };
 
 type Layers = { gn: boolean; grid: boolean; features: boolean };
@@ -103,7 +105,7 @@ export default function FinestMap({ hasGrid, hasFeatures }: { hasGrid: boolean; 
     if (!ready || !map) {
       return;
     }
-    const classic = mapPalette === "classic";
+    const classic = mapPalette !== "blue";
     map.setPaintProperty("grid-dots", "circle-color", classic ? "#f03b20" : "#3d7be0");
     map.setPaintProperty("feature-dots", "circle-color", classic ? "#1a9641" : "#d4572a");
   }, [mapPalette, ready]);
@@ -178,7 +180,17 @@ export default function FinestMap({ hasGrid, hasFeatures }: { hasGrid: boolean; 
         </p>
       ) : null}
       {error ? <p role="alert">{error}</p> : null}
-      <div ref={container} className="finest-canvas" aria-label="Map of one district at the finest resolution held" />
+      <div className="finest-wrap">
+        <div ref={container} className="finest-canvas" aria-label="Map of one district at the finest resolution held" />
+        <PopulationDots
+          mapRef={mapRef}
+          ready={ready}
+          theme="dark"
+          colors={null}
+          fills={GN_FILLS}
+          before="gn-line"
+        />
+      </div>
       {counts ? (
         <p className="muted">
           {counts.gn} GN divisions · {counts.cells.toLocaleString("en")} grid cells · {counts.features.toLocaleString("en")} named features (local preview only).

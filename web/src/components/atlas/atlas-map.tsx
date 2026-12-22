@@ -2,11 +2,12 @@
 
 import "maplibre-gl/dist/maplibre-gl.css";
 
-import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from "react";
+import { forwardRef, useCallback, useEffect, useImperativeHandle, useRef, useState } from "react";
 import type { GeoJSONSource, Map as MapLibreMap, RasterTileSource } from "maplibre-gl";
 
 import BasemapSwitch from "@/components/atlas/basemap-switch";
 import CommutingOverlay from "@/components/atlas/commuting-overlay";
+import PopulationDots from "@/components/dots/population-dots";
 import {
   basemapStyle,
   OSM_FILL_OPACITY,
@@ -110,6 +111,8 @@ type Props = {
   commuting?: boolean;
   /** Native-resolution raster tiles drawn over the area fills (D-067). */
   finest?: { url: string; attribution: string; maxZoom: number } | null;
+  /** Colour the population dots by how crowded they are, not by the area fill. */
+  dotsByCrowding?: boolean;
 };
 
 const EMPTY = { type: "FeatureCollection" as const, features: [] };
@@ -127,6 +130,7 @@ export const POINT_LABELS: Record<string, string> = {
   place: "Place name (GeoNames)",
 };
 const FILL_LAYERS = ["ov-fill", "ov-fill-pending", "gn-fill"] as const;
+const FILL_IDS: string[] = [...FILL_LAYERS];
 const MAX_LABELS = 70;
 
 function fillExpression(
@@ -901,6 +905,18 @@ const AtlasMap = forwardRef<AtlasMapHandle, Props>(function AtlasMap(props, ref)
     }
   }, [dataVersion, ready, units, level]);
 
+  /** Electoral districts do not nest in p-codes; the overview geometry says which is which. */
+  const edOf = useCallback(
+    (gn: string) => {
+      const district = gn.slice(0, 4);
+      return (
+        store.current.overview?.features.find((f) => f.properties.district === district)
+          ?.properties.ed ?? null
+      );
+    },
+    [],
+  );
+
   return (
     <div className="atlas-map">
       <div className="atlas-canvas" ref={container} aria-hidden="true" />
@@ -911,6 +927,16 @@ const AtlasMap = forwardRef<AtlasMapHandle, Props>(function AtlasMap(props, ref)
           saveBasemap(next);
           setBasemapState(next);
         }}
+      />
+      <PopulationDots
+        mapRef={mapRef}
+        ready={ready}
+        theme={basemap === "osm" ? "light" : props.theme}
+        colors={props.dotsByCrowding ? null : props.colors}
+        fills={FILL_IDS}
+        before="mesh"
+        unitOf={level === "ed" ? edOf : undefined}
+        disabled={Boolean(finestUrl)}
       />
       {props.commuting ? <CommutingOverlay map={ready ? mapRef.current : null} theme={props.theme} /> : null}
       <div className="atlas-tip" ref={tip} hidden aria-hidden="true">
