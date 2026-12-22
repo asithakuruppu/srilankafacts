@@ -89,3 +89,15 @@ schemes:
     notes: >
       Modelled from Facebook users with location services on (March 2023, 15 Sri Lanka zones). Not an
       official unit; never joined to admin units by name (Rule 5). See catalog/datasets/meta-commuting-zones.yaml.
+  - id: gadm
+    name: GADM areas (as used in Meta movement files)
+    authority: GADM
+    id_prefix: LKA.          # GADM GID_2, e.g. LKA.2.17_1
+    levels:
+      - {level: 2, id: "2", name: GADM level 2}
+    nests_in_admin: unknown  # no crosswalk built yet
+    derived: false
+    stage: "3+"
+    notes: >
+      Third-party ids, version assumed 4.1. No GADM boundaries are held. Never joined to admin units
+      without a reviewed crosswalk (Rule 5).
