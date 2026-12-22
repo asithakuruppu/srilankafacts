@@ -34,12 +34,14 @@ body:has(.atlas) .brand small {
   display: none;
 }
 
-body:has(.atlas) .preview-banner {
+body:has(.atlas) .preview-banner,
+body:has(.start) .preview-banner {
   font-size: 0.72rem;
   padding: 0.22rem 0;
 }
 
-body:has(.atlas) .preview-banner .shell {
+body:has(.atlas) .preview-banner .shell,
+body:has(.start) .preview-banner .shell {
   max-width: none;
   white-space: nowrap;
   overflow: hidden;
