@@ -1020,6 +1020,7 @@ def export(
     units_dir: Path | None = None,
     stat_tables_dir: Path | None = None,
     travel_time_dir: Path | None = None,
+    commuting_dir: Path | None = None,
     tiles_dir: Path | None = None,
 ) -> dict[str, Any]:
     """Write the bundle. `public=True` builds the bundle for a public site: it needs a
@@ -1134,5 +1135,13 @@ def export(
         if tiles_dir is not None
         else {"available": False, "reason": "no --tiles-dir given"}
     )
+    # Commuting zones (Data for Good at Meta, CC BY): modelled zones, no flows. Own folder, own
+    # attribution; carried by public bundles.
+    if commuting_dir is not None:
+        from slf import commuting_zones
+
+        manifest["commuting"] = commuting_zones.web_files(commuting_dir, target)
+    else:
+        manifest["commuting"] = {"available": False, "reason": "no --commuting-dir given"}
     _dump(target / "manifest.json", manifest)
     return manifest

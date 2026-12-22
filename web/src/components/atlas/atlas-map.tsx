@@ -6,6 +6,7 @@ import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from "re
 import type { GeoJSONSource, Map as MapLibreMap, RasterTileSource } from "maplibre-gl";
 
 import BasemapSwitch from "@/components/atlas/basemap-switch";
+import CommutingOverlay from "@/components/atlas/commuting-overlay";
 import {
   basemapStyle,
   OSM_FILL_OPACITY,
@@ -105,6 +106,8 @@ type Props = {
   onError: (message: string) => void;
   /** Named public features of the district in view, drawn from zoom 11. */
   points?: FeaturePoint[] | null;
+  /** Offer the commuting-zones overlay (only drawn if the bundle carries it). */
+  commuting?: boolean;
   /** Native-resolution raster tiles drawn over the area fills (D-067). */
   finest?: { url: string; attribution: string; maxZoom: number } | null;
 };
@@ -909,6 +912,7 @@ const AtlasMap = forwardRef<AtlasMapHandle, Props>(function AtlasMap(props, ref)
           setBasemapState(next);
         }}
       />
+      {props.commuting ? <CommutingOverlay map={ready ? mapRef.current : null} theme={props.theme} /> : null}
       <div className="atlas-tip" ref={tip} hidden aria-hidden="true">
         <strong />
         <span />

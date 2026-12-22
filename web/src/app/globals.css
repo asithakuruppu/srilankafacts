@@ -2134,6 +2134,78 @@ main:focus {
   outline: 2px solid var(--ink);
   outline-offset: -2px;
 }
+/* Commuting-zones toggle and card, on the left under the atlas's lens and indicator controls
+   (the atlas panel covers the right-hand side). */
+.commuting {
+  position: absolute;
+  top: 138px;
+  left: 14px;
+  z-index: 7;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  max-width: min(300px, calc(100% - 24px));
+}
+.commuting > button[type="button"] {
+  font: inherit;
+  font-size: 0.8rem;
+  padding: 6px 10px;
+  border: var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+}
+.commuting > button.is-active[type="button"] {
+  background: var(--ink);
+  color: var(--surface);
+}
+.commuting-card {
+  max-height: 45vh;
+  overflow: auto;
+  padding: 8px 10px;
+  border: var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.8rem;
+}
+.commuting-card p {
+  margin: 0 0 6px;
+}
+.commuting-card ul {
+  margin: 4px 0;
+  padding-left: 16px;
+}
+.commuting-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  list-style: none;
+}
+.commuting-card .commuting-list {
+  padding-left: 0;
+}
+.commuting-card .commuting-list button[type="button"] {
+  font: inherit;
+  border: var(--border);
+  background: transparent;
+  color: var(--ink);
+  padding: 2px 6px;
+  cursor: pointer;
+}
+.commuting-credit {
+  color: var(--ink-muted, inherit);
+}
+/* Small screens: keep the map visible; the card scrolls. */
+@media (max-width: 860px) {
+  .commuting {
+    top: 112px;
+  }
+  .commuting-card {
+    max-height: 92px;
+  }
+}
+
 .maplibregl-ctrl-attrib {
   font-size: 0.7rem;
 }
