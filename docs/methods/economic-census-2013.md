@@ -24,6 +24,8 @@ swift scripts/pdf_pages.swift data/raw/dcs/dcs-economic-census-2013/<time>/Econo
 uv run slf economic-census build
 ```
 
+First snapshot: 2026-12-22, sha256 `9dbf3d49f7c5…`.
+
 Output: `data/build/economic-census/dcs-economic-census-2013/` (observations and `qa.md`).
 
 ## Rules
@@ -37,5 +39,7 @@ Output: `data/build/economic-census/dcs-economic-census-2013/` (observations and
 - Divisions since split keep their 2012 ids (`LK-ADM3-V2012-…`, 8 rows), as in
   [boundary change 2012–2024](boundary-change-2012-2024.md). That the 2013 divisions are the 2012
   ones is an assumption, supported by the 331 rows pairing one-to-one.
+- The 8 historical ids are defined only by the succession relations, not as rows in the geography
+  spine, so a map layer would need their 2012 boundaries first.
 - "Kalmunai Muslim" has no spine id (D-022); "Kalmunai Tamil" is taken to be DCS 5221.
 - Values are `machine_extracted`; none was compared with a page image.
