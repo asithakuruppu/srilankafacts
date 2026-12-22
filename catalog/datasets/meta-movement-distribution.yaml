@@ -1,0 +1,34 @@
+id: meta-movement-distribution
+source: meta-data-for-good
+title: "Movement Distribution: how far people move from home (Data for Good at Meta)"
+landing_page: https://data.humdata.org/dataset/movement-distribution
+pipeline_module: slf.spatial.acquire
+schedule: manual
+geography_scheme: gadm
+geography_vintage: "4.1"
+reference_period: '2026'
+rights: inherit
+spatial:
+  support: area
+  scheme: gadm
+  level: "2"
+  vintage: "4.1"
+  coverage: LK
+  measured_in: null
+  positional_accuracy: null
+  crs_source: not_applicable
+  resolution: null
+  information_unit: facebook-users-location-services
+  information_count: null
+  derived_by: null
+indicators: []
+cross_checks: []
+status: proposed
+notes: >
+  Raw snapshots only, taken 2026-12-23 (manifest catalog/acquisition/spatial-manifest.csv): six
+  global half-month CSVs and Meta's readme. Meta keeps only up to 90 days, so later files must be
+  snapshotted while they are listed. Sri Lanka rows: 323 areas at polygon_level 2, 92 days from 2026-09-01 to 2026-12-01, share of
+  location pings in four distance bands from home (0, under 10 km, 10-100 km, 100+ km). Shares of a
+  biased, differentially private sample; not commuting and not counts of people. Area ids are GADM
+  (assumed 4.1, not stated in the file) and need a reviewed crosswalk to DS ids before any use
+  (rule 5). Adjacent files share a boundary day. Not used in any release.

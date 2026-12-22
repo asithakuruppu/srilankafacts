@@ -12,5 +12,6 @@ Intended uses assessed everywhere: (1) display on the website; (2) redistributio
 | [nsdi-admin-boundaries](nsdi-admin-boundaries.md) | `unclear` | No terms; cross-check only; contains personal data we never collect |
 | [dcs-economic-census-2013](dcs-economic-census-2013.md) | `unclear` (inherit) | No reuse statement found in the report; not published |
 | [meta-commuting-zones](meta-commuting-zones.md) | `open`, CC BY (version unconfirmed), commercial yes | Permitted with attribution; Meta's own page not yet read |
+| [meta-movement-distribution](meta-movement-distribution.md) | `open`, CC BY (version unconfirmed) | Raw snapshots only; readme not yet read |
 | [osm-sri-lanka](osm-sri-lanka.md) | `permitted_with_conditions`, ODbL-1.0 | Permitted with attribution; derived databases stay ODbL |
 | [election-results](election-results.md) | `unclear` | No terms on elections.gov.lk; publication needs a lead decision (proposed D-039). No PD boundaries or GN-per-PD list with rights; nuuuwan `lk_elections`/`gig-data` unlicensed, internal QA only (proposed D-040) |
