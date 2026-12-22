@@ -1,0 +1,39 @@
+id: fao-eve-flood-exposure
+source: fao
+title: Flood exposure every ten days by district (FAO EVE)
+landing_page: https://data.humdata.org/dataset/fao-eve-flood-exposure
+pipeline_module: slf.new_sources
+schedule: manual
+geography_scheme: admin
+geography_vintage: null
+reference_period: null
+rights:
+  status: open
+  licence: CC BY
+  commercial_reuse: 'yes'
+  attribution: FAO, Earth observation flood exposure (EVE)
+  evidence:
+  - https://data.humdata.org/dataset/fao-eve-flood-exposure (licence on HDX, read 2026-12-23)
+  last_reviewed: '2026-12-23'
+spatial:
+  support: area
+  scheme: admin
+  level: district
+  vintage: null
+  coverage: LK
+  measured_in: null
+  positional_accuracy: null
+  crs_source: null
+  resolution: null
+  information_unit: null
+  information_count: null
+  derived_by: null
+indicators:
+- flood_exposed_area
+- flood_exposed_cropland
+- flood_exposed_people
+- flood_exposed_livestock
+- flood_cloud_share
+cross_checks: []
+status: active
+notes: 'Modelled exposure, not people affected. Private; no publication decision. Method: docs/methods/new-sources.md.'

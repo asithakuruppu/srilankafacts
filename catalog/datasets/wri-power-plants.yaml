@@ -1,0 +1,36 @@
+id: wri-power-plants
+source: wri
+title: 'Global Power Plant Database v1.3: Sri Lanka'
+landing_page: https://datasets.wri.org/dataset/globalpowerplantdatabase
+pipeline_module: slf.new_sources
+schedule: manual
+geography_scheme: null
+geography_vintage: null
+reference_period: '2018'
+rights:
+  status: open
+  licence: CC BY 4.0
+  commercial_reuse: 'yes'
+  attribution: Global Energy Observatory, Google, KTH, Enipedia, World Resources Institute
+  evidence:
+  - https://github.com/wri/global-power-plant-database (README, licence CC BY 4.0, read 2026-12-23)
+  last_reviewed: '2026-12-23'
+spatial:
+  support: point
+  scheme: null
+  level: null
+  vintage: null
+  coverage: LK
+  measured_in: null
+  positional_accuracy: not stated
+  crs_source: EPSG:4326
+  resolution: null
+  information_unit: null
+  information_count: null
+  derived_by: null
+indicators:
+- power_plants_listed
+- power_plant_capacity_listed
+cross_checks: []
+status: active
+notes: 'No longer updated; later plants are missing. Private; no publication decision. Method: docs/methods/new-sources.md.'

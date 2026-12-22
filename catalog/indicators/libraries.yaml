@@ -1,0 +1,18 @@
+id: libraries
+name: "Libraries"
+short_name: "Libraries"
+topic: [education]
+measure_type: count
+unit: libraries
+universe: libraries
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Libraries of each type.
+source_definition_ref: "dcs-statistical-abstract-2024 (catalog/datasets/dcs-statistical-abstract-2024.yaml)"
+methodology_notes: docs/methods/new-sources.md

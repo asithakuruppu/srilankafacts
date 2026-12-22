@@ -1,0 +1,36 @@
+id: ntc-transport-statistics
+source: ntc
+title: 'Transport statistics 2025: road length and vehicle registration by province'
+landing_page: https://ntc.gov.lk
+pipeline_module: slf.new_sources
+schedule: manual
+geography_scheme: admin
+geography_vintage: null
+reference_period: null
+rights:
+  status: unclear
+  licence: null
+  commercial_reuse: unknown
+  attribution: National Transport Commission; Road Development Authority; Department of Motor Traffic
+  evidence: []
+  last_reviewed: '2026-12-23'
+spatial:
+  support: area
+  scheme: admin
+  level: province
+  vintage: null
+  coverage: LK
+  measured_in: null
+  positional_accuracy: null
+  crs_source: null
+  resolution: null
+  information_unit: null
+  information_count: null
+  derived_by: null
+indicators:
+- road_length
+- new_vehicle_registrations
+cross_checks: []
+status: active
+notes: 'Road length has misprints in the source; figures that fail both sums are withheld. Private; no
+  publication decision. Method: docs/methods/new-sources.md.'

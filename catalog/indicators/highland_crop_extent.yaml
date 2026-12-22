@@ -1,0 +1,18 @@
+id: highland_crop_extent
+name: "Highland crop extent"
+short_name: "Highland crop extent"
+topic: [agriculture]
+measure_type: count
+unit: hectares
+universe: highland_crops
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: neutral
+distribution: downloads_only
+decimals: 1
+sensitivity: public
+definition: >
+  Area sown with each highland crop in the season.
+source_definition_ref: "dcs-statistical-abstract-2024 (catalog/datasets/dcs-statistical-abstract-2024.yaml)"
+methodology_notes: docs/methods/new-sources.md

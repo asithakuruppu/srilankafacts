@@ -1,0 +1,18 @@
+id: flood_exposed_cropland
+name: "Flooded cropland (FAO)"
+short_name: "Flooded cropland (FAO)"
+topic: [hazard]
+measure_type: count
+unit: square kilometres
+universe: land_area_measured
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: worse
+distribution: downloads_only
+decimals: 1
+sensitivity: public
+definition: >
+  Cropland estimated as flooded in the ten days.
+source_definition_ref: "fao-eve-flood-exposure (catalog/datasets/fao-eve-flood-exposure.yaml)"
+methodology_notes: docs/methods/new-sources.md

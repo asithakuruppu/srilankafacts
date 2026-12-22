@@ -1,0 +1,35 @@
+id: worldbank-real-time-prices
+source: worldbank
+title: Real time food prices by market, Sri Lanka
+landing_page: https://data.humdata.org/dataset/sri-lanka-real-time-prices
+pipeline_module: slf.new_sources
+schedule: manual
+geography_scheme: null
+geography_vintage: null
+reference_period: null
+rights:
+  status: open
+  licence: CC BY
+  commercial_reuse: 'yes'
+  attribution: World Bank Real Time Prices (Andrée 2021)
+  evidence:
+  - https://data.humdata.org/dataset/sri-lanka-real-time-prices (licence on HDX, read 2026-12-23)
+  last_reviewed: '2026-12-23'
+spatial:
+  support: point
+  scheme: null
+  level: null
+  vintage: null
+  coverage: LK
+  measured_in: null
+  positional_accuracy: rounded to 0.01 degree
+  crs_source: EPSG:4326
+  resolution: null
+  information_unit: null
+  information_count: null
+  derived_by: null
+indicators: []
+cross_checks: []
+status: active
+notes: 'Mostly model estimates. Overlaps with wfp-food-prices. Private; no publication decision. Method:
+  docs/methods/new-sources.md.'

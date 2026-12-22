@@ -67,6 +67,17 @@ schemes:
       - {level: 1, id: station_area, name: Police station area}
     nests_in_admin: unknown
     stage: "3+"
+  - id: fisheries
+    name: Fishing districts
+    authority: Ministry of Fisheries
+    id_prefix: LK-FD-
+    levels:
+      - {level: 0, id: district, name: Fishing district}
+    nests_in_admin: "no"     # for example Chilaw and Negombo are not administrative districts
+    stage: "3+"
+    notes: >
+      15 names from Statistical Abstract 2024 table 5.34. No boundaries held; never joined to
+      administrative districts of the same name (Rule 5).
   - id: grid
     name: H3 hexagonal cells (derived)
     authority: null

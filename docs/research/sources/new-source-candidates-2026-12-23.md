@@ -1,6 +1,8 @@
 # More sources not yet covered (scan of 2026-12-23)
 
-Official, UN and global sources that this project does not use and has not assessed. It adds to the [November shortlist](new-source-candidates-2026-11-22.md) and the [research-paper scan](research-paper-datasets-2026-12-23.md). Nothing was ingested.
+Official, UN and global sources that this project does not use and has not assessed. It adds to the [November shortlist](new-source-candidates-2026-11-22.md) and the [research-paper scan](research-paper-datasets-2026-12-23.md). 
+
+**Update, 2026-12-23:** the datasets here have since been ingested as private builds, except UCDP, the CBSL land index and IOM. See the [method](../../methods/new-sources.md), [rights memo](../rights/new-sources.md) and [QA reports](../../qa/new-sources-2026-12-23/).
 
 **Legend:** ✅ read or tested by me today · 🟡 stated by the source or a search result, not checked · ❌ not found or failed · ❓ assumption or open question.
 
@@ -22,7 +24,7 @@ None of these has a confirmed licence ❓.
 
 | # | Source | What it adds | Level and period | Caution |
 |---|---|---|---|---|
-| 1 | [Irrigation Department gauge layer](https://services3.arcgis.com/J7ZFXmR8rSmQ3FGf/arcgis/rest/services/gauges_2_view/FeatureServer/0) (from its [dashboard](https://www.arcgis.com/apps/dashboards/2cffe83c9ff5497d97375498bdf3ff38)) | Water level, rainfall, and alert, minor and major flood thresholds, with coordinates ✅ | Gauge points; about 6,440 readings, 16 to 23 Dec 2026 ✅ | Licence and credit fields are blank ✅. A second layer lists 41 stations ✅. Units and datum not stated in what I read ❓ |
+| 1 | [Irrigation Department gauge layer](https://services3.arcgis.com/J7ZFXmR8rSmQ3FGf/arcgis/rest/services/gauges_2_view/FeatureServer/0) (from its [dashboard](https://www.arcgis.com/apps/dashboards/2cffe83c9ff5497d97375498bdf3ff38)) | Water level, rainfall, and alert, minor and major flood thresholds, with coordinates ✅ | Gauge points; about 6,440 readings, 16 to 23 Dec 2026 ✅ | Licence and credit fields are blank ✅. A second layer lists 41 stations ✅. Units are in the station layer: metres, except feet at Nagalagam Street ✅ |
 | 1b | Hydrological Annuals, such as [2021/22](https://irrigation.gov.lk/web/images/Publications/Hydrologyical_Annual_2021-22.pdf) | Past river level, flow and rainfall 🟡 | Gauges, 2013/14 to 2021/22 🟡 | PDF, not opened today |
 | 2 | [Police statistics](https://police.lk/statistics/) | 29 grave crime types by [police division, 2023](https://police.lk/wp-content/uploads/2026/03/Distribution-of-Grave-Crimes-FROM-01.01.2023-TO-31.12.2023.pdf) ✅; a 2022 file is listed ✅ | 45 territorial divisions plus 7 special units | Police divisions are **not** districts and need their own geography (rule 5). Recorded crime is not all crime |
 | 3 | [DCS Statistical Abstract 2024](https://www.statistics.gov.lk/abstract2024/chapter2) | See the table below | Mostly district, to 2023 | DCS terms unclear, as for our other DCS data |
@@ -43,8 +45,8 @@ I opened the seven tables marked ✅, plus 15.3 and 15.4. The others are read fr
 | Libraries by type | [7.20](https://www.statistics.gov.lk/abstract2024/CHAP7/7.20.pdf) ✅ | District | 2022 to 2023 |
 | Farm-gate paddy price (Samba) | [8.5](https://www.statistics.gov.lk/abstract2024/CHAP8/8.5.pdf) ✅ | District, many blanks | 2019 to 2023 |
 | Municipal councils: area, voters, members, staff | [15.1](https://www.statistics.gov.lk/abstract2024/CHAP15/15.1.pdf) ✅ | Each municipal council | 2023 |
-| Literacy | 14.2 to 14.7 🟡 | District | Varies |
-| Registered electors | 16.5 🟡 | Polling division | 2019 to 2023 |
+| Literacy | 14.2 ✅ (correction: 14.4 to 14.7 are school tables, not literacy) | District | 2012 |
+| Registered electors | 16.5 ✅ | Polling division | 2019 to 2023 |
 
 Two limits: council **revenue** (15.4) is a national total by council type, not per council ✅, and pradeshiya sabha figures (15.3) are by province only ✅.
 
@@ -62,7 +64,7 @@ Two limits: council **revenue** (15.4) is a national total by council type, not 
 | 12 | [GBIF](https://www.gbif.org/country/LK/summary) | 2.78 million located species records ✅ | Points | Per record: about 2.5 million are CC BY or CC0; 276,803 are non-commercial, exclude ✅ | Shows where observers go, not where species live |
 | 13 | [WRI power plants](https://github.com/wri/global-power-plant-database) | 48 plants: fuel, capacity, location ✅ | Points | CC BY 4.0 ✅ | Old; generation estimates stop at 2017 |
 | 14 | [WorldPop age and sex, R2025A](https://data.humdata.org/dataset/worldpop-age-and-gender-structures-2015-2030-lka) (listed) | People by age and sex ✅ | 100 m and 1 km, yearly 2015 to 2030 ✅ | CC BY ✅ | Modelled, and later years are projections |
-| 15 | [SatPM](https://www.satpm.org/) fine particles (PM2.5) | Island-wide air pollution; we hold Western Province only | About 1 km, 1998 to 2024 🟡 | CC BY 4.0 🟡 | Modelled. The licence did not show on the page I opened |
+| 15 | [SatPM](https://www.satpm.org/) fine particles (PM2.5) | Island-wide air pollution; we hold Western Province only | About 1 km, 1998 to 2024 🟡 | CC BY 4.0 ✅ (stated on satpm.org) | Modelled |
 | 16 | [UCDP conflict events](https://ucdp.uu.se/downloads/) (HDX version listed) | 4,581 events with location precision codes ✅ | Points, 1989 to 2019 ✅ | CC BY 4.0 ✅ | Very sensitive, and many locations are approximate. Recommend not using it without a lead decision (rule 12) |
 
 Smaller items: [IOM displacement data](https://data.humdata.org/dataset/lka-iom-dtm-from-api) has 121 rows for Cyclone Ditwah in December 2025 ✅, but IOM reserves its rights ✅. The UK's [environmental data centre](https://www.data.gov.uk/) lists eastern river networks, Karainagar groundwater (seven wells) and Kayankerni water quality ✅; these cover small areas.

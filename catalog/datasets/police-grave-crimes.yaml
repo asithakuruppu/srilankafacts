@@ -1,0 +1,35 @@
+id: police-grave-crimes
+source: sri-lanka-police
+title: Grave crimes by police division, 2022 and 2023
+landing_page: https://www.police.lk
+pipeline_module: slf.new_sources
+schedule: manual
+geography_scheme: police
+geography_vintage: null
+reference_period: null
+rights:
+  status: unclear
+  licence: null
+  commercial_reuse: unknown
+  attribution: Sri Lanka Police
+  evidence: []
+  last_reviewed: '2026-12-23'
+spatial:
+  support: area
+  scheme: police
+  level: division
+  vintage: null
+  coverage: LK
+  measured_in: null
+  positional_accuracy: null
+  crs_source: null
+  resolution: null
+  information_unit: null
+  information_count: null
+  derived_by: null
+indicators:
+- recorded_grave_crimes
+cross_checks: []
+status: active
+notes: '52 rows: 45 divisions and 7 special units. No boundary held. The suicide tables on the same page
+  were left out as sensitive. Private; no publication decision. Method: docs/methods/new-sources.md.'

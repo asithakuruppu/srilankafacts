@@ -1,0 +1,19 @@
+id: tourist_rooms
+name: "Rooms in registered tourist accommodation"
+short_name: "Rooms in registered tourist accommodation"
+topic: [economy]
+measure_type: count
+unit: rooms
+universe: registered_tourist_accommodation
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Rooms in accommodation registered with the Sri Lanka Tourism Development Authority. Unregistered
+  places are not counted.
+source_definition_ref: "sltda-tourist-rooms (catalog/datasets/sltda-tourist-rooms.yaml)"
+methodology_notes: docs/methods/new-sources.md

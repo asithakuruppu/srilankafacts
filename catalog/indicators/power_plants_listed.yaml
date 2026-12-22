@@ -1,0 +1,18 @@
+id: power_plants_listed
+name: "Power plants listed"
+short_name: "Power plants listed"
+topic: [energy]
+measure_type: count
+unit: plants
+universe: mapped_features
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Power plants in the WRI database, by main fuel. An old list: later plants are missing.
+source_definition_ref: "wri-power-plants (catalog/datasets/wri-power-plants.yaml)"
+methodology_notes: docs/methods/new-sources.md

@@ -1,0 +1,36 @@
+id: heigit-road-surface
+source: heigit
+title: Road surface type for OpenStreetMap roads, Sri Lanka (HeiGIT, 2024)
+landing_page: https://data.humdata.org/dataset/sri-lanka-road-surface-data
+pipeline_module: slf.new_sources
+schedule: manual
+geography_scheme: null
+geography_vintage: null
+reference_period: '2024'
+rights:
+  status: permitted_with_conditions
+  licence: ODbL
+  commercial_reuse: 'yes'
+  attribution: HeiGIT; © OpenStreetMap contributors; Mapillary
+  evidence:
+  - https://data.humdata.org/dataset/sri-lanka-road-surface-data (licence on HDX, read 2026-12-23)
+  last_reviewed: '2026-12-23'
+spatial:
+  support: line
+  scheme: null
+  level: null
+  vintage: null
+  coverage: LK
+  measured_in: null
+  positional_accuracy: not stated
+  crs_source: EPSG:4326
+  resolution: null
+  information_unit: null
+  information_count: null
+  derived_by: null
+indicators:
+- road_length_by_surface
+cross_checks: []
+status: active
+notes: 'Share-alike database licence: keep apart from data we could not share under ODbL. Private; no
+  publication decision. Method: docs/methods/new-sources.md.'

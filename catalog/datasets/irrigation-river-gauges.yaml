@@ -1,0 +1,35 @@
+id: irrigation-river-gauges
+source: irrigation-department
+title: River gauge levels and rainfall, Irrigation Department (rolling week)
+landing_page: https://www.arcgis.com/apps/dashboards/2cffe83c9ff5497d97375498bdf3ff38
+pipeline_module: slf.new_sources
+schedule: weekly
+geography_scheme: null
+geography_vintage: null
+reference_period: '2026'
+rights:
+  status: unclear
+  licence: null
+  commercial_reuse: unknown
+  attribution: Irrigation Department, Sri Lanka
+  evidence: []
+  last_reviewed: '2026-12-23'
+spatial:
+  support: point
+  scheme: null
+  level: null
+  vintage: null
+  coverage: LK
+  measured_in: null
+  positional_accuracy: not stated
+  crs_source: EPSG:4326
+  resolution: null
+  information_unit: null
+  information_count: null
+  derived_by: null
+indicators: []
+cross_checks: []
+status: active
+notes: 'The layer keeps about one week, so capture it at least weekly: slf new-sources gauges. Raw readings,
+  not quality-checked. Not a flood warning service. Staff account names are not collected. Private; no
+  publication decision. Method: docs/methods/new-sources.md.'

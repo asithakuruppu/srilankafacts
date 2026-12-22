@@ -1,0 +1,19 @@
+id: recorded_grave_crimes
+name: "Grave crimes recorded by police"
+short_name: "Grave crimes recorded by police"
+topic: [safety]
+measure_type: count
+unit: cases
+universe: recorded_crimes
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Grave crimes recorded in the year, by crime type and police division. Recorded crime depends on
+  reporting and recording, and is not all crime.
+source_definition_ref: "police-grave-crimes (catalog/datasets/police-grave-crimes.yaml)"
+methodology_notes: docs/methods/new-sources.md

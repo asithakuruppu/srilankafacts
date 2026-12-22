@@ -1,0 +1,19 @@
+id: pm25_satellite
+name: "Fine particles in air, PM2.5 (satellite model)"
+short_name: "Fine particles in air, PM2.5 (satellite model)"
+topic: [environment]
+measure_type: mean
+unit: micrograms per cubic metre
+universe: ambient_air
+numerator: null
+denominator: null
+aggregation: none
+higher_is: worse
+distribution: downloads_only
+decimals: 1
+sensitivity: public
+definition: >
+  Yearly mean PM2.5 near the ground, mean over the place, from satellites, a chemistry model and
+  ground stations.
+source_definition_ref: "satpm-pm25-annual (catalog/datasets/satpm-pm25-annual.yaml)"
+methodology_notes: docs/methods/new-sources.md

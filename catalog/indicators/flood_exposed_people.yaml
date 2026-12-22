@@ -1,0 +1,19 @@
+id: flood_exposed_people
+name: "People living in flooded areas (FAO estimate)"
+short_name: "People living in flooded areas (FAO estimate)"
+topic: [hazard]
+measure_type: count
+unit: persons
+universe: population
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: worse
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Modelled number of people whose location was estimated as flooded in the ten days. Not a count
+  of people affected.
+source_definition_ref: "fao-eve-flood-exposure (catalog/datasets/fao-eve-flood-exposure.yaml)"
+methodology_notes: docs/methods/new-sources.md

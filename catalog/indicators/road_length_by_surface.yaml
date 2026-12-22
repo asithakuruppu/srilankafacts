@@ -1,0 +1,19 @@
+id: road_length_by_surface
+name: "Road length by surface"
+short_name: "Road length by surface"
+topic: [transport]
+measure_type: count
+unit: kilometres
+universe: mapped_roads
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: neutral
+distribution: downloads_only
+decimals: 2
+sensitivity: public
+definition: >
+  Length of OpenStreetMap roads that are paved, unpaved or of unknown surface. Tagged by mappers
+  first, otherwise predicted from street photos.
+source_definition_ref: "heigit-road-surface (catalog/datasets/heigit-road-surface.yaml)"
+methodology_notes: docs/methods/new-sources.md

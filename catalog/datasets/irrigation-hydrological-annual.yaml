@@ -1,0 +1,34 @@
+id: irrigation-hydrological-annual
+source: irrigation-department
+title: Hydrological Annual 2021/22, Irrigation Department
+landing_page: https://irrigation.gov.lk
+pipeline_module: slf.new_sources
+schedule: manual
+geography_scheme: null
+geography_vintage: null
+reference_period: null
+rights:
+  status: unclear
+  licence: null
+  commercial_reuse: unknown
+  attribution: Irrigation Department, Sri Lanka
+  evidence: []
+  last_reviewed: '2026-12-23'
+spatial:
+  support: point
+  scheme: null
+  level: null
+  vintage: null
+  coverage: LK
+  measured_in: null
+  positional_accuracy: not stated
+  crs_source: unconfirmed
+  resolution: null
+  information_unit: null
+  information_count: null
+  derived_by: null
+indicators: []
+cross_checks: []
+status: active
+notes: 'Raw PDF only; not read. Holds checked daily flows for gauged rivers. Private; no publication decision.
+  Method: docs/methods/new-sources.md.'

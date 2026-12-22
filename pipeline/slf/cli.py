@@ -1771,6 +1771,73 @@ def research_layers_build(
         raise typer.Exit(1)
 
 
+new_app = typer.Typer(help="Datasets from the 2026-12-23 source scan.", no_args_is_help=True)
+app.add_typer(new_app, name="new-sources")
+
+
+@new_app.command("gauges")
+def new_sources_gauges() -> None:
+    """Capture the river gauge readings on show now. Run at least weekly: older ones vanish."""
+    from slf import new_sources_files
+
+    for ref in new_sources_files.snapshot_gauges(from_env()):
+        typer.echo(f"snapshot {ref.key} sha256={ref.sha256}")
+
+
+@new_app.command("snapshot")
+def new_sources_snapshot(
+    only: Annotated[str | None, typer.Option(help="One dataset id; default all.")] = None,
+    catalog_root: Annotated[Path, typer.Option(help="Catalogue folder.")] = Path("../catalog"),
+) -> None:
+    """Fetch the source files into raw/ (about 3 GB; skips files already held)."""
+    import csv
+
+    from slf import new_sources_files
+
+    with (catalog_root / "geographies/codes/gadm41-gid1.csv").open(encoding="utf-8") as f:
+        gadm = [r["external_code"] for r in csv.DictReader(f)]
+    for ref in new_sources_files.snapshot(from_env(), only, gadm):
+        typer.echo(f"snapshot {ref.key} sha256={ref.sha256}")
+
+
+@new_app.command("build")
+def new_sources_build(
+    only: Annotated[list[str] | None, typer.Option(help="Dataset ids; default all.")] = None,
+    raw_root: Annotated[Path, typer.Option(help="Folder holding raw/<source>/<dataset>/.")] = Path(
+        "./data/raw"
+    ),
+    catalog_root: Annotated[Path, typer.Option(help="Catalogue folder.")] = Path("../catalog"),
+    spine_dir: Annotated[Path, typer.Option(help="Geography spine build folder.")] = Path(
+        "./data/build/geography-spine"
+    ),
+    words_dir: Annotated[
+        Path, typer.Option(help="Output of scripts/pdf_words.swift: <dir>/<dataset>/<pdf>.tsv")
+    ] = Path("./data/build/new-sources/words"),
+    out_dir: Annotated[Path, typer.Option(help="Output folder.")] = Path(
+        "./data/build/new-sources"
+    ),
+) -> None:
+    """Build private observations and point tables, with a QA report each."""
+    from slf import new_sources
+
+    failed = False
+    for out, errors in new_sources.build(
+        raw_root=raw_root,
+        catalog_root=catalog_root,
+        spine_dir=spine_dir,
+        words_dir=words_dir,
+        out_dir=out_dir,
+        only=only or (),
+    ):
+        bad = [f"{name}: {detail}" for name, ok, detail in out.checks if not ok] + errors
+        failed = failed or bool(bad)
+        typer.echo(f"{out.dataset}: {len(out.frame):,} observations, {len(bad)} problems")
+        for line in bad:
+            typer.echo(f"  FAILED: {line}", err=True)
+    if failed:
+        raise typer.Exit(1)
+
+
 stat_app = typer.Typer(help="Statistical tables (HIES, LFS, paddy).", no_args_is_help=True)
 app.add_typer(stat_app, name="stat-tables")
 

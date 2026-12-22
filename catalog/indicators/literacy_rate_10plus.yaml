@@ -1,0 +1,18 @@
+id: literacy_rate_10plus
+name: "Literacy rate, 10 years and over"
+short_name: "Literacy rate, 10 years and over"
+topic: [education]
+measure_type: share
+unit: percent
+universe: population_10plus
+numerator: null
+denominator: null
+aggregation: none
+higher_is: neutral
+distribution: downloads_only
+decimals: 1
+sensitivity: public
+definition: >
+  People aged 10 and over who are literate, census 2012, by sex.
+source_definition_ref: "dcs-statistical-abstract-2024 (catalog/datasets/dcs-statistical-abstract-2024.yaml)"
+methodology_notes: docs/methods/new-sources.md

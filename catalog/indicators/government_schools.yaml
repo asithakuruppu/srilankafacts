@@ -1,0 +1,18 @@
+id: government_schools
+name: "Government schools"
+short_name: "Government schools"
+topic: [education]
+measure_type: count
+unit: schools
+universe: government_schools
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Government schools in the district.
+source_definition_ref: "dcs-statistical-abstract-2024 (catalog/datasets/dcs-statistical-abstract-2024.yaml)"
+methodology_notes: docs/methods/new-sources.md

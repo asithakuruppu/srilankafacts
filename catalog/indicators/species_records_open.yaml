@@ -1,0 +1,19 @@
+id: species_records_open
+name: "Species records (open licence)"
+short_name: "Species records (open licence)"
+topic: [environment]
+measure_type: count
+unit: records
+universe: species_records
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Located species records under CC0 or CC BY held by GBIF, by class. Shows where observers go, not
+  where species live.
+source_definition_ref: "gbif-occurrence-counts (catalog/datasets/gbif-occurrence-counts.yaml)"
+methodology_notes: docs/methods/new-sources.md
