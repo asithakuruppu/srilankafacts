@@ -702,9 +702,9 @@ These were stated by you or are standing rules in [brainstorm-decisions.md](../b
 - **Revisit when:** a bus or rail timetable with clear rights appears (D-052); a fresher open flight-route set with a clear licence is found (AeroSCOPE 2019 is a candidate, licence unverified); a server exists (S01); or G04 tiles change the data budget.
 
 ## D-068: Show Meta commuting zones as an atlas overlay
-- **Status:** Proposed · 2026-12-22 (agent proposal; the lead asked for the overlay: "yes, add the zones to the atlas map as an overlay")
+- **Status:** Accepted · 2026-12-22 (lead: "Accept and merge"; proposed by the agent after the lead asked for the overlay)
 - **Context:** No open commuter origin-destination data for Sri Lanka was found (`docs/research/commuter-data-scan-2026-12-18.md`). Data for Good at Meta publishes commuting zones under CC BY (`docs/research/rights/meta-commuting-zones.md`).
-- **Decision (proposed):** an off-by-default "Commuting zones" outline layer on the atlas, built by `slf commuting-zones`, with its caveats, attribution and district area shares beside it. Zones are context only: never joined to admin units, never shown as flows or commuter counts.
+- **Decision:** an off-by-default "Commuting zones" outline layer on the atlas, built by `slf commuting-zones`, with its caveats, attribution and district area shares beside it. Zones are context only: never joined to admin units, never shown as flows or commuter counts.
 - **Alternatives:** a separate page; no display until the licence version and Meta's terms are read.
 - **Consequences:** the atlas bundle gains `commuting/` (about 36 KB). Zone names can mislead (the "Colombo" zone is mostly Gampaha district), so the card shows district shares.
 - **Revisit when:** a source with commuter flows and recorded rights is held, or Meta publishes a newer release.
