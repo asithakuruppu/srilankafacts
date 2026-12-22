@@ -719,6 +719,14 @@ These were stated by you or are standing rules in [brainstorm-decisions.md](../b
 - **Consequences:** one large static file; no visitor IP reaches the OSM tile servers from this view; the street basemap is styled by us (roads, water, land use), so it will look plainer than the OSM house style.
 - **Revisit when:** G04 tiles land (the same PMTiles pipeline could serve both).
 
+## D-068: Show Meta commuting zones as an atlas overlay
+- **Status:** Accepted · 2026-12-22 (lead: "Accept and merge"; proposed by the agent after the lead asked for the overlay)
+- **Context:** No open commuter origin-destination data for Sri Lanka was found (`docs/research/commuter-data-scan-2026-12-18.md`). Data for Good at Meta publishes commuting zones under CC BY (`docs/research/rights/meta-commuting-zones.md`).
+- **Decision:** an off-by-default "Commuting zones" outline layer on the atlas, built by `slf commuting-zones`, with its caveats, attribution and district area shares beside it. Zones are context only: never joined to admin units, never shown as flows or commuter counts.
+- **Alternatives:** a separate page; no display until the licence version and Meta's terms are read.
+- **Consequences:** the atlas bundle gains `commuting/` (about 36 KB). Zone names can mislead (the "Colombo" zone is mostly Gampaha district), so the card shows district shares.
+- **Revisit when:** a source with commuter flows and recorded rights is held, or Meta publishes a newer release.
+
 ---
 
 ## Template
@@ -733,3 +741,14 @@ These were stated by you or are standing rules in [brainstorm-decisions.md](../b
 - **Consequences:**
 - **Revisit when:**
 ```
+
+---
+
+## D-067: Native-resolution raster tiles in the atlas, split by region; a recommended view per dataset
+- **Status:** Accepted · 2026-12-11 (lead: show native 10 m tree cover, use original data at the finest resolution, hold downloads over 5 GB, split files over 25 MiB by region and load them only when well zoomed in; approved the plan). Amends D-060, which had deferred native raster tiles.
+- **Context:** A district average of tree cover says little when the source is 10 m. Only per-GN sums had been kept and no tile stack existed.
+- **Decision:** `slf tiles build` cuts held raster snapshots into PMTiles holding class codes: one overview file (zoom 6-11, majority resample) and region files (zoom 12-14) per zoom-9 map square, split again if a file would pass 25 MiB. The browser colours the pixels, so one tileset serves all indicators of a dataset. The atlas has a Finest button, turns it on in Auto from zoom 11, and offers "Recommended: ..." when another view suits the dataset better (native pixels if held, else the finest area level published). New dependency: `pmtiles` (Python and npm), the tile format the architecture already names. A public bundle includes a tileset only with open or conditional rights.
+- **Alternatives:** GN polygons for the whole island (declined by the lead); loose tile files (about as many requests, far more files than the hosting limit allows for later layers); one archive per layer (passes 25 MiB).
+- **Consequences:** first tileset is ESA WorldCover 2021 (51 MB, 23 region files, largest 5.5 MB). 16 tilesets from held rasters are now built (about 1 GB; largest file 22.0 MB). Finer originals follow separately. Downloads over 5 GB wait for the lead. Pixels are a modelled classification and are labelled so.
+- **Revisit when:** a layer's tiles outgrow free hosting, or vector tiles (G04) change the map stack.
+

@@ -1028,6 +1028,9 @@ def atlas_export(
         Path | None,
         typer.Option(help="Travel-time build folder (`slf travel-time build`, D-066)."),
     ] = None,
+    tiles_dir: Annotated[
+        Path | None, typer.Option(help="Tile build folder (`slf tiles build`, D-067).")
+    ] = None,
     commuting_dir: Annotated[
         Path | None,
         typer.Option(help="Commuting-zones build folder (`slf commuting-zones`)."),
@@ -1063,6 +1066,7 @@ def atlas_export(
         stat_tables_dir=stat_tables_dir,
         travel_time_dir=travel_time_dir,
         commuting_dir=commuting_dir,
+        tiles_dir=tiles_dir,
     )
     geometry = manifest["geometry"]
     typer.echo(f"atlas bundle for {manifest['release']} -> {out_dir / manifest['release']}")
@@ -1081,6 +1085,35 @@ def atlas_export(
     typer.echo(f"features: {manifest['features']}")
     typer.echo(f"extra: {manifest['extra']}")
     typer.echo(f"travel: {manifest['travel']}")
+
+
+tiles_app = typer.Typer(help="Native-resolution map tiles (D-067).", no_args_is_help=True)
+app.add_typer(tiles_app, name="tiles")
+
+
+@tiles_app.command("build")
+def tiles_build(
+    tileset: Annotated[
+        str | None, typer.Option(help="One tileset id; all of them if left out.")
+    ] = None,
+    data_root: Annotated[Path, typer.Option(help="Folder holding raw/.")] = Path("./data"),
+    spine_dir: Annotated[Path, typer.Option(help="Geography spine build folder.")] = Path(
+        "./data/build/geography-spine"
+    ),
+    out_dir: Annotated[Path, typer.Option(help="Output folder.")] = Path("./data/build/tiles"),
+) -> None:
+    """Cut held raster snapshots into PMTiles split by region (local, derived)."""
+    from slf import tiles
+
+    for name in [tileset] if tileset else sorted(tiles.TILESETS):
+        result = tiles.build_tileset(tiles.TILESETS[name], data_root, spine_dir, out_dir)
+        qa = result["qa"]
+        typer.echo(
+            f"{name}: {len(result['regions'])} region files + overview, "
+            f"{qa['bytes_total'] / 1e6:.0f} MB, largest {qa['largest_file_bytes'] / 1e6:.1f} MB; "
+            f"{qa['pixels_equal_to_source']}/{qa['pixels_checked']} sampled pixels equal the source"
+        )
+        typer.echo(f"  {qa.get('area_share_pct') or {'mean': qa['mean']}}")
 
 
 spatial_app = typer.Typer(

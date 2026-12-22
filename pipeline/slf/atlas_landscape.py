@@ -46,7 +46,16 @@ GROUPS: list[tuple[str, list[str]]] = [
             "io_land_cover_flooded_vegetation_share",
         ],
     ),
-    ("Trees", ["tree_cover_2000_share", "tree_cover_loss_total_share"]),
+    (
+        "Trees",
+        [
+            "tree_cover_2000_share",
+            "tree_cover_loss_total_share",
+            "canopy_height_mean",
+            "biomass_agb_mean",
+            "mangrove_extent_area",
+        ],
+    ),
     ("Water", ["surface_water_permanent_share", "surface_water_ever_share"]),
     (
         "Built-up and settlement",
@@ -57,6 +66,7 @@ GROUPS: list[tuple[str, list[str]]] = [
             "settlement_urban_centre_share",
             "buildings_mapped",
             "building_footprint_mean",
+            "building_height_mean",
         ],
     ),
     ("Sun and temperature", ["solar_pv_potential_mean", "air_temperature_mean"]),

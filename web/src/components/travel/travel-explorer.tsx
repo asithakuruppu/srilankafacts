@@ -2,11 +2,10 @@
 
 import { useEffect, useState } from "react";
 
-import type { Palette } from "@/lib/travel/colors";
+import { useMapPalette } from "@/lib/atlas/use-map-palette";
 import type { TravelMeta } from "@/lib/travel/types";
 
 import LkTravel from "./lk-travel";
-import Segmented from "./segmented";
 import WorldTravel from "./world-travel";
 
 type Tab = "lk" | "world";
@@ -14,18 +13,7 @@ type Tab = "lk" | "world";
 /** Two tabs, Sri Lanka and World, kept in the address as `?tab=`. */
 export default function TravelExplorer({ meta }: { meta: TravelMeta }) {
   const [tab, setTab] = useState<Tab>("lk");
-  const [palette, setPalette] = useState<Palette>("multi");
-  const paletteControl = (
-    <Segmented
-      label="Palette"
-      value={palette}
-      options={[
-        ["multi", "Multi-hue"],
-        ["blue", "Blue"],
-      ]}
-      onChange={setPalette}
-    />
-  );
+  const palette = useMapPalette() === "classic" ? "multi" : "blue";
 
   useEffect(() => {
     const wanted = new URLSearchParams(window.location.search).get("tab");
@@ -65,9 +53,9 @@ export default function TravelExplorer({ meta }: { meta: TravelMeta }) {
       </div>
       <div role="tabpanel" id={`travel-panel-${tab}`} aria-labelledby={`travel-tab-${tab}`}>
         {tab === "lk" ? (
-          <LkTravel meta={meta} palette={palette} paletteControl={paletteControl} />
+          <LkTravel meta={meta} palette={palette} />
         ) : (
-          <WorldTravel meta={meta} palette={palette} paletteControl={paletteControl} />
+          <WorldTravel meta={meta} palette={palette} />
         )}
       </div>
     </div>

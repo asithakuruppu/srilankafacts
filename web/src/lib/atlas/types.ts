@@ -200,6 +200,8 @@ export type AtlasMeta = {
   extra?: boolean;
   /** Named public features (`features/`), local preview only. */
   features?: boolean;
+  /** Native-resolution raster tiles (`tiles/`, D-067). */
+  tiles?: boolean;
   /** Landscape roll-ups (`landscape/`), modelled estimates from open spatial layers. */
   landscape?: boolean;
   /** resolution.json: native resolution of every catalogue dataset (Finest view page). */

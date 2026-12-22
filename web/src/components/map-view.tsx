@@ -12,6 +12,8 @@ import {
   type BoundaryCollection,
   type ValueRow,
 } from "@/lib/areas";
+import { CLASSIC_COMPARE, sequentialColors } from "@/lib/atlas/palettes";
+import { useMapPalette } from "@/lib/atlas/use-map-palette";
 import BasemapSwitch from "@/components/atlas/basemap-switch";
 import {
   basemapStyle,
@@ -64,8 +66,12 @@ function classBreaks(values: number[]): number[] {
   );
 }
 
-export function colorExpression(compare: boolean, breaks: number[], national: number | null) {
-  const palette = compare ? DIVERGING : SEQUENTIAL;
+export function colorExpression(
+  compare: boolean,
+  breaks: number[],
+  national: number | null,
+  palette: string[] = compare ? DIVERGING : SEQUENTIAL,
+) {
   if (compare && national !== null) {
     const span = Math.max(...breaks.map((value) => Math.abs(value - national)), 1);
     const step = span / 2;
@@ -135,6 +141,7 @@ export default function MapView({
   className,
   preloaded = null,
 }: MapViewProps) {
+  const mapPalette = useMapPalette();
   const container = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
   const fitted = useRef(false);
@@ -289,7 +296,15 @@ export default function MapView({
     } else {
       source.setData(merged);
     }
-    const colors = colorExpression(compare, breaks, nationalValue);
+    const ramp =
+      mapPalette === "blue"
+        ? compare
+          ? DIVERGING
+          : SEQUENTIAL
+        : compare
+          ? CLASSIC_COMPARE
+          : sequentialColors(mapPalette, "light", indicatorId);
+    const colors = colorExpression(compare, breaks, nationalValue, ramp);
     if (!map.getLayer("areas-fill")) {
       map.addLayer({
         id: "areas-fill",
@@ -376,11 +391,11 @@ export default function MapView({
     }
     setLegend(
       colors.labels.map((label, index) => ({
-        color: (compare ? DIVERGING : SEQUENTIAL)[index] ?? NO_DATA,
+        color: ramp[index] ?? NO_DATA,
         label,
       })),
     );
-  }, [boundaryLevel, breaks, compare, merged, nationalValue, ready, selectedId]);
+  }, [boundaryLevel, breaks, compare, indicatorId, mapPalette, merged, nationalValue, ready, selectedId]);
 
   useEffect(() => {
     const map = mapRef.current;

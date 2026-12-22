@@ -241,13 +241,16 @@ pre code {
   z-index: 40;
 }
 
+/* The navigation sits on its own scrolling row: ten links, search, language and theme switch
+   do not fit on one line inside the 1180px shell. The full-width atlas overrides this below. */
 .header-inner {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 1.4rem;
+  gap: 0.6rem 1rem;
   min-height: 68px;
-  padding-top: 0.5rem;
-  padding-bottom: 0.5rem;
+  padding-top: 0.6rem;
+  padding-bottom: 0.6rem;
 }
 
 .brand {
@@ -290,9 +293,11 @@ pre code {
 
 .site-nav {
   display: flex;
-  gap: 1.15rem;
-  margin-left: auto;
-  font-size: 0.82rem;
+  order: 3;
+  width: 100%;
+  overflow-x: auto;
+  gap: 0.9rem;
+  font-size: 0.84rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -328,6 +333,7 @@ pre code {
 
 .search {
   position: relative;
+  margin-left: auto;
   width: 220px;
   flex: none;
 }
@@ -1588,51 +1594,29 @@ blockquote {
 
 /* Responsive */
 
-/* Eight sections, search and the theme switch fit on one line only on wide screens; below
-   that the navigation moves to its own scrolling row. */
-@media (max-width: 1260px) {
-  .header-inner {
-    flex-wrap: wrap;
-    gap: 0.6rem 1rem;
-    padding-top: 0.6rem;
-    padding-bottom: 0.6rem;
+/* The atlas header spans the window, so it fits one row once the window is wide enough. The
+   widest case (Tamil labels) needs about 1426px. */
+@media (min-width: 1421px) {
+  body:has(.atlas) .header-inner {
+    flex-wrap: nowrap;
+    gap: 1.4rem;
   }
 
-  .site-nav {
-    order: 3;
-    width: 100%;
-    margin-left: 0;
-    overflow-x: auto;
-    gap: 0.9rem;
-    font-size: 0.84rem;
-  }
-
-  .search {
+  body:has(.atlas) .site-nav {
+    order: 0;
+    width: auto;
     margin-left: auto;
+    overflow-x: visible;
+    gap: 1.15rem;
+    font-size: 0.82rem;
+  }
+
+  body:has(.atlas) .search {
+    margin-left: 0;
   }
 }
 
 @media (max-width: 980px) {
-  .header-inner {
-    flex-wrap: wrap;
-    gap: 0.6rem 1rem;
-    padding-top: 0.6rem;
-    padding-bottom: 0.6rem;
-  }
-
-  .site-nav {
-    order: 3;
-    width: 100%;
-    margin-left: 0;
-    overflow-x: auto;
-    gap: 0.9rem;
-    font-size: 0.84rem;
-  }
-
-  .search {
-    margin-left: auto;
-  }
-
   .hero-grid,
   .explore-head,
   .explore-body,
@@ -1673,6 +1657,11 @@ blockquote {
   .section {
     padding-left: 0.9rem;
     padding-right: 0.9rem;
+  }
+
+  /* Brand, language and the two map and theme buttons must share one row. */
+  .header-inner {
+    column-gap: 0.5rem;
   }
 
   .brand small {
@@ -2129,6 +2118,78 @@ main:focus {
   outline: 2px solid var(--ink);
   outline-offset: -2px;
 }
+/* Commuting-zones toggle and card, on the left under the atlas's lens and indicator controls
+   (the atlas panel covers the right-hand side). */
+.commuting {
+  position: absolute;
+  top: 138px;
+  left: 14px;
+  z-index: 7;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  max-width: min(300px, calc(100% - 24px));
+}
+.commuting > button[type="button"] {
+  font: inherit;
+  font-size: 0.8rem;
+  padding: 6px 10px;
+  border: var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+}
+.commuting > button.is-active[type="button"] {
+  background: var(--ink);
+  color: var(--surface);
+}
+.commuting-card {
+  max-height: 45vh;
+  overflow: auto;
+  padding: 8px 10px;
+  border: var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.8rem;
+}
+.commuting-card p {
+  margin: 0 0 6px;
+}
+.commuting-card ul {
+  margin: 4px 0;
+  padding-left: 16px;
+}
+.commuting-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  list-style: none;
+}
+.commuting-card .commuting-list {
+  padding-left: 0;
+}
+.commuting-card .commuting-list button[type="button"] {
+  font: inherit;
+  border: var(--border);
+  background: transparent;
+  color: var(--ink);
+  padding: 2px 6px;
+  cursor: pointer;
+}
+.commuting-credit {
+  color: var(--ink-muted, inherit);
+}
+/* Small screens: keep the map visible; the card scrolls. */
+@media (max-width: 860px) {
+  .commuting {
+    top: 112px;
+  }
+  .commuting-card {
+    max-height: 92px;
+  }
+}
+
 .maplibregl-ctrl-attrib {
   font-size: 0.7rem;
 }

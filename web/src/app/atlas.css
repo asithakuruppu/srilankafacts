@@ -169,6 +169,8 @@ body:has(.atlas) .preview-banner .shell {
 
 .atlas-top {
   top: var(--gap);
+  /* The open layer picker covers the legend, not the other way round. */
+  z-index: 6;
   right: calc(var(--panel-width) + 2 * var(--gap));
   flex-wrap: wrap;
 }
@@ -277,6 +279,22 @@ body:has(.atlas) .preview-banner .shell {
   font-size: 0.66rem;
   color: var(--muted);
   white-space: nowrap;
+}
+
+.atlas .atlas-recommend {
+  min-height: 36px;
+  padding: 0.4rem 0.8rem;
+  background: var(--surface);
+  border: var(--border);
+  border-left: 4px solid var(--gamboge);
+  box-shadow: var(--float-shadow);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.atlas .atlas-recommend:hover {
+  background: var(--surface-2);
 }
 
 .atlas-zoom button {
@@ -1081,6 +1099,42 @@ body:has(.atlas) .preview-banner .shell {
   stroke-width: 1.4;
 }
 
+/* A second source: dashed line, open ring around the first source's dot. */
+.series-other .series-line {
+  stroke: var(--ink);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+
+.series-other .series-dot {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1;
+}
+
+.series-legend {
+  list-style: none;
+  margin: 0.3rem 0;
+  padding: 0;
+  display: grid;
+  gap: 0.2rem;
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+.series-legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.series-legend svg {
+  width: 24px;
+  height: 10px;
+  flex: none;
+  overflow: visible;
+}
+
 /* No-JavaScript and no-bundle summary. */
 
 .atlas-summary {
@@ -1238,12 +1292,44 @@ body:has(.atlas) .preview-banner .shell {
   }
 
   body:has(.atlas) .header-inner {
-    flex-wrap: nowrap;
     min-height: 46px;
+  }
+}
+
+/* One header row where it fits. Below 621px the brand, language, theme and search together
+   are wider than the screen, so the search and theme switch take a second row. */
+@media (min-width: 621px) and (max-width: 899px) {
+  body:has(.atlas) .header-inner {
+    flex-wrap: nowrap;
   }
 
   body:has(.atlas) .search {
     width: 140px;
+  }
+}
+
+@media (max-width: 620px) {
+  body:has(.atlas) .header-inner {
+    row-gap: 0.3rem;
+  }
+
+  body:has(.atlas) .language-switch {
+    margin-left: auto;
+  }
+
+  /* The 34px is the theme switch and the 1rem the header's column gap. */
+  body:has(.atlas) .search {
+    width: calc(100% - 34px - 1rem);
+  }
+
+  body:has(.atlas) .theme-toggle {
+    order: 3;
+  }
+
+  body:has(.atlas) .search-results {
+    left: 0;
+    right: auto;
+    width: calc(100vw - 1.8rem);
   }
 }
 

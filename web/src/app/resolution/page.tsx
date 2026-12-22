@@ -55,8 +55,9 @@ export default function ResolutionPage() {
         <p className="muted">This build has no atlas bundle, so there is no map.</p>
       )}
       <p className="muted">
-        Raster layers such as 10 m land cover and canopy height are summarised per GN division today; showing them at native
-        resolution needs a tile stack that is not built yet.
+        {meta?.tiles
+          ? "The atlas shows most raster layers, such as land cover, canopy height and terrain, at their source pixels: pick the layer, then Finest. Soil maps and rainfall are still area figures only."
+          : "Raster layers such as 10 m land cover and canopy height are summarised per GN division in this build."}
       </p>
     </section>
   );
