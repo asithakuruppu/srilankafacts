@@ -1,0 +1,18 @@
+id: paddy_farm_gate_price_samba
+name: "Farm-gate price of paddy (Samba)"
+short_name: "Farm-gate price of paddy (Samba)"
+topic: [agriculture]
+measure_type: currency
+unit: rupees per kg
+universe: paddy_sales
+numerator: null
+denominator: null
+aggregation: none
+higher_is: neutral
+distribution: downloads_only
+decimals: 2
+sensitivity: public
+definition: >
+  Yearly average price paid to farmers for Samba paddy. Blank where the source prints n.a.
+source_definition_ref: "dcs-statistical-abstract-2024 (catalog/datasets/dcs-statistical-abstract-2024.yaml)"
+methodology_notes: docs/methods/new-sources.md

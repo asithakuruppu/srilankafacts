@@ -1,0 +1,18 @@
+id: power_plant_capacity_listed
+name: "Capacity of listed power plants"
+short_name: "Capacity of listed power plants"
+topic: [energy]
+measure_type: count
+unit: megawatts
+universe: mapped_features
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: neutral
+distribution: downloads_only
+decimals: 1
+sensitivity: public
+definition: >
+  Capacity of the power plants in the WRI database, by main fuel.
+source_definition_ref: "wri-power-plants (catalog/datasets/wri-power-plants.yaml)"
+methodology_notes: docs/methods/new-sources.md

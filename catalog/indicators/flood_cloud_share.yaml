@@ -1,0 +1,18 @@
+id: flood_cloud_share
+name: "Share of the district hidden by cloud (FAO)"
+short_name: "Share of the district hidden by cloud (FAO)"
+topic: [hazard]
+measure_type: share
+unit: percent
+universe: land_area_measured
+numerator: null
+denominator: null
+aggregation: none
+higher_is: neutral
+distribution: downloads_only
+decimals: 1
+sensitivity: public
+definition: >
+  Share of the district the satellite could not see in the ten days because of cloud.
+source_definition_ref: "fao-eve-flood-exposure (catalog/datasets/fao-eve-flood-exposure.yaml)"
+methodology_notes: docs/methods/new-sources.md

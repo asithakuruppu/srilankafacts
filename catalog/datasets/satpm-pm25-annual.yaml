@@ -1,0 +1,35 @@
+id: satpm-pm25-annual
+source: satpm
+title: Yearly fine particles (PM2.5), 1998 to 2024, about 1 km (SatPM V6.GL.03)
+landing_page: https://www.satpm.org
+pipeline_module: slf.new_sources
+schedule: manual
+geography_scheme: grid
+geography_vintage: null
+reference_period: null
+rights:
+  status: open
+  licence: CC BY 4.0
+  commercial_reuse: 'yes'
+  attribution: SatPM.org, Shen et al. 2024, V6.GL.03
+  evidence:
+  - https://www.satpm.org (page says 'licensed under CC BY 4.0', read 2026-12-23)
+  last_reviewed: '2026-12-23'
+spatial:
+  support: grid
+  scheme: grid
+  level: null
+  vintage: null
+  coverage: LK
+  measured_in: null
+  positional_accuracy: null
+  crs_source: EPSG:4326
+  resolution: about 1 km
+  information_unit: grid-1km
+  information_count: null
+  derived_by: zonal_mean_v1 (docs/methods/new-sources.md)
+indicators:
+- pm25_satellite
+cross_checks: []
+status: active
+notes: 'Modelled; used for patterns, not for legal limits. Private; no publication decision. Method: docs/methods/new-sources.md.'

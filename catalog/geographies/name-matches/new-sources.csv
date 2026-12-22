@@ -1,0 +1,188 @@
+scheme,source_label,geography_id,match_method,evidence
+admin,Sri Lanka,LK,exact_name,Printed as the spine name_en (COD-AB v03).
+admin,Central,LK2,exact_name,Printed as the spine name_en (COD-AB v03).
+admin,Eastern,LK5,exact_name,Printed as the spine name_en (COD-AB v03).
+admin,North Central,LK7,exact_name,Printed as the spine name_en (COD-AB v03).
+admin,North Western,LK6,exact_name,Printed as the spine name_en (COD-AB v03).
+admin,Northern,LK4,exact_name,Printed as the spine name_en (COD-AB v03).
+admin,Sabaragamuwa,LK9,exact_name,Printed as the spine name_en (COD-AB v03).
+admin,Southern,LK3,exact_name,Printed as the spine name_en (COD-AB v03).
+admin,Uva,LK8,exact_name,Printed as the spine name_en (COD-AB v03).
+admin,Western,LK1,exact_name,Printed as the spine name_en (COD-AB v03).
+admin,Colombo,LK11,exact_name,Printed as the spine name_en (COD-AB v03).
+admin,Gampaha,LK12,exact_name,Printed as the spine name_en (COD-AB v03).
+admin,Kalutara,LK13,exact_name,Printed as the spine name_en (COD-AB v03).
+admin,Kandy,LK21,exact_name,Printed as the spine name_en (COD-AB v03).
+admin,Matale,LK22,exact_name,Printed as the spine name_en (COD-AB v03).
+admin,Nuwara Eliya,LK23,exact_name,Printed as the spine name_en (COD-AB v03).
+admin,Galle,LK31,exact_name,Printed as the spine name_en (COD-AB v03).
+admin,Matara,LK32,exact_name,Printed as the spine name_en (COD-AB v03).
+admin,Hambantota,LK33,exact_name,Printed as the spine name_en (COD-AB v03).
+admin,Jaffna,LK41,exact_name,Printed as the spine name_en (COD-AB v03).
+admin,Mannar,LK42,exact_name,Printed as the spine name_en (COD-AB v03).
+admin,Vavuniya,LK43,exact_name,Printed as the spine name_en (COD-AB v03).
+admin,Mullaitivu,LK44,exact_name,Printed as the spine name_en (COD-AB v03).
+admin,Kilinochchi,LK45,exact_name,Printed as the spine name_en (COD-AB v03).
+admin,Batticaloa,LK51,exact_name,Printed as the spine name_en (COD-AB v03).
+admin,Ampara,LK52,exact_name,Printed as the spine name_en (COD-AB v03).
+admin,Trincomalee,LK53,exact_name,Printed as the spine name_en (COD-AB v03).
+admin,Kurunegala,LK61,exact_name,Printed as the spine name_en (COD-AB v03).
+admin,Puttalam,LK62,exact_name,Printed as the spine name_en (COD-AB v03).
+admin,Anuradhapura,LK71,exact_name,Printed as the spine name_en (COD-AB v03).
+admin,Polonnaruwa,LK72,exact_name,Printed as the spine name_en (COD-AB v03).
+admin,Badulla,LK81,exact_name,Printed as the spine name_en (COD-AB v03).
+admin,Monaragala,LK82,exact_name,Printed as the spine name_en (COD-AB v03).
+admin,Ratnapura,LK91,exact_name,Printed as the spine name_en (COD-AB v03).
+admin,Kegalle,LK92,exact_name,Printed as the spine name_en (COD-AB v03).
+admin,COLOMBO,LK11,exact_name,Printed as the spine name_en (COD-AB v03).
+admin,GAMPAHA,LK12,exact_name,Printed as the spine name_en (COD-AB v03).
+admin,KALUTARA,LK13,exact_name,Printed as the spine name_en (COD-AB v03).
+admin,KANDY,LK21,exact_name,Printed as the spine name_en (COD-AB v03).
+admin,MATALE,LK22,exact_name,Printed as the spine name_en (COD-AB v03).
+admin,GALLE,LK31,exact_name,Printed as the spine name_en (COD-AB v03).
+admin,MATARA,LK32,exact_name,Printed as the spine name_en (COD-AB v03).
+admin,HAMBANTOTA,LK33,exact_name,Printed as the spine name_en (COD-AB v03).
+admin,JAFFNA,LK41,exact_name,Printed as the spine name_en (COD-AB v03).
+admin,MANNAR,LK42,exact_name,Printed as the spine name_en (COD-AB v03).
+admin,BATTICALOA,LK51,exact_name,Printed as the spine name_en (COD-AB v03).
+admin,AMPARA,LK52,exact_name,Printed as the spine name_en (COD-AB v03).
+admin,TRINCOMALEE,LK53,exact_name,Printed as the spine name_en (COD-AB v03).
+admin,KURUNEGALA,LK61,exact_name,Printed as the spine name_en (COD-AB v03).
+admin,PUTTALAM,LK62,exact_name,Printed as the spine name_en (COD-AB v03).
+admin,ANURADHAPURA,LK71,exact_name,Printed as the spine name_en (COD-AB v03).
+admin,POLONNARUWA,LK72,exact_name,Printed as the spine name_en (COD-AB v03).
+admin,BADULLA,LK81,exact_name,Printed as the spine name_en (COD-AB v03).
+admin,MONARAGALA,LK82,exact_name,Printed as the spine name_en (COD-AB v03).
+admin,RATNAPURA,LK91,exact_name,Printed as the spine name_en (COD-AB v03).
+admin,KEGALLE,LK92,exact_name,Printed as the spine name_en (COD-AB v03).
+admin,Nuwara - Eliya,LK23,spelling_variant,Spelling variant; same district in the same table position.
+admin,Moneragala,LK82,spelling_variant,Spelling variant; same district in the same table position.
+admin,Mullativu,LK44,spelling_variant,Spelling variant; same district in the same table position.
+admin,Killinochchi,LK45,spelling_variant,Spelling variant; same district in the same table position.
+admin,Rathnapura,LK91,spelling_variant,Spelling variant; same district in the same table position.
+admin,Mullattivu,LK44,spelling_variant,Spelling variant; same district in the same table position.
+fisheries,Puttalam,LK-FD-PUTTALAM,source_name,Fishing district named in Statistical Abstract 2024 table 5.34. Not an administrative district.
+fisheries,Chilaw,LK-FD-CHILAW,source_name,Fishing district named in Statistical Abstract 2024 table 5.34. Not an administrative district.
+fisheries,Negombo,LK-FD-NEGOMBO,source_name,Fishing district named in Statistical Abstract 2024 table 5.34. Not an administrative district.
+fisheries,Colombo,LK-FD-COLOMBO,source_name,Fishing district named in Statistical Abstract 2024 table 5.34. Not an administrative district.
+fisheries,Kalutara,LK-FD-KALUTARA,source_name,Fishing district named in Statistical Abstract 2024 table 5.34. Not an administrative district.
+fisheries,Galle,LK-FD-GALLE,source_name,Fishing district named in Statistical Abstract 2024 table 5.34. Not an administrative district.
+fisheries,Matara,LK-FD-MATARA,source_name,Fishing district named in Statistical Abstract 2024 table 5.34. Not an administrative district.
+fisheries,Tangalle,LK-FD-TANGALLE,source_name,Fishing district named in Statistical Abstract 2024 table 5.34. Not an administrative district.
+fisheries,Kalmunai,LK-FD-KALMUNAI,source_name,Fishing district named in Statistical Abstract 2024 table 5.34. Not an administrative district.
+fisheries,Batticaloa,LK-FD-BATTICALOA,source_name,Fishing district named in Statistical Abstract 2024 table 5.34. Not an administrative district.
+fisheries,Trincomalee,LK-FD-TRINCOMALEE,source_name,Fishing district named in Statistical Abstract 2024 table 5.34. Not an administrative district.
+fisheries,Mullaithivu,LK-FD-MULLAITHIVU,source_name,Fishing district named in Statistical Abstract 2024 table 5.34. Not an administrative district.
+fisheries,Jaffna,LK-FD-JAFFNA,source_name,Fishing district named in Statistical Abstract 2024 table 5.34. Not an administrative district.
+fisheries,Kilinochchi,LK-FD-KILINOCHCHI,source_name,Fishing district named in Statistical Abstract 2024 table 5.34. Not an administrative district.
+fisheries,Mannar,LK-FD-MANNAR,source_name,Fishing district named in Statistical Abstract 2024 table 5.34. Not an administrative district.
+fisheries,Total,LK,source_total,Printed total.
+la,Colombo,LK-LA-11001,exact_name,"Municipal council in Statistical Abstract 2024 table 15.1, matched to the council of that name."
+la,Mt.Lavinia,LK-LA-11002,spelling_variant,"Municipal council in Statistical Abstract 2024 table 15.1, matched to the council of that name."
+la,Moratuwa,LK-LA-11004,exact_name,"Municipal council in Statistical Abstract 2024 table 15.1, matched to the council of that name."
+la,Jayawardanapura,LK-LA-11003,spelling_variant,"Municipal council in Statistical Abstract 2024 table 15.1, matched to the council of that name."
+la,Kaduwela,LK-LA-11005,exact_name,"Municipal council in Statistical Abstract 2024 table 15.1, matched to the council of that name."
+la,Negombo,LK-LA-12014,exact_name,"Municipal council in Statistical Abstract 2024 table 15.1, matched to the council of that name."
+la,Gampaha,LK-LA-12015,exact_name,"Municipal council in Statistical Abstract 2024 table 15.1, matched to the council of that name."
+la,Kandy,LK-LA-21050,exact_name,"Municipal council in Statistical Abstract 2024 table 15.1, matched to the council of that name."
+la,Matale,LK-LA-22073,exact_name,"Municipal council in Statistical Abstract 2024 table 15.1, matched to the council of that name."
+la,Dambulla,LK-LA-22072,exact_name,"Municipal council in Statistical Abstract 2024 table 15.1, matched to the council of that name."
+la,Nuwara Eliya,LK-LA-23085,exact_name,"Municipal council in Statistical Abstract 2024 table 15.1, matched to the council of that name."
+la,Galle,LK-LA-31097,exact_name,"Municipal council in Statistical Abstract 2024 table 15.1, matched to the council of that name."
+la,Matara,LK-LA-32117,exact_name,"Municipal council in Statistical Abstract 2024 table 15.1, matched to the council of that name."
+la,Hambantota,LK-LA-33134,exact_name,"Municipal council in Statistical Abstract 2024 table 15.1, matched to the council of that name."
+la,Jaffna,LK-LA-41146,exact_name,"Municipal council in Statistical Abstract 2024 table 15.1, matched to the council of that name."
+la,Batticaloa,LK-LA-51180,exact_name,"Municipal council in Statistical Abstract 2024 table 15.1, matched to the council of that name."
+la,Kalmunai,LK-LA-52192,exact_name,"Municipal council in Statistical Abstract 2024 table 15.1, matched to the council of that name."
+la,Akkaraipattu,LK-LA-52193,exact_name,"Municipal council in Statistical Abstract 2024 table 15.1, matched to the council of that name."
+la,Kurunegala,LK-LA-61225,exact_name,"Municipal council in Statistical Abstract 2024 table 15.1, matched to the council of that name."
+la,Anuradhapura,LK-LA-71258,exact_name,"Municipal council in Statistical Abstract 2024 table 15.1, matched to the council of that name."
+la,Polonnaruwa,LK-LA-72277,exact_name,"Municipal council in Statistical Abstract 2024 table 15.1, matched to the council of that name."
+la,Badulla,LK-LA-81285,exact_name,"Municipal council in Statistical Abstract 2024 table 15.1, matched to the council of that name."
+la,Bandarawela,LK-LA-81286,exact_name,"Municipal council in Statistical Abstract 2024 table 15.1, matched to the council of that name."
+la,Ratnapura,LK-LA-91313,exact_name,"Municipal council in Statistical Abstract 2024 table 15.1, matched to the council of that name."
+la,Total,LK,source_total,Printed total.
+police,Fraud Bureau,LK-POL-UNIT-FRAUD-BUREAU,source_name,"Special unit, not an area. Row of the police grave crime table."
+police,Narcotics,LK-POL-UNIT-NARCOTICS,source_name,"Special unit, not an area. Row of the police grave crime table."
+police,CID,LK-POL-UNIT-CID,source_name,"Special unit, not an area. Row of the police grave crime table."
+police,CCD,LK-POL-UNIT-CCD,source_name,"Special unit, not an area. Row of the police grave crime table."
+police,Bureau,LK-POL-UNIT-WOMEN-CHILDREN-BUREAU,source_name,"Special unit, not an area. Row of the police grave crime table."
+police,Protect Authority,LK-POL-UNIT-CHILD-PROTECTION-AUTHORITY,source_name,"Special unit, not an area. Row of the police grave crime table."
+police,TID,LK-POL-UNIT-TID,source_name,"Special unit, not an area. Row of the police grave crime table."
+police,Anurdhapura,LK-POL-ANURADHAPURA,source_name,"Police division, not an administrative district. Row of the police grave crime table."
+police,Kebithigollewa,LK-POL-KEBITHIGOLLEWA,source_name,"Police division, not an administrative district. Row of the police grave crime table."
+police,Polonnaruwa,LK-POL-POLONNARUWA,source_name,"Police division, not an administrative district. Row of the police grave crime table."
+police,Colombo (N),LK-POL-COLOMBO-NORTH,source_name,"Police division, not an administrative district. Row of the police grave crime table."
+police,Colombo (S),LK-POL-COLOMBO-SOUTH,source_name,"Police division, not an administrative district. Row of the police grave crime table."
+police,Colombo,LK-POL-COLOMBO-CENTRAL,source_name,"Police division, not an administrative district. Printed with a copyright sign where (C), Central, is meant."
+police,Kaluthara,LK-POL-KALUTARA,source_name,"Police division, not an administrative district. Row of the police grave crime table."
+police,Kelaniya,LK-POL-KELANIYA,source_name,"Police division, not an administrative district. Row of the police grave crime table."
+police,Negombo,LK-POL-NEGOMBO,source_name,"Police division, not an administrative district. Row of the police grave crime table."
+police,Mt.Lavinia,LK-POL-MOUNT-LAVINIA,source_name,"Police division, not an administrative district. Row of the police grave crime table."
+police,Nugegoda,LK-POL-NUGEGODA,source_name,"Police division, not an administrative district. Row of the police grave crime table."
+police,Panadura,LK-POL-PANADURA,source_name,"Police division, not an administrative district. Row of the police grave crime table."
+police,Gampaha,LK-POL-GAMPAHA,source_name,"Police division, not an administrative district. Row of the police grave crime table."
+police,Elpitiya,LK-POL-ELPITIYA,source_name,"Police division, not an administrative district. Row of the police grave crime table."
+police,Galle,LK-POL-GALLE,source_name,"Police division, not an administrative district. Row of the police grave crime table."
+police,Matara,LK-POL-MATARA,source_name,"Police division, not an administrative district. Row of the police grave crime table."
+police,Tangalle,LK-POL-TANGALLE,source_name,"Police division, not an administrative district. Row of the police grave crime table."
+police,Gampola,LK-POL-GAMPOLA,source_name,"Police division, not an administrative district. Row of the police grave crime table."
+police,Hatton,LK-POL-HATTON,source_name,"Police division, not an administrative district. Row of the police grave crime table."
+police,Kandy,LK-POL-KANDY,source_name,"Police division, not an administrative district. Row of the police grave crime table."
+police,Teldeniya,LK-POL-TELDENIYA,source_name,"Police division, not an administrative district. Row of the police grave crime table."
+police,Nuwaraeliya,LK-POL-NUWARA-ELIYA,source_name,"Police division, not an administrative district. Row of the police grave crime table."
+police,Matale,LK-POL-MATALE,source_name,"Police division, not an administrative district. Row of the police grave crime table."
+police,Jaffna,LK-POL-JAFFNA,source_name,"Police division, not an administrative district. Row of the police grave crime table."
+police,KKS,LK-POL-KANKESANTHURAI,source_name,"Police division, not an administrative district. Row of the police grave crime table."
+police,Vavuniya,LK-POL-VAVUNIYA,source_name,"Police division, not an administrative district. Row of the police grave crime table."
+police,Mannar,LK-POL-MANNAR,source_name,"Police division, not an administrative district. Row of the police grave crime table."
+police,Kilinochchi,LK-POL-KILINOCHCHI,source_name,"Police division, not an administrative district. Row of the police grave crime table."
+police,Mullativu,LK-POL-MULLAITIVU,source_name,"Police division, not an administrative district. Row of the police grave crime table."
+police,Kantale,LK-POL-KANTALE,source_name,"Police division, not an administrative district. Row of the police grave crime table."
+police,Trincomalee,LK-POL-TRINCOMALEE,source_name,"Police division, not an administrative district. Row of the police grave crime table."
+police,Ampara,LK-POL-AMPARA,source_name,"Police division, not an administrative district. Row of the police grave crime table."
+police,Batticaloa,LK-POL-BATTICALOA,source_name,"Police division, not an administrative district. Row of the police grave crime table."
+police,Kegalle,LK-POL-KEGALLE,source_name,"Police division, not an administrative district. Row of the police grave crime table."
+police,Embilipitiya,LK-POL-EMBILIPITIYA,source_name,"Police division, not an administrative district. Row of the police grave crime table."
+police,Ratnapura,LK-POL-RATNAPURA,source_name,"Police division, not an administrative district. Row of the police grave crime table."
+police,Seethawakapura,LK-POL-SEETHAWAKAPURA,source_name,"Police division, not an administrative district. Row of the police grave crime table."
+police,Kurunegala,LK-POL-KURUNEGALA,source_name,"Police division, not an administrative district. Row of the police grave crime table."
+police,Kuliyapitiya,LK-POL-KULIYAPITIYA,source_name,"Police division, not an administrative district. Row of the police grave crime table."
+police,Puttalam,LK-POL-PUTTALAM,source_name,"Police division, not an administrative district. Row of the police grave crime table."
+police,Chilaw,LK-POL-CHILAW,source_name,"Police division, not an administrative district. Row of the police grave crime table."
+police,Nikaweratiya,LK-POL-NIKAWERATIYA,source_name,"Police division, not an administrative district. Row of the police grave crime table."
+police,Monaragala,LK-POL-MONARAGALA,source_name,"Police division, not an administrative district. Row of the police grave crime table."
+police,Badulla,LK-POL-BADULLA,source_name,"Police division, not an administrative district. Row of the police grave crime table."
+police,Bandarawela,LK-POL-BANDARAWELA,source_name,"Police division, not an administrative district. Row of the police grave crime table."
+police,Total,LK,source_total,Printed total.
+electoral,Kollonnawa,LK-PD-01H,spelling_variant,Commission name Kolonnawa; same position in the table and in the register of electors.
+electoral,Avissawella,LK-PD-01K,spelling_variant,Commission name Awissawella; same position in the table and in the register of electors.
+electoral,Mirigama,LK-PD-02E,spelling_variant,Commission name Meerigama; same position in the table and in the register of electors.
+electoral,Matugama,LK-PD-03E,spelling_variant,Commission name Mathugama; same position in the table and in the register of electors.
+electoral,Kandy,LK-ED-04,manual,Commission name Mahanuwara; same position in the table and in the register of electors.
+electoral,Harispattuwa,LK-PD-04B,spelling_variant,Commission name Harispaththuwa; same position in the table and in the register of electors.
+electoral,Teldeniya,LK-PD-04E,spelling_variant,Commission name Theldeniya; same position in the table and in the register of electors.
+electoral,Rattota,LK-PD-05D,spelling_variant,Commission name Raththota; same position in the table and in the register of electors.
+electoral,Maskeliya,LK-PD-06A,spelling_variant,Commission name Nuwara-Eliya; same position in the table and in the register of electors.
+electoral,Hanguranketa,LK-PD-06C,spelling_variant,Commission name Hanguranketha; same position in the table and in the register of electors.
+electoral,Ratgama,LK-PD-07G,spelling_variant,Commission name Rathgama; same position in the table and in the register of electors.
+electoral,Tissamaharama,LK-PD-09D,spelling_variant,Commission name Thissamaharamaya; same position in the table and in the register of electors.
+electoral,Vaddukkoddai,LK-PD-10B,spelling_variant,Commission name Waddukkoddai; same position in the table and in the register of electors.
+electoral,Kankesanturai,LK-PD-10C,spelling_variant,Commission name Kankasanthurai; same position in the table and in the register of electors.
+electoral,Udupiddy,LK-PD-10F,spelling_variant,Commission name Uduppidi; same position in the table and in the register of electors.
+electoral,Chavakachcheri,LK-PD-10H,spelling_variant,Commission name Chawakachcheri; same position in the table and in the register of electors.
+electoral,Padiruppu,LK-PD-12C,spelling_variant,Commission name Paddiruppu; same position in the table and in the register of electors.
+electoral,Sammanthurai,LK-PD-13B,spelling_variant,Commission name Samanthurai; same position in the table and in the register of electors.
+electoral,Potuvil,LK-PD-13D,spelling_variant,Commission name Pothuvil; same position in the table and in the register of electors.
+electoral,Seruwila,LK-PD-14A,spelling_variant,Commission name Seruwil; same position in the table and in the register of electors.
+electoral,Nattandiya,LK-PD-16D,spelling_variant,Commission name Naththandiya; same position in the table and in the register of electors.
+electoral,Horowupotana,LK-PD-17B,spelling_variant,Commission name Horowpathana; same position in the table and in the register of electors.
+electoral,Mihintale,LK-PD-17F,spelling_variant,Commission name Mihinthale; same position in the table and in the register of electors.
+electoral,Mahiyangane,LK-PD-19A,spelling_variant,Commission name Mahiyanganaya; same position in the table and in the register of electors.
+electoral,Wiyaluwa,LK-PD-19B,spelling_variant,Commission name Viyaluwa; same position in the table and in the register of electors.
+electoral,Nivitigala,LK-PD-21F,spelling_variant,Commission name Nivithigala; same position in the table and in the register of electors.
+electoral,Aranayake,LK-PD-22F,spelling_variant,Commission name Aranayaka; same position in the table and in the register of electors.
+electoral,Yatiyantota,LK-PD-22G,spelling_variant,Commission name Yatiyanthota; same position in the table and in the register of electors.
+admin,Total,LK,source_total,Printed total.
+admin,Grand Total,LK,source_total,Printed total.
+admin,North west,LK6,spelling_variant,Province in the 2024 vehicle registration table.

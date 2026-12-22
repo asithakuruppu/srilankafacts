@@ -1,0 +1,18 @@
+id: road_length
+name: "Road length by class"
+short_name: "Road length by class"
+topic: [transport]
+measure_type: count
+unit: kilometres
+universe: classified_roads
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Length of class A, B, C and D roads and expressways in the province.
+source_definition_ref: "ntc-transport-statistics (catalog/datasets/ntc-transport-statistics.yaml)"
+methodology_notes: docs/methods/new-sources.md

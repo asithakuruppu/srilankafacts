@@ -1,0 +1,18 @@
+id: municipal_council_members
+name: "Municipal council members"
+short_name: "Municipal council members"
+topic: [government]
+measure_type: count
+unit: members
+universe: local_authority_members
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Members of the municipal council, provisional.
+source_definition_ref: "dcs-statistical-abstract-2024 (catalog/datasets/dcs-statistical-abstract-2024.yaml)"
+methodology_notes: docs/methods/new-sources.md

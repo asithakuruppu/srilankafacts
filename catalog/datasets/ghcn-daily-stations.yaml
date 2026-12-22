@@ -1,0 +1,37 @@
+id: ghcn-daily-stations
+source: noaa-ncei
+title: Daily weather at six Sri Lankan stations (GHCN-Daily)
+landing_page: https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily
+pipeline_module: slf.new_sources
+schedule: manual
+geography_scheme: null
+geography_vintage: null
+reference_period: null
+rights:
+  status: unclear
+  licence: null
+  commercial_reuse: unknown
+  attribution: Menne et al. 2012, Global Historical Climatology Network Daily (GHCN-Daily), Version 3,
+    NOAA, doi:10.7289/V5D21VHZ
+  evidence:
+  - https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ncdc:C00861 (asks for a
+    citation; states no licence; read 2026-12-23)
+  last_reviewed: '2026-12-23'
+spatial:
+  support: point
+  scheme: null
+  level: null
+  vintage: null
+  coverage: LK
+  measured_in: null
+  positional_accuracy: not stated
+  crs_source: EPSG:4326
+  resolution: null
+  information_unit: null
+  information_count: null
+  derived_by: null
+indicators: []
+cross_checks: []
+status: active
+notes: 'Six stations with gaps. Never spread over areas. Original readings come from the Department of
+  Meteorology. Private; no publication decision. Method: docs/methods/new-sources.md.'

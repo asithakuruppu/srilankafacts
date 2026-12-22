@@ -1,0 +1,18 @@
+id: new_building_floor_space
+name: "Floor space of new buildings and additions"
+short_name: "Floor space of new buildings and additions"
+topic: [housing]
+measure_type: count
+unit: square feet
+universe: buildings_completed
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Floor space of buildings completed in the year, by kind.
+source_definition_ref: "dcs-statistical-abstract-2024 (catalog/datasets/dcs-statistical-abstract-2024.yaml)"
+methodology_notes: docs/methods/new-sources.md

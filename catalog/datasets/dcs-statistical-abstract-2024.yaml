@@ -1,0 +1,48 @@
+id: dcs-statistical-abstract-2024
+source: dcs
+title: 'Statistical Abstract 2024: selected sub-national tables'
+landing_page: https://www.statistics.gov.lk/abstract2024/chapter2
+pipeline_module: slf.new_sources
+schedule: manual
+geography_scheme: admin
+geography_vintage: null
+reference_period: null
+rights:
+  status: unclear
+  licence: null
+  commercial_reuse: unknown
+  attribution: Department of Census and Statistics, Sri Lanka
+  evidence: []
+  last_reviewed: '2026-12-23'
+spatial:
+  support: area
+  scheme: admin
+  level: district
+  vintage: null
+  coverage: LK
+  measured_in: null
+  positional_accuracy: null
+  crs_source: null
+  resolution: null
+  information_unit: null
+  information_count: null
+  derived_by: null
+indicators:
+- government_schools
+- government_school_pupils
+- government_school_teachers
+- literacy_rate_10plus
+- marine_fish_catch
+- highland_crop_extent
+- paddy_farm_gate_price_samba
+- new_buildings
+- new_building_floor_space
+- libraries
+- registered_electors
+- municipal_council_employees
+- municipal_council_members
+cross_checks: []
+status: active
+notes: 'Built: 5.17, 5.34, 6.7, 7.20, 8.5, 14.2, 14.11, 15.1, 16.5. Held only: 14.4 to 14.7, 15.3, 15.4.
+  Level is district unless the row says fishing district, municipal council or polling division. Private;
+  no publication decision. Method: docs/methods/new-sources.md.'

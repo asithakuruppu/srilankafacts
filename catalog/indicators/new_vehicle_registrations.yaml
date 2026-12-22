@@ -1,0 +1,18 @@
+id: new_vehicle_registrations
+name: "New vehicle registrations"
+short_name: "New vehicle registrations"
+topic: [transport]
+measure_type: count
+unit: vehicles
+universe: new_vehicle_registrations
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Vehicles registered for the first time in the year, by type. Not vehicles in use.
+source_definition_ref: "ntc-transport-statistics (catalog/datasets/ntc-transport-statistics.yaml)"
+methodology_notes: docs/methods/new-sources.md

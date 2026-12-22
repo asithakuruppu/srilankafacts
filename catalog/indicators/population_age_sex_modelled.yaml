@@ -1,0 +1,19 @@
+id: population_age_sex_modelled
+name: "Population by age and sex (modelled)"
+short_name: "Population by age and sex (modelled)"
+topic: [population]
+measure_type: count
+unit: persons
+universe: population
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  WorldPop estimate of people by age group and sex. Modelled from censuses and projections; not a
+  count.
+source_definition_ref: "worldpop-age-sex (catalog/datasets/worldpop-age-sex.yaml)"
+methodology_notes: docs/methods/new-sources.md

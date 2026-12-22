@@ -1,0 +1,17 @@
+# Reviewed 2026-12-23.
+id: irrigation-department
+name: Irrigation Department, Sri Lanka
+publisher_type: government
+homepage: https://irrigation.gov.lk
+contact: null
+access_classes:
+- download_table
+- api
+rights:
+  status: unclear
+  licence: null
+  commercial_reuse: unknown
+  attribution: null
+  evidence: []
+  last_reviewed: '2026-12-23'
+notes: 'Rights are recorded per dataset. Memo: docs/research/rights/new-sources.md.'

@@ -1,0 +1,37 @@
+id: gbif-occurrence-counts
+source: gbif
+title: Counts of open species records by district (GBIF)
+landing_page: https://www.gbif.org/occurrence/search?country=LK
+pipeline_module: slf.new_sources
+schedule: manual
+geography_scheme: admin
+geography_vintage: null
+reference_period: '2026'
+rights:
+  status: open
+  licence: CC0 and CC BY 4.0 records only
+  commercial_reuse: 'yes'
+  attribution: GBIF.org occurrence search and the data publishers
+  evidence:
+  - https://api.gbif.org/v1/occurrence/search?country=LK&facet=license (each record states its licence;
+    read 2026-12-23)
+  last_reviewed: '2026-12-23'
+spatial:
+  support: area
+  scheme: admin
+  level: district
+  vintage: null
+  coverage: LK
+  measured_in: null
+  positional_accuracy: null
+  crs_source: null
+  resolution: null
+  information_unit: null
+  information_count: null
+  derived_by: null
+indicators:
+- species_records_open
+cross_checks: []
+status: active
+notes: 'Counts only. Before publishing, make a GBIF download to get a DOI that credits every publisher.
+  Private; no publication decision. Method: docs/methods/new-sources.md.'

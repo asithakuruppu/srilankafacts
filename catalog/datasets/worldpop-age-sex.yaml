@@ -1,0 +1,37 @@
+id: worldpop-age-sex
+source: worldpop
+title: Population by age and sex, 2015 to 2026, 1 km (WorldPop R2025A)
+landing_page: https://hub.worldpop.org
+pipeline_module: slf.new_sources
+schedule: manual
+geography_scheme: grid
+geography_vintage: null
+reference_period: null
+rights:
+  status: open
+  licence: CC BY 4.0
+  commercial_reuse: 'yes'
+  attribution: WorldPop (www.worldpop.org), University of Southampton
+  evidence:
+  - https://data.humdata.org/dataset/worldpop-age-and-gender-structures-2015-2030-lka (licence CC BY on
+    HDX, read 2026-12-23)
+  last_reviewed: '2026-12-23'
+spatial:
+  support: grid
+  scheme: grid
+  level: null
+  vintage: null
+  coverage: LK
+  measured_in: null
+  positional_accuracy: null
+  crs_source: EPSG:4326
+  resolution: 1 km
+  information_unit: grid-1km
+  information_count: null
+  derived_by: area share of cells (docs/methods/new-sources.md)
+indicators:
+- population_age_sex_modelled
+cross_checks: []
+status: active
+notes: 'Modelled; about 6% above the 2024 census nationally. Private; no publication decision. Method:
+  docs/methods/new-sources.md.'

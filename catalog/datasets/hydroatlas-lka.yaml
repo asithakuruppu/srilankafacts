@@ -1,0 +1,35 @@
+id: hydroatlas-lka
+source: hydrosheds
+title: 'HydroATLAS: sub-basins, rivers and lakes with environmental attributes, Sri Lanka extract'
+landing_page: https://www.hydrosheds.org/hydroatlas
+pipeline_module: slf.new_sources
+schedule: manual
+geography_scheme: null
+geography_vintage: null
+reference_period: null
+rights:
+  status: open
+  licence: CC BY 4.0
+  commercial_reuse: 'yes'
+  attribution: Linke et al. 2019, HydroATLAS, Scientific Data 6:283; Lehner et al. 2022, LakeATLAS
+  evidence:
+  - https://www.hydrosheds.org/hydroatlas (page states CC BY 4.0, read 2026-12-23)
+  last_reviewed: '2026-12-23'
+spatial:
+  support: line
+  scheme: null
+  level: null
+  vintage: null
+  coverage: LK
+  measured_in: null
+  positional_accuracy: not stated
+  crs_source: EPSG:4326
+  resolution: null
+  information_unit: null
+  information_count: null
+  derived_by: null
+indicators: []
+cross_checks: []
+status: active
+notes: 'Sub-basins, river reaches and lakes; attribute tables only. The licence differs from HydroSHEDS
+  core products. Private; no publication decision. Method: docs/methods/new-sources.md.'

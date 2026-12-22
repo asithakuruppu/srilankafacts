@@ -1,0 +1,17 @@
+# Reviewed 2026-12-23.
+id: fao
+name: Food and Agriculture Organization of the United Nations
+publisher_type: international
+homepage: https://www.fao.org
+contact: null
+access_classes:
+- download_table
+- api
+rights:
+  status: unclear
+  licence: null
+  commercial_reuse: unknown
+  attribution: null
+  evidence: []
+  last_reviewed: '2026-12-23'
+notes: 'Rights are recorded per dataset. Memo: docs/research/rights/new-sources.md.'

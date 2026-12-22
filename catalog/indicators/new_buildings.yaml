@@ -1,0 +1,18 @@
+id: new_buildings
+name: "New buildings and additions"
+short_name: "New buildings and additions"
+topic: [housing]
+measure_type: count
+unit: buildings
+universe: buildings_completed
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Buildings completed in the year: new homes, other new buildings, and additions or alterations.
+source_definition_ref: "dcs-statistical-abstract-2024 (catalog/datasets/dcs-statistical-abstract-2024.yaml)"
+methodology_notes: docs/methods/new-sources.md
