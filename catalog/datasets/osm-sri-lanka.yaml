@@ -2,7 +2,7 @@ id: osm-sri-lanka
 source: osm
 title: OpenStreetMap extract for Sri Lanka (Geofabrik)
 landing_page: https://download.geofabrik.de/asia/sri-lanka.html
-pipeline_module: null
+pipeline_module: slf.travel_time
 schedule: manual
 geography_scheme: null
 geography_vintage: null

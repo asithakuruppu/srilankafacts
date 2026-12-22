@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useMemo } from "react";
 
-import { AxisBar, ContextStrip, Scatter, Series, ShareBar, type Marker } from "@/components/atlas/charts";
+import { AxisBar, CensusTable, ContextStrip, Scatter, Series, ShareBar, type Marker } from "@/components/atlas/charts";
 import {
   describeDifference,
   median,
@@ -756,7 +756,11 @@ function ProfileLens(props: Props & { place: Place | null }) {
         points. The squared distance is a sum over axes, so each axis&apos;s share is exact.
       </p>
       <p className="atlas-note">
-        {file.note} Axis names are machine-drafted and not yet reviewed. See{" "}
+        {file.note}{" "}
+        {file.axes.every((axis) => axis.label_status === "human_approved")
+          ? "Axis names were approved by the lead."
+          : "Some axis names are machine-drafted and not yet reviewed."}{" "}
+        See{" "}
         <Link href="/methods">methods</Link>.
       </p>
     </details>
@@ -867,7 +871,7 @@ function ProfileLens(props: Props & { place: Place | null }) {
             <caption>Where the distance comes from, axis by axis</caption>
             <thead>
               <tr>
-                <th scope="col">Axis (draft name)</th>
+                <th scope="col">Axis</th>
                 <th scope="col">Positions</th>
                 <th scope="col">Share</th>
               </tr>
@@ -974,7 +978,8 @@ function ProfileLens(props: Props & { place: Place | null }) {
               <span className="axis-name">
                 {axis.draft_label}
                 <small>
-                  {Math.round(axis.variance_explained * 100)}% of variance · draft name
+                  {Math.round(axis.variance_explained * 100)}% of variance
+                  {axis.label_status === "human_approved" ? "" : " · draft name"}
                 </small>
               </span>
               <AxisBar value={vector[i]} other={compareVector?.[i]} min={ranges[i].min} max={ranges[i].max} />
@@ -1037,7 +1042,7 @@ function ChangeLens(props: Props) {
     .sort((a, b) => (b.growth_pct ?? -Infinity) - (a.growth_pct ?? -Infinity));
   const series = change.national
     .filter((point) => point.population !== null)
-    .map((point) => ({ year: point.year, value: point.population as number }));
+    .map((point) => ({ year: point.year, value: point.population as number, source: point.source }));
   const persons = (value: number | null) => (value === null ? "not available" : formatNumber(value));
   const growthMedian = median(change.ds.map((item) => item.growth_pct).filter((v): v is number => v !== null));
   const sources = (
@@ -1134,33 +1139,13 @@ function ChangeLens(props: Props) {
       ) : null}
       {subjectLevel === "country" ? (
         <section className="atlas-section">
-          <p className="atlas-kicker">Sri Lanka at each census, {series[0]?.year} to {series[series.length - 1]?.year}</p>
+          <p className="atlas-kicker">Sri Lanka at each census, {Math.min(...series.map((p) => p.year))} to{" "}
+            {Math.max(...series.map((p) => p.year))}</p>
           <Series points={series} format={(value) => formatNumber(value)} />
-          <table className="mini-table">
-            <caption className="visually-hidden">Population at each census</caption>
-            <thead>
-              <tr>
-                <th scope="col">Census</th>
-                <th scope="col">Population</th>
-                <th scope="col">Source</th>
-              </tr>
-            </thead>
-            <tbody>
-              {change.national.map((point) => (
-                <tr key={point.year}>
-                  <th scope="row">{point.year}</th>
-                  <td>{point.population === null ? "–" : formatNumber(point.population)}</td>
-                  <td>
-                    {point.source}
-                    {point.page ? `, p. ${point.page}` : ""}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <CensusTable rows={change.national} format={(value) => formatNumber(value)} />
           <p className="atlas-note">
-            Figures before 2012 are rounded from thousands in the source table. The map shows
-            change by DS division between 2012 and 2024; select a district or division.
+            Statistical Abstract figures are rounded from thousands in the source table. The map
+            shows change by DS division between 2012 and 2024; select a district or division.
           </p>
         </section>
       ) : (
@@ -1246,7 +1231,7 @@ function LandscapeLens(props: Props) {
           </ol>
           <p className="atlas-note">
             Distance in the <code>{similarFile.space_id}</code> space v{similarFile.space_version}{" "}
-            (terrain, land cover and change; D-045, proposed). Axis names are machine drafts.
+            (terrain, land cover and change; D-045).
           </p>
         </section>
       ) : null}

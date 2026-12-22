@@ -1,4 +1,4 @@
-# The `typology` space v1.0: types of DS division (Phase 3, D-047 Proposed).
+# The `typology` space v1.0: types of DS division (Phase 3, D-047 Accepted).
 # A partition of the DS `profile` v0.3 vectors; each place's coordinate is its type and its
 # distance to the type centre. Built by `slf profile spaces` (pipeline/slf/spaces.py).
 id: typology
@@ -18,7 +18,7 @@ transformations:
   - "draft name: the centre back-projected to the inputs (in standard deviations from the national average, through the retained axes); up to two inputs at least 0.5 SD above and two at least 0.5 SD below"
   - "per place: type, distance to the type centre, and agreement = mean Jaccard overlap of its type mates across bootstrap runs"
 excludes: []
-status: proposed
+status: active
 method_notes: >
   Derived, not observed. A type is a similarity grouping of DS divisions in the profile space,
   never a fact about a place and never a ranking. It inherits the profile space's inputs,

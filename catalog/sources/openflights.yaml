@@ -1,0 +1,22 @@
+# Reviewed 2026-12-10. Licence text read at the evidence URL on that date.
+id: openflights
+name: OpenFlights
+publisher_type: community
+homepage: https://openflights.org
+contact: null
+access_classes:
+- download_table
+rights:
+  status: permitted_with_conditions
+  licence: ODbL-1.0
+  commercial_reuse: 'yes'
+  attribution: OpenFlights (openflights.org), route data from Airline Route Mapper
+  evidence:
+  - 'https://openflights.org/data.php ("made available under the Open Database License"; route data
+    from Airline Route Mapper "is in the public domain", read 2026-12-10)'
+  last_reviewed: '2026-12-10'
+notes: >
+  Airport-to-airport route list, last updated June 2014 (stated on the data page). The page also
+  offers paid commercial licences "on request"; ODbL itself permits commercial reuse with attribution
+  and share-alike, so derived files are published under ODbL in their own file (D-054 pattern). Lead to
+  confirm (D-066).

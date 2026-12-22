@@ -6,8 +6,8 @@ What ships, per D-031:
   division's similar places. No GN similar-places list.
 
 Every payload records `space_id` and `space_version` (AGENTS rule 13) and the axis labels'
-`label_status` (machine-generated drafts until the lead writes them; rule 7). This module reads the
-files `slf profile build` wrote; it does not refit anything.
+`label_status` (machine drafts unless the exact text is approved, LA-010; rule 7).
+This module reads the files `slf profile build` wrote; it does not refit anything.
 """
 
 from __future__ import annotations
@@ -174,6 +174,7 @@ def qa_lines(p: ProfileRelease) -> list[str]:
         + f"; excluded: {s.get('excluded', 'n/a')} (listed in the profile build).",
         f"- Similar places shown for {s['ds_with_similar']} DS divisions (top {SIMILAR_SHOWN} of "
         "20). GN divisions show axis positions and distance from the centre only (D-031).",
-        "- Axis labels are machine-generated drafts (`label_status: machine_generated_draft`).",
+        "- Each axis label carries `label_status`: `human_approved` only where its exact text was "
+        "approved (LA-010, `catalog/labels/approved-labels.yaml`), else `machine_generated_draft`.",
     ]
     return lines

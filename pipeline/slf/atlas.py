@@ -27,6 +27,8 @@ import pandas as pd
 import shapely
 from shapely.geometry.base import BaseGeometry
 
+from slf import label_approvals
+
 CRS_METRIC = 5235
 CRS_PUBLISH = 4326
 OVERVIEW_TOLERANCE_M = 150.0
@@ -722,7 +724,14 @@ def build_profile(profile_dir: Path, out_dir: Path) -> dict[str, Any]:
                 "axis": axis,
                 "variance_explained": round(float(group[0]["variance_explained"]), 5),
                 "draft_label": str(group[0]["draft_label"]),
-                "label_status": str(group[0]["label_status"]),
+                # approvals recorded after the build apply at export too (LA-010)
+                "label_status": label_approvals.status(
+                    str(group[0]["space_id"]),
+                    str(group[0]["space_version"]),
+                    "ds",
+                    axis,
+                    str(group[0]["draft_label"]),
+                ),
                 "loadings": [
                     [str(row["indicator_id"]), round(float(row["loading"]), 4)]
                     for row in ordered[:6]
@@ -959,6 +968,41 @@ def _copy_unit_profiles(units_dir: Path | None, target: Path) -> dict[str, Any]:
     return {"available": True, "schemes": copied}
 
 
+def build_tiles(
+    tiles_dir: Path, catalog_dir: Path | None, out_dir: Path, public: bool = False
+) -> dict[str, Any]:
+    """Copy native-resolution tilesets (`slf tiles build`) and write tiles/index.json. A public
+    bundle takes a tileset only if the catalogue records open or conditional rights for it."""
+    from slf.catalog import CatalogReport, effective_rights, load_catalog
+
+    cat = load_catalog(catalog_dir, None, CatalogReport()) if catalog_dir is not None else None
+    target = out_dir / "tiles"
+    shutil.rmtree(target, ignore_errors=True)
+    sets: dict[str, Any] = {}
+    indicators: dict[str, Any] = {}
+    left_out: dict[str, str] = {}
+    for path in sorted(tiles_dir.glob("*/tileset.json")):
+        info = json.loads(path.read_text())
+        ds = cat.datasets.get(info["dataset_id"]) if cat is not None else None
+        rights = effective_rights(cat, ds) if cat is not None and ds is not None else None
+        if public and (
+            rights is None or rights.status not in ("open", "permitted_with_conditions")
+        ):
+            left_out[info["id"]] = "no recorded right to publish"
+            continue
+        shutil.copytree(path.parent, target / info["id"], ignore=shutil.ignore_patterns("*.json"))
+        for indicator, slugs in info.pop("indicators").items():
+            indicators[indicator] = {"tileset": info["id"], "classes": slugs}
+        info.pop("qa", None)
+        info.pop("files", None)
+        info["licence"] = rights.licence if rights else None
+        info["attribution"] = rights.attribution if rights else None
+        sets[info["id"]] = info
+    if sets:
+        _dump(target / "index.json", {"tilesets": sets, "indicators": indicators})
+    return {"available": bool(sets), "tilesets": sorted(sets), "left_out": left_out}
+
+
 def export(
     release_dir: Path,
     spine_dir: Path,
@@ -974,6 +1018,10 @@ def export(
     public: bool = False,
     hazard_dir: Path | None = None,
     units_dir: Path | None = None,
+    stat_tables_dir: Path | None = None,
+    travel_time_dir: Path | None = None,
+    commuting_dir: Path | None = None,
+    tiles_dir: Path | None = None,
 ) -> dict[str, Any]:
     """Write the bundle. `public=True` builds the bundle for a public site: it needs a
     publishable release and leaves out the private parts (D-038 change and trajectory, D-049
@@ -1028,14 +1076,14 @@ def export(
         from slf import grid
 
         manifest["grid"] = grid.web_files(spine_dir, weights[-1], target)
+    else:
+        manifest["grid"] = {"available": False, "reason": "no grid build given (`slf grid build`)"}
     if catalog_dir is not None and (catalog_dir / "geographies" / "relations").exists():
         from slf import resolver
 
         eds = resolver.district_to_ed(catalog_dir / "geographies" / "relations")
         _dump(target / "resolver.json", {"district_to_ed": eds})
         manifest["resolver"] = {"available": True, "district_to_ed": len(eds)}
-    else:
-        manifest["grid"] = {"available": False, "reason": "no grid build given (`slf grid build`)"}
     if landscape_dir is not None:
         from slf import atlas_landscape
 
@@ -1048,11 +1096,18 @@ def export(
     else:
         manifest["landscape"] = {"available": False, "reason": "no --landscape-dir given"}
         manifest["features"] = {"available": False, "reason": "no --landscape-dir given"}
-    if subnational_dir is not None or events_dir is not None or hazard_dir is not None:
+    if any(d is not None for d in (subnational_dir, events_dir, hazard_dir, stat_tables_dir)):
         from slf import atlas_landscape
 
         manifest["extra"] = atlas_landscape.build_extra(
-            subnational_dir, spine_dir, catalog_dir, target, events_dir, hazard_dir, public
+            subnational_dir,
+            spine_dir,
+            catalog_dir,
+            target,
+            events_dir,
+            hazard_dir,
+            public,
+            stat_tables_dir,
         )
     else:
         manifest["extra"] = {
@@ -1060,5 +1115,33 @@ def export(
             "reason": "no --subnational-dir, --events-dir or --hazard-dir",
         }
     manifest["units"] = _copy_unit_profiles(units_dir, target)
+    if catalog_dir is not None:
+        from slf import atlas_resolution
+
+        manifest["resolution"] = atlas_resolution.build(catalog_dir, target)
+    else:
+        manifest["resolution"] = {"available": False, "reason": "no --catalog-dir given"}
+    # Modelled travel time (D-066). ODbL (OSM, OpenFlights) and public-domain inputs; the files
+    # sit in their own folder with their own attribution, so public bundles may carry them
+    # (D-054 pattern).
+    if travel_time_dir is not None:
+        from slf import travel_time
+
+        manifest["travel"] = travel_time.web_files(travel_time_dir, target)
+    else:
+        manifest["travel"] = {"available": False, "reason": "no --travel-time-dir given"}
+    manifest["tiles"] = (
+        build_tiles(tiles_dir, catalog_dir, target, public=public)
+        if tiles_dir is not None
+        else {"available": False, "reason": "no --tiles-dir given"}
+    )
+    # Commuting zones (Data for Good at Meta, CC BY): modelled zones, no flows. Own folder, own
+    # attribution; carried by public bundles.
+    if commuting_dir is not None:
+        from slf import commuting_zones
+
+        manifest["commuting"] = commuting_zones.web_files(commuting_dir, target)
+    else:
+        manifest["commuting"] = {"available": False, "reason": "no --commuting-dir given"}
     _dump(target / "manifest.json", manifest)
     return manifest

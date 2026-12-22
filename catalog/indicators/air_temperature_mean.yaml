@@ -1,0 +1,21 @@
+id: air_temperature_mean
+name: "Air temperature, long-term average"
+short_name: "Air temperature, long-term average"
+topic: [landscape, climate]
+measure_type: mean
+unit: degrees Celsius
+universe: land_area_measured
+numerator: null
+denominator: null
+aggregation: none
+higher_is: neutral
+distribution: api
+decimals: 1
+sensitivity: public
+definition: >
+  Average air temperature at 2 m above ground, from the meteorological model behind the Global
+  Solar Atlas. Long-term yearly average from the Global Solar Atlas 2.0 world layer (Solargis
+  model, updated 2026, period up to 2025), area-weighted over the cells inside the place. A model
+  of the solar resource, not a measurement at the place.
+source_definition_ref: "global-solar-atlas-world (catalog/datasets/global-solar-atlas-world.yaml)"
+methodology_notes: docs/methods/landscape.md

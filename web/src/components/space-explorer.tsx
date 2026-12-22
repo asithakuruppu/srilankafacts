@@ -19,7 +19,8 @@ import {
   type TrajectoryFile,
   type TypologyFile,
 } from "@/lib/atlas/spaces";
-import { PROXIMITY, rampFor } from "@/lib/atlas/scale";
+import { proximityColors, subjectColor } from "@/lib/atlas/palettes";
+import { useMapPalette } from "@/lib/atlas/use-map-palette";
 import { classIndex, quantileBreaks } from "@/lib/atlas/context";
 import { useLoaded } from "@/lib/atlas/use-loaded";
 
@@ -190,6 +191,7 @@ function SimilarityView({
 export default function SpaceExplorer({ spaces }: { spaces: Flags }) {
   const params = useSearchParams();
   const theme = useTheme();
+  const mapPalette = useMapPalette();
   const mapRef = useRef<AtlasMapHandle | null>(null);
   const units = useLoaded(loadUnits, "units");
   const adjacency = useLoaded(loadAdjacency, "adjacency");
@@ -300,20 +302,20 @@ export default function SpaceExplorer({ spaces }: { spaces: Flags }) {
   const colours = useMemo(() => {
     const map = new Map<string, string>();
     if (colourBy === "distance" && space && subject) {
-      const ramp = rampFor(PROXIMITY, theme);
+      const ramp = proximityColors(mapPalette, theme);
       const all = distancesIn(space, subject);
       const breaks = quantileBreaks([...all.values()], 5);
       for (const [id, d] of all) {
         map.set(id, ramp[Math.min(classIndex(d, breaks), 4)]);
       }
-      map.set(subject, theme === "dark" ? "#8da6ff" : "#1c3fae");
+      map.set(subject, subjectColor(mapPalette, theme));
       return map;
     }
     for (const [id, type] of typeOf) {
       map.set(id, TYPE_COLOURS[(type - 1) % TYPE_COLOURS.length]);
     }
     return map;
-  }, [colourBy, space, subject, theme, typeOf]);
+  }, [colourBy, mapPalette, space, subject, theme, typeOf]);
 
   const colourOf = useCallback((id: string) => colours.get(id) ?? "#9aa0ad", [colours]);
 
@@ -380,7 +382,7 @@ export default function SpaceExplorer({ spaces }: { spaces: Flags }) {
         <label>
           <span>Colour by</span>
           <select value={colourBy} onChange={(e) => setColourBy(e.target.value as "type" | "distance")}>
-            <option value="type">Type (machine-drafted groups)</option>
+            <option value="type">Type (k-means groups)</option>
             <option value="distance">Distance from the selected place</option>
           </select>
         </label>
@@ -495,9 +497,11 @@ export default function SpaceExplorer({ spaces }: { spaces: Flags }) {
         <section className="space-types" aria-label="Types">
           <h2>Types of DS division</h2>
           <p className="small muted">
-            {typology.k} groups from {typology.method.toLowerCase()} Names are machine drafts
-            ({typology.types[0]?.label_status.replaceAll("_", " ")}), awaiting review. Numbered
-            by size; the order is not a ranking.
+            {typology.k} groups from {typology.method.toLowerCase()}{" "}
+            {typology.types.every((t) => t.label_status === "human_approved")
+              ? "Names approved by the lead."
+              : `Names are machine drafts (${typology.types[0]?.label_status.replaceAll("_", " ")}), awaiting review.`}{" "}
+            Numbered by size; the order is not a ranking.
           </p>
           <ul className="space-type-list">
             {typology.types.map((t) => (
@@ -590,7 +594,8 @@ export default function SpaceExplorer({ spaces }: { spaces: Flags }) {
                 <ul className="small muted">
                   {composite!.axes.map((axis, i) => (
                     <li key={axis.axis}>
-                      Axis {axis.axis} ({axis.draft_label}, machine draft): {pct(reasons.shares!.axis[i])}
+                      Axis {axis.axis} ({axis.draft_label}
+                      {axis.label_status === "human_approved" ? "" : ", machine draft"}): {pct(reasons.shares!.axis[i])}
                     </li>
                   ))}
                 </ul>

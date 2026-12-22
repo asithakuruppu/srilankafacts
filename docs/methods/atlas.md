@@ -145,7 +145,7 @@ Then `pnpm dev` or `pnpm build` in `web/` (the `predev`/`prebuild` step copies t
 
 ## Additions, 2026-11-17 (Phase 2): Elections lens and non-admin scales
 
-Decision: D-046 (Proposed). Code: `build_ed_geometry` and `build_electoral` in
+Decision: D-046 (Accepted). Code: `build_ed_geometry` and `build_electoral` in
 `pipeline/slf/atlas.py`; `web/src/components/atlas/election-panel.tsx`,
 `web/src/lib/atlas/elections.ts`; pages `/elections` and `/elections/presidential-2024`.
 
@@ -185,7 +185,7 @@ a tab click (before, the Change file loaded only when the page was opened with `
 
 ## Additions, 2026-11-17 (Phase 3): vector spaces v2
 
-Decision: D-047 (Proposed). `slf atlas export --spaces-dir data/build/spaces` copies the files of
+Decision: D-047 (Accepted). `slf atlas export --spaces-dir data/build/spaces` copies the files of
 `slf profile spaces` into the bundle unchanged, under `spaces/`: `typology.json`,
 `composite.json`, `trajectory.json` (private, D-038, local bundle only) and `text.json` (metadata;
 the browser builds the text index from `search-index.json`). The two-map explorer at

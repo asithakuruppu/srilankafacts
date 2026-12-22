@@ -74,3 +74,53 @@ Every approval the lead gives on a corrections entry, a QA sheet or a data judge
 - **Evidence:** docs/qa/review-queue-2026-11-18.md §1 and §3; this PR's report.
 - **Lead's words:** "follow your recommendations on the four decisions and prepare the deploy. check free usa limitations. dont make it cost me anything"
 - **How to reverse:** an LA entry withdrawing it; the D-054 code paths are flags (`--public`) and naming rules that can be changed back.
+
+## LA-007: Approve the `form` and `context` space recipes v0.1
+
+- **Date:** 2026-11-21
+- **Approved by:** Shamil Asitha Kuruppu (lead)
+- **What:** Both place-level recipes of D-058 are approved: `form` (intensity and character blocks) and `context` (vegetation, and land and services blocks).
+- **Scope:** The recipes only. Nothing is published: `form` stays internal because it derives from ODbL Overture Buildings, and per-feature (per-building) spaces are not built; permission for them is pending, and if it is not given they are dropped.
+- **Evidence:** [docs/qa/form-context-2026-11-21.md](../qa/form-context-2026-11-21.md); PR 105.
+- **Lead's words:** "Per-feature form and context - build. permission pending. if not we can remove this. approve both"
+- **How to reverse:** an LA entry withdrawing it; set the two space files back to `status: proposed`.
+
+## LA-008: Accept the 13 Proposed decisions as recommended in the review queue
+
+- **Date:** 2026-12-05
+- **Approved by:** Shamil Asitha Kuruppu (lead)
+- **What:** D-043 to D-052, D-056, D-059 and D-060 move from Proposed to Accepted, each on the terms the review queue recommended: D-045 and D-049 for the preview only (named features stay out of releases); D-047 with the renamed type names (D-054); D-044 with the licence items of review queue §3 still open; D-056 without web adoption until the bundle-size check. The space recipes these decisions define (`landscape` under D-045; `typology`, `trajectory`, `composite` and `text` under D-047) are set to `status: active`.
+- **Scope:** Decision status only. Nothing is published or deployed by this entry; D-030, D-038 and D-054 still decide what may be public, and the trajectory space stays private. Machine-drafted axis and type names are not approved by this entry (review queue §2). The per-feature `form-feature` and `context-feature` spaces stay proposed (LA-007).
+- **Evidence:** [docs/qa/review-queue-2026-11-18.md](../qa/review-queue-2026-11-18.md) §1 and §1b; PR 127.
+- **Lead's words:** "13 decisions are still Proposed: D-043 to D-052, D-056, D-059 and D-060 do the recommended ones"
+- **How to reverse:** an LA entry withdrawing it; set the decision statuses and the five space files back to `proposed`.
+
+## LA-009: Act on the agent's recommendations for the rest of the review queue
+
+- **Date:** 2026-12-06
+- **Approved by:** Shamil Asitha Kuruppu (lead)
+- **What:** Each open item in review queue §2 to §6 is settled as the agent recommended. Rights (§3): Census 2024, DCS vital statistics and the A02 set stay unchanged until DCS replies. The 2012 history stays private under D-038/D-054, so D-030 is not extended. Share-alike layers stay under their own licences, as already decided in D-054. Overture stays counts only. Copernicus DEM: the licence PDF was read in full (non-commercial for general users; `catalog/sources/copernicus.yaml`). Letters for official LA and MOH GN lists and for data.gov.lk terms are drafted, not sent. Performance (§5): D-065 adopts the Q02 budget, with tiles (G04) next. §6: the "report a problem" channel is a GitHub issue form. There is no scheduled freshness workflow; `slf freshness --probe` is run by hand each month. §4: the cut-short Sinhala and Tamil names come from COD-AB itself ([QA](../qa/si-ta-names-cod-ab-2026-12-06.md)). §2: profile axis labels stop naming ethnic groups and religions, following the D-054 rule for type names.
+- **Scope:** Not covered: approval of any machine-drafted wording. The type and axis names stay labelled as machine drafts (AGENTS rule 7). Checks only a person can do (Q01, flood and rainfall spot checks, the 42 crosswalk items, similar-place judgement, device and accessibility passes), sending letters, and deploying all stay with the lead.
+- **Evidence:** [docs/qa/review-queue-2026-11-18.md](../qa/review-queue-2026-11-18.md); this PR's report.
+- **Lead's words:** "go with your recommendations on the review queue items"
+- **How to reverse:** an LA entry withdrawing it; D-065 back to Proposed; drop the issue form and the axis-label rule.
+
+## LA-010: Approve the type names and axis labels as they stand
+
+- **Date:** 2026-12-06
+- **Approved by:** Shamil Asitha Kuruppu (lead)
+- **What:** The five typology type names (`typology` v1.0) and the retained axis labels of `profile` v0.3 (GN 3, DS 5) and `landscape` v0.1 (GN 5, DS 4), 22 texts in all, are approved as they stand, after the agent's neutral-tone pass (review queue §2). The exact texts are in `catalog/labels/approved-labels.yaml`. `profile` DS axis 4 is approved in its D-054 wording ("higher share aged 0-14; also ethnic group and religion shares (not named, D-054)"). The built files still carry the older wording, so that axis stays a draft until the next `slf profile build`. The composite space reuses the profile labels.
+- **Scope:** Only these texts. Generated labels are marked `human_approved` only when space, version, level, number and text all match (`slf/label_approvals.py`). A label that changes in a rebuild, a new space version, the `form` and `context` space labels, and the Sinhala and Tamil interface drafts all stay machine drafts.
+- **Evidence:** [docs/qa/typology-v1.0.md](../qa/typology-v1.0.md), [docs/qa/profile-space-v0.3.md](../qa/profile-space-v0.3.md), [docs/qa/landscape-2026-11-17.md](../qa/landscape-2026-11-17.md); review queue §2; this PR. Checked against the current build files: 21 of 22 match, and the 22nd is DS axis 4 as explained above.
+- **Lead's words:** "approve the type and axis names as they stand"
+- **How to reverse:** an LA entry withdrawing it; delete the rows from `catalog/labels/approved-labels.yaml`.
+
+## LA-011: Solar Atlas terms accepted for the preview; EOG account; no GHI layer for now
+
+- **Date:** 2026-12-05
+- **Approved by:** Shamil Asitha Kuruppu (lead)
+- **What:** The three questions from PR 129 are decided as the agent recommended. (1) The Global Solar Atlas terms, CC BY 4.0 with the mandatory WIPO mediation and UNCITRAL arbitration clause, are accepted for the non-commercial preview; they are reviewed again before any paid product. (2) The lead will create a free EOG account so that the annual VIIRS night lights (VNL v2.2, CC BY 4.0) can be downloaded; until then `eog-vnl-annual-v22` stays `proposed` and nothing is held. (3) The world GHI layer (2.5 GB) is not fetched for now; PV power potential covers its use.
+- **Scope:** These three items only. Creating the EOG account, and its password, are the lead's steps; agents do not create accounts or sign in. Nothing is published by this entry.
+- **Evidence:** PR 129 report; [docs/qa/solar-wsf-2026-12-05.md](../qa/solar-wsf-2026-12-05.md); `catalog/sources/global-solar-atlas.yaml`, `catalog/sources/eog.yaml`.
+- **Lead's words:** "Go with your recommendations; do the next item"
+- **How to reverse:** an LA entry withdrawing it; the Solar Atlas indicators can be dropped from the atlas export by removing their lens group.

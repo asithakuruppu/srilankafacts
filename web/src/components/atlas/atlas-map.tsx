@@ -3,7 +3,18 @@
 import "maplibre-gl/dist/maplibre-gl.css";
 
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from "react";
-import type { GeoJSONSource, Map as MapLibreMap } from "maplibre-gl";
+import type { GeoJSONSource, Map as MapLibreMap, RasterTileSource } from "maplibre-gl";
+
+import BasemapSwitch from "@/components/atlas/basemap-switch";
+import CommutingOverlay from "@/components/atlas/commuting-overlay";
+import {
+  basemapStyle,
+  OSM_FILL_OPACITY,
+  readBasemap,
+  saveBasemap,
+  setBasemap,
+  type Basemap,
+} from "@/lib/atlas/basemap";
 
 import {
   loadDetail,
@@ -14,6 +25,7 @@ import {
   loadOutlines,
   loadOverview,
 } from "@/lib/atlas/data";
+import { loadFinestTile } from "@/lib/atlas/finest-tiles";
 import { DETAIL_ZOOM, LEVEL_MIN_ZOOM, LEVEL_RANK, type MapLevel } from "@/lib/atlas/scale";
 import type {
   AreaProps,
@@ -94,6 +106,10 @@ type Props = {
   onError: (message: string) => void;
   /** Named public features of the district in view, drawn from zoom 11. */
   points?: FeaturePoint[] | null;
+  /** Offer the commuting-zones overlay (only drawn if the bundle carries it). */
+  commuting?: boolean;
+  /** Native-resolution raster tiles drawn over the area fills (D-067). */
+  finest?: { url: string; attribution: string; maxZoom: number } | null;
 };
 
 const EMPTY = { type: "FeatureCollection" as const, features: [] };
@@ -152,6 +168,8 @@ const AtlasMap = forwardRef<AtlasMapHandle, Props>(function AtlasMap(props, ref)
     null,
   );
   const [ready, setReady] = useState(false);
+  const [basemap, setBasemapState] = useState<Basemap>("plain");
+  const basemapRef = useRef<Basemap>("plain");
   /** Bumped whenever more geometry arrives, so selection and labels can use it. */
   const [dataVersion, setDataVersion] = useState(0);
 
@@ -445,19 +463,16 @@ const AtlasMap = forwardRef<AtlasMapHandle, Props>(function AtlasMap(props, ref)
         void loadOverview().catch(() => undefined);
         void loadMesh().catch(() => undefined);
         void loadOutlines().catch(() => undefined);
-        const { Map: MapLibrary, setWorkerUrl } = await import("maplibre-gl");
+        const { Map: MapLibrary, setWorkerUrl, addProtocol } = await import("maplibre-gl");
         setWorkerUrl("/release/maplibre-gl-worker.mjs");
+        addProtocol("finest", loadFinestTile);
         if (cancelled || !container.current) {
           return;
         }
         const tokens = MAP_TOKENS[latest.current.theme];
         const map = new MapLibrary({
           container: container.current,
-          style: {
-            version: 8,
-            sources: {},
-            layers: [{ id: "sea", type: "background", paint: { "background-color": tokens.sea } }],
-          },
+          style: basemapStyle(tokens.sea, basemapRef.current),
           bounds: [79.4, 5.8, 82.1, 9.95],
           fitBoundsOptions: {
             padding: {
@@ -470,7 +485,7 @@ const AtlasMap = forwardRef<AtlasMapHandle, Props>(function AtlasMap(props, ref)
           minZoom: 5,
           maxZoom: 15,
           maxBounds: [76.5, 3.5, 85, 12.5],
-          attributionControl: false,
+          attributionControl: { compact: true },
           dragRotate: false,
           pitchWithRotate: false,
           touchPitch: false,
@@ -708,6 +723,41 @@ const AtlasMap = forwardRef<AtlasMapHandle, Props>(function AtlasMap(props, ref)
   }, []);
 
   const { theme, level, colors, selected, dimOutside, highlight, units, points } = props;
+  const finestUrl = props.finest?.url ?? null;
+  const finestCredit = props.finest?.attribution ?? "";
+  const finestMaxZoom = props.finest?.maxZoom ?? 14;
+
+  // Native pixels sit above the area fills and below hover, borders and outlines.
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !ready) {
+      return;
+    }
+    let existing = map.getSource("finest") as RasterTileSource | undefined;
+    // A source's zoom range and credit are fixed, so another tileset needs a new source.
+    if (existing && (!finestUrl || existing.maxzoom !== finestMaxZoom || existing.attribution !== finestCredit)) {
+      map.removeLayer("finest");
+      map.removeSource("finest");
+      existing = undefined;
+    }
+    if (existing && finestUrl) {
+      existing.setTiles([finestUrl]);
+    } else if (finestUrl) {
+      map.addSource("finest", {
+        type: "raster",
+        tiles: [finestUrl],
+        tileSize: 256,
+        minzoom: 6,
+        maxzoom: finestMaxZoom,
+        bounds: [79.4, 5.8, 82.1, 9.95],
+        attribution: finestCredit,
+      });
+      map.addLayer(
+        { id: "finest", type: "raster", source: "finest", paint: { "raster-resampling": "nearest" } },
+        "ov-hover",
+      );
+    }
+  }, [finestCredit, finestMaxZoom, finestUrl, ready]);
 
   // Named public features of the district in view.
   useEffect(() => {
@@ -762,9 +812,10 @@ const AtlasMap = forwardRef<AtlasMapHandle, Props>(function AtlasMap(props, ref)
       dimOutside && selected && selected.level !== "country"
         ? ["case", ["==", ["get", selected.level], selected.id], 1, 0.32]
         : 1;
+    const opacity = basemap === "osm" ? ["*", focus, OSM_FILL_OPACITY] : focus;
     for (const id of FILL_LAYERS) {
       map.setPaintProperty(id, "fill-color", expression as never);
-      map.setPaintProperty(id, "fill-opacity", focus as never);
+      map.setPaintProperty(id, "fill-opacity", opacity as never);
     }
     const borders =
       level === "ed"
@@ -788,7 +839,20 @@ const AtlasMap = forwardRef<AtlasMapHandle, Props>(function AtlasMap(props, ref)
         });
     }
     internals.current?.scheduleLabels();
-  }, [colors, dimOutside, level, ready, selected, theme]);
+  }, [basemap, colors, dimOutside, level, ready, selected, theme]);
+
+  // Basemap: plain by default; the viewer's remembered choice applies after the first render.
+  useEffect(() => {
+    const stored = readBasemap("plain");
+    basemapRef.current = stored;
+    setBasemapState(stored);
+  }, []);
+  useEffect(() => {
+    basemapRef.current = basemap;
+    if (mapRef.current && ready) {
+      setBasemap(mapRef.current, basemap);
+    }
+  }, [basemap, ready]);
 
   // Selection and highlight outlines, at the geometry tier in view.
   useEffect(() => {
@@ -841,6 +905,14 @@ const AtlasMap = forwardRef<AtlasMapHandle, Props>(function AtlasMap(props, ref)
     <div className="atlas-map">
       <div className="atlas-canvas" ref={container} aria-hidden="true" />
       <div className="atlas-labels" ref={labelLayer} aria-hidden="true" />
+      <BasemapSwitch
+        value={basemap}
+        onChange={(next) => {
+          saveBasemap(next);
+          setBasemapState(next);
+        }}
+      />
+      {props.commuting ? <CommutingOverlay map={ready ? mapRef.current : null} theme={props.theme} /> : null}
       <div className="atlas-tip" ref={tip} hidden aria-hidden="true">
         <strong />
         <span />

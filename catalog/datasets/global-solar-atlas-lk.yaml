@@ -1,0 +1,33 @@
+id: global-solar-atlas-lk
+source: global-solar-atlas
+title: 'Global Solar Atlas, Sri Lanka country GIS package (LTAy_YearlySum GeoTIFF, 2017 release)'
+landing_page: https://globalsolaratlas.info/download/sri-lanka
+pipeline_module: null
+schedule: manual
+geography_scheme: grid
+geography_vintage: null
+reference_period: '2015'
+rights: inherit
+spatial:
+  support: grid
+  scheme: grid
+  level: null
+  vintage: null
+  coverage: LK
+  measured_in: null
+  positional_accuracy: null
+  crs_source: EPSG:4326
+  resolution: 30 arc-seconds (about 1 km)
+  information_unit: grid-1km
+  information_count: null
+  derived_by: null
+indicators: []
+cross_checks: []
+status: proposed
+notes: >-
+  Held 2026-12-05 (one zip, 0.98 MB), not used. Read from the files: six layers (PVOUT, GHI, DNI, DIF,
+  GTI, OPTA), EPSG:4326, 0.008333 degree cells over 79-82 E and 5-10 N, int16 with -32768 as no data,
+  yearly sums (PVOUT 1,162-1,649 kWh/kWp). The ISO metadata says "covering the period 1999-2015",
+  dated 2017-06, and carries "CC BY 3.0 IGO" in its copyright line, while the download page says the
+  country data "represent period up to 2018" and are CC BY 4.0. These disagree ❓. The newer world layer
+  (global-solar-atlas-world, updated 2026, period to 2025) is used instead. Kept as a cross-check.

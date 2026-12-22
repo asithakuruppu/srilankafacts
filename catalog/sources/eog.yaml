@@ -1,0 +1,27 @@
+# Reviewed 2026-12-05. Licence PDF read in full (3 pages) on that date.
+id: eog
+name: 'Earth Observation Group, Payne Institute for Public Policy, Colorado School of Mines'
+publisher_type: academic
+homepage: https://eogdata.mines.edu/products/vnl/
+contact: eog@mines.edu
+access_classes:
+- download_table
+rights:
+  status: permitted_with_conditions
+  licence: CC BY 4.0 with a product-marking notice (and the EOG logo on large-format renditions)
+  commercial_reuse: 'yes'
+  attribution: >-
+    This product was made utilizing VIIRS Nighttime Lights (VNL) data produced by the Earth Observation
+    Group, Payne Institute for Public Policy, Colorado School of Mines. Small formats: "Source: EOG, Colorado
+    School of Mines." Cite Elvidge et al. 2021, Remote Sensing 13(5), 922, doi:10.3390/rs13050922.
+  evidence:
+  - >-
+    https://eogdata.mines.edu/files/EOG_products_CC_License.pdf (read 2026-12-05): EOG "makes many of their
+    datasets publicly available under the Creative Commons Attribution 4.0 International license (CC-BY
+    4.0). These include the DMSP nighttime lights, VIIRS nighttime lights (VNL), and select subsets of VIIRS
+    Boat Detection (VBD) and VIIRS Nightfire (VNF)." Exhibit 1 sets the marking notice; Exhibit 2 lists the
+    annual VNL paper among the VNL citations.
+  last_reviewed: '2026-12-05'
+notes: >-
+  Downloads of the annual VNL v2.2 folder (https://eogdata.mines.edu/nighttime_light/annual/v22/) redirect to
+  an EOG sign-in (eogauth.mines.edu), checked 2026-12-05. Nothing is held: an account is the lead's to create.

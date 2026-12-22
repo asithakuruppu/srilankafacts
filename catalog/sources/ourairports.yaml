@@ -1,0 +1,17 @@
+# Reviewed 2026-12-10. Licence text read at the evidence URL on that date.
+id: ourairports
+name: OurAirports (community airport database, maintained by David Megginson)
+publisher_type: community
+homepage: https://ourairports.com
+contact: null
+access_classes:
+- download_table
+rights:
+  status: open
+  licence: Public-Domain
+  commercial_reuse: 'yes'
+  attribution: OurAirports (ourairports.com)
+  evidence:
+  - 'https://ourairports.com/data/ ("All data is released to the Public Domain", read 2026-12-10)'
+  last_reviewed: '2026-12-10'
+notes: Airport locations, types and IATA codes worldwide. Used by the travel-time world model (D-066).

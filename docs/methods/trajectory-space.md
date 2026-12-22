@@ -1,7 +1,7 @@
 # Method: `trajectory` v0.1, how DS divisions changed between 2012 and 2024
 
 Status: **built locally, private under D-038: never in a release or a public build** ·
-2026-11-17 · Decision: D-047 (Proposed) · Code: `pipeline/slf/spaces.py` (`build_trajectory`) ·
+2026-11-17 · Decision: D-047 (Accepted) · Code: `pipeline/slf/spaces.py` (`build_trajectory`) ·
 Catalogue: `catalog/spaces/trajectory.yaml` · QA: [trajectory-v0.1.md](../qa/trajectory-v0.1.md)
 
 ## Axes

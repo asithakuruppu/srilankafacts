@@ -1,0 +1,27 @@
+id: natural-earth
+source: natural-earth
+title: Natural Earth 1:50m countries and land, 1:110m populated places
+landing_page: https://www.naturalearthdata.com/downloads/
+pipeline_module: slf.travel_time
+schedule: manual
+geography_scheme: null
+geography_vintage: null
+reference_period: null
+rights: inherit
+spatial:
+  support: line
+  scheme: null
+  level: null
+  vintage: null
+  coverage: world
+  measured_in: null
+  positional_accuracy: null
+  crs_source: EPSG:4326
+  resolution: null
+  information_unit: null
+  information_count: null
+  derived_by: null
+indicators: []
+cross_checks: []
+status: proposed
+notes: ne_50m_admin_0_countries for outlines and click lookup, ne_110m_populated_places for city labels, ne_50m_land for the world land mask.

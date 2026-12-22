@@ -1,6 +1,8 @@
 # Freshness monitor and release calendar (D05)
 
-Status: **local, detection only** · 2026-11-18 · Decision: D-050 (Proposed)
+Status: **local, detection only** · 2026-11-18 · Decision: D-050 (Accepted)
+
+**Schedule (decided 2026-12-06, LA-009):** no scheduled GitHub workflow, because CI runs only by hand to avoid Actions cost. Run `slf freshness --probe` by hand once a month, and before each release, and act on what it reports. Revisit if hosting gives a free scheduler.
 
 ## Run it
 

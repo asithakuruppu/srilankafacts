@@ -1,0 +1,27 @@
+id: ourairports
+source: ourairports
+title: OurAirports airports table (world)
+landing_page: https://ourairports.com/data/
+pipeline_module: slf.travel_time
+schedule: manual
+geography_scheme: null
+geography_vintage: null
+reference_period: null
+rights: inherit
+spatial:
+  support: point
+  scheme: null
+  level: null
+  vintage: null
+  coverage: world
+  measured_in: null
+  positional_accuracy: null
+  crs_source: EPSG:4326
+  resolution: null
+  information_unit: null
+  information_count: null
+  derived_by: null
+indicators: []
+cross_checks: []
+status: proposed
+notes: airports.csv from the official mirror davidmegginson.github.io/ourairports-data. Joined to OpenFlights routes by IATA code.

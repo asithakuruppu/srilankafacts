@@ -34,18 +34,42 @@ GROUPS: list[tuple[str, list[str]]] = [
             "land_cover_mangrove_share",
         ],
     ),
-    ("Trees", ["tree_cover_2000_share", "tree_cover_loss_total_share"]),
+    (
+        "Land cover, yearly (Impact Observatory)",
+        [
+            "io_land_cover_trees_share",
+            "io_land_cover_crops_share",
+            "io_land_cover_rangeland_share",
+            "io_land_cover_built_share",
+            "io_land_cover_bare_share",
+            "io_land_cover_water_share",
+            "io_land_cover_flooded_vegetation_share",
+        ],
+    ),
+    (
+        "Trees",
+        [
+            "tree_cover_2000_share",
+            "tree_cover_loss_total_share",
+            "canopy_height_mean",
+            "biomass_agb_mean",
+            "mangrove_extent_area",
+        ],
+    ),
     ("Water", ["surface_water_permanent_share", "surface_water_ever_share"]),
     (
         "Built-up and settlement",
         [
             "built_up_surface_share",
+            "wsf_settlement_share",
             "settlement_urban_share",
             "settlement_urban_centre_share",
             "buildings_mapped",
             "building_footprint_mean",
+            "building_height_mean",
         ],
     ),
+    ("Sun and temperature", ["solar_pv_potential_mean", "air_temperature_mean"]),
     (
         "Facilities and mapped places",
         [
@@ -201,9 +225,11 @@ def build_extra(
     events_dir: Path | None = None,
     hazard_dir: Path | None = None,
     public: bool = False,
+    stat_tables_dir: Path | None = None,
 ) -> dict[str, Any]:
     """Stage 3 indicators (`slf subnational build`, `slf events`), shown in the Geography lens."""
     from slf.events import SPECS as EVENT_SPECS
+    from slf.hazard_access import SHARE_ALIKE_DATASETS
     from slf.hazard_access import SPECS as HAZARD_SPECS
     from slf.subnational import SPECS as SUBNATIONAL_SPECS
 
@@ -219,11 +245,15 @@ def build_extra(
             if folder is hazard_dir and public:
                 # HeiGIT is CC BY-SA: a public bundle needs a licence statement that carries
                 # the share-alike terms, so its indicators stay out until a release does.
-                frame = pd.DataFrame(frame[frame["dataset_id"] != "heigit-accessibility"])
-                spec_list = [s for s in spec_list if s.dataset != "heigit-accessibility"]
+                frame = pd.DataFrame(frame[~frame["dataset_id"].isin(list(SHARE_ALIKE_DATASETS))])
+                spec_list = [s for s in spec_list if s.dataset not in SHARE_ALIKE_DATASETS]
             if len(frame):
                 parts.append(frame)
                 specs += spec_list
+    stat = _stat_table_part(stat_tables_dir, catalog_dir, public)
+    if stat is not None:
+        parts.append(stat[0])
+        specs += stat[1]
     if not parts:
         return {"available": False, "reason": "no subnational or events build found"}
     source = out_dir / "extra" / "_observations.parquet"
@@ -251,6 +281,65 @@ def build_extra(
     source.unlink()
     timelines = _timelines(events_dir, out_dir) if events_dir is not None else {}
     return {"available": True, "indicators": len(index), "skipped": skipped, "timelines": timelines}
+
+
+STAT_TABLE_GROUPS = {
+    "poverty": "Poverty",
+    "labour": "Labour",
+    "agriculture": "Agriculture",
+    "health": "Health",
+    "population": "Population",
+}
+
+
+def _stat_table_part(
+    stat_tables_dir: Path | None, catalog_dir: Path | None, public: bool
+) -> tuple[pd.DataFrame, list[Any]] | None:
+    """Rows and specs of the statistical-table datasets (`slf stat-tables build`).
+
+    The rights of these tables are unclear (D-030/D-032 cover only the census), so a public
+    bundle leaves them out. Only whole-population rows are shown on the map: the survey
+    breakdowns (poverty by sector, labour by sex) stay in the observation downloads, except
+    both-sexes labour rows, which are the headline figures.
+    """
+    from types import SimpleNamespace
+
+    if stat_tables_dir is None or catalog_dir is None or public:
+        return None
+    from slf.catalog import CatalogReport, load_catalog
+
+    catalog = load_catalog(catalog_dir, catalog_dir.parent / "overrides", CatalogReport())
+    frames: list[pd.DataFrame] = []
+    for path in sorted(stat_tables_dir.glob("*/observations.parquet")):
+        frame = pd.read_parquet(path)
+        both = frame["breakdown"].map(
+            lambda b: isinstance(b, str) and json.loads(b) == {"sex": "both"}
+        )
+        frame = pd.DataFrame(frame[frame["breakdown"].isna() | both])
+        frame["breakdown"] = None
+        frames.append(frame)
+    if not frames:
+        return None
+    frame = pd.concat(frames, ignore_index=True)
+    specs = []
+    for ind_id in sorted(frame["indicator_id"].unique()):
+        ind = catalog.indicators.get(str(ind_id))
+        if ind is None:
+            continue
+        topic = next((t for t in ind.topic if t in STAT_TABLE_GROUPS), "health")
+        specs.append(
+            SimpleNamespace(
+                id=ind.id,
+                name=ind.name,
+                unit=ind.unit,
+                decimals=ind.decimals,
+                measure_type=ind.measure_type,
+                higher_is=ind.higher_is,
+                definition=ind.definition,
+                group=STAT_TABLE_GROUPS[topic],
+            )
+        )
+    return frame, specs
 
 
 def _timelines(events_dir: Path, out_dir: Path) -> dict[str, Any]:

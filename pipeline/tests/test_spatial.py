@@ -295,3 +295,92 @@ def test_every_share_names_components_that_exist():
             assert spec.numerator in layers.SPECS and spec.denominator in layers.SPECS
         text = layers.indicator_yaml(spec)
         assert text.startswith(f"id: {spec.id}\n")
+
+
+def test_wsf_settled_area_accumulates_by_year(tmp_path):
+    # western zone: half settled in 1990, half in 2010; eastern zone: settled in 2015 only
+    data = np.zeros((10, 20), dtype=np.int32)
+    data[:5, :10] = 1990
+    data[5:, :10] = 2010
+    data[:, 10:] = 2015
+    lut, n_classes = build.wsf_classes()
+    reducer = build._WsfClasses(2, lut, n_classes)
+    with _raster(tmp_path / "w.tif", data, west=80.0, north=7.1, pixel=0.01) as dataset:
+        zonal.walk([dataset], _zones(), reducer)
+    table = reducer.table()
+    by_year = build.wsf_cumulative(table)
+    measured = table.sum(axis=1)
+    assert by_year[1985][0] == 0
+    assert by_year[1990][0] == pytest.approx(measured[0] / 2, rel=1e-3)
+    assert by_year[2009][0] == pytest.approx(measured[0] / 2, rel=1e-3)
+    assert by_year[2010][0] == pytest.approx(measured[0], rel=1e-6)
+    assert by_year[2014][1] == 0
+    assert by_year[2015][1] == pytest.approx(measured[1], rel=1e-6)
+
+
+def test_wsf_tile_name_gives_the_south_west_corner():
+    assert build.wsf_tile_box("WSFevolution_v1_80_6.tif") == (80, 6, 82, 8)
+    assert build.wsf_tile_box("WSFevolution_v1_-82_42.tif") == (-82, 42, -80, 44)
+    assert build.wsf_tile_box("README.txt") is None
+
+
+def test_wsf_pixels_outside_the_tile_cell_are_not_counted(tmp_path):
+    # a tile whose nominal cell ends at 80.1 E but whose file runs on to 80.2 E (overlap)
+    data = np.full((10, 20), 2000, dtype=np.int32)
+    lut, n_classes = build.wsf_classes()
+    reducer = build._WsfClasses(2, lut, n_classes)
+    reducer.box = (79.0, 6.0, 80.1, 8.0)
+    with _raster(tmp_path / "w.tif", data, west=80.0, north=7.1, pixel=0.01) as dataset:
+        zonal.walk([dataset], _zones(), reducer)
+    table = reducer.table()
+    assert table[0].sum() > 0  # western zone lies inside the cell
+    assert table[1].sum() == 0  # eastern zone lies in the overlap strip
+
+
+def test_io_tile_name_gives_zone_band_and_year():
+    assert build.io_tile("44N_2024.tif") == (44, 0.0, 8.0, 2024)
+    assert build.io_tile("44P_2017.tif") == (44, 8.0, 16.0, 2017)
+    assert build.io_tile("WSFevolution_v1_80_6.tif") is None
+
+
+def test_parallel_northing_bends_up_towards_the_zone_edge():
+    from pyproj import Transformer
+
+    crs = CRS.from_epsg(32644)
+    centre, edge = build.parallel_northing(crs, 8.0, np.array([500_000.0, 170_000.0]))
+    expected = Transformer.from_crs("EPSG:4326", crs, always_xy=True).transform(81.0, 8.0)[1]
+    assert abs(centre - expected) < 1.0
+    assert 500 < edge - centre < 2_000  # the parallel is a curve in UTM
+
+
+def _utm_years(tmp_path, values):
+    from pyproj import Transformer
+
+    west, north = Transformer.from_crs("EPSG:4326", "EPSG:32644", always_xy=True).transform(
+        79.95, 7.15
+    )
+    out = []
+    for k, v in enumerate(values):
+        data = np.full((300, 300), v, dtype=np.uint8)
+        out.append(
+            _raster(
+                tmp_path / f"y{k}.tif", data, west=west, north=north, pixel=100.0, crs="EPSG:32644"
+            )
+        )
+    return out
+
+
+def test_io_years_are_counted_separately_and_clipped_to_the_band(tmp_path):
+    datasets = _utm_years(tmp_path, [2, 5])  # trees in the first year, crops in the second
+    reducer = build._IoYears(2, 2)
+    reducer.crs, reducer.slots, reducer.band = datasets[0].crs, [0, 1], (0.0, 8.0)
+    zonal.walk(datasets, _zones(), reducer)
+    first, second = reducer.years[0].table(), reducer.years[1].table()
+    trees, crops = 1, 3  # index of value 2 and value 5 in IO_CLASSES order
+    assert first[:, trees].sum() > 0 and first[:, crops].sum() == 0
+    assert second[:, crops].sum() == pytest.approx(first[:, trees].sum())
+    # the same pixels in a tile of the band to the north are not counted
+    other = build._IoYears(2, 2)
+    other.crs, other.slots, other.band = datasets[0].crs, [0, 1], (8.0, 16.0)
+    zonal.walk(datasets, _zones(), other)
+    assert other.years[0].table().sum() == 0

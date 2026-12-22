@@ -1,6 +1,6 @@
 # Method: AI access, evaluation, embeds and SQL
 
-Status: **local preview, 2026-11-18** · Decision: D-051 (Proposed) · Prompts: A01, A02
+Status: **local preview, 2026-11-18** · Decision: D-051 (Accepted) · Prompts: A01, A02
 
 ## MCP server (`mcp/`)
 

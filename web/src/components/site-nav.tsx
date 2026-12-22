@@ -11,6 +11,8 @@ const LINKS = [
   ["/indicators", "nav.indicators"],
   ["/elections", "nav.elections"],
   ["/area", "nav.areas"],
+  ["/resolution", "nav.resolution"],
+  ["/travel", "nav.travel"],
   ["/data", "nav.data"],
   ["/methods", "nav.methods"],
   ["/about", "nav.about"],

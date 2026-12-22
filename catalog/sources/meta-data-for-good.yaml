@@ -1,0 +1,17 @@
+# Added 2026-12-21 for Commuting Zones (docs/research/rights/meta-commuting-zones.md).
+id: meta-data-for-good
+name: Data for Good at Meta
+publisher_type: commercial
+homepage: https://dataforgood.facebook.com
+contact: null
+access_classes:
+- download_table
+rights:
+  status: open
+  licence: CC-BY-4.0
+  commercial_reuse: 'yes'
+  attribution: Data for Good at Meta
+  evidence:
+  - 'https://data.humdata.org/dataset/commuting-zones (HDX licence field: ''Creative Commons Attribution International (CC BY)'', API read 2026-12-21)'
+  last_reviewed: '2026-12-21'
+notes: Rights are recorded per dataset. The HDX licence field names "CC BY" without a version; 4.0 is assumed ❓ (Meta's own page was not read).

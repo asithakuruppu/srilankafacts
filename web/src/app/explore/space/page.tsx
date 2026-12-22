@@ -40,8 +40,8 @@ export default function SpaceExplorerPage() {
         </Suspense>
       )}
       <p className="small muted">
-        A distance is a similarity statement, never a fact or a ranking (rule 13). Types and axis
-        names are machine drafts awaiting review. <Link href="/methods">Methods</Link>.
+        A distance is a similarity statement, never a fact or a ranking (rule 13). Type and axis
+        names were approved by the lead on 2026-12-06; any that changed since are marked as drafts. <Link href="/methods">Methods</Link>.
       </p>
     </div>
   );

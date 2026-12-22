@@ -208,3 +208,31 @@ def test_ds_fit_and_block_removal_cover_identity():
     # the decomposition stays exact with the extra block
     d2, axis, ind = profile.decompose(f, 0, 1)
     assert axis.sum() == pytest.approx(d2) and ind.sum() == pytest.approx(d2)
+
+
+def test_axis_labels_never_name_ethnic_group_or_religion():
+    # D-054 applied to axis labels: identity inputs shape axes but are not named.
+    wide = _wide_with_identity()
+    blocks = profile.BLOCKS_BY_LEVEL["ds"]
+    x, _ = profile.prepare(wide, list(wide.index), blocks)
+    f = profile.fit(x, blocks)
+    words = [profile.INPUT_LABELS[c] for c in profile.IDENTITY]
+    for j in range(len(f.columns)):
+        label = profile.axis_label(f, j)
+        assert not any(w in label for w in words), label
+    # an axis loading only on identity inputs is still described, without names
+    cols = list(f.columns)
+    loadings = np.zeros((len(cols), 1))
+    loadings[cols.index(profile.IDENTITY[0]), 0] = 1.0
+    only_identity = profile.Fit(
+        ids=f.ids,
+        columns=cols,
+        z=f.z,
+        eigenvalues=f.eigenvalues[:1],
+        loadings=loadings,
+        retained=[0],
+        threshold=f.threshold,
+    )
+    assert profile.axis_label(only_identity, 0) == (
+        "also ethnic group and religion shares (not named, D-054)"
+    )

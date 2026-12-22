@@ -1,6 +1,6 @@
 # Translation workflow (W07)
 
-Status: **framework built, no locale reviewed** · 2026-11-18 · Decisions: D-012 (Accepted), D-050 (Proposed)
+Status: **framework built, no locale reviewed** · 2026-11-18 · Decisions: D-012 (Accepted), D-050 (Accepted)
 
 ## What exists
 

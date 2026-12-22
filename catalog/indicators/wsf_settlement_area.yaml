@@ -1,0 +1,22 @@
+id: wsf_settlement_area
+name: "Settlement extent (WSF Evolution)"
+short_name: "Settlement extent (WSF Evolution)"
+topic: [landscape, change]
+measure_type: count
+unit: hectares
+universe: land_area_measured
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: neutral
+distribution: api
+decimals: 1
+sensitivity: public
+definition: >
+  Ground area of 30 m pixels that DLR's World Settlement Footprint Evolution marks as settled by
+  the end of the year (first detection in that year or earlier, 1985-2015), from Landsat-5/7
+  imagery. 1985 includes everything settled by 1985. A second built-up claim beside GHSL's
+  built-up surface: WSF maps settled pixels, GHSL estimates building surface within 100 m cells,
+  so the two are not expected to agree.
+source_definition_ref: "wsf-evolution (catalog/datasets/wsf-evolution.yaml)"
+methodology_notes: docs/methods/landscape.md

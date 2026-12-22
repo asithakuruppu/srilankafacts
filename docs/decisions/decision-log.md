@@ -424,7 +424,7 @@ These were stated by you or are standing rules in [brainstorm-decisions.md](../b
 ---
 
 ## D-043: Release boundaries are simplified as a coverage, so neighbours share identical edges
-- **Status:** Proposed · 2026-11-17 (agent proposal, acted on under the lead's instruction of 2026-11-17 to follow recommended decisions; follows D-042)
+- **Status:** Accepted · 2026-12-05 (lead: "do the recommended ones", LA-008; recommendation from the review queue). Proposed 2026-11-17 (agent proposal, acted on under the lead's instruction of 2026-11-17 to follow recommended decisions; follows D-042)
 - **Context:** The release builder simplified each polygon on its own. In `v2026.11.17-preview.2` that left overlaps between neighbours of 100 km² (provinces), 61 km² (districts), 130 km² (DS) and 458 km² (GN), and false gaps of similar size. D-042 fixed this for the atlas only.
 - **Decision:** `slf release` simplifies the GN divisions as one coverage (60 m, EPSG:5235) and the DS divisions as one coverage (150 m); districts, provinces and the country are dissolved from the simplified DS divisions. Coordinates are rounded to 6 decimals. Units outside the GN coverage (today only the provisional `LK-ADM3-P0001`) keep per-polygon simplification and are listed in the release warnings. Areas, adjacency and every statistic still come from the full-resolution spine.
 - **Alternatives:** keep per-polygon simplification (rejected: visible seams, wrong point-in-polygon answers near borders); publish full-resolution boundaries (rejected: about 60 MB for the web).
@@ -434,7 +434,7 @@ These were stated by you or are standing rules in [brainstorm-decisions.md](../b
 ---
 
 ## D-044: Open spatial layers are rolled up onto GN divisions as modelled estimates; raw files may live on an external root
-- **Status:** Proposed · 2026-11-17 (agent proposal; builds on D-013, D-016, D-017, D-018)
+- **Status:** Accepted · 2026-12-05 (lead: "do the recommended ones", LA-008; recommendation from the review queue). The licence items in review queue §3 stay open; values remain modelled estimates. Proposed 2026-11-17 (agent proposal; builds on D-013, D-016, D-017, D-018)
 - **Context:** The brief asked for the open spatial layers (terrain, land cover, tree cover, surface water, built-up history, buildings, schools, health sites, places) to become indicators without a new backend.
 - **Decision (proposed):** `slf spatial build` computes zonal statistics on each source's own grid and stores only additive components per GN division (areas, counts, sums); shares and means are recomputed at every level. Rows are `data_nature: modelled_estimate`, `verification: machine_extracted`, and carry their information floor. ODbL-derived outputs (Overture buildings, OSM) stay apart from CC BY outputs (D-005). Raw snapshots may be held on an external root (`SLF_DATA_DIR`, `--data-root`); the layout and immutability rules are unchanged. Sources with restricted redistribution (HydroSHEDS, WDPA, Ookla, Meta RWI, DHS on HDX) are held or listed but not republished.
 - **Alternatives:** publish raster tiles (needs hosting and a tile stack); sample points instead of zones (loses area-weighting).
@@ -444,7 +444,7 @@ These were stated by you or are standing rules in [brainstorm-decisions.md](../b
 ---
 
 ## D-045: Landscape space v0.1 recipe (profile method, 85% variance retention)
-- **Status:** Proposed · 2026-11-17 (agent proposal; builds on D-014, D-029)
+- **Status:** Accepted · 2026-12-05 (lead: "do the recommended ones", LA-008; recommendation from the review queue). Accepted for the preview; the machine-drafted axis names still need the lead's review. Proposed 2026-11-17 (agent proposal; builds on D-014, D-029)
 - **Context:** The landscape space reuses `slf.profile.fit`. D-029's retention rule kept one axis at DS level, giving nonsense neighbours (for example Kaduwela similar to Kuchchaweli).
 - **Decision (proposed):** nine inputs in three blocks (terrain, cover, change), transformed as in `docs/methods/landscape.md`; keep the fewest axes that explain 85% of the variance, at most 6. Axis labels are machine-generated drafts until the lead names them.
 - **Alternatives:** keep D-029's rule (collapses the space); fixed number of axes (arbitrary).
@@ -454,7 +454,7 @@ These were stated by you or are standing rules in [brainstorm-decisions.md](../b
 ---
 
 ## D-046: Elections in the atlas at electoral-district level; local authorities and MOH areas wait for an official GN list
-- **Status:** Proposed · 2026-11-17 (agent proposal, acted on under the lead's autonomous instruction of 2026-11-17; builds on D-004, D-021, D-039, D-040, D-042)
+- **Status:** Accepted · 2026-12-05 (lead: "do the recommended ones", LA-008; recommendation from the review queue). Proposed 2026-11-17 (agent proposal, acted on under the lead's autonomous instruction of 2026-11-17; builds on D-004, D-021, D-039, D-040, D-042)
 - **Context:** Stage 2 asks for election pages and an atlas view, and for local authorities (LA) and MOH areas as GN compositions with denominators (G05). The 2024 presidential results are in the release (D-039). No LA or MOH unit list, GN list or boundary with recorded rights is held; the only source with per-GN LA and MOH ids is nuuuwan `gig-data`, which has no licence.
 - **Decision (proposed):**
   - The atlas gets an **Elections lens** at electoral-district (ED) level and pages at `/elections`. ED geometry is dissolved from the districts (EDs are whole districts). The map shows only whole-election measures (turnout, rejected ballots, electors, valid votes), never a candidate's share; candidates keep ballot order; unread values say "not read". Polling divisions stay in tables (D-040).
@@ -466,7 +466,7 @@ These were stated by you or are standing rules in [brainstorm-decisions.md](../b
 ---
 
 ## D-047: Vector spaces v2: typology, trajectory (private), composite weights, text search, and the two-map explorer
-- **Status:** Proposed · 2026-11-17 (agent proposal, acted on under the lead's autonomous instruction of 2026-11-17; builds on D-015, D-016, D-031, D-037, D-038, D-042)
+- **Status:** Accepted · 2026-12-05 (lead: "do the recommended ones", LA-008; recommendation from the review queue). With the type names renamed under D-054 (none uses ethnic group or religion); trajectory stays private (D-038, D-054). Proposed 2026-11-17 (agent proposal, acted on under the lead's autonomous instruction of 2026-11-17; builds on D-015, D-016, D-031, D-037, D-038, D-042)
 - **Context:** Stage 2 asks for more vector spaces next to `profile` (vector-space-model.md) and the W08 two-map explorer. Inputs held: the DS profile v0.3, the history build (2012 DS population by sex, D-038) and the release's place names. No GN-level similar lists may be published (D-031).
 - **Decision (proposed):**
   - `typology` v1.0: k-means on the DS profile vectors, k from 3 to 10, chosen as the highest silhouette among k with bootstrap stability (mean ARI) ≥ 0.75; result k = 5. Names are machine drafts from each type's back-projected inputs, tagged and awaiting review. Numbered by size, never ranked.
@@ -483,7 +483,7 @@ These were stated by you or are standing rules in [brainstorm-decisions.md](../b
 ---
 
 ## D-048: Analytic grid v1 is H3 resolution 9 with equal-share GN weights; drawn areas and the point resolver use it
-- **Status:** Proposed · 2026-11-18 (agent proposal, acted on under the lead's instruction of 2026-11-17 to follow recommended decisions; implements D-014, G07 in part)
+- **Status:** Accepted · 2026-12-05 (lead: "do the recommended ones", LA-008; recommendation from the review queue). Population weights follow D-056. Proposed 2026-11-18 (agent proposal, acted on under the lead's instruction of 2026-11-17 to follow recommended decisions; implements D-014, G07 in part)
 - **Context:** Stage 2 asks for drawn, radius and multi-unit areas and a point resolver. G07 asks for a weight source chosen on evidence (buildings or a population grid) and the lead's approval of it; that comparison is not done yet.
 - **Decision:**
   - `slf grid build` makes H3 resolution 9 cells (about 0.105 km²) and assigns each to the GN division containing its centre; a GN too small to hold a cell centre gets the cell under its label point (63 GNs). Weights are **equal shares by area** (`weight_source: area_equal_share`). Adds the `h3` Python package (named in D-014 and G07).
@@ -497,7 +497,7 @@ These were stated by you or are standing rules in [brainstorm-decisions.md](../b
 ---
 
 ## D-049: The Landscape lens shows the landscape roll-ups; named public features are drawn in the local preview only
-- **Status:** Proposed · 2026-11-18 (agent proposal, acted on under the lead's instruction of 2026-11-17 to follow recommended decisions; builds on D-042, D-044, D-045)
+- **Status:** Accepted · 2026-12-05 (lead: "do the recommended ones", LA-008; recommendation from the review queue). Accepted for the preview; named features stay out of releases (D-054 `--public`). Proposed 2026-11-18 (agent proposal, acted on under the lead's instruction of 2026-11-17 to follow recommended decisions; builds on D-042, D-044, D-045)
 - **Context:** D-042 left the Landscape lens empty because no landscape dataset existed. `slf spatial build` (D-044) now gives 69 indicators for every place, and its feature tables hold schools, health facilities, Wikidata and GeoNames points.
 - **Decision:**
   - `slf atlas export --landscape-dir` copies 30 display indicators (terrain, land cover, trees, water, built-up and settlement, facilities and mapped places), each at its latest period, with its information floor, data nature, verification, dataset, snapshot hash, source locator and the catalogue's licence. Component rows (measured areas, class areas) are not shown. Nothing is recomputed.
@@ -510,7 +510,7 @@ These were stated by you or are standing rules in [brainstorm-decisions.md](../b
 ---
 
 ## D-050: Stage 3 build-out: p-coded open indicators in the Geography lens, a local freshness monitor, and opt-in draft translations
-- **Status:** Proposed · 2026-11-18 (agent proposal, acted on under the lead's instruction of 2026-11-17 to follow recommended decisions; builds on D-012, D-015, D-019, D-042)
+- **Status:** Accepted · 2026-12-05 (lead: "do the recommended ones", LA-008; recommendation from the review queue). Proposed 2026-11-18 (agent proposal, acted on under the lead's instruction of 2026-11-17 to follow recommended decisions; builds on D-012, D-015, D-019, D-042)
 - **Context:** Stage 3 asks for curated sub-national indicators, a freshness monitor and release calendar (D05), a national context strip and Sinhala and Tamil core pages (W07). Several sources are already held with rights recorded in the catalogue.
 - **Decision:**
   - `slf subnational build` adds 12 indicators from tables that carry the spine's own p-codes: OPHI MPI 2016 (province, survey estimate, CC0), WFP/CHIRPS rainfall and WFP/MODIS NDVI for the latest complete year against their long-term averages (district and province, CC BY), and HeiGIT's Rural Access Index (district, CC BY-SA). The country rainfall and NDVI figures are pixel-weighted means of the district values; everything else is copied. They appear in the Geography lens under their own groups, each marked "not from the census" with its nature, period, floor and licence.
@@ -524,7 +524,7 @@ These were stated by you or are standing rules in [brainstorm-decisions.md](../b
 ---
 
 ## D-051: Distribution: a local MCP server, an evaluation set kept private, embeddable maps and SQL in the browser
-- **Status:** Proposed · 2026-11-18 (agent proposal, acted on under the lead's instruction of 2026-11-17 to follow recommended decisions; builds on D-011, D-030, D-034)
+- **Status:** Accepted · 2026-12-05 (lead: "do the recommended ones", LA-008; recommendation from the review queue). Proposed 2026-11-18 (agent proposal, acted on under the lead's instruction of 2026-11-17 to follow recommended decisions; builds on D-011, D-030, D-034)
 - **Context:** Stage 2 asks for an MCP server and `llms.txt` (A01), a public AI evaluation set (A02), embeddable maps and charts, and a DuckDB-WASM or Datasette explorer.
 - **Decision:**
   - `mcp/` is a read-only MCP server over the static API, run locally over stdio (`@modelcontextprotocol/sdk` 1.32.2, `zod` 3.25.76). Six tools; every value comes with unit, period, verification, dataset, source locator and citation; missing data is answered "not available". No hosted endpoint (hosting is undecided).
@@ -538,7 +538,7 @@ These were stated by you or are standing rules in [brainstorm-decisions.md](../b
 ---
 
 ## D-052: Events layer v1 from held datasets; no live feeds and no Movement layer yet
-- **Status:** Proposed · 2026-11-18 (agent proposal, acted on under the lead's instruction of 2026-11-17 to follow recommended decisions; builds on D-020, D-044)
+- **Status:** Accepted · 2026-12-05 (lead: "do the recommended ones", LA-008; recommendation from the review queue). Proposed 2026-11-18 (agent proposal, acted on under the lead's instruction of 2026-11-17 to follow recommended decisions; builds on D-020, D-044)
 - **Context:** The Stage 3 "Living Sri Lanka" track asks for an events layer and place timelines; the Stage 4 "Movement" track asks for estimated train positions from timetables. Held: UNOSAT's 2025 flood extent, NASA FIRMS fire detections, IBTrACS storm tracks. No train timetable or other movement data is held.
 - **Decision:**
   - `slf events` builds three event layers by place: area and share flooded in Cyclone Ditwah (26 Nov to 2 Dec 2025, UNOSAT, every level down to GN), VIIRS fire detections per complete year 2013 to 2025 (DS and above), and storm tracks within 50 km of each district (IBTrACS). Flood and fire layers join the Geography lens under "Events"; the Change lens shows a fire series and recent storm passes for the selected place.
@@ -588,7 +588,7 @@ These were stated by you or are standing rules in [brainstorm-decisions.md](../b
 ---
 
 ## D-056: Population-weighted grid v1 from WorldPop weights at H3 r9 and r10, built locally; web unchanged
-- **Status:** Proposed · 2026-11-21 (agent proposal; implements D-014, G07 steps 1, 5 and 6 in part; follows D-048's "revisit when"). The lead replied "approved" on 2026-11-21 to the report recommending WorldPop as the primary weight source; web adoption (`/area`) still waits for the bundle-size check.
+- **Status:** Accepted · 2026-12-05 (lead: "do the recommended ones", LA-008; recommendation from the review queue). Web adoption (`/area`, the resolver) still waits for the bundle-size check. Proposed 2026-11-21 (agent proposal; implements D-014, G07 steps 1, 5 and 6 in part; follows D-048's "revisit when"). The lead replied "approved" on 2026-11-21 to the report recommending WorldPop as the primary weight source; web adoption (`/area`) still waits for the bundle-size check.
 - **Context:** D-048 deferred population weights and resolution 10 until the G07 rights work was done.
 - **Decision:**
   - `slf grid popweights` builds weights from WorldPop R2025A 100 m (CC BY 4.0): pixels to r10 cells by centre, normalised within each GN, r9 summed from r10. The weight file contains no census numbers and is commercial-capable. Kontur, Overture buildings and OSM are not used (unclear or ODbL); GHSL is not used as a weight.
@@ -600,7 +600,119 @@ These were stated by you or are standing rules in [brainstorm-decisions.md](../b
 
 ---
 
+## D-057: LA and MOH memberships from gig-data are published in the non-commercial preview, flagged
+- **Status:** Accepted · 2026-11-21 (decided by the lead: "build the preview with no restrictions" until broader permissions are obtained; amends D-046 and D-055 on the rights gate only)
+- **Context:** No official GN list per local authority or MOH area is held (D-046). The only membership source, nuuuwan `gig-data`, has no licence and no stated origin. The lead wants the preview to carry LA and MOH profiles now and to stay a preview until permissions are obtained.
+- **Decision:** (1) A new catalogue entry `nuuuwan-gig-data-lg-moh` (`lg_id` and `moh_id` only) gets a `publication` block under this decision, as for D-030/D-032: non-commercial, attribution, notice, 7-day takedown; `rights.status` stays `unclear`. (2) LA and MOH compositions and profiles built from it are committed to `catalog/` and shown at `/units/la` and `/units/moh` with their known gaps and per-unit flags. (3) gig-data's polling-division columns stay local (D-040) and its shapes are not published. (4) The preview is non-commercial only; nothing is a commercial release.
+- **Alternatives:** wait for an official list (rejected by the lead for the preview); also publish gig-data shapes (rejected: not needed for tables, and the IoU shows many disagree).
+- **Consequences:** units show coverage gaps (423 GNs in no LA, 986 in no MOH area), flagged shape and type disagreements, and the notice. The site header/footer notice for D-030 is unchanged; the unit pages carry their own notice. An official list replaces this when obtained.
+- **Revisit when:** an official GN list per local authority or MOH area is held; permissions are obtained; nuuuwan states a licence.
+
+---
+
+## D-058: Building form, GHSL height and CTrees biomass roll-ups; place-level `form` and `context` spaces v0.1 (private)
+- **Status:** Accepted · 2026-11-21 (agent proposal; both recipes approved by the lead the same day, LA-007; builds on D-016, D-017, D-044, D-045, D-049)
+- **Context:** The review queue (2026-11-18) listed building shapes, canopy, biomass and the `form` and `context` spaces as blocked by data "held only as counts or not processed". The archive drive holds the Overture footprints, GHS-BUILT-H tiles and the CTrees GeoTIFF; canopy was already rolled up.
+- **Decision:** add shape and density indicators from the footprints (size classes, mean compactness in EPSG:5235, footprints per km², coverage), roll up GHS-BUILT-H and CTrees on the GN spine with the existing zonal machinery, and build `form` and `context` v0.1 as place-level spaces (GN and DS) with the profile method, 85% variance retention, blocks regrouped so no single input carries a block alone. Both stay private. `form` carries Overture's ODbL; it and its neighbour lists are not published, and nothing enters a release, the atlas or the live preview. No per-building vector or feature table is produced. The feature-level `form` and `context` spaces of vector-space-model.md remain unbuilt (rule 11, D-044; no road or coast layer held). The lead's permission for per-feature output is still pending; if it is not given, that item is dropped. Publication is unchanged: `form` stays internal under ODbL.
+- **Alternatives:** feature-level spaces now (rejected: rule 11 and ODbL, no road or coast data); one-input blocks (rejected: a single weak input such as listed places dominated two axes); putting ODbL-derived building values into `context` (rejected: it would make a CC BY space share-alike).
+- **Consequences:** 12 new ledger indicators and 108 in all. `form` shows modest neighbour coherence by district (14% against 5.6% by chance) and `context` more (21%). Compactness varies little between places and depends partly on the outline style of the footprint source (no correlation with source mix, QA §4). Biomass units come from the HDX record and need confirming against CTrees' own documentation.
+- **Addendum (2026-11-21, lead instruction):** the lead then said "yes to all ... what we are building will stay preview until we get permissions. so build the preview with no restrictions", so the per-feature `form-feature` and `context-feature` v0.1 were built (8.9 million footprints; method §7, QA `docs/qa/form-features-2026-11-21.md`). They are a private local preview: not published, no people attributes on any row, ODbL share-alike material. The "no per-building vector is produced" and "per-feature unbuilt" statements above describe the state before this addendum.
+- **Revisit when:** the lead approves or changes either recipe; the ODbL question is settled; CTrees or GHSL terms are read in full; the lead's broader permissions are in place (then decide what, if anything, of the feature spaces may be published).
+
+## D-059: OpenStreetMap basemap under the maps (public tile server)
+- **Status:** Accepted · 2026-12-05 (lead: "do the recommended ones", LA-008; recommendation from the review queue). Watch the public tile server's usage policy once the site has traffic. Proposed 2026-11-22 (agent proposal, following the lead's request for an OpenStreetMap underlay on the Areas page and a basemap switcher elsewhere)
+- **Context:** The maps draw only boundaries on a flat background, so a clicked point on `/area` cannot be placed on the ground.
+- **Decision:** `/area` opens on an OpenStreetMap raster basemap; the home atlas and indicator maps get a Plain / OpenStreetMap switch and stay Plain by default. Boundary fills become semi-transparent when OSM is on. Tiles come from `tile.openstreetmap.org` and are requested by the visitor's browser only while the OSM view is on; the map shows "© OpenStreetMap contributors". No click coordinates are sent to any geocoder.
+- **Alternatives:** a hosted tile provider or self-served PMTiles extract (cost and a tile-stack decision; the fallback if traffic grows); a reverse-geocoding call on click (rejected: sends the visitor's chosen location to a third party).
+- **Consequences:** the OSM public tile policy suits light use only and offers no guarantee; OSM data is ODbL, with attribution required. The Plain view works offline of OSM. Visitors' IP addresses reach the OSM tile servers when they use the OSM view.
+- **Revisit when:** traffic grows, or the lead wants a self-hosted or vector basemap (see D-053 on tile stacks).
+
+## D-060: Finest view page and a resolution manifest; native raster tiles deferred
+- **Status:** Accepted · 2026-12-05 (lead: "do the recommended ones", LA-008; recommendation from the review queue). Native raster tiles stay deferred. Proposed 2026-11-22 (agent proposal, following the lead's request for a page showing all data at its best resolution; builds on D-017, D-018, D-044, D-048)
+- **Context:** Every indicator is shown at GN level, but many sources are finer (10 m land cover, 1.2 m canopy height, 30 m terrain, 100 m built-up, 1 km soils, 375 m fire pixels, event polygons, points). The pipeline keeps only per-GN zonal sums, and no tile stack exists.
+- **Decision:** `slf atlas export --catalog-dir` writes `resolution.json`, one row per catalogue dataset (native resolution in metres only where the catalogue states it plainly, otherwise null and shown as "not recorded"; information unit; what the platform shows today; rights). A new `/resolution` page ("Finest view") lists them finest first and maps what the bundle really holds at fine scale: GN outlines, H3 r9 cells (always badged as modelled from GN totals) and named features (local preview only, D-049).
+- **Alternatives:** serving native rasters as PMTiles/COG now (needs a tile pipeline and storage decision; deferred); showing H3 cells without the modelled badge (rejected: resolution is not information).
+- **Consequences:** raster sources appear in the table as "finer in the source, shown only at GN" until a tile stack exists. Metres are missing for datasets whose catalogue text is not a plain size (for example "0.05 degree", "1:250,000").
+- **Revisit when:** the lead wants native raster layers on the map (needs a tile-stack decision and a storage budget).
+
+---
+
+---
+
+## D-061: D-030 also covers the DCS vital statistics and mid-year population tables
+- **Status:** Accepted · 2026-11-22 (decided by the lead: "lets go with recommended decisions"; amends D-030/D-032, scope only)
+- **Context:** The source scan of 2026-11-22 (`docs/research/sources/new-source-candidates-2026-11-22.md`) found district-level vital statistics on the DCS Vital Statistics page ✅: births, deaths and marriages registered 2019-2025, crude birth and death rates by sex 2019-2025, and the Registrar General's mid-year population estimates by district and sex 2014-2026. Same publisher, same missing reuse terms ("All Rights Reserved" footer, no licence) as the census tables.
+- **Decision:** the new catalogue entry `dcs-vital-statistics` gets a `publication` block under this decision, on the D-030 terms: non-commercial, attribution, notice, 7-day takedown. `rights.status` stays `unclear`. The infant, neonatal, under-five and maternal mortality tables and the district life tables on the same page fall under this decision when ingested.
+- **Alternatives:** keep them preview-only with no publication block, like HIES and LFS (rejected by the lead in favour of the recommendation).
+- **Consequences:** the platform gains yearly district denominators between censuses and its first health-outcome series. Two caveats travel with the values: counts are by place of occurrence and rates by usual residence; mid-year estimates change basis between 2024 (Census 2012) and 2025 (Census 2024).
+- **Revisit when:** DCS answers the reuse-terms request (docs/outreach/2026-11-07-dcs-reuse-terms.md).
+
+## D-062: CROPIX public APIs: geography endpoints for internal crosswalk work only; ask the Department of Agriculture for terms; never collect farmer lists
+- **Status:** Accepted · 2026-11-22 (decided by the lead: "lets go with recommended decisions")
+- **Context:** The Department of Agriculture's CROPIX gateway (`apiweb.doa.gov.lk`) lists 102 public endpoints that need no credentials ✅, including agriculture geography schemes with GN membership (agrarian development and ASC divisions, Mahaweli systems, agriculture zones, AI regions) and district crop extents. No licence or terms text was found on the gateway ❌. Two endpoint groups list individual farmers ("Get All GAP Farmers", "Seed Act Registered Farmers").
+- **Decision:** (1) Snapshot the public geography and crop-summary endpoints politely and keep them local, for crosswalk and QA work only; nothing from CROPIX enters a release, the atlas or the preview until terms are known. (2) Draft a reuse-terms request to the Department of Agriculture for the lead to send (rule 9). (3) Never request, store or derive anything from endpoints about named farmers or seed handlers (rule 11).
+- **Alternatives:** publish in the preview under a D-030-style position (rejected: a new publisher, and the gateway frames access around "authorized users"); ignore CROPIX until terms arrive (rejected: the geography lists are the only known source for these schemes).
+- **Consequences:** new geography schemes can be assessed for the spine; publication waits for the Department's answer.
+- **Revisit when:** the Department of Agriculture replies.
+
+## D-063: Examination results are published only as education-zone, district and province aggregates
+- **Status:** Accepted · 2026-11-22 (decided by the lead: "lets go with recommended decisions")
+- **Context:** The Department of Examinations publishes "Performance of Candidates" reports (O/L, A/L, Grade 5) and, for 2017-2021, "School Performance Indices" at school level ✅. Results by school are about institutions, not people, but school league tables are sensitive and easy to misuse.
+- **Decision:** when exam results are ingested, only education-zone, district and province aggregates are stored for publication. School-level indices are not ingested. Rights: "All Rights Reserved" footer, no terms ✅; a publication position is needed before any value is published.
+- **Alternatives:** publish school-level indices (rejected for now).
+- **Consequences:** no school ranking appears on the platform. Zone results need a zone-to-district crosswalk.
+- **Revisit when:** a school or education partner asks for school-level values with a clear purpose.
+
+## D-064: Aswesuma: ask the Welfare Benefits Board for counts by DS/GN; never touch the named lists
+- **Status:** Accepted · 2026-11-22 (decided by the lead: "lets go with recommended decisions")
+- **Context:** Aswesuma beneficiary lists name households and are displayed at DS and GN offices and on wbb.gov.lk 🟡. Counts by place would be valuable for poverty context, but deriving them from the named lists would mean collecting personal data (rule 11).
+- **Decision:** the named lists are never downloaded, scraped or stored. A request for aggregate counts by DS division (and GN, if the Board can) is drafted for the lead to send.
+- **Alternatives:** count rows in the public lists (rejected: rule 11).
+- **Consequences:** no Aswesuma data until the Board replies.
+- **Revisit when:** the Board replies or publishes aggregates.
+
+## D-065: Web performance budget v1 (from Q02); tiles (G04) are the next step to meet it
+- **Status:** Accepted · 2026-12-06 (lead: "go with your recommendations on the review queue items", LA-009; the budget is the one proposed in Q02, 2026-11-12 §6)
+- **Context:** No budget was ever agreed (W01 did not write one). On a throttled phone profile the atlas settles in 17.7 s with 3.2 MB, and selecting a GN takes about 44 s with 8.5 MB ([Q02 2026-11-18](../qa/performance-2026-11-18.md)). Ordinary pages already load in about 2 s with about 300 KB.
+- **Decision:** the budget in [docs/design/performance-budget.md](../design/performance-budget.md) applies to every page. Measured with Lighthouse mobile: LCP ≤ 2.5 s, CLS ≤ 0.1, TBT ≤ 300 ms. At most 160 KB of compressed JS on first load, map excluded. The map chunk loads only when the map is visible. At most 150 KB of data per view. The atlas map currently breaks the data-per-view line. The next agent task to fix that is PMTiles or vector tiles for GN geometry (G04), with GN values split by district. New map layers wait until then.
+- **Alternatives:** a looser atlas-only budget (rejected: it would hide the slow GN view); no budget until real user data exists (rejected: Q02 shows the problem now).
+- **Consequences:** Q02 runs are judged against these numbers. Lighthouse CI is not added, because CI is manual-only for cost. Measure by hand before releases.
+- **Revisit when:** real-user timings exist after launch, or G04 lands.
+
+
+## D-066: Travel-time page: in-browser routing on an OSM graph, modelled public transport, a 2014 world flight model, and a data-budget exception
+- **Status:** Proposed · 2026-12-10 (agent proposal, following the lead's request for an isochrone map with Sri Lanka and World tabs; amends D-065 for `/travel` only if accepted)
+- **Context:** The lead asked for travel-time maps from free data: Sri Lanka (click a place, colour by time by car or public transport, steps or gradient) and the world (fastest trip from Colombo, flights included), each with a distance-cartogram view and every source cited. Hosting is static and free (D-003, D-015, D-053), so no routing server or API can be used. No open bus or rail timetable exists (D-052). The repo already held the Geofabrik OSM extract (ODbL). OurAirports (public domain), OpenFlights routes (ODbL, last updated June 2014) and Natural Earth (public domain) were added to the catalogue. Their licence pages were read on 2026-12-10 ✅.
+- **Decision:**
+  1. `slf travel-time build` (`pipeline/slf/travel_time.py`) builds a routing graph of main roads (tertiary and above), railways, stations and ferries (26,916 nodes; 793 KB raw). It also builds a 0.01° land grid linked to that graph through the full OSM road network (54,116 cells; 649 KB raw). The browser runs Dijkstra on them, so the clicked place never leaves the browser (as D-059 requires for basemap clicks).
+  2. Public transport is **modelled and labelled as such**: buses on main roads at 0.65 × car speed, trains at 45 km/h between stations, walking at 4.5 km/h, a 10 min wait per bus boarding and 15 min per train boarding. There is no traffic and no service frequency.
+  3. The world map is static: Colombo to CMB by the road graph, 2 h before departure, flights at 800 km/h great-circle plus 30 min each, 2 h per connection, 1 h after landing, then road at 60 km/h × 1.3 detour (at most 1,500 km). Airport links come from OpenFlights 2014 non-stop routes. The page shows that vintage.
+  4. Labels: OSM `place=city|town` nodes for Sri Lanka (cities first, then by tagged population, 45 at most) plus the farthest reached place, and Natural Earth populated places for world cities, drawn as HTML markers. No font server is used.
+  5. The derived files are ODbL and public-domain inputs. They are kept in their own folder (`travel/`) with their own attribution, and public bundles may carry them (D-054 pattern).
+  6. **Exception to D-065:** `/travel` downloads about 0.8 MB compressed for the Sri Lanka tab and about 0.8 MB for the World tab (0.25° raster 432 KB gz, 1:50m borders 314 KB gz). Both exceed the 150 KB per-view data line, and in-browser routing cannot fit inside it. The files load only on that page and only for the open tab.
+- **Alternatives:**
+  - A hosted router (OSRM, Valhalla, the ORS API): rejected. It needs a server or sends clicks to a third party (D-053, D-059).
+  - Precomputed isochrones per origin: rejected. They would be far larger than the graph and fix the origins in advance.
+  - The Malaria Atlas Project travel-time surface: rejected. It covers access to cities only and cannot start from an arbitrary click.
+  - Omitting public transport until timetables exist: possible, but the lead asked for it. It is shown with a clear "modelled" label.
+- **Consequences:**
+  - Times are plausibility-level only. QA sanity times from Colombo: Kandy 1 h 57 min by car and 3 h 12 min by public transport; Jaffna 6 h 34 min by car and 9 h 34 min by public transport. They are not checked against any reference ❓.
+  - The world map reflects 2014 routes.
+  - A new runtime dependency: `osmium` (pyosmium 4.4) in the pipeline only.
+- **Revisit when:** a bus or rail timetable with clear rights appears (D-052); a fresher open flight-route set with a clear licence is found (AeroSCOPE 2019 is a candidate, licence unverified); a server exists (S01); or G04 tiles change the data budget.
+
+## D-068: Show Meta commuting zones as an atlas overlay
+- **Status:** Accepted · 2026-12-22 (lead: "Accept and merge"; proposed by the agent after the lead asked for the overlay)
+- **Context:** No open commuter origin-destination data for Sri Lanka was found (`docs/research/commuter-data-scan-2026-12-18.md`). Data for Good at Meta publishes commuting zones under CC BY (`docs/research/rights/meta-commuting-zones.md`).
+- **Decision:** an off-by-default "Commuting zones" outline layer on the atlas, built by `slf commuting-zones`, with its caveats, attribution and district area shares beside it. Zones are context only: never joined to admin units, never shown as flows or commuter counts.
+- **Alternatives:** a separate page; no display until the licence version and Meta's terms are read.
+- **Consequences:** the atlas bundle gains `commuting/` (about 36 KB). Zone names can mislead (the "Colombo" zone is mostly Gampaha district), so the card shows district shares.
+- **Revisit when:** a source with commuter flows and recorded rights is held, or Meta publishes a newer release.
+
+---
+
 ## Template
+
 
 ```markdown
 ## D-NNN: Title
@@ -611,3 +723,14 @@ These were stated by you or are standing rules in [brainstorm-decisions.md](../b
 - **Consequences:**
 - **Revisit when:**
 ```
+
+---
+
+## D-067: Native-resolution raster tiles in the atlas, split by region; a recommended view per dataset
+- **Status:** Accepted · 2026-12-11 (lead: show native 10 m tree cover, use original data at the finest resolution, hold downloads over 5 GB, split files over 25 MiB by region and load them only when well zoomed in; approved the plan). Amends D-060, which had deferred native raster tiles.
+- **Context:** A district average of tree cover says little when the source is 10 m. Only per-GN sums had been kept and no tile stack existed.
+- **Decision:** `slf tiles build` cuts held raster snapshots into PMTiles holding class codes: one overview file (zoom 6-11, majority resample) and region files (zoom 12-14) per zoom-9 map square, split again if a file would pass 25 MiB. The browser colours the pixels, so one tileset serves all indicators of a dataset. The atlas has a Finest button, turns it on in Auto from zoom 11, and offers "Recommended: ..." when another view suits the dataset better (native pixels if held, else the finest area level published). New dependency: `pmtiles` (Python and npm), the tile format the architecture already names. A public bundle includes a tileset only with open or conditional rights.
+- **Alternatives:** GN polygons for the whole island (declined by the lead); loose tile files (about as many requests, far more files than the hosting limit allows for later layers); one archive per layer (passes 25 MiB).
+- **Consequences:** first tileset is ESA WorldCover 2021 (51 MB, 23 region files, largest 5.5 MB). 16 tilesets from held rasters are now built (about 1 GB; largest file 22.0 MB). Finer originals follow separately. Downloads over 5 GB wait for the lead. Pixels are a modelled classification and are labelled so.
+- **Revisit when:** a layer's tiles outgrow free hosting, or vector tiles (G04) change the map stack.
+

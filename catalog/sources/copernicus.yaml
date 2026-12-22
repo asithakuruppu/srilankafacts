@@ -1,4 +1,4 @@
-# Reviewed 2026-11-17 (docs/research/spatial/discovery-catalogue.md). Licence text read at the evidence URLs on that date.
+# Reviewed 2026-11-17 (docs/research/spatial/discovery-catalogue.md); licence PDF read in full 2026-12-05 (review queue §3).
 id: copernicus
 name: 'Copernicus Programme (European Union / ESA): Copernicus DEM'
 publisher_type: international
@@ -8,14 +8,24 @@ access_classes:
 - download_table
 rights:
   status: permitted_with_conditions
-  licence: Copernicus DEM GLO-30 Public licence
-  commercial_reuse: unknown
+  licence: ESA licence for Copernicus Contributing Mission data (issue date 21/02/2025), linked from the COP-DEM page
+  commercial_reuse: 'no'
   attribution: © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS
     by the European Union and ESA; all rights reserved.
   evidence:
   - https://registry.opendata.aws/copernicus-dem/ ('GLO-30 Public ... available on a free basis for the
     general public under the terms and conditions of the Licence', read 2026-11-17)
-  last_reviewed: '2026-11-17'
-notes: The registry page was read; the licence PDF it links to was not read in full, so commercial reuse
-  stays 'unknown' until R02 reads it. Attribution text is the one the licence is commonly cited with and
-  must be checked against the PDF.
+  - https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM
+    (licence landing page linked from the registry; states the GLO-30 notice, read 2026-12-05)
+  - https://dataspace.copernicus.eu/sites/default/files/media/files/2025-06/copernicus_contributing_mission_data_access_v2_cop_dem_licenses.pdf
+    (sha256 bb4a01dcd7f61acefa81c9ccd76af975e12096158169acf0d7b5c44c26c8701f, 12 pages, read 2026-12-05 via PDFKit text
+    extraction; §3.4.3 users outside EU public tasks 'may only use ... for non-commercial activities'; §3.4.4 reselling
+    prohibited; §3.4.5 the restrictions do not apply where data are otherwise legally available without them; §3.8.1.7
+    publishing Altered Products for public non-commercial information allowed with the credit, without allowing
+    download or reconstruction of the dataset in whole or substantial part)
+  last_reviewed: '2026-12-05'
+notes: The licence PDF linked from the official COP-DEM page was read in full on 2026-12-05. For users
+  outside EU public tasks it allows non-commercial use only, so commercial_reuse is 'no' unless a less
+  restrictive GLO-30 Public licence is found (§3.4.5). Our use fits it as long as it stays non-commercial, because
+  GN-level roll-ups are Altered Products, and the 30 m tiles themselves are never redistributed. The
+  attribution above matches the notice on the COP-DEM page (punctuation not re-checked character by character).

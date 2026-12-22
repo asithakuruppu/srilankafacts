@@ -1,6 +1,6 @@
 # Method: `composite` v0.1, the profile space with block weights
 
-Status: **built locally, private preview** · 2026-11-17 · Decision: D-047 (Proposed) · Code:
+Status: **built locally, private preview** · 2026-11-17 · Decision: D-047 (Accepted) · Code:
 `pipeline/slf/spaces.py` (`build_composite`), `web/src/lib/atlas/spaces.ts` · Catalogue:
 `catalog/spaces/composite.yaml` · QA: [composite-v0.1.md](../qa/composite-v0.1.md)
 

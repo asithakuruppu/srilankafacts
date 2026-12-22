@@ -132,7 +132,13 @@ for (const candidate of atlasCandidates) {
     console.warn(`atlas bundle at ${candidate} is for ${manifest.release}; ignored`);
     continue;
   }
-  fs.cpSync(candidate, path.join(out, "atlas"), { recursive: true });
+  // The bundle can be large (map tiles). SLF_LINK_ATLAS=1 links to it where it is, for example
+  // on an external drive, instead of copying it here. Local development only.
+  if (process.env.SLF_LINK_ATLAS === "1") {
+    fs.symlinkSync(candidate, path.join(out, "atlas"), "dir");
+  } else {
+    fs.cpSync(candidate, path.join(out, "atlas"), { recursive: true });
+  }
   atlas = {
     profile: Boolean(manifest.profile?.available),
     change: Boolean(manifest.change?.available),
@@ -145,9 +151,11 @@ for (const candidate of atlasCandidates) {
           text: Boolean(manifest.spaces.spaces?.text),
         }
       : null,
+    resolution: Boolean(manifest.resolution?.available),
     grid: Boolean(manifest.grid?.available),
     landscape: Boolean(manifest.landscape?.available),
     features: Boolean(manifest.features?.available),
+    tiles: Boolean(manifest.tiles?.available),
     extra: Boolean(manifest.extra?.available),
     events: Boolean(manifest.extra?.timelines?.fires || manifest.extra?.timelines?.storms),
     clusters: manifest.clusters?.indicators ?? 0,
@@ -156,6 +164,23 @@ for (const candidate of atlasCandidates) {
   };
   break;
 }
+
+// Modelled travel time (`slf travel-time build`, D-066). It does not depend on the census
+// release, so it is taken from the atlas bundle when present, else from the travel-time build.
+const travelCandidates = [
+  path.join(out, "atlas", "travel"),
+  process.env.SLF_TRAVEL_DIR ? path.resolve(process.env.SLF_TRAVEL_DIR) : null,
+  path.resolve(process.cwd(), "../pipeline/data/build/travel-time/web"),
+].filter(Boolean);
+let travel = false;
+for (const candidate of travelCandidates) {
+  if (fs.existsSync(path.join(candidate, "travel.json"))) {
+    fs.cpSync(candidate, path.join(out, "travel"), { recursive: true });
+    travel = true;
+    break;
+  }
+}
+
 fs.writeFileSync(
   path.join(out, "meta.json"),
   JSON.stringify(
@@ -169,6 +194,7 @@ fs.writeFileSync(
       observation_count: latest.observation_count,
       fixture: Boolean(latest.fixture),
       atlas,
+      travel,
       parquet: parquetFiles,
     },
     null,
@@ -188,6 +214,7 @@ if (fs.existsSync(calendarSource)) {
   fs.rmSync(calendarTarget);
 }
 console.log(atlas ? "atlas bundle: copied" : "atlas bundle: none (plain boundary map)");
+console.log(travel ? "travel time: copied" : "travel time: none");
 console.log(
   `search index: ${searchIndex.length} places, ${size(path.resolve(process.cwd(), "public/search-index.json"))}`,
 );

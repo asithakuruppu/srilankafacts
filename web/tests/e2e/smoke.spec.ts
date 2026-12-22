@@ -151,6 +151,22 @@ test("atlas: search selects the place on the map", async ({ page }) => {
   ).toHaveText("Kandy");
 });
 
+for (const width of [320, 375]) {
+  test(`atlas: nothing scrolls sideways on a ${width}px phone`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 740 });
+    test.skip(!(await hasAtlas(page)), "no atlas bundle for this release");
+    const search = page.getByRole("combobox", { name: "Search for a place" });
+    await expect(search).toBeInViewport({ ratio: 1 });
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(overflow).toBe(0);
+    // The results list must open on screen too.
+    await search.fill("Colombo");
+    await expect(page.getByRole("option").first()).toBeInViewport({ ratio: 1 });
+  });
+}
+
 test("explore page has a table that works without the map", async ({ page }) => {
   await page.goto("/explore?indicator=population_total&level=district");
   await expect(page.getByRole("heading", { name: "Census Atlas 2024" })).toBeVisible();
@@ -469,4 +485,33 @@ test("the change lens shows fire detections and storm passes for a district", as
   const events = page.getByTestId("events-timeline");
   await expect(events).toContainText("Active fire detections");
   await expect(events).toContainText("Storm tracks within 50 km");
+});
+
+test("finest view lists datasets by resolution, when the bundle has the manifest", async ({ page }) => {
+  test.skip(!(await hasAtlas(page)), "no atlas bundle for this release");
+  await page.goto("/resolution");
+  await expect(page.getByRole("heading", { level: 1, name: /best resolution/i })).toBeVisible();
+  const table = page.getByRole("table");
+  test.skip((await table.count()) === 0, "bundle has no resolution manifest");
+  await expect(table.getByRole("row").nth(1)).toBeVisible();
+});
+
+test("travel time routes in the browser and cites its sources, when the build has the files", async ({ page }) => {
+  await page.goto("/travel");
+  await expect(page.getByRole("heading", { level: 1, name: /how long does it take/i })).toBeVisible();
+  const sources = page.getByRole("heading", { name: "Sources and method" });
+  test.skip((await sources.count()) === 0, "build has no travel-time files");
+  for (const name of [/OpenStreetMap extract/, /OurAirports/, /OpenFlights/, /Natural Earth 1:110m/]) {
+    await expect(page.getByRole("link", { name }).first()).toBeVisible();
+  }
+  // Sri Lanka: the table fills once the network is routed from Colombo
+  await expect(page.getByRole("table", { name: /six towns/i })).toContainText(/Kandy\s*\d+ h/);
+  await page.getByRole("radio", { name: "Public transport" }).click();
+  await expect(page.getByText(/by public transport \(modelled\)/).first()).toBeVisible();
+  await page.getByRole("radio", { name: "Distance cartogram" }).click();
+  await expect(page.getByText(/Distance from the centre shows modelled travel time/)).toBeVisible();
+  // World tab
+  await page.getByRole("tab", { name: "World" }).click();
+  await expect(page.getByText(/June 2014/).first()).toBeVisible();
+  await expect(page.getByText("48 h or more")).toBeVisible();
 });

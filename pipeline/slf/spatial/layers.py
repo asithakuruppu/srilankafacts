@@ -40,6 +40,19 @@ LOSS_YEARS = tuple(range(2001, 2025))
 RAIN_YEARS = tuple(range(1981, 2026))
 RAIN_NORMAL = (1991, 2020)
 GMW_YEARS = (1996, 2010, 2020)
+WSF_YEARS = tuple(range(1985, 2016))
+IO_YEARS = tuple(range(2017, 2025))
+# Impact Observatory 10 m annual land use / land cover (v02) class values -> our class slugs.
+# 0 is no data, 9 snow/ice (counted as mapped, reported in QA), 10 clouds (not mapped).
+IO_CLASSES: dict[int, tuple[str, str]] = {
+    1: ("water", "Water"),
+    2: ("trees", "Trees"),
+    4: ("flooded_vegetation", "Flooded vegetation"),
+    5: ("crops", "Crops"),
+    7: ("built", "Built area"),
+    8: ("bare", "Bare ground"),
+    11: ("rangeland", "Rangeland"),
+}
 SOIL_DEPTHS = ("0-5", "5-15", "15-30", "30-60", "60-100")  # centimetres; file suffix SL1..SL5
 # slug -> (name, unit, decimals, map file prefix, error-map file prefix or None, what it is)
 SOIL: dict[str, tuple[str, str, int, str, str | None, str]] = {
@@ -566,6 +579,111 @@ def indicator_specs() -> list[IndicatorSpec]:
                     aggregation="none",
                 )
             )
+    wsf = "wsf-evolution"
+    s += [
+        _area(
+            "wsf_measured_area",
+            "Area with settlement footprint data (WSF Evolution)",
+            wsf,
+            "Ground area of the place covered by World Settlement Footprint Evolution pixels. "
+            "The denominator for the WSF settlement share. WSF does not separate 'no settlement' "
+            "from 'no data' (both are 0), so this is all area inside the tiles.",
+            topic=("landscape", "change"),
+        ),
+        _area(
+            "wsf_settlement_area",
+            "Settlement extent (WSF Evolution)",
+            wsf,
+            "Ground area of 30 m pixels that DLR's World Settlement Footprint Evolution marks as "
+            "settled by the end of the year (first detection in that year or earlier, 1985-2015), "
+            "from Landsat-5/7 imagery. 1985 includes everything settled by 1985. A second "
+            "built-up claim beside GHSL's built-up surface: WSF maps settled pixels, GHSL "
+            "estimates building surface within 100 m cells, so the two are not expected to agree.",
+            topic=("landscape", "change"),
+        ),
+        _share(
+            "wsf_settlement_share",
+            "Settlement extent share (WSF Evolution)",
+            wsf,
+            "wsf_settlement_area",
+            "wsf_measured_area",
+            "Share of the place's area in 30 m pixels marked as settled by the end of the year in "
+            "World Settlement Footprint Evolution (1985-2015).",
+            topic=("landscape", "change"),
+        ),
+    ]
+    io = "io-lulc-annual-v02"
+    io_note = (
+        "Impact Observatory, Microsoft and Esri 10 m annual land use / land cover (v02), a "
+        "deep-learning classification of each year's Sentinel-2 scenes. A yearly claim beside "
+        "ESA WorldCover 2021 (D-019) with different classes; a satellite classification, not a "
+        "land-use survey. The source gives an average accuracy of over 75%, so small year-to-year "
+        "changes may be classification noise."
+    )
+    s.append(
+        _area(
+            "io_land_cover_mapped_area",
+            "Area with yearly land-cover data (Impact Observatory)",
+            io,
+            "Ground area of the place covered by classified pixels of the year's map (not no "
+            f"data and not cloud). The denominator for the yearly land-cover shares. {io_note}",
+            topic=("landscape", "change"),
+        )
+    )
+    for slug, label in IO_CLASSES.values():
+        s.append(
+            _area(
+                f"io_land_cover_{slug}_area",
+                f"Land cover, yearly: {label.lower()} (Impact Observatory)",
+                io,
+                f"Ground area classified as '{label}' in the year's map. {io_note}",
+                topic=("landscape", "change"),
+            )
+        )
+        s.append(
+            _share(
+                f"io_land_cover_{slug}_share",
+                f"Land cover share, yearly: {label.lower()} (Impact Observatory)",
+                io,
+                f"io_land_cover_{slug}_area",
+                "io_land_cover_mapped_area",
+                f"Share of the place's mapped area classified as '{label}' in the year's map. "
+                f"{io_note}",
+                topic=("landscape", "change"),
+            )
+        )
+    gsa = "global-solar-atlas-world"
+    solar_note = (
+        "Long-term yearly average from the Global Solar Atlas 2.0 world layer (Solargis model, "
+        "updated 2026, period up to 2025), area-weighted over the cells inside the place. A "
+        "model of the solar resource, not a measurement at the place."
+    )
+    s += [
+        IndicatorSpec(
+            "solar_pv_potential_mean",
+            "Solar PV power potential",
+            gsa,
+            "mean",
+            "kWh/kWp per day",
+            2,
+            "Electricity a ground-mounted PV system at optimum tilt would produce per kilowatt "
+            f"of peak capacity, as a daily average. {solar_note}",
+            topic=("landscape", "climate"),
+            aggregation="none",
+        ),
+        IndicatorSpec(
+            "air_temperature_mean",
+            "Air temperature, long-term average",
+            gsa,
+            "mean",
+            "degrees Celsius",
+            1,
+            "Average air temperature at 2 m above ground, from the meteorological model "
+            f"behind the Global Solar Atlas. {solar_note}",
+            topic=("landscape", "climate"),
+            aggregation="none",
+        ),
+    ]
     return s
 
 
@@ -733,6 +851,164 @@ def point_specs() -> list[IndicatorSpec]:
             denominator="buildings_mapped",
             aggregation="recompute_from_components",
             universe="mapped_features",
+        ),
+    ]
+    s += [
+        _count(
+            "buildings_small",
+            "Small building footprints",
+            ob,
+            "buildings",
+            "Mapped footprints under 20 m² (a chosen cut): mostly sheds, kiosks and outbuildings, "
+            "plus some false detections.",
+        ),
+        _count(
+            "buildings_large",
+            "Large building footprints",
+            ob,
+            "buildings",
+            "Mapped footprints of 250 m² or more (a chosen cut): halls, factories, schools, "
+            "apartment blocks and large houses.",
+        ),
+        IndicatorSpec(
+            "buildings_small_share",
+            "Share of footprints under 20 m²",
+            ob,
+            "share",
+            "percent",
+            2,
+            "Mapped footprints under 20 m² as a share of all mapped footprints in the place.",
+            topic=("features",),
+            numerator="buildings_small",
+            denominator="buildings_mapped",
+            aggregation="recompute_from_components",
+            universe="mapped_features",
+        ),
+        IndicatorSpec(
+            "buildings_large_share",
+            "Share of footprints of 250 m² or more",
+            ob,
+            "share",
+            "percent",
+            2,
+            "Mapped footprints of 250 m² or more as a share of all mapped footprints in the place.",
+            topic=("features",),
+            numerator="buildings_large",
+            denominator="buildings_mapped",
+            aggregation="recompute_from_components",
+            universe="mapped_features",
+        ),
+        IndicatorSpec(
+            "building_compactness_mean",
+            "Mean building compactness",
+            ob,
+            "ratio",
+            "index",
+            3,
+            "Mean of 4 pi x area / perimeter squared over the mapped footprints (Polsby-Popper, "
+            "computed in EPSG:5235): 1 for a circle, about 0.79 for a square, near 0 for a "
+            "sliver. Machine-detected outlines are smoothed or blocky depending on the source, "
+            "so compare places, not buildings.",
+            topic=("features",),
+            aggregation="none",
+            universe="mapped_features",
+        ),
+        IndicatorSpec(
+            "buildings_per_km2",
+            "Mapped footprints per square kilometre",
+            ob,
+            "ratio",
+            "per square kilometre",
+            1,
+            "Mapped building footprints divided by the place's measured land area "
+            "(land_cover_mapped_area, ESA WorldCover mapped area, which matches the spine area "
+            "to 0.01% nationally). Not a count of houses; see buildings_mapped.",
+            topic=("features",),
+            numerator="buildings_mapped",
+            denominator="land_cover_mapped_area",
+            aggregation="recompute_from_components",
+            universe="mapped_features",
+        ),
+        IndicatorSpec(
+            "building_coverage_share",
+            "Share of the place covered by mapped footprints",
+            ob,
+            "share",
+            "percent",
+            3,
+            "Total mapped footprint area divided by the place's measured land area "
+            "(land_cover_mapped_area). Footprint area is computed in EPSG:5235.",
+            topic=("features",),
+            numerator="building_footprint_area",
+            denominator="land_cover_mapped_area",
+            aggregation="recompute_from_components",
+            universe="mapped_features",
+        ),
+    ]
+    gb = "ghsl-building-height"
+    s += [
+        _area(
+            "building_height_area",
+            "Area with building height data",
+            gb,
+            "Ground area of 100 m cells with a modelled average net building height above zero "
+            "(GHS-BUILT-H R2023A, 2018). The weight for the mean building height.",
+            topic=("landscape", "form"),
+            universe="built_cells",
+        ),
+        IndicatorSpec(
+            "building_height_mean",
+            "Mean building height (GHSL)",
+            gb,
+            "mean",
+            "metres",
+            2,
+            "Mean of the modelled average net building height of 100 m cells (GHS-BUILT-H R2023A, "
+            "2018), weighted by ground area, over cells where a height is modelled (above zero). "
+            "A modelled estimate from the Global Human Settlement Layer, not a surveyed height; the "
+            "Overture footprints carry a height for only 0.05% of buildings.",
+            topic=("landscape", "form"),
+            numerator=None,
+            aggregation="none",
+            universe="built_cells",
+        ),
+    ]
+    cb = "ctrees-aboveground-biomass"
+    s += [
+        _area(
+            "biomass_measured_area",
+            "Area with biomass data",
+            cb,
+            "Ground area of the place covered by valid CTrees above-ground biomass pixels. The "
+            "weight for the mean biomass.",
+            topic=("landscape", "context"),
+        ),
+        IndicatorSpec(
+            "biomass_agb_mean",
+            "Mean above-ground biomass density",
+            cb,
+            "mean",
+            "megagrams per hectare",
+            2,
+            "Area-weighted mean of CTrees' 2025 above-ground live biomass over the place's whole "
+            "measured area, including non-forest land at low values. CTrees' product, modelled "
+            "from NASA ICESat and GEDI lidar with satellite radar and optical imagery, 100 m; "
+            "pixel values are stored times 10 and divided here. Modelled, not measured on the "
+            "ground, and the per-pixel uncertainty is not published in this dataset.",
+            topic=("landscape", "context"),
+            aggregation="none",
+        ),
+        IndicatorSpec(
+            "biomass_agb_total",
+            "Above-ground biomass stock",
+            cb,
+            "count",
+            "megagrams",
+            0,
+            "Mean biomass density times measured area, summed over the place: CTrees' modelled "
+            "2025 above-ground live biomass stock in megagrams of dry matter. Not carbon: that "
+            "needs a carbon fraction the source does not give here.",
+            topic=("landscape", "context"),
         ),
     ]
     for slug, label in OVERTURE_CATEGORIES.items():

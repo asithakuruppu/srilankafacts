@@ -50,4 +50,4 @@ explorer's legend and colours were checked on the built site ✅.
 
 ## Not checked
 
-No person has judged whether the five groups are meaningful, or reviewed the names.
+No person has judged whether the five groups are meaningful. **Update 2026-12-06:** the lead approved the names as they stand (LA-010).

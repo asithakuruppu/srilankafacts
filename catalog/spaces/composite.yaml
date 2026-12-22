@@ -1,5 +1,5 @@
 # The `composite` space v0.1: the profile space with reader-chosen block weights
-# (Phase 3, D-047 Proposed). Weights are applied in the browser.
+# (Phase 3, D-047 Accepted). Weights are applied in the browser.
 id: composite
 version: "0.1"
 title: Profile with block weights
@@ -15,7 +15,7 @@ transformations:
   - "distance Euclidean over all retained axes; the squared distance splits exactly by axis, and each axis's squared difference splits exactly (signed) by block"
   - "contributions rounded to 6 decimals in the browser file; the pipeline computes its check lists from the same rounded values"
 excludes: []
-status: proposed
+status: active
 method_notes: >
   Derived. The weights change what "alike" means; they never change a ledger value. Distances
   come from the full vectors, never from screen positions. Method: docs/methods/composite-space.md;

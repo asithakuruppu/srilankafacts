@@ -34,6 +34,8 @@ from slf.spatial.layers import (
     GHSL_EPOCHS,
     GMW_YEARS,
     HA,
+    IO_CLASSES,
+    IO_YEARS,
     LOSS_YEARS,
     RAIN_NORMAL,
     RAIN_YEARS,
@@ -42,6 +44,7 @@ from slf.spatial.layers import (
     SOIL_DEPTHS,
     SPECS,
     WORLDCOVER_CLASSES,
+    WSF_YEARS,
 )
 
 VINTAGE = "cod-ab-v03"
@@ -429,6 +432,231 @@ def soil(roots: list[Path], zones: zonal.Zones) -> Layer:
     return layer
 
 
+def wsf_classes() -> tuple[np.ndarray, int]:
+    """LUT for WSF Evolution: 0 -> class 0, year Y (1985-2015) -> class Y - 1984."""
+    lut = np.zeros(65536, dtype=np.int64)
+    for year in WSF_YEARS:
+        lut[year] = year - WSF_YEARS[0] + 1
+    return lut, len(WSF_YEARS) + 1
+
+
+def wsf_cumulative(table: np.ndarray) -> dict[int, np.ndarray]:
+    """Settled area by the end of each year from a (zones, classes) table of wsf_classes."""
+    running = np.cumsum(table[:, 1:], axis=1)
+    return {year: running[:, k] for k, year in enumerate(WSF_YEARS)}
+
+
+def wsf_tile_box(name: str) -> tuple[float, float, float, float] | None:
+    """(west, south, east, north) of a WSF Evolution tile's nominal 2x2 degree cell.
+
+    The name gives the south-west corner (WSFevolution_v1_80_6 covers 80-82 E, 6-8 N). The files
+    extend about 0.01 degree beyond the cell on every side, so neighbouring tiles overlap.
+    """
+    m = re.search(r"WSFevolution_v1_(-?\d+)_(-?\d+)", name)
+    if m is None:
+        return None
+    lon, lat = int(m.group(1)), int(m.group(2))
+    return (lon, lat, lon + 2, lat + 2)
+
+
+class _WsfClasses(zonal.ClassAreas):
+    """ClassAreas for WSF Evolution's int32 year raster (values 0 or 1985-2015).
+
+    Only pixels whose centre lies in ``box`` (the tile's nominal cell) count, so the overlap
+    between neighbouring tiles is read once.
+    """
+
+    box: tuple[float, float, float, float] | None = None
+
+    def __call__(self, labels: np.ndarray, arrays: list[np.ndarray], areas: np.ndarray) -> None:
+        a = arrays[0]
+        a = np.where((a >= 0) & (a < 65536), a, 0).astype(np.int64)
+        if self.box is not None:
+            transform = self.pixel[0]  # type: ignore[attr-defined]
+            rows, cols = labels.shape
+            x = transform.c + (np.arange(cols) + 0.5) * transform.a
+            y = transform.f + (np.arange(rows) + 0.5) * transform.e
+            west, south, east, north = self.box
+            inside = ((y >= south) & (y < north))[:, None] & ((x >= west) & (x < east))[None, :]
+            labels = np.where(inside, labels, 0)
+        super().__call__(labels, [a], areas)
+
+
+def settlement_footprint(roots: list[Path], zones: zonal.Zones) -> Layer:
+    files = held_files(roots, "dlr", "wsf-evolution")
+    lut, n_classes = wsf_classes()
+    reducer = _WsfClasses(len(zones), lut, n_classes)
+    layer = Layer(
+        "wsf-evolution",
+        files,
+        "grid-30m",
+        f"DLR World Settlement Footprint Evolution v1, {len(files)} 2x2 degree GeoTIFF tiles in "
+        "EPSG:4326 (about 30 m pixels, band 1 = year of first settlement detection 1985-2015, "
+        "0 = not settled or no data); pixels whose centre is inside the place and inside the "
+        "tile's nominal 2x2 degree cell (tiles overlap by about 0.01 degree)",
+    )
+    for held in files:
+        reducer.box = wsf_tile_box(held.path.name)
+        if reducer.box is None:
+            layer.notes.append(f"WSF {held.path.name}: tile name not understood; file skipped")
+            continue
+        with open_raster(held) as dataset:
+            layer.blocks += zonal.walk([dataset], zones, reducer)
+    table = reducer.table()
+    layer.sums = {"wsf_measured": table.sum(axis=1)}
+    for year, area in wsf_cumulative(table).items():
+        layer.sums[f"wsf_{year}"] = area
+    return layer
+
+
+# Impact Observatory annual land cover: class index layout of io_classes()
+IO_SNOW, IO_CLOUDS, IO_NODATA, IO_OTHER = range(len(IO_CLASSES), len(IO_CLASSES) + 4)
+# UTM latitude bands of the IO tile names (each band spans 8 degrees)
+UTM_BANDS = "CDEFGHJKLMNPQRSTUVWX"
+
+
+def io_classes() -> tuple[np.ndarray, int]:
+    """LUT for IO land cover: IO_CLASSES in order, then snow/ice, clouds, no data, other."""
+    lut = np.full(256, IO_OTHER, dtype=np.int64)
+    for i, value in enumerate(IO_CLASSES):
+        lut[value] = i
+    lut[9] = IO_SNOW
+    lut[10] = IO_CLOUDS
+    lut[0] = IO_NODATA
+    return lut, IO_OTHER + 1
+
+
+def io_tile(name: str) -> tuple[int, float, float, int] | None:
+    """(UTM zone, south, north latitude of its band, year) from a name such as 44N_2024.tif."""
+    m = re.match(r"(\d{2})([C-X])_(\d{4})", name)
+    if m is None or m.group(2) not in UTM_BANDS:
+        return None
+    south = -80.0 + 8.0 * UTM_BANDS.index(m.group(2))
+    return int(m.group(1)), south, south + 8.0, int(m.group(3))
+
+
+def parallel_northing(crs: Any, lat: float, xs: np.ndarray) -> np.ndarray:
+    """Northing of the parallel ``lat`` at each easting in ``xs`` (a projected CRS).
+
+    In UTM a parallel is a curve (about 1 km higher at the zone's edges than on its central
+    meridian at 8 degrees north), so the band edge is traced and interpolated.
+    """
+    from pyproj import Transformer
+
+    to_map = Transformer.from_crs("EPSG:4326", crs, always_xy=True)
+    to_geo = Transformer.from_crs(crs, "EPSG:4326", always_xy=True)
+    centre = float(to_geo.transform(500_000.0, 0.0)[0])  # the zone's central meridian
+    lons = np.arange(centre - 9.0, centre + 9.001, 0.005)
+    ex, ny = to_map.transform(lons, np.full(lons.size, lat))
+    return np.interp(xs, np.asarray(ex), np.asarray(ny))
+
+
+class _IoYears:
+    """Class areas of several co-registered yearly IO rasters, read with one rasterisation.
+
+    Only pixels whose centre lies inside the tile's latitude band (``band`` = south, north) count,
+    so rows a tile carries past its band edge are not read twice.
+    """
+
+    def __init__(self, n_zones: int, n_years: int) -> None:
+        lut, n_classes = io_classes()
+        self.years = [zonal.ClassAreas(n_zones, lut, n_classes) for _ in range(n_years)]
+        self.slots: list[int] = []
+        self.crs: Any = None
+        self.band: tuple[float, float] | None = None
+
+    def __call__(self, labels: np.ndarray, arrays: list[np.ndarray], areas: np.ndarray) -> None:
+        if self.band is not None:
+            transform = self.pixel[0]  # type: ignore[attr-defined]
+            rows, cols = labels.shape
+            x = transform.c + (np.arange(cols) + 0.5) * transform.a
+            y = transform.f + (np.arange(rows) + 0.5) * transform.e
+            low = parallel_northing(self.crs, self.band[0], x)
+            high = parallel_northing(self.crs, self.band[1], x)
+            inside = (y[:, None] >= low[None, :]) & (y[:, None] < high[None, :])
+            labels = np.where(inside, labels, 0)
+        for slot, array in zip(self.slots, arrays, strict=True):
+            self.years[slot](labels, [array], areas)
+
+
+def land_cover_yearly(roots: list[Path], zones: zonal.Zones) -> Layer:
+    files = held_files(roots, "impact-observatory", "io-lulc-annual-v02")
+    reducer = _IoYears(len(zones), len(IO_YEARS))
+    layer = Layer(
+        "io-lulc-annual-v02",
+        files,
+        "grid-10m",
+        f"Impact Observatory 10 m annual land use / land cover v02, {len(files)} UTM zone 44 "
+        "tiles (one per latitude band and year), band 1 (class value); pixels whose centre is "
+        "inside the place and inside the tile's latitude band",
+    )
+    tiles: dict[tuple[int, float, float], dict[int, Held]] = {}
+    for held in files:
+        parsed = io_tile(held.path.name)
+        if parsed is None or parsed[3] not in IO_YEARS:
+            layer.notes.append(f"IO {held.path.name}: tile name or year not understood; skipped")
+            continue
+        zone, south, north, year = parsed
+        tiles.setdefault((zone, south, north), {})[year] = held
+    for (_zone, south, north), by_year in sorted(tiles.items()):
+        with ExitStack() as stack:
+            opened = {y: stack.enter_context(open_raster(h)) for y, h in sorted(by_year.items())}
+            # years on one grid are walked together; any year on another grid gets its own walk
+            groups: dict[tuple[Any, Any], list[int]] = {}
+            for year, ds in opened.items():
+                groups.setdefault((ds.transform, ds.shape), []).append(year)
+            for years in groups.values():
+                first = opened[years[0]]
+                reducer.crs = first.crs
+                reducer.band = (south, north)
+                reducer.slots = [IO_YEARS.index(y) for y in years]
+                layer.blocks += zonal.walk([opened[y] for y in years], zones, reducer)
+    for k, year in enumerate(IO_YEARS):
+        table = reducer.years[k].table()
+        for i, (slug, _) in enumerate(IO_CLASSES.values()):
+            layer.sums[f"io_{year}_{slug}"] = table[:, i]
+        layer.sums[f"io_{year}_snow"] = table[:, IO_SNOW]
+        layer.sums[f"io_{year}_clouds"] = table[:, IO_CLOUDS]
+        layer.sums[f"io_{year}_nodata"] = table[:, IO_NODATA]
+        layer.sums[f"io_{year}_other"] = table[:, IO_OTHER]
+        layer.sums[f"io_{year}_mapped"] = (
+            table[:, : len(IO_CLASSES)].sum(axis=1) + table[:, IO_SNOW] + table[:, IO_OTHER]
+        )
+        layer.sums[f"io_{year}_all"] = table.sum(axis=1)
+    layer.sums["io_measured"] = layer.sums[f"io_{IO_YEARS[-1]}_all"]
+    return layer
+
+
+# Global Solar Atlas world layers: zip name fragment -> (sum key, GeoTIFF inside the zip)
+SOLAR_LAYERS = {"PVOUT": "pvout", "TEMP": "temp"}
+
+
+def solar(roots: list[Path], zones: zonal.Zones) -> Layer:
+    files = held_files(roots, "global-solar-atlas", "global-solar-atlas-world")
+    layer = Layer(
+        "global-solar-atlas-world",
+        files,
+        "grid-1km",
+        "Global Solar Atlas 2.0 world GIS layers (Solargis, files dated 2026-04), GeoTIFF in "
+        "EPSG:4326, 30 arc-second cells (about 1 km), float32, NaN = no data; each cell split "
+        "into 100 sub-cells and shared between places by sub-cell centre",
+    )
+    for tag, key in SOLAR_LAYERS.items():
+        held = next((f for f in files if f"World_{tag}_" in f.path.name), None)
+        if held is None:
+            layer.notes.append(f"solar {tag}: zip not held; layer skipped")
+            continue
+        with zipfile.ZipFile(held.path) as archive:
+            tif = next(n for n in archive.namelist() if n.endswith(f"/{tag}.tif"))
+        reducer = zonal.Moments(len(zones), valid=np.isfinite)
+        with rasterio.open(f"zip://{held.path}!{tif}") as dataset:
+            layer.blocks += zonal.walk([dataset], zones, reducer, upsample=10, block=512)
+        layer.sums[f"{key}_wsum"] = reducer.weighted[1:]
+        layer.sums[f"{key}_area"] = reducer.area[1:]
+        layer.sums[f"{key}_nodata"] = reducer.invalid_area[1:]
+    return layer
+
+
 class _Int16Classes(zonal.ClassAreas):
     """ClassAreas for signed 16-bit class rasters (negative no-data becomes a high index)."""
 
@@ -717,6 +945,32 @@ def emit_all(layers: dict[str, Layer], h: Hierarchy) -> pd.DataFrame:
         out.add(c, f"canopy_{metres}m_area", tall / HA, locator=where, **obs)
         out.add(c, f"canopy_{metres}m_share", _ratio(tall, measured, 100), locator=where, **obs)
 
+    bh = layers["building_height"]
+    obs = dict(period="2018", start="2018-01-01", end="2018-12-31", time_support="observed_around")
+    area = h.total(bh.sums["height_area"])
+    out.add(bh, "building_height_area", area / HA, **obs)
+    out.add(
+        bh,
+        "building_height_mean",
+        _ratio(h.total(bh.sums["height_wsum"]), area),
+        how="area-weighted mean over GN divisions",
+        **obs,
+    )
+
+    bm = layers["biomass"]
+    obs = dict(period="2025", start="2025-01-01", end="2025-12-31", time_support="observed_around")
+    area = h.total(bm.sums["agb_area"])
+    stock = h.total(bm.sums["agb_wsum"])  # megagrams per hectare x m2
+    out.add(bm, "biomass_measured_area", area / HA, **obs)
+    out.add(
+        bm,
+        "biomass_agb_mean",
+        _ratio(stock, area),
+        how="area-weighted mean over GN divisions",
+        **obs,
+    )
+    out.add(bm, "biomass_agb_total", stock / HA, **obs)
+
     q = layers["soil"]
     soil_obs: dict[str, Any] = dict(
         period="2020", start="2020-01-01", end="2020-12-31", time_support="observed_around"
@@ -743,10 +997,103 @@ def emit_all(layers: dict[str, Layer], h: Hierarchy) -> pd.DataFrame:
                     **soil_obs,
                 )
 
+    w = layers["settlement_footprint"]
+    measured = h.total(w.sums["wsf_measured"])
+    for year in WSF_YEARS:
+        obs = dict(
+            period=str(year),
+            start=f"{year}-01-01",
+            end=f"{year}-12-31",
+            time_support="observed_around",
+        )
+        loc = f"{w.locator}; pixels with a year of {year} or earlier"
+        settled = h.total(w.sums[f"wsf_{year}"])
+        out.add(w, "wsf_measured_area", measured / HA, locator=loc, **obs)
+        out.add(w, "wsf_settlement_area", settled / HA, locator=loc, **obs)
+        out.add(w, "wsf_settlement_share", _ratio(settled, measured, 100), locator=loc, **obs)
+
+    sun = layers["solar"]
+    obs = dict(period="2025", start="1994-01-01", end="2025-12-31", time_support="interval_mean")
+    solar_periods: dict[str, tuple[str, str]] = {
+        "pvout": ("solar_pv_potential_mean", "1994/1999/2005/2007/2018/2019 (by region) to 2025"),
+        "temp": ("air_temperature_mean", "1994-2025"),
+    }
+    for raster_name, (solar_id, years) in solar_periods.items():
+        if f"{raster_name}_wsum" not in sun.sums:
+            continue
+        out.add(
+            sun,
+            solar_id,
+            _ratio(
+                h.total(sun.sums[f"{raster_name}_wsum"]), h.total(sun.sums[f"{raster_name}_area"])
+            ),
+            locator=f"{sun.locator}; {raster_name.upper()}.tif; long-term average, period {years} "
+            "per the file's ISO metadata",
+            how="area-weighted mean over GN divisions",
+            collection_method="model",
+            **obs,
+        )
+
+    lc = layers["land_cover_yearly"]
+    for year in IO_YEARS:
+        if f"io_{year}_mapped" not in lc.sums or not lc.sums[f"io_{year}_all"].any():
+            continue
+        obs = dict(
+            period=str(year),
+            start=f"{year}-01-01",
+            end=f"{year}-12-31",
+            time_support="observed_around",
+        )
+        mapped = h.total(lc.sums[f"io_{year}_mapped"])
+        loc = f"{lc.locator}; {year} files"
+        out.add(lc, "io_land_cover_mapped_area", mapped / HA, locator=loc, **obs)
+        for value, (slug, _) in IO_CLASSES.items():
+            a = h.total(lc.sums[f"io_{year}_{slug}"])
+            cl = f"{loc}; class value {value}"
+            out.add(lc, f"io_land_cover_{slug}_area", a / HA, locator=cl, **obs)
+            out.add(lc, f"io_land_cover_{slug}_share", _ratio(a, mapped, 100), locator=cl, **obs)
+
     frame = pd.concat(out.frames, ignore_index=True)
     frame["note_ids"] = [[] for _ in range(len(frame))]
     frame["release"] = None
     return frame
+
+
+def building_height(roots: list[Path], zones: zonal.Zones) -> Layer:
+    files = held_files(roots, "ghsl", "ghsl-building-height")
+    layer = Layer(
+        "ghsl-building-height",
+        files,
+        "grid-100m",
+        "GHS-BUILT-H R2023A ANBH 2018, 100 m Mollweide tiles R8_C26, R8_C27, R9_C26, R9_C27, band 1 "
+        "(average net building height in metres, -1 = no data, 0 = no buildings); each cell split "
+        "into 25 sub-cells of 20 m and shared between places by sub-cell centre; only cells above "
+        "zero count",
+    )
+    reducer = zonal.Moments(len(zones), valid=lambda a: a > 0)
+    layer.blocks = _run(files, zones, reducer, upsample=5)
+    layer.sums = {"height_area": reducer.area[1:], "height_wsum": reducer.weighted[1:]}
+    layer.maxima = {"height_max": reducer.maximum[1:]}
+    return layer
+
+
+def biomass(roots: list[Path], zones: zonal.Zones) -> Layer:
+    files = [
+        f
+        for f in held_files(roots, "ctrees", "ctrees-aboveground-biomass")
+        if f.path.suffix == ".tif"
+    ]
+    layer = Layer(
+        "ctrees-aboveground-biomass",
+        files,
+        "grid-100m",
+        "CTrees above-ground biomass 2025, GeoTIFF in EPSG:4326 (about 100 m), band 1 (int16, "
+        "megagrams per hectare times 10, -9999 = no data); pixels whose centre is inside the place",
+    )
+    reducer = zonal.Moments(len(zones), valid=lambda a: a >= 0)
+    layer.blocks = _run(files, zones, reducer)
+    layer.sums = {"agb_area": reducer.area[1:], "agb_wsum": reducer.weighted[1:] / 10.0}
+    return layer
 
 
 LAYER_BUILDERS = {
@@ -760,6 +1107,11 @@ LAYER_BUILDERS = {
     "mangrove": mangrove,
     "canopy_height": canopy_height,
     "soil": soil,
+    "building_height": building_height,
+    "biomass": biomass,
+    "settlement_footprint": settlement_footprint,
+    "solar": solar,
+    "land_cover_yearly": land_cover_yearly,
 }
 
 
@@ -800,6 +1152,11 @@ LAYER_SOURCES = {
     "mangrove": ("gmw", "global-mangrove-watch"),
     "canopy_height": ("meta-wri", "meta-wri-canopy-height-v2"),
     "soil": ("mendeley-soil", "lk-soil-property-maps"),
+    "building_height": ("ghsl", "ghsl-building-height"),
+    "biomass": ("ctrees", "ctrees-aboveground-biomass"),
+    "settlement_footprint": ("dlr", "wsf-evolution"),
+    "solar": ("global-solar-atlas", "global-solar-atlas-world"),
+    "land_cover_yearly": ("impact-observatory", "io-lulc-annual-v02"),
 }
 
 MEASURED = {
@@ -811,6 +1168,10 @@ MEASURED = {
     "settlement": "smod_measured",
     "rainfall": "rain_area_2020",
     "canopy_height": "canopy_area",
+    "biomass": "agb_area",
+    "settlement_footprint": "wsf_measured",
+    "solar": "pvout_area",
+    "land_cover_yearly": "io_measured",
 }
 
 WIDE = [
@@ -837,6 +1198,15 @@ WIDE = [
     ("mangrove_extent_area", "2020"),
     ("canopy_height_mean", "2026"),
     ("canopy_15m_share", "2026"),
+    ("wsf_settlement_share", "1985"),
+    ("wsf_settlement_share", "2015"),
+    ("solar_pv_potential_mean", "2025"),
+    ("air_temperature_mean", "2025"),
+    ("io_land_cover_trees_share", "2017"),
+    ("io_land_cover_trees_share", "2024"),
+    ("io_land_cover_built_share", "2017"),
+    ("io_land_cover_built_share", "2024"),
+    ("io_land_cover_crops_share", "2024"),
 ]
 
 
@@ -883,7 +1253,15 @@ def build(roots: list[Path], spine_dir: Path, out_dir: Path) -> dict[str, Any]:
     labels = gpd.GeoSeries(gpd.points_from_xy(gn.label_lon, gn.label_lat), crs="EPSG:4326")
     out_dir.mkdir(parents=True, exist_ok=True)
     extra: dict[str, Any] = {}
-    point_frame, point_sets = point_layers.build(roots, zones, hierarchy, labels, out_dir, extra)
+    point_frame, point_sets = point_layers.build(
+        roots,
+        zones,
+        hierarchy,
+        labels,
+        out_dir,
+        extra,
+        land_m2=layers["land_cover"].sums["wc_mapped"],
+    )
     from slf.spatial import sheets as sheet_layers
 
     sheet_frame, sheet_layer, sheet_summary = sheet_layers.build(roots, zones, hierarchy, out_dir)
@@ -1180,6 +1558,109 @@ def render_qa(
                 f"| {epoch} | {national('built_up_surface_area', str(epoch)):,.0f} "
                 f"| {national('built_up_surface_share', str(epoch)):.3f} |"
             )
+    lines += [
+        "",
+        "### Settlement extent (WSF Evolution) beside GHSL built-up surface, LK",
+        "",
+        "Two claims about built-up land (D-019), with different definitions: WSF marks whole 30 m "
+        "pixels as settled, GHS-BUILT-S estimates building surface inside 100 m cells.",
+        "",
+        "| Year | WSF settled (ha) | WSF share (%) | GHSL built-up surface (ha) | WSF / GHSL |",
+        "|---|---:|---:|---:|---:|",
+    ]
+    for year in (1985, 1990, 1995, 2000, 2005, 2010, 2015):
+        wsf_ha = national("wsf_settlement_area", str(year))
+        ghsl = (
+            national("built_up_surface_area", str(year))
+            if f"built_{year}" in layers["built_up"].sums
+            else float("nan")
+        )
+        lines.append(
+            f"| {year} | {wsf_ha:,.0f} | {national('wsf_settlement_share', str(year)):.3f} "
+            f"| {ghsl:,.0f} | {wsf_ha / ghsl:.2f} |"
+        )
+    sun_rows: Any = frame[
+        frame.indicator_id.isin(["solar_pv_potential_mean", "air_temperature_mean"])
+    ]
+    if len(sun_rows):
+        lines += [
+            "",
+            "### Solar potential and air temperature (Global Solar Atlas), by level",
+            "",
+            "| Indicator | Level | Places | Min | Median | Max | No value |",
+            "|---|---|---:|---:|---:|---:|---:|",
+        ]
+        for indicator in ("solar_pv_potential_mean", "air_temperature_mean"):
+            rows: Any = sun_rows[sun_rows.indicator_id == indicator]
+            for level in (0, 2, 4):
+                at: Any = rows[rows.geography_id.map(lambda g: h.level.get(g)) == level]
+                v = at.value.dropna()
+                if len(at) == 0:
+                    continue
+                lines.append(
+                    f"| {indicator} | {level} | {len(at):,} | {v.min():.2f} | {v.median():.2f} "
+                    f"| {v.max():.2f} | {int(at.value.isna().sum())} |"
+                )
+    lc = layers.get("land_cover_yearly")
+    if lc is not None and lc.sums.get("io_measured") is not None and lc.sums["io_measured"].any():
+        io_slugs = [slug for slug, _ in IO_CLASSES.values()]
+        lines += [
+            "",
+            "### Yearly land cover (Impact Observatory), LK, share of mapped area (%)",
+            "",
+            "A yearly claim beside ESA WorldCover 2021 (D-019) with different classes. Clouds and "
+            "no data are left out of the mapped area; snow/ice and unknown values stay in it.",
+            "",
+            "| Year | " + " | ".join(io_slugs) + " | Mapped (km²) | Clouds (km²) | No data (km²) "
+            "| Snow/ice (km²) | Other (km²) |",
+            "|---|" + "---:|" * (len(io_slugs) + 5),
+        ]
+        for year in IO_YEARS:
+            if not lc.sums[f"io_{year}_all"].any():
+                continue
+            shares = " | ".join(
+                f"{national(f'io_land_cover_{s}_share', str(year)):.2f}" for s in io_slugs
+            )
+            km2 = [
+                lc.sums[f"io_{year}_{k}"].sum() / 1e6
+                for k in ("mapped", "clouds", "nodata", "snow", "other")
+            ]
+            lines.append(f"| {year} | {shares} | " + " | ".join(f"{v:,.2f}" for v in km2) + " |")
+        pairs = [
+            ("trees", "tree"),
+            ("crops", "cropland"),
+            ("built", "built_up"),
+            ("water", "water"),
+            ("bare", "bare"),
+        ]
+        lines += [
+            "",
+            "2021 beside ESA WorldCover 2021 (nearest classes; IO rangeland roughly matches "
+            "WorldCover shrubland plus grassland, IO flooded vegetation roughly wetland plus "
+            "mangroves):",
+            "",
+            "| Class | IO 2021 share (%) | WorldCover 2021 share (%) |",
+            "|---|---:|---:|",
+        ]
+        for io_slug, wc_slug in pairs:
+            lines.append(
+                f"| {io_slug} / {wc_slug} | {national(f'io_land_cover_{io_slug}_share', '2021'):.2f} "
+                f"| {national(f'land_cover_{wc_slug}_share', '2021'):.2f} |"
+            )
+        wc_range = national("land_cover_shrubland_share", "2021") + national(
+            "land_cover_grassland_share", "2021"
+        )
+        wc_wet = national("land_cover_wetland_share", "2021") + national(
+            "land_cover_mangrove_share", "2021"
+        )
+        lines.append(
+            f"| rangeland / shrubland + grassland "
+            f"| {national('io_land_cover_rangeland_share', '2021'):.2f} | {wc_range:.2f} |"
+        )
+        lines.append(
+            f"| flooded_vegetation / wetland + mangrove "
+            f"| {national('io_land_cover_flooded_vegetation_share', '2021'):.2f} | {wc_wet:.2f} |"
+        )
     lines += ["", "## 4. Internal consistency", ""]
     slugs = [slug for slug, _ in WORLDCOVER_CLASSES.values()]
     class_sum = sum(wc[f"wc_{s}"] for s in slugs) + wc["wc_other"]

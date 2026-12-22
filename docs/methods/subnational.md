@@ -1,6 +1,6 @@
 # Method: Stage 3 sub-national indicators (p-coded open tables)
 
-Status: **local preview, 2026-11-18** · Decision: D-050 (Proposed) · Code: `pipeline/slf/subnational.py` (`uv run slf subnational build`) · QA: [subnational-2026-11-18.md](../qa/subnational-2026-11-18.md)
+Status: **local preview, 2026-11-18** · Decision: D-050 (Accepted) · Code: `pipeline/slf/subnational.py` (`uv run slf subnational build`) · QA: [subnational-2026-11-18.md](../qa/subnational-2026-11-18.md)
 
 Legend: ✅ verified directly · 🟡 from a secondary source · ❌ not found · ❓ assumption.
 

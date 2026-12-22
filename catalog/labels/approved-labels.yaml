@@ -1,0 +1,121 @@
+# Type names and axis labels approved by the lead (LA-010, 2026-12-06: "approve the type and axis
+# names as they stand"). A generated label is marked `human_approved` only when its space, version,
+# level, key (type or axis number) and text all match a row here. A label that changes in a rebuild
+# shows as a machine draft again until it is approved (AGENTS rule 7). Read by slf/label_approvals.py.
+# profile ds axis 4 uses the wording after the D-054 rule was applied to axis labels (PR #130). The
+# lead approved the labels after being told about that rule; the built files still carry the older
+# text until the next `slf profile build`.
+# The composite space reuses the profile axis labels.
+approved_on: '2026-12-06'
+approval: LA-010
+labels:
+- space: typology
+  version: '1.0'
+  level: ds
+  key: 1
+  text: Higher share aged 60-64 and share aged 65+; lower share aged 15-59
+- space: typology
+  version: '1.0'
+  level: ds
+  key: 2
+  text: Higher sex ratio (log); lower population density (log) and persons per housing unit (log)
+- space: typology
+  version: '1.0'
+  level: ds
+  key: 3
+  text: Higher persons per housing unit (log) and share aged 0-14; lower share aged 60-64 and share aged 65+
+- space: typology
+  version: '1.0'
+  level: ds
+  key: 4
+  text: Higher population (log) and occupied housing units (log); lower share aged 0-14
+- space: typology
+  version: '1.0'
+  level: ds
+  key: 5
+  text: Higher share aged 15-59 and share aged 0-14; lower share aged 60-64 and occupied housing units (log)
+- space: profile
+  version: '0.3'
+  level: gn
+  key: 1
+  text: higher occupied housing units (log) and population density (log)
+- space: profile
+  version: '0.3'
+  level: gn
+  key: 2
+  text: higher share aged 65+ and population density (log); lower share aged 0-14
+- space: profile
+  version: '0.3'
+  level: gn
+  key: 3
+  text: higher persons per housing unit (log) and population density (log); lower occupied housing units (log)
+- space: profile
+  version: '0.3'
+  level: ds
+  key: 1
+  text: higher occupied housing units (log) and population density (log)
+- space: profile
+  version: '0.3'
+  level: ds
+  key: 2
+  text: higher persons per housing unit (log); lower share aged 60-64 and share aged 65+
+- space: profile
+  version: '0.3'
+  level: ds
+  key: 3
+  text: higher share aged 15-59 and sex ratio (log)
+- space: profile
+  version: '0.3'
+  level: ds
+  key: 4
+  text: higher share aged 0-14; also ethnic group and religion shares (not named, D-054)
+- space: profile
+  version: '0.3'
+  level: ds
+  key: 6
+  text: higher occupied housing units (log) and population (log); lower population density (log)
+- space: landscape
+  version: '0.1'
+  level: gn
+  key: 1
+  text: +slope, +elevation, +tree
+- space: landscape
+  version: '0.1'
+  level: gn
+  key: 2
+  text: +built_up_growth, -cropland, +built_up
+- space: landscape
+  version: '0.1'
+  level: gn
+  key: 3
+  text: +tree_cover_loss, +built_up_growth, -elevation
+- space: landscape
+  version: '0.1'
+  level: gn
+  key: 4
+  text: +grassland, +elevation, -tree
+- space: landscape
+  version: '0.1'
+  level: gn
+  key: 5
+  text: +cropland, +elevation, +built_up_growth
+- space: landscape
+  version: '0.1'
+  level: ds
+  key: 1
+  text: +elevation, +slope, +tree_cover_loss
+- space: landscape
+  version: '0.1'
+  level: ds
+  key: 2
+  text: +built_up_growth, +built_up, -cropland
+- space: landscape
+  version: '0.1'
+  level: ds
+  key: 3
+  text: +tree_cover_loss, -elevation, -slope
+- space: landscape
+  version: '0.1'
+  level: ds
+  key: 4
+  text: +grassland, +elevation, +tree_cover_loss

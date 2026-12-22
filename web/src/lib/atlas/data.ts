@@ -25,6 +25,7 @@ import type {
   Unit,
 } from "@/lib/atlas/types";
 import type { ValueMap } from "@/lib/atlas/context";
+import type { TileIndex } from "@/lib/atlas/finest";
 import type { Place } from "@/lib/types";
 
 const cache = new Map<string, Promise<unknown>>();
@@ -93,6 +94,7 @@ export async function loadExtraValues(indicator: string, level: LevelName): Prom
   return new Map(Object.entries(file[level] ?? {}));
 }
 
+export const loadTiles = () => loadJson<TileIndex>(atlas("tiles/index.json"));
 export const loadFeatureIndex = () => loadJson<FeatureIndex>(atlas("features/index.json"));
 export const loadFeatures = (district: string) =>
   loadJson<FeatureFile>(atlas(`features/${district}.json`)).catch(

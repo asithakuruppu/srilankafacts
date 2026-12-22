@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import MapPaletteToggle from "@/components/map-palette-toggle";
 import SearchBox from "@/components/search-box";
 import { LanguageBanner, LanguageSwitch, SiteNav } from "@/components/site-nav";
 import ThemeToggle from "@/components/theme-toggle";
@@ -25,6 +26,7 @@ export default function SiteHeader() {
           <SiteNav />
           <SearchBox compact />
           <LanguageSwitch />
+          <MapPaletteToggle />
           <ThemeToggle />
         </div>
       </header>

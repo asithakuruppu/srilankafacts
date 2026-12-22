@@ -20,6 +20,8 @@ dependencies = [
     "esda>=2.10.0",
     "rasterio>=1.5.2",
     "h3>=4",
+    "osmium>=4.4.0",
+    "pmtiles>=3.8.1",
 ]
 
 [project.optional-dependencies]
