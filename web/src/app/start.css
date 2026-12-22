@@ -35,6 +35,22 @@
   padding: 4rem 5vw;
 }
 
+/* The opening words and button must fit under the header and the data notice. */
+.start-chapter:first-child {
+  min-height: calc(100vh - 16rem);
+  min-height: calc(100dvh - 16rem);
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+
+.start .start-chapter:first-child h1 {
+  font-size: clamp(2.4rem, min(6.4vw, 8vh), 5.4rem);
+}
+
+.start .start-chapter:first-child .start-stat {
+  font-size: clamp(2.4rem, min(6vw, 8vh), 5.4rem);
+}
+
 .start-chapter > div {
   width: min(30rem, 100%);
   text-shadow: 0 2px 18px #060812, 0 0 6px #060812;
@@ -85,10 +101,6 @@
   color: transparent;
   text-shadow: none;
   font-variant-numeric: tabular-nums;
-}
-
-.start .start-chapter:first-child .start-stat {
-  font-size: clamp(2.8rem, 6vw, 5.4rem);
 }
 
 .start .start-body {
@@ -228,14 +240,7 @@
 
   /* The opening words must fit under the header, which is tall on a phone. */
   .start-chapter:first-child {
-    min-height: calc(100vh - 16rem);
-    min-height: calc(100dvh - 16rem);
-    padding-bottom: 1rem;
     background: linear-gradient(transparent 5%, rgb(6 8 18 / 0.85) 45%);
-  }
-
-  .start .start-chapter:first-child h1 {
-    font-size: 2.4rem;
   }
 
   .start .start-chapter:first-child .start-source {
