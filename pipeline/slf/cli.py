@@ -1416,6 +1416,21 @@ def grid_popweights(
     typer.echo(json.dumps(summary, indent=2, default=str))
 
 
+@grid_app.command("dots")
+def grid_dots(
+    release_dir: Annotated[Path, typer.Option(help="Release folder.")],
+    popweighted_dir: Annotated[Path, typer.Option(help="`slf grid popweights` output.")] = Path(
+        "./data/build/grid-popweighted"
+    ),
+    out_dir: Annotated[Path, typer.Option(help="Output folder.")] = Path("./data/build/dots"),
+) -> None:
+    """Population dots for the web maps (D-070): compact files from the weighted grid."""
+    from slf import dots
+
+    index = dots.build(popweighted_dir, release_dir, out_dir)
+    typer.echo(json.dumps(index["stats"], indent=2))
+
+
 @grid_app.command("covers")
 def grid_covers(
     weights_parquet: Annotated[

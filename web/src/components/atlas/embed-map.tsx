@@ -12,12 +12,14 @@ import { useLoaded } from "@/lib/atlas/use-loaded";
 import { sequentialColors } from "@/lib/atlas/palettes";
 import { useMapPalette } from "@/lib/atlas/use-map-palette";
 import { useTheme } from "@/lib/atlas/use-theme";
+import { useMapStyle } from "@/lib/dots/use-map-style";
 import { formatValue } from "@/lib/format";
 
 /** A chrome-free map of one census indicator at one level, for embedding with attribution. */
 export default function EmbedMap({ indicators, release, citation }: { indicators: AtlasIndicator[]; release: string; citation: string }) {
   const params = useSearchParams();
-  const theme = useTheme();
+  const pageTheme = useTheme();
+  const theme = useMapStyle() === "areas" ? pageTheme : "dark";
   const mapPalette = useMapPalette();
   const indicator = indicators.find((item) => item.id === params.get("ind")) ?? indicators.find((item) => item.id === "population_density") ?? indicators[0];
   const asked = params.get("level") as AdminMapLevel | null;

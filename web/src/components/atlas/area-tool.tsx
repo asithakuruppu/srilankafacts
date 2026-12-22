@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import { MAP_TOKENS } from "@/components/atlas/atlas-map";
+import PopulationDots from "@/components/dots/population-dots";
 import BasemapSwitch from "@/components/atlas/basemap-switch";
 import {
   basemapStyle,
@@ -37,6 +38,7 @@ export type CountIndicator = { id: string; name: string; unit: string };
 type Mode = "circle" | "polygon" | "point";
 type Resolved = { point: LonLat; rows: { level: string; id: string; name: string | null }[]; note: string | null };
 
+const LAND_FILLS = ["land"];
 const EMPTY = { type: "FeatureCollection" as const, features: [] };
 const atlas = (file: string) => `/release/atlas/${file}`;
 
@@ -329,6 +331,14 @@ export default function AreaTool({ indicators }: { indicators: CountIndicator[] 
     <div className="area-tool">
       <div className="area-map" role="img" aria-label="Map for drawing an area">
         <div className="area-canvas" ref={container} />
+        <PopulationDots
+          mapRef={mapRef}
+          ready={ready}
+          theme={basemap === "osm" ? "light" : "dark"}
+          colors={null}
+          fills={LAND_FILLS}
+          before="mesh"
+        />
         <BasemapSwitch
           value={basemap}
           onChange={(next) => {

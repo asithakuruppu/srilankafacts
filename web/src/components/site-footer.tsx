@@ -20,7 +20,7 @@ export default function SiteFooter() {
           <p className="footer-heading">The atlas</p>
           <ul>
             <li>
-              <Link href="/">The atlas map</Link>
+              <Link href="/?view=map">The atlas map</Link>
             </li>
             <li>
               <Link href="/explore">Tables</Link>

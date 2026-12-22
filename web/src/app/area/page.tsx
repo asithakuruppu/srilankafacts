@@ -37,7 +37,7 @@ export default function AreaPage() {
         <p className="shell muted">
           This build has no analytic grid, so areas cannot be estimated. It comes from{" "}
           <code>uv run slf grid build</code> and <code>slf atlas export --grid-dir</code>. The{" "}
-          <Link href="/">atlas</Link> still works.
+          <Link href="/?view=map">atlas</Link> still works.
         </p>
       )}
     </section>

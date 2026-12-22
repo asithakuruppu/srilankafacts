@@ -734,3 +734,17 @@ These were stated by you or are standing rules in [brainstorm-decisions.md](../b
 - **Consequences:** first tileset is ESA WorldCover 2021 (51 MB, 23 region files, largest 5.5 MB). 16 tilesets from held rasters are now built (about 1 GB; largest file 22.0 MB). Finer originals follow separately. Downloads over 5 GB wait for the lead. Pixels are a modelled classification and are labelled so.
 - **Revisit when:** a layer's tiles outgrow free hosting, or vector tiles (G04) change the map stack.
 
+
+## D-070: A scrolling start page and population-dot maps across the site
+
+- **Status:** Accepted · 2026-12-23 (lead, after reviewing mockups: "this is what i was looking for. lets add this to all maps", "dont add any emojis", "merge and deploy when you are done").
+- **Context:** The map-first home page did not read as a data product. The lead asked for a colourful, striking start page and maps finer than district or GN areas. D-056 built a population-weighted H3 grid but kept it local until a weight source and bundle size were settled.
+- **Decision:**
+  - `/` opens a scrolling start page over a dot map; the atlas moves to `/?view=map`. Old atlas links with `place`, `lens`, `ind` and similar parameters still open the atlas.
+  - Sri Lanka maps (atlas, embed, place and indicator maps, areas, finest view) offer Dots, 3D and Areas. Dots come from `slf grid dots`: D-056's WorldPop weights scaled to 2024 GN census totals, resolution 9 for the island and resolution 10 per district.
+  - This adopts D-056's WorldPop weights for web display only. `/area` estimates and the resolver keep the D-048 equal-share grid.
+  - A new "vivid" map palette is the default; "blue" and "classic" remain.
+  - No emojis.
+- **Alternatives:** Areas only (too coarse); one dot per person (implies a precision the data lacks).
+- **Consequences:** Dots are labelled modelled, not houses. The files inherit D-030 (non-commercial) and credit WorldPop (CC BY 4.0). About 16 MB of dot files, fetched as needed (overview about 3 MB, largest district under 2 MB). Travel-time maps take the new colours but not dots. The start page story is in English only.
+- **Revisit when:** DCS answers on reuse; a performance pass on low-end phones; the lead wants the start page translated.

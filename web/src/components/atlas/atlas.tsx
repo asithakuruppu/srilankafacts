@@ -55,6 +55,8 @@ import { formatValue } from "@/lib/format";
 import { buildHierarchy, type HierarchyRow } from "@/lib/hierarchy";
 import { changeColors, proximityColors, sequentialColors, subjectColor } from "@/lib/atlas/palettes";
 import { useMapPalette } from "@/lib/atlas/use-map-palette";
+import { useMapStyle } from "@/lib/dots/use-map-style";
+import { DENSITY_RAMP } from "@/lib/dots/colors";
 import { useTheme } from "@/lib/atlas/use-theme";
 import type { MessageKey } from "@/lib/i18n/messages";
 import { useLocale } from "@/lib/i18n/use-locale";
@@ -92,7 +94,10 @@ export default function Atlas({
 }) {
   const params = useSearchParams();
   const mapRef = useRef<AtlasMapHandle | null>(null);
-  const theme = useTheme();
+  const pageTheme = useTheme();
+  const mapStyle = useMapStyle();
+  // Dots glow on a dark map, whatever the page theme.
+  const theme = mapStyle === "areas" ? pageTheme : "dark";
   const mapPalette = useMapPalette();
   const { t } = useLocale();
   const viewport = useViewport();
@@ -508,6 +513,12 @@ export default function Atlas({
     };
   }, [change, election, indicator, landscapeIndicator, lens, level, mapPalette, measure, meta.change, meta.electoral, meta.landscape, meta.profile, nameOf, profile, profileSubject, theme, values]);
 
+  // For population itself the dots show it better than any area class: how crowded each cell is.
+  const dotsByCrowding =
+    mapStyle !== "areas" &&
+    lens === "geography" &&
+    (indicator?.id === "population_density" || indicator?.id === "population_total");
+
   // The legend describes what is drawn: pixel classes in the finest view, area values otherwise.
   const shownLegend = useMemo<Legend>(() => {
     if (finest && raster && tileset && indicator) {
@@ -611,7 +622,8 @@ export default function Atlas({
 
   // Every view has a URL.
   useEffect(() => {
-    const query = new URLSearchParams();
+    // `view=map` keeps the atlas apart from the start page at the same address.
+    const query = new URLSearchParams({ view: "map" });
     if (selectedId) {
       query.set("place", selectedId);
     }
@@ -634,7 +646,7 @@ export default function Atlas({
       query.set("cmp", compareId);
     }
     const text = query.toString();
-    window.history.replaceState(null, "", text ? `/?${text}` : "/");
+    window.history.replaceState(null, "", `/?${text}`);
   }, [compareId, defaultIndicator, indicatorId, landscapeId, lens, measure, pinned, selectedId]);
 
   const tooltip = useCallback(
@@ -756,6 +768,7 @@ export default function Atlas({
   return (
     <div className={`atlas atlas-lens-${lens} ${sheetOpen ? "is-sheet-open" : ""}`}>
       <AtlasMap
+        dotsByCrowding={dotsByCrowding}
         ref={mapRef}
         theme={theme}
         level={level}
@@ -888,8 +901,17 @@ export default function Atlas({
 
       <div className="atlas-bottom">
         <div className="atlas-legend" aria-label="Map legend">
-          <p className="atlas-legend-title">{shownLegend.title}</p>
-          {shownLegend.entries.length > 0 ? (
+          <p className="atlas-legend-title">{dotsByCrowding && !finest ? "Where people live" : shownLegend.title}</p>
+          {dotsByCrowding && !finest ? (
+            <p className="dot-legend">
+              fewer
+              {DENSITY_RAMP.dark.map((color) => (
+                <i key={color} style={{ background: color }} aria-hidden="true" />
+              ))}
+              more people per cell
+            </p>
+          ) : null}
+          {shownLegend.entries.length > 0 && !(dotsByCrowding && !finest) ? (
             <ul className="atlas-ramp">
               {shownLegend.entries.map((entry, i) => (
                 <li key={i}>

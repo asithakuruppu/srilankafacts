@@ -181,6 +181,21 @@ for (const candidate of travelCandidates) {
   }
 }
 
+// Population dots for the maps (`slf grid dots`, D-070). They must match the release.
+const dotsDir = process.env.SLF_DOTS_DIR
+  ? path.resolve(process.env.SLF_DOTS_DIR)
+  : path.resolve(process.cwd(), "../pipeline/data/build/dots");
+let dots = false;
+const dotsIndex = path.join(dotsDir, "index.json");
+if (fs.existsSync(dotsIndex)) {
+  if (JSON.parse(fs.readFileSync(dotsIndex, "utf8")).release === latest.release) {
+    fs.cpSync(dotsDir, path.join(out, "dots"), { recursive: true });
+    dots = true;
+  } else {
+    console.warn(`population dots at ${dotsDir} are for another release; ignored`);
+  }
+}
+
 fs.writeFileSync(
   path.join(out, "meta.json"),
   JSON.stringify(
@@ -195,6 +210,7 @@ fs.writeFileSync(
       fixture: Boolean(latest.fixture),
       atlas,
       travel,
+      dots,
       parquet: parquetFiles,
     },
     null,

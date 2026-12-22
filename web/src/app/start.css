@@ -1,0 +1,260 @@
+/* The start page: a sticky map stage with a scrolling story over it. Always dark. */
+.start {
+  position: relative;
+  background: #060812;
+  color: #eef0f6;
+  color-scheme: dark;
+}
+
+.start-stage {
+  --sky: #1b2a6b;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100dvh;
+  background: radial-gradient(ellipse 60% 70% at 68% 48%, var(--sky), #060812 72%);
+  transition: background 0.8s;
+}
+
+.start-map {
+  position: absolute;
+  inset: 0;
+}
+
+.start-story {
+  position: relative;
+  margin-top: -100vh;
+  margin-top: -100dvh;
+}
+
+.start-chapter {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  padding: 4rem 5vw;
+}
+
+.start-chapter > div {
+  width: min(30rem, 100%);
+  text-shadow: 0 2px 18px #060812, 0 0 6px #060812;
+  opacity: 0.25;
+  transform: translateY(24px);
+  transition: opacity 0.6s, transform 0.6s;
+}
+
+.start-chapter.is-active > div {
+  opacity: 1;
+  transform: none;
+}
+
+.start .start-kicker {
+  margin: 0;
+  color: var(--a);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.start h1,
+.start h2 {
+  color: inherit;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  margin: 0.5rem 0 1rem;
+}
+
+.start h1 {
+  font-size: clamp(2.8rem, 6.4vw, 5.4rem);
+}
+
+.start h2 {
+  font-size: clamp(1.9rem, 3.6vw, 3rem);
+}
+
+.start .start-stat {
+  margin: 0;
+  font-size: clamp(3.5rem, 9vw, 8rem);
+  font-weight: 850;
+  letter-spacing: -0.05em;
+  line-height: 1.05;
+  background: linear-gradient(95deg, var(--a), var(--b));
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  text-shadow: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.start .start-chapter:first-child .start-stat {
+  font-size: clamp(2.8rem, 6vw, 5.4rem);
+}
+
+.start .start-body {
+  font-size: 1.05rem;
+  max-width: 26rem;
+}
+
+.start .start-source {
+  font-size: 0.72rem;
+  opacity: 0.65;
+}
+
+.start-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+}
+
+.start a {
+  color: inherit;
+}
+
+.start .start-cta {
+  display: inline-block;
+  padding: 0.8rem 1.4rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ff5f6d, #ffc371);
+  color: #14081a;
+  font-weight: 700;
+  text-decoration: none;
+  text-shadow: none;
+}
+
+.start-find input {
+  width: 100%;
+  font: inherit;
+  font-size: 1.15rem;
+  padding: 0.85rem 1.2rem;
+  border-radius: 999px;
+  border: 2px solid rgb(255 255 255 / 0.3);
+  background: rgb(12 17 36 / 0.9);
+  color: #fff;
+}
+
+.start-find ul {
+  list-style: none;
+  padding: 0;
+  margin: 0.4rem 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.start-find button {
+  font: inherit;
+  color: #eef0f6;
+  background: rgb(12 17 36 / 0.9);
+  border: 1px solid rgb(255 255 255 / 0.2);
+  border-radius: 999px;
+  padding: 0.35rem 0.8rem;
+  cursor: pointer;
+}
+
+.start-card {
+  padding: 1rem;
+  border-radius: 16px;
+  background: rgb(12 17 36 / 0.92);
+  border: 1px solid rgb(255 255 255 / 0.15);
+  text-shadow: none;
+}
+
+.start-card p {
+  margin: 0;
+}
+
+.start-card strong {
+  display: block;
+  font-size: 2rem;
+}
+
+.start-card dl {
+  margin: 0.5rem 0;
+}
+
+.start-card dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.start-card dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.start-doors {
+  padding: 5rem 5vw 3rem;
+  background: linear-gradient(rgb(6 8 18 / 0), #060812 14%);
+  min-height: 100vh;
+}
+
+.start-doors ul {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.9rem;
+}
+
+.start .start-doors a {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 10rem;
+  padding: 1.3rem;
+  border-radius: 22px;
+  color: #fff;
+  text-decoration: none;
+  transition: transform 0.25s;
+}
+
+.start .start-doors a:hover,
+.start .start-doors a:focus-visible {
+  transform: translateY(-6px);
+}
+
+.start-doors b {
+  font-size: 1.35rem;
+}
+
+@media (max-width: 899px) {
+  .start-chapter {
+    align-items: flex-end;
+    padding: 4rem 1.1rem 2rem;
+  }
+
+  /* The opening words must fit under the header, which is tall on a phone. */
+  .start-chapter:first-child {
+    min-height: calc(100vh - 16rem);
+    min-height: calc(100dvh - 16rem);
+    padding-bottom: 1rem;
+    background: linear-gradient(transparent 5%, rgb(6 8 18 / 0.85) 45%);
+  }
+
+  .start .start-chapter:first-child h1 {
+    font-size: 2.4rem;
+  }
+
+  .start .start-chapter:first-child .start-source {
+    display: none;
+  }
+
+  .start-doors ul {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .start-chapter > div,
+  .start-stage {
+    transition: none;
+  }
+}
+
+/* The header scrolls away, so the story has the whole screen. */
+body:has(.start) .site-header {
+  position: static;
+}

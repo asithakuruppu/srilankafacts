@@ -15,6 +15,9 @@ import {
 import { CLASSIC_COMPARE, sequentialColors } from "@/lib/atlas/palettes";
 import { useMapPalette } from "@/lib/atlas/use-map-palette";
 import BasemapSwitch from "@/components/atlas/basemap-switch";
+import PopulationDots from "@/components/dots/population-dots";
+import { useMapStyle } from "@/lib/dots/use-map-style";
+import { useTheme } from "@/lib/atlas/use-theme";
 import {
   basemapStyle,
   OSM_FILL_OPACITY,
@@ -39,6 +42,7 @@ type MapViewProps = {
 };
 
 const NO_DATA = "#d3d6de";
+const AREA_FILLS = ["areas-fill"];
 const EMPTY_VALUES = new Map<string, ValueRow>();
 const SEQUENTIAL = ["#e4e9fa", "#b3c0f0", "#7388dc", "#3250bd", "#142a80"];
 const DIVERGING = ["#9c3d12", "#e2a06f", "#f0f0f2", "#8fa2e6", "#1c3fae"];
@@ -129,6 +133,22 @@ export function colorExpression(
   };
 }
 
+/** The same classes as `colorExpression`, for one value (the population dots). */
+export function classColor(
+  value: number,
+  compare: boolean,
+  breaks: number[],
+  national: number | null,
+  palette: string[],
+): string {
+  if (compare && national !== null) {
+    const step = Math.max(...breaks.map((b) => Math.abs(b - national)), 1) / 2;
+    const stops = [national - step, national - step / 2, national + step / 2, national + step];
+    return palette[stops.filter((stop) => value >= stop).length];
+  }
+  return palette[breaks.slice(0, 4).filter((stop) => value >= stop).length];
+}
+
 export default function MapView({
   indicatorId,
   levelName,
@@ -142,6 +162,9 @@ export default function MapView({
   preloaded = null,
 }: MapViewProps) {
   const mapPalette = useMapPalette();
+  const pageTheme = useTheme();
+  const theme = useMapStyle() === "areas" ? pageTheme : "dark";
+  const [fillColors, setFillColors] = useState<Map<string, string> | null>(null);
   const container = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
   const fitted = useRef(false);
@@ -303,7 +326,7 @@ export default function MapView({
           : SEQUENTIAL
         : compare
           ? CLASSIC_COMPARE
-          : sequentialColors(mapPalette, "light", indicatorId);
+          : sequentialColors(mapPalette, theme, indicatorId);
     const colors = colorExpression(compare, breaks, nationalValue, ramp);
     if (!map.getLayer("areas-fill")) {
       map.addLayer({
@@ -389,13 +412,20 @@ export default function MapView({
         fitted.current = true;
       }
     }
+    const painted = new Map<string, string>();
+    for (const [id, row] of values) {
+      if (row.value !== null && Number.isFinite(row.value)) {
+        painted.set(id, classColor(row.value, compare, breaks, nationalValue, ramp));
+      }
+    }
+    setFillColors(painted);
     setLegend(
       colors.labels.map((label, index) => ({
         color: ramp[index] ?? NO_DATA,
         label,
       })),
     );
-  }, [boundaryLevel, breaks, compare, indicatorId, mapPalette, merged, nationalValue, ready, selectedId]);
+  }, [boundaryLevel, breaks, compare, indicatorId, mapPalette, merged, nationalValue, ready, selectedId, theme, values]);
 
   useEffect(() => {
     const map = mapRef.current;
@@ -449,6 +479,15 @@ export default function MapView({
   return (
     <div className={`map ${className ?? ""}`}>
       <div className="map-canvas" ref={container} aria-hidden="true" />
+      <PopulationDots
+        mapRef={mapRef}
+        ready={ready && legend.length > 0}
+        theme={basemap === "osm" ? "light" : theme}
+        colors={fillColors}
+        fills={AREA_FILLS}
+        before="areas-line"
+        missing="hide"
+      />
       <BasemapSwitch
         value={basemap}
         onChange={(next) => {

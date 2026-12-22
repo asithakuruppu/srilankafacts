@@ -75,6 +75,15 @@ cd ..
 (`change.json`, the trajectory space: D-038) and named features (D-049). Its manifest says
 `"public": true`.
 
+### 2b. Build the population dots (D-070)
+
+```bash
+uv run slf grid dots --release-dir data/build/releases/v2026.11.19 --out-dir data/build/dots-public
+```
+
+Pass `SLF_DOTS_DIR=../pipeline/data/build/dots-public` to the website build in step 5. Without it,
+or if the release does not match, the site builds without dots and `/` shows the atlas.
+
 ### 3. Stage and deploy the data site
 
 ```bash

@@ -45,7 +45,7 @@ export default function ResolutionPage() {
       ) : (
         <p className="muted">
           This build has no resolution manifest. It comes from <code>slf atlas export --catalog-dir</code>. The{" "}
-          <Link href="/">atlas</Link> still works.
+          <Link href="/?view=map">atlas</Link> still works.
         </p>
       )}
       <h2>The finest layers on a map</h2>

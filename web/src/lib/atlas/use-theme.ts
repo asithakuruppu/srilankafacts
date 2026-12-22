@@ -6,6 +6,10 @@ import { useEffect, useState } from "react";
 export function useTheme(): "light" | "dark" {
   const [theme, setTheme] = useState<"light" | "dark">("light");
   useEffect(() => {
+    // Test environments have no matchMedia; the light default stands there.
+    if (!window.matchMedia) {
+      return;
+    }
     const media = window.matchMedia("(prefers-color-scheme: dark)");
     const read = () => {
       const chosen = document.documentElement.dataset.theme;
