@@ -39,3 +39,30 @@ All Meta datasets reflect Facebook users (movement data: only those sharing loca
 ## Next step (not done)
 
 Snapshot Movement Distribution and the Social Connectedness Index, filter to Sri Lanka, and confirm the area levels before writing catalogue entries. Downloads are global files: roughly 1 GB for the current movement files and 0.3 to 0.5 GB for one SCI level, on the external drive.
+
+## Second pass: jobs, traffic and surveys
+
+### Best find: jobs by Divisional Secretariat (Economic Census 2013/14)
+
+[Non-Agricultural Economic Activities in Sri Lanka, listing phase](http://www.statistics.gov.lk/Economic/Non%20agri.pdf) (DCS), annex tables A1 (i) to (ix), PDF pages 53 to 61: establishments and **persons engaged** for each DS division.
+
+- ✅ I extracted the text and parsed it: 25 districts and 331 DS rows; DS persons engaged sum to **3,003,119**, equal to the district sum and the report's All Island figure. Row values were not checked against page images.
+- What it gives: where jobs are, the destination half of commuting. It is **not** commuting flows.
+- Limits: non-agricultural activities only; listing of October/November 2013; DS divisions of that year, so it needs a crosswalk (rule 5).
+- Reuse terms: no statement found in the report's text ❓. Check DCS terms and record rights before publishing (rule 4).
+- The 2025/26 Economic Census is under way. A search found no release date for its non-agricultural results 🟡.
+
+### Other leads
+
+| Source | What it gives | Status |
+|---|---|---|
+| [NTC statistics 2025](https://ntc.gov.lk/corporate/pdf/2025/stat/Stat2025-EN.pdf) | Passenger transport tables | Not read: over the fetch tool's size limit |
+| [Census 2024 final report](https://www.statistics.gov.lk/Resource/en/Population/CPH_2024/CPH2024_Final_Eng.pdf) | May or may not have place-of-work tables ❓ | Not read: same limit |
+| RDA traffic counts (AADT), via NTC reports and the Ministry annual report | Expressway traffic by section | 🟡 search summary only; no open national count file found |
+| [Labour Force Survey 2024 microdata](https://nada.statistics.gov.lk/index.php/catalog/490) | Variable names include district; no place-of-work variable identified | Restricted: requests from government, universities, students and selected agencies only; no redistribution ✅ (catalogue terms, as reported by a page fetch) |
+| Google Environmental Insights Explorer | City transport estimates | Sri Lanka coverage and licence unknown ❓ (page did not render) |
+
+### Ruled out
+
+- **Ookla speed tests:** CC BY-NC-SA 4.0 🟡. Non-commercial, and not mobility.
+- **TomTom Traffic Index:** no Sri Lankan city listed, per a secondary source 🟡; non-commercial use terms.
