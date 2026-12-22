@@ -1,0 +1,332 @@
+district_code,source_label,geography_id,match_method,evidence,decided_by,date
+11,Colombo,LK1103,exact_name,Name equals DCS division 'Colombo' in district 11,agent; lead review pending,2026-12-22
+11,Kolonnawa,LK1106,exact_name,Name equals DCS division 'Kolonnawa' in district 11,agent; lead review pending,2026-12-22
+11,Kaduwela,LK1109,exact_name,Name equals DCS division 'Kaduwela' in district 11,agent; lead review pending,2026-12-22
+11,Homagama,LK1112,exact_name,Name equals DCS division 'Homagama' in district 11,agent; lead review pending,2026-12-22
+11,Seethawaka,LK1115,exact_name,Name equals DCS division 'Seethawaka' in district 11,agent; lead review pending,2026-12-22
+11,Padukka,LK1118,exact_name,Name equals DCS division 'Padukka' in district 11,agent; lead review pending,2026-12-22
+11,Maharagama,LK1121,exact_name,Name equals DCS division 'Maharagama' in district 11,agent; lead review pending,2026-12-22
+11,Sri Jayawardanapura Kotte,LK1124,exact_name,Name equals DCS division 'Sri Jayawardanapura Kotte' in district 11,agent; lead review pending,2026-12-22
+11,Thimbirigasyaya,LK1127,exact_name,Name equals DCS division 'Thimbirigasyaya' in district 11,agent; lead review pending,2026-12-22
+11,Dehiwala,LK1130,exact_name,Name equals DCS division 'Dehiwala' in district 11,agent; lead review pending,2026-12-22
+11,Rathmalana,LK1131,manual,"Spelling variant of 'Ratmalana'; paired within district 11 after exact matches, one row to one division",agent; lead review pending,2026-12-22
+11,Moratuwa,LK1133,exact_name,Name equals DCS division 'Moratuwa' in district 11,agent; lead review pending,2026-12-22
+11,Kesbewa,LK1136,exact_name,Name equals DCS division 'Kesbewa' in district 11,agent; lead review pending,2026-12-22
+12,Negombo,LK1203,exact_name,Name equals DCS division 'Negombo' in district 12,agent; lead review pending,2026-12-22
+12,Katana,LK1206,exact_name,Name equals DCS division 'Katana' in district 12,agent; lead review pending,2026-12-22
+12,Divulapitiya,LK1209,exact_name,Name equals DCS division 'Divulapitiya' in district 12,agent; lead review pending,2026-12-22
+12,Mirigama,LK1212,exact_name,Name equals DCS division 'Mirigama' in district 12,agent; lead review pending,2026-12-22
+12,Minuwangoda,LK1215,exact_name,Name equals DCS division 'Minuwangoda' in district 12,agent; lead review pending,2026-12-22
+12,Wattala,LK1218,exact_name,Name equals DCS division 'Wattala' in district 12,agent; lead review pending,2026-12-22
+12,Ja-Ela,LK1221,exact_name,Name equals DCS division 'Ja-Ela' in district 12,agent; lead review pending,2026-12-22
+12,Gampaha,LK1224,exact_name,Name equals DCS division 'Gampaha' in district 12,agent; lead review pending,2026-12-22
+12,Attanagalla,LK1227,exact_name,Name equals DCS division 'Attanagalla' in district 12,agent; lead review pending,2026-12-22
+12,Dompe,LK1230,exact_name,Name equals DCS division 'Dompe' in district 12,agent; lead review pending,2026-12-22
+12,Mahara,LK1233,exact_name,Name equals DCS division 'Mahara' in district 12,agent; lead review pending,2026-12-22
+12,Kelaniya,LK1236,exact_name,Name equals DCS division 'Kelaniya' in district 12,agent; lead review pending,2026-12-22
+12,Biyagama,LK1239,exact_name,Name equals DCS division 'Biyagama' in district 12,agent; lead review pending,2026-12-22
+13,Panadura,LK1303,exact_name,Name equals DCS division 'Panadura' in district 13,agent; lead review pending,2026-12-22
+13,Bandaragama,LK1306,exact_name,Name equals DCS division 'Bandaragama' in district 13,agent; lead review pending,2026-12-22
+13,Horana,LK1309,exact_name,Name equals DCS division 'Horana' in district 13,agent; lead review pending,2026-12-22
+13,Ingiriya,LK1310,exact_name,Name equals DCS division 'Ingiriya' in district 13,agent; lead review pending,2026-12-22
+13,Bulathsinhala,LK1312,exact_name,Name equals DCS division 'Bulathsinhala' in district 13,agent; lead review pending,2026-12-22
+13,Madurawala,LK1315,exact_name,Name equals DCS division 'Madurawala' in district 13,agent; lead review pending,2026-12-22
+13,Millaniya,LK1318,exact_name,Name equals DCS division 'Millaniya' in district 13,agent; lead review pending,2026-12-22
+13,Kaluthara,LK1321,manual,"Spelling variant of 'Kalutara'; paired within district 13 after exact matches, one row to one division",agent; lead review pending,2026-12-22
+13,Beruwala,LK1324,exact_name,Name equals DCS division 'Beruwala' in district 13,agent; lead review pending,2026-12-22
+13,Dodangoda,LK1327,exact_name,Name equals DCS division 'Dodangoda' in district 13,agent; lead review pending,2026-12-22
+13,Mathugama,LK1330,exact_name,Name equals DCS division 'Mathugama' in district 13,agent; lead review pending,2026-12-22
+13,Agalawatta,LK1333,exact_name,Name equals DCS division 'Agalawatta' in district 13,agent; lead review pending,2026-12-22
+13,Palindanuwara,LK1336,exact_name,Name equals DCS division 'Palindanuwara' in district 13,agent; lead review pending,2026-12-22
+13,Walallawita,LK1339,manual,"Spelling variant of 'Walallavita'; paired within district 13 after exact matches, one row to one division",agent; lead review pending,2026-12-22
+21,Thumpane,LK2103,exact_name,Name equals DCS division 'Thumpane' in district 21,agent; lead review pending,2026-12-22
+21,Poojapitiya,LK2106,manual,"Spelling variant of 'Pujapitiya'; paired within district 21 after exact matches, one row to one division",agent; lead review pending,2026-12-22
+21,Akurana,LK2109,exact_name,Name equals DCS division 'Akurana' in district 21,agent; lead review pending,2026-12-22
+21,Pathadumbara,LK2112,exact_name,Name equals DCS division 'Pathadumbara' in district 21,agent; lead review pending,2026-12-22
+21,Panvila,LK2115,exact_name,Name equals DCS division 'Panvila' in district 21,agent; lead review pending,2026-12-22
+21,Udadumbara,LK2118,exact_name,Name equals DCS division 'Udadumbara' in district 21,agent; lead review pending,2026-12-22
+21,Minipe,LK2121,exact_name,Name equals DCS division 'Minipe' in district 21,agent; lead review pending,2026-12-22
+21,Medadumbara,LK2124,exact_name,Name equals DCS division 'Medadumbara' in district 21,agent; lead review pending,2026-12-22
+21,Kundasale,LK2127,exact_name,Name equals DCS division 'Kundasale' in district 21,agent; lead review pending,2026-12-22
+21,Kandy Four Gravets & Gangawata Korale,LK2130,exact_name,Name equals DCS division 'Kandy Four Gravets & Gangawata Korale' in district 21,agent; lead review pending,2026-12-22
+21,Harispattuwa,LK2133,exact_name,Name equals DCS division 'Harispattuwa' in district 21,agent; lead review pending,2026-12-22
+21,Hatharaliyadda,LK2134,exact_name,Name equals DCS division 'Hatharaliyadda' in district 21,agent; lead review pending,2026-12-22
+21,Yatinuwara,LK2136,exact_name,Name equals DCS division 'Yatinuwara' in district 21,agent; lead review pending,2026-12-22
+21,Udunuwara,LK2139,exact_name,Name equals DCS division 'Udunuwara' in district 21,agent; lead review pending,2026-12-22
+21,Doluwa,LK2142,exact_name,Name equals DCS division 'Doluwa' in district 21,agent; lead review pending,2026-12-22
+21,Pathahewaheta,LK2145,exact_name,Name equals DCS division 'Pathahewaheta' in district 21,agent; lead review pending,2026-12-22
+21,Delthota,LK2148,manual,"Spelling variant of 'Deltota'; paired within district 21 after exact matches, one row to one division",agent; lead review pending,2026-12-22
+21,Udapalatha,LK2151,exact_name,Name equals DCS division 'Udapalatha' in district 21,agent; lead review pending,2026-12-22
+21,Ganga Ihala Korale,LK2154,exact_name,Name equals DCS division 'Ganga Ihala Korale' in district 21,agent; lead review pending,2026-12-22
+21,Pasbage Korale,LK2157,exact_name,Name equals DCS division 'Pasbage Korale' in district 21,agent; lead review pending,2026-12-22
+22,Galewela,LK2203,exact_name,Name equals DCS division 'Galewela' in district 22,agent; lead review pending,2026-12-22
+22,Dambulla,LK2206,exact_name,Name equals DCS division 'Dambulla' in district 22,agent; lead review pending,2026-12-22
+22,Naula,LK2209,exact_name,Name equals DCS division 'Naula' in district 22,agent; lead review pending,2026-12-22
+22,Pallepola,LK2212,exact_name,Name equals DCS division 'Pallepola' in district 22,agent; lead review pending,2026-12-22
+22,Yatawatta,LK2215,exact_name,Name equals DCS division 'Yatawatta' in district 22,agent; lead review pending,2026-12-22
+22,Matale,LK2218,exact_name,Name equals DCS division 'Matale' in district 22,agent; lead review pending,2026-12-22
+22,Ambanganga Korale,LK2221,exact_name,Name equals DCS division 'Ambanganga Korale' in district 22,agent; lead review pending,2026-12-22
+22,Laggala-Pallegama,LK2224,exact_name,Name equals DCS division 'Laggala-Pallegama' in district 22,agent; lead review pending,2026-12-22
+22,Wilgamuwa,LK2227,exact_name,Name equals DCS division 'Wilgamuwa' in district 22,agent; lead review pending,2026-12-22
+22,Rattota,LK2230,exact_name,Name equals DCS division 'Rattota' in district 22,agent; lead review pending,2026-12-22
+22,Ukuwela,LK2233,exact_name,Name equals DCS division 'Ukuwela' in district 22,agent; lead review pending,2026-12-22
+23,Kothmale,LK-ADM3-V2012-23-01,exact_name,Name equals DCS division 'Kothmale' in district 23,agent; lead review pending,2026-12-22
+23,Hanguranketha,LK-ADM3-V2012-23-02,exact_name,Name equals DCS division 'Hanguranketha' in district 23,agent; lead review pending,2026-12-22
+23,Walapane,LK-ADM3-V2012-23-03,exact_name,Name equals DCS division 'Walapane' in district 23,agent; lead review pending,2026-12-22
+23,Nuwara Eliya,LK-ADM3-V2012-23-04,exact_name,Name equals DCS division 'Nuwara Eliya' in district 23,agent; lead review pending,2026-12-22
+23,Ambagamuwa,LK-ADM3-V2012-23-05,exact_name,Name equals DCS division 'Ambagamuwa' in district 23,agent; lead review pending,2026-12-22
+31,Bentota,LK3103,exact_name,Name equals DCS division 'Bentota' in district 31,agent; lead review pending,2026-12-22
+31,Balapitiya,LK3106,exact_name,Name equals DCS division 'Balapitiya' in district 31,agent; lead review pending,2026-12-22
+31,Karandeniya,LK3109,exact_name,Name equals DCS division 'Karandeniya' in district 31,agent; lead review pending,2026-12-22
+31,Elpitiya,LK3112,exact_name,Name equals DCS division 'Elpitiya' in district 31,agent; lead review pending,2026-12-22
+31,Niyagama,LK3115,exact_name,Name equals DCS division 'Niyagama' in district 31,agent; lead review pending,2026-12-22
+31,Thawalama,LK3118,exact_name,Name equals DCS division 'Thawalama' in district 31,agent; lead review pending,2026-12-22
+31,Neluwa,LK3121,exact_name,Name equals DCS division 'Neluwa' in district 31,agent; lead review pending,2026-12-22
+31,Nagoda,LK3124,exact_name,Name equals DCS division 'Nagoda' in district 31,agent; lead review pending,2026-12-22
+31,Baddegama,LK-ADM3-V2012-31-09,exact_name,Name equals DCS division 'Baddegama' in district 31,agent; lead review pending,2026-12-22
+31,Welivitiya-Divithura,LK3130,exact_name,Name equals DCS division 'Welivitiya-Divithura' in district 31,agent; lead review pending,2026-12-22
+31,Ambalangoda,LK3133,exact_name,Name equals DCS division 'Ambalangoda' in district 31,agent; lead review pending,2026-12-22
+31,Gonapeenuwala,LK3134,exact_name,Name equals DCS division 'Gonapeenuwala' in district 31,agent; lead review pending,2026-12-22
+31,Hikkaduwa,LK-ADM3-V2012-31-13,exact_name,Name equals DCS division 'Hikkaduwa' in district 31,agent; lead review pending,2026-12-22
+31,Galle Four Gravets,LK3139,exact_name,Name equals DCS division 'Galle Four Gravets' in district 31,agent; lead review pending,2026-12-22
+31,Bope-Poddala,LK3142,exact_name,Name equals DCS division 'Bope-Poddala' in district 31,agent; lead review pending,2026-12-22
+31,Akmeemana,LK3145,exact_name,Name equals DCS division 'Akmeemana' in district 31,agent; lead review pending,2026-12-22
+31,Yakkalamulla,LK3148,exact_name,Name equals DCS division 'Yakkalamulla' in district 31,agent; lead review pending,2026-12-22
+31,Imaduwa,LK3151,exact_name,Name equals DCS division 'Imaduwa' in district 31,agent; lead review pending,2026-12-22
+31,Habaraduwa,LK3154,exact_name,Name equals DCS division 'Habaraduwa' in district 31,agent; lead review pending,2026-12-22
+32,Pitabeddara,LK3203,exact_name,Name equals DCS division 'Pitabeddara' in district 32,agent; lead review pending,2026-12-22
+32,Kotapola,LK3206,exact_name,Name equals DCS division 'Kotapola' in district 32,agent; lead review pending,2026-12-22
+32,Pasgoda,LK3209,exact_name,Name equals DCS division 'Pasgoda' in district 32,agent; lead review pending,2026-12-22
+32,Mulatiyana,LK3212,exact_name,Name equals DCS division 'Mulatiyana' in district 32,agent; lead review pending,2026-12-22
+32,Athuraliya,LK3215,exact_name,Name equals DCS division 'Athuraliya' in district 32,agent; lead review pending,2026-12-22
+32,Akuressa,LK3218,exact_name,Name equals DCS division 'Akuressa' in district 32,agent; lead review pending,2026-12-22
+32,Welipitiya,LK3221,exact_name,Name equals DCS division 'Welipitiya' in district 32,agent; lead review pending,2026-12-22
+32,Malimbada,LK3224,exact_name,Name equals DCS division 'Malimbada' in district 32,agent; lead review pending,2026-12-22
+32,Kamburupitiya,LK3227,exact_name,Name equals DCS division 'Kamburupitiya' in district 32,agent; lead review pending,2026-12-22
+32,Hakmana,LK3230,exact_name,Name equals DCS division 'Hakmana' in district 32,agent; lead review pending,2026-12-22
+32,Kirinda Puhulwella,LK3233,exact_name,Name equals DCS division 'Kirinda Puhulwella' in district 32,agent; lead review pending,2026-12-22
+32,Thihagoda,LK3236,exact_name,Name equals DCS division 'Thihagoda' in district 32,agent; lead review pending,2026-12-22
+32,Weligama,LK3239,exact_name,Name equals DCS division 'Weligama' in district 32,agent; lead review pending,2026-12-22
+32,Matara Four Gravets,LK3242,exact_name,Name equals DCS division 'Matara Four Gravets' in district 32,agent; lead review pending,2026-12-22
+32,Devinuwara,LK3245,exact_name,Name equals DCS division 'Devinuwara' in district 32,agent; lead review pending,2026-12-22
+32,Dickwella,LK3248,exact_name,Name equals DCS division 'Dickwella' in district 32,agent; lead review pending,2026-12-22
+33,Sooriyawewa,LK3303,exact_name,Name equals DCS division 'Sooriyawewa' in district 33,agent; lead review pending,2026-12-22
+33,Lunugamvehera,LK3306,exact_name,Name equals DCS division 'Lunugamvehera' in district 33,agent; lead review pending,2026-12-22
+33,Tissamaharama,LK3309,manual,"Spelling variant of 'Thissamaharama'; paired within district 33 after exact matches, one row to one division",agent; lead review pending,2026-12-22
+33,Hambantota,LK3312,exact_name,Name equals DCS division 'Hambantota' in district 33,agent; lead review pending,2026-12-22
+33,Ambalantota,LK3315,exact_name,Name equals DCS division 'Ambalantota' in district 33,agent; lead review pending,2026-12-22
+33,Angunukolapeles,LK3318,manual,"Spelling variant of 'Angunakolapelessa'; paired within district 33 after exact matches, one row to one division",agent; lead review pending,2026-12-22
+33,Weeraketiya,LK3321,exact_name,Name equals DCS division 'Weeraketiya' in district 33,agent; lead review pending,2026-12-22
+33,Katuwana,LK3324,exact_name,Name equals DCS division 'Katuwana' in district 33,agent; lead review pending,2026-12-22
+33,Walasmulla,LK3325,exact_name,Name equals DCS division 'Walasmulla' in district 33,agent; lead review pending,2026-12-22
+33,Okewela,LK3327,exact_name,Name equals DCS division 'Okewela' in district 33,agent; lead review pending,2026-12-22
+33,Beliatta,LK3330,exact_name,Name equals DCS division 'Beliatta' in district 33,agent; lead review pending,2026-12-22
+33,Tangalle,LK3333,exact_name,Name equals DCS division 'Tangalle' in district 33,agent; lead review pending,2026-12-22
+41,Kayts (Island North),LK4103,manual,"Spelling variant of 'Island North (Kayts)'; paired within district 41 after exact matches, one row to one division",agent; lead review pending,2026-12-22
+41,Karainagar,LK4104,exact_name,Name equals DCS division 'Karainagar' in district 41,agent; lead review pending,2026-12-22
+41,Valikamam West (Chankanai),LK4106,exact_name,Name equals DCS division 'Valikamam West (Chankanai)' in district 41,agent; lead review pending,2026-12-22
+41,Valikamam South-West (Sandilipay),LK4109,exact_name,Name equals DCS division 'Valikamam South-West (Sandilipay)' in district 41,agent; lead review pending,2026-12-22
+41,Valikamam North (Tellipallai),LK4112,exact_name,Name equals DCS division 'Valikamam North (Tellipallai)' in district 41,agent; lead review pending,2026-12-22
+41,Valikamam South (Uduvil),LK4115,exact_name,Name equals DCS division 'Valikamam South (Uduvil)' in district 41,agent; lead review pending,2026-12-22
+41,Kopay (Valikamam East),LK4118,manual,"Spelling variant of 'Valikamam East (Kopay)'; paired within district 41 after exact matches, one row to one division",agent; lead review pending,2026-12-22
+41,Karaveddy (Vadamaradchi South-West),LK4121,manual,"Spelling variant of 'Vadamaradchi South-West (Karaveddy)'; paired within district 41 after exact matches, one row to one division",agent; lead review pending,2026-12-22
+41,Vadamaradchy East,LK4124,manual,Reviewed variant of 'Vadamaradchi East' in district 41,agent; lead review pending,2026-12-22
+41,Vadamaradchy North,LK4127,manual,Reviewed variant of 'Vadamaradchi North (Point Pedro)' in district 41,agent; lead review pending,2026-12-22
+41,Thenmaradchi (Chavakachcheri),LK4130,exact_name,Name equals DCS division 'Thenmaradchi (Chavakachcheri)' in district 41,agent; lead review pending,2026-12-22
+41,Nallur,LK4133,exact_name,Name equals DCS division 'Nallur' in district 41,agent; lead review pending,2026-12-22
+41,Jaffna,LK4136,exact_name,Name equals DCS division 'Jaffna' in district 41,agent; lead review pending,2026-12-22
+41,Island South (Velanai),LK4139,exact_name,Name equals DCS division 'Island South (Velanai)' in district 41,agent; lead review pending,2026-12-22
+41,Delft,LK4142,exact_name,Name equals DCS division 'Delft' in district 41,agent; lead review pending,2026-12-22
+42,Mannar Town,LK4203,exact_name,Name equals DCS division 'Mannar Town' in district 42,agent; lead review pending,2026-12-22
+42,Manthai West,LK4206,exact_name,Name equals DCS division 'Manthai West' in district 42,agent; lead review pending,2026-12-22
+42,Madhu,LK4209,exact_name,Name equals DCS division 'Madhu' in district 42,agent; lead review pending,2026-12-22
+42,Nanaddan,LK4212,manual,"Spelling variant of 'Nanattan'; paired within district 42 after exact matches, one row to one division",agent; lead review pending,2026-12-22
+42,Musalai,LK4215,manual,"Spelling variant of 'Musali'; paired within district 42 after exact matches, one row to one division",agent; lead review pending,2026-12-22
+43,Vavuniya North,LK4303,exact_name,Name equals DCS division 'Vavuniya North' in district 43,agent; lead review pending,2026-12-22
+43,Vavuniya South,LK4306,exact_name,Name equals DCS division 'Vavuniya South' in district 43,agent; lead review pending,2026-12-22
+43,Vavuniya,LK4309,exact_name,Name equals DCS division 'Vavuniya' in district 43,agent; lead review pending,2026-12-22
+43,Vengalacheddikulam,LK4312,exact_name,Name equals DCS division 'Vengalacheddikulam' in district 43,agent; lead review pending,2026-12-22
+44,Tunukkai,LK4403,manual,"Spelling variant of 'Thunukkai'; paired within district 44 after exact matches, one row to one division",agent; lead review pending,2026-12-22
+44,Mathai East,LK4406,manual,"Spelling variant of 'Manthai East'; paired within district 44 after exact matches, one row to one division",agent; lead review pending,2026-12-22
+44,Puthukudiyiruppu,LK4409,manual,"Spelling variant of 'Puthukkudiyiruppu'; paired within district 44 after exact matches, one row to one division",agent; lead review pending,2026-12-22
+44,Oddusuddan,LK4412,exact_name,Name equals DCS division 'Oddusuddan' in district 44,agent; lead review pending,2026-12-22
+44,Maritimepattu,LK4415,exact_name,Name equals DCS division 'Maritimepattu' in district 44,agent; lead review pending,2026-12-22
+44,Welioya,LK4418,exact_name,Name equals DCS division 'Welioya' in district 44,agent; lead review pending,2026-12-22
+45,Pachchilaipalli,LK4503,exact_name,Name equals DCS division 'Pachchilaipalli' in district 45,agent; lead review pending,2026-12-22
+45,Kandavalai,LK4506,exact_name,Name equals DCS division 'Kandavalai' in district 45,agent; lead review pending,2026-12-22
+45,Karachchi,LK4509,exact_name,Name equals DCS division 'Karachchi' in district 45,agent; lead review pending,2026-12-22
+45,Poonakary,LK4512,exact_name,Name equals DCS division 'Poonakary' in district 45,agent; lead review pending,2026-12-22
+51,Koralai Pattu North,LK5103,manual,"Spelling variant of 'Koralai Pattu North (Vaharai)'; paired within district 51 after exact matches, one row to one division",agent; lead review pending,2026-12-22
+51,Koralai Pattu Central,LK5104,exact_name,Name equals DCS division 'Koralai Pattu Central' in district 51,agent; lead review pending,2026-12-22
+51,Korale Pattu West,LK5106,manual,"Spelling variant of 'Koralai Pattu West (Oddamavadi)'; paired within district 51 after exact matches, one row to one division",agent; lead review pending,2026-12-22
+51,Koralai Pattu (Valach.),LK5109,manual,"Spelling variant of 'Koralai Pattu (Valachchenai)'; paired within district 51 after exact matches, one row to one division",agent; lead review pending,2026-12-22
+51,Koralai Pattu South,LK5110,manual,"Spelling variant of 'Koralai Pattu South (Kiran)'; paired within district 51 after exact matches, one row to one division",agent; lead review pending,2026-12-22
+51,Eravur Pattu,LK5115,exact_name,Name equals DCS division 'Eravur Pattu' in district 51,agent; lead review pending,2026-12-22
+51,Eravur Town,LK5139,exact_name,Name equals DCS division 'Eravur Town' in district 51,agent; lead review pending,2026-12-22
+51,Manmunai North,LK5118,exact_name,Name equals DCS division 'Manmunai North' in district 51,agent; lead review pending,2026-12-22
+51,Manmunai West,LK5121,exact_name,Name equals DCS division 'Manmunai West' in district 51,agent; lead review pending,2026-12-22
+51,Kattankudy,LK5124,exact_name,Name equals DCS division 'Kattankudy' in district 51,agent; lead review pending,2026-12-22
+51,Manmunai P. (Araipattai),LK5127,manual,"Spelling variant of 'Manmunai Pattu (Araipattai)'; paired within district 51 after exact matches, one row to one division",agent; lead review pending,2026-12-22
+51,Manmunai South - West,LK5130,exact_name,Name equals DCS division 'Manmunai South-West' in district 51,agent; lead review pending,2026-12-22
+51,Porativu Pattu,LK5133,exact_name,Name equals DCS division 'Porativu Pattu' in district 51,agent; lead review pending,2026-12-22
+51,Manmunai S. and Eruvilpattu,LK5136,manual,"Spelling variant of 'Manmunai South & Eruvil pattu'; paired within district 51 after exact matches, one row to one division",agent; lead review pending,2026-12-22
+52,Dehiattakandiya,LK5203,exact_name,Name equals DCS division 'Dehiattakandiya' in district 52,agent; lead review pending,2026-12-22
+52,Padiyathalawa,LK5206,exact_name,Name equals DCS division 'Padiyathalawa' in district 52,agent; lead review pending,2026-12-22
+52,Mahaoya,LK5209,exact_name,Name equals DCS division 'Mahaoya' in district 52,agent; lead review pending,2026-12-22
+52,Uhana,LK5212,exact_name,Name equals DCS division 'Uhana' in district 52,agent; lead review pending,2026-12-22
+52,Ampara,LK5215,exact_name,Name equals DCS division 'Ampara' in district 52,agent; lead review pending,2026-12-22
+52,Navithanveli,LK5216,exact_name,Name equals DCS division 'Navithanveli' in district 52,agent; lead review pending,2026-12-22
+52,Samanthurai,LK5218,exact_name,Name equals DCS division 'Samanthurai' in district 52,agent; lead review pending,2026-12-22
+52,Kalmunai Tamil,LK-ADM3-P0001,manual,Reviewed variant of 'Kalmunai North Sub' in district 52; the 2012 file names 5221 'Kalmunai Tamil Division (Sub Division)' (boundary-change-2012-2024 section 4),agent; lead review pending,2026-12-22
+52,Kalmunai Muslim,,unmatched,DCS 5224 Kalmunai has no spine id (D-022); 'Muslim' row taken to be it because 'Kalmunai Tamil' is DCS 5221,agent; lead review pending,2026-12-22
+52,Sainthamarathu,LK5225,manual,"Spelling variant of 'Sainthamaruthu'; paired within district 52 after exact matches, one row to one division",agent; lead review pending,2026-12-22
+52,Karaitheevu,LK5227,exact_name,Name equals DCS division 'Karaitheevu' in district 52,agent; lead review pending,2026-12-22
+52,Ninthavur,LK5230,exact_name,Name equals DCS division 'Ninthavur' in district 52,agent; lead review pending,2026-12-22
+52,Addalachchenai,LK5233,exact_name,Name equals DCS division 'Addalachchenai' in district 52,agent; lead review pending,2026-12-22
+52,Eragama,LK5234,manual,"Spelling variant of 'Irakkamam'; paired within district 52 after exact matches, one row to one division",agent; lead review pending,2026-12-22
+52,Akkaraipattu,LK5236,exact_name,Name equals DCS division 'Akkaraipattu' in district 52,agent; lead review pending,2026-12-22
+52,Alayadiwembu,LK5239,exact_name,Name equals DCS division 'Alayadiwembu' in district 52,agent; lead review pending,2026-12-22
+52,Damana,LK5242,exact_name,Name equals DCS division 'Damana' in district 52,agent; lead review pending,2026-12-22
+52,Thirukkovil,LK5245,exact_name,Name equals DCS division 'Thirukkovil' in district 52,agent; lead review pending,2026-12-22
+52,Pothuvil,LK5248,exact_name,Name equals DCS division 'Pothuvil' in district 52,agent; lead review pending,2026-12-22
+52,Lahugala,LK5251,exact_name,Name equals DCS division 'Lahugala' in district 52,agent; lead review pending,2026-12-22
+53,Padavi Sri Pura,LK5303,exact_name,Name equals DCS division 'Padavi Sri Pura' in district 53,agent; lead review pending,2026-12-22
+53,Kuchchaveli,LK5306,exact_name,Name equals DCS division 'Kuchchaveli' in district 53,agent; lead review pending,2026-12-22
+53,Gomarankadawala,LK5309,exact_name,Name equals DCS division 'Gomarankadawala' in district 53,agent; lead review pending,2026-12-22
+53,Morawewa,LK5312,exact_name,Name equals DCS division 'Morawewa' in district 53,agent; lead review pending,2026-12-22
+53,Trincomalee Town & Gravets,LK5315,manual,"Spelling variant of 'Trincomalee Town and Gravets'; paired within district 53 after exact matches, one row to one division",agent; lead review pending,2026-12-22
+53,Thambalagamuwa,LK5318,exact_name,Name equals DCS division 'Thambalagamuwa' in district 53,agent; lead review pending,2026-12-22
+53,Kanthale,LK5321,exact_name,Name equals DCS division 'Kanthale' in district 53,agent; lead review pending,2026-12-22
+53,Kinniya,LK5324,exact_name,Name equals DCS division 'Kinniya' in district 53,agent; lead review pending,2026-12-22
+53,Muttur,LK5327,exact_name,Name equals DCS division 'Muttur' in district 53,agent; lead review pending,2026-12-22
+53,Seruvila,LK5330,exact_name,Name equals DCS division 'Seruvila' in district 53,agent; lead review pending,2026-12-22
+53,Verugal Eachchilampattu,LK5333,exact_name,Name equals DCS division 'Verugal (Eachchilampattu)' in district 53,agent; lead review pending,2026-12-22
+61,Giribawa,LK6103,exact_name,Name equals DCS division 'Giribawa' in district 61,agent; lead review pending,2026-12-22
+61,Galgamuwa,LK6106,exact_name,Name equals DCS division 'Galgamuwa' in district 61,agent; lead review pending,2026-12-22
+61,Ehetuwewa,LK6109,exact_name,Name equals DCS division 'Ehetuwewa' in district 61,agent; lead review pending,2026-12-22
+61,Ambanpola,LK6112,exact_name,Name equals DCS division 'Ambanpola' in district 61,agent; lead review pending,2026-12-22
+61,Kotavehera,LK6115,exact_name,Name equals DCS division 'Kotavehera' in district 61,agent; lead review pending,2026-12-22
+61,Rasnayakapura,LK6118,exact_name,Name equals DCS division 'Rasnayakapura' in district 61,agent; lead review pending,2026-12-22
+61,Nikaweratiya,LK6121,exact_name,Name equals DCS division 'Nikaweratiya' in district 61,agent; lead review pending,2026-12-22
+61,Maho,LK6124,exact_name,Name equals DCS division 'Maho' in district 61,agent; lead review pending,2026-12-22
+61,Polpithigama,LK6127,exact_name,Name equals DCS division 'Polpithigama' in district 61,agent; lead review pending,2026-12-22
+61,Ibbagamuwa,LK6130,exact_name,Name equals DCS division 'Ibbagamuwa' in district 61,agent; lead review pending,2026-12-22
+61,Ganewatta,LK6133,exact_name,Name equals DCS division 'Ganewatta' in district 61,agent; lead review pending,2026-12-22
+61,Wariyapola,LK6136,exact_name,Name equals DCS division 'Wariyapola' in district 61,agent; lead review pending,2026-12-22
+61,Kobeigane,LK6139,exact_name,Name equals DCS division 'Kobeigane' in district 61,agent; lead review pending,2026-12-22
+61,Bingiriya,LK6142,exact_name,Name equals DCS division 'Bingiriya' in district 61,agent; lead review pending,2026-12-22
+61,Paduwasnuwara West,LK6145,manual,"Spelling variant of 'Panduwasnuwara West'; paired within district 61 after exact matches, one row to one division",agent; lead review pending,2026-12-22
+61,Paduwasnuwara East,LK6148,manual,"Spelling variant of 'Panduwasnuwara East'; paired within district 61 after exact matches, one row to one division",agent; lead review pending,2026-12-22
+61,Bamunakotuwa,LK6149,exact_name,Name equals DCS division 'Bamunakotuwa' in district 61,agent; lead review pending,2026-12-22
+61,Maspotha,LK6151,exact_name,Name equals DCS division 'Maspotha' in district 61,agent; lead review pending,2026-12-22
+61,Kurunegala,LK6154,exact_name,Name equals DCS division 'Kurunegala' in district 61,agent; lead review pending,2026-12-22
+61,Mallawapitiya,LK6157,exact_name,Name equals DCS division 'Mallawapitiya' in district 61,agent; lead review pending,2026-12-22
+61,Mawathagama,LK6160,exact_name,Name equals DCS division 'Mawathagama' in district 61,agent; lead review pending,2026-12-22
+61,Rideegama,LK6163,exact_name,Name equals DCS division 'Rideegama' in district 61,agent; lead review pending,2026-12-22
+61,Weerambugedara,LK6166,exact_name,Name equals DCS division 'Weerambugedara' in district 61,agent; lead review pending,2026-12-22
+61,Kuliyapitiya East,LK6169,exact_name,Name equals DCS division 'Kuliyapitiya East' in district 61,agent; lead review pending,2026-12-22
+61,Kuliyapitiya West,LK6172,exact_name,Name equals DCS division 'Kuliyapitiya West' in district 61,agent; lead review pending,2026-12-22
+61,Udubaddawa,LK6175,exact_name,Name equals DCS division 'Udubaddawa' in district 61,agent; lead review pending,2026-12-22
+61,Pannala,LK6178,exact_name,Name equals DCS division 'Pannala' in district 61,agent; lead review pending,2026-12-22
+61,Narammala,LK6181,exact_name,Name equals DCS division 'Narammala' in district 61,agent; lead review pending,2026-12-22
+61,Alawwa,LK6184,exact_name,Name equals DCS division 'Alawwa' in district 61,agent; lead review pending,2026-12-22
+61,Polgahawela,LK6187,exact_name,Name equals DCS division 'Polgahawela' in district 61,agent; lead review pending,2026-12-22
+62,Kalpitiya,LK6203,exact_name,Name equals DCS division 'Kalpitiya' in district 62,agent; lead review pending,2026-12-22
+62,Vanathavilluwa,LK6206,manual,"Spelling variant of 'Vanathawilluwa'; paired within district 62 after exact matches, one row to one division",agent; lead review pending,2026-12-22
+62,Karuwalagaswewa,LK6209,exact_name,Name equals DCS division 'Karuwalagaswewa' in district 62,agent; lead review pending,2026-12-22
+62,Nawagattegama,LK6212,exact_name,Name equals DCS division 'Nawagattegama' in district 62,agent; lead review pending,2026-12-22
+62,Puttalam,LK6215,exact_name,Name equals DCS division 'Puttalam' in district 62,agent; lead review pending,2026-12-22
+62,Mundalama,LK6218,manual,"Spelling variant of 'Mundel'; paired within district 62 after exact matches, one row to one division",agent; lead review pending,2026-12-22
+62,Mahakumbukkadawala,LK6221,exact_name,Name equals DCS division 'Mahakumbukkadawala' in district 62,agent; lead review pending,2026-12-22
+62,Anamaduwa,LK6224,exact_name,Name equals DCS division 'Anamaduwa' in district 62,agent; lead review pending,2026-12-22
+62,Pallama,LK6227,exact_name,Name equals DCS division 'Pallama' in district 62,agent; lead review pending,2026-12-22
+62,Arachchikattuwa,LK6230,exact_name,Name equals DCS division 'Arachchikattuwa' in district 62,agent; lead review pending,2026-12-22
+62,Chilaw,LK6233,exact_name,Name equals DCS division 'Chilaw' in district 62,agent; lead review pending,2026-12-22
+62,Madampe,LK6236,exact_name,Name equals DCS division 'Madampe' in district 62,agent; lead review pending,2026-12-22
+62,Mahawewa,LK6239,exact_name,Name equals DCS division 'Mahawewa' in district 62,agent; lead review pending,2026-12-22
+62,Nattandiya,LK6242,exact_name,Name equals DCS division 'Nattandiya' in district 62,agent; lead review pending,2026-12-22
+62,Wennappuwa,LK6245,exact_name,Name equals DCS division 'Wennappuwa' in district 62,agent; lead review pending,2026-12-22
+62,Dankotuwa,LK6248,exact_name,Name equals DCS division 'Dankotuwa' in district 62,agent; lead review pending,2026-12-22
+71,Padaviya,LK7103,exact_name,Name equals DCS division 'Padaviya' in district 71,agent; lead review pending,2026-12-22
+71,Kebithigollewa,LK7106,exact_name,Name equals DCS division 'Kebithigollewa' in district 71,agent; lead review pending,2026-12-22
+71,Medawachchiya,LK7109,exact_name,Name equals DCS division 'Medawachchiya' in district 71,agent; lead review pending,2026-12-22
+71,Maha Vilachchiya,LK7112,manual,"Spelling variant of 'Mahawilachchiya'; paired within district 71 after exact matches, one row to one division",agent; lead review pending,2026-12-22
+71,Nuwaragam Palatha Central,LK7115,exact_name,Name equals DCS division 'Nuwaragam Palatha Central' in district 71,agent; lead review pending,2026-12-22
+71,Rambewa,LK7118,exact_name,Name equals DCS division 'Rambewa' in district 71,agent; lead review pending,2026-12-22
+71,Kahatagasdigiliya,LK7121,exact_name,Name equals DCS division 'Kahatagasdigiliya' in district 71,agent; lead review pending,2026-12-22
+71,Horowpothana,LK7124,exact_name,Name equals DCS division 'Horowpothana' in district 71,agent; lead review pending,2026-12-22
+71,Galenbidunuwawe,LK7127,manual,"Spelling variant of 'Galenbindunuwewa'; paired within district 71 after exact matches, one row to one division",agent; lead review pending,2026-12-22
+71,Mihintale,LK7130,manual,"Spelling variant of 'Mihinthale'; paired within district 71 after exact matches, one row to one division",agent; lead review pending,2026-12-22
+71,Nuwaragam Palatha East,LK7133,exact_name,Name equals DCS division 'Nuwaragam Palatha East' in district 71,agent; lead review pending,2026-12-22
+71,Nachchadoowa,LK7136,manual,"Spelling variant of 'Nachchaduwa'; paired within district 71 after exact matches, one row to one division",agent; lead review pending,2026-12-22
+71,Nochchiyagama,LK7139,exact_name,Name equals DCS division 'Nochchiyagama' in district 71,agent; lead review pending,2026-12-22
+71,Rajanganaya,LK7142,exact_name,Name equals DCS division 'Rajanganaya' in district 71,agent; lead review pending,2026-12-22
+71,Thambuttegama,LK7145,exact_name,Name equals DCS division 'Thambuttegama' in district 71,agent; lead review pending,2026-12-22
+71,Thalawa,LK7148,exact_name,Name equals DCS division 'Thalawa' in district 71,agent; lead review pending,2026-12-22
+71,Thirappane,LK7151,exact_name,Name equals DCS division 'Thirappane' in district 71,agent; lead review pending,2026-12-22
+71,Kekirawa,LK7154,exact_name,Name equals DCS division 'Kekirawa' in district 71,agent; lead review pending,2026-12-22
+71,Palugaswewa,LK7157,exact_name,Name equals DCS division 'Palugaswewa' in district 71,agent; lead review pending,2026-12-22
+71,Ipalogama,LK7160,exact_name,Name equals DCS division 'Ipalogama' in district 71,agent; lead review pending,2026-12-22
+71,Galnewa,LK7163,exact_name,Name equals DCS division 'Galnewa' in district 71,agent; lead review pending,2026-12-22
+71,Palagala,LK7166,exact_name,Name equals DCS division 'Palagala' in district 71,agent; lead review pending,2026-12-22
+72,Hingurakgoda,LK7203,exact_name,Name equals DCS division 'Hingurakgoda' in district 72,agent; lead review pending,2026-12-22
+72,Medirigiriya,LK7206,exact_name,Name equals DCS division 'Medirigiriya' in district 72,agent; lead review pending,2026-12-22
+72,Lankapura,LK7209,exact_name,Name equals DCS division 'Lankapura' in district 72,agent; lead review pending,2026-12-22
+72,Welikanda,LK7210,exact_name,Name equals DCS division 'Welikanda' in district 72,agent; lead review pending,2026-12-22
+72,Dimbulagala,LK7212,exact_name,Name equals DCS division 'Dimbulagala' in district 72,agent; lead review pending,2026-12-22
+72,Thamankaduwa,LK7215,exact_name,Name equals DCS division 'Thamankaduwa' in district 72,agent; lead review pending,2026-12-22
+72,Elahera,LK7218,exact_name,Name equals DCS division 'Elahera' in district 72,agent; lead review pending,2026-12-22
+81,Mahiyanganaya,LK8103,exact_name,Name equals DCS division 'Mahiyanganaya' in district 81,agent; lead review pending,2026-12-22
+81,Rideemaliyadda,LK8106,exact_name,Name equals DCS division 'Rideemaliyadda' in district 81,agent; lead review pending,2026-12-22
+81,Meegahakivula,LK8109,exact_name,Name equals DCS division 'Meegahakivula' in district 81,agent; lead review pending,2026-12-22
+81,Kandaketiya,LK8112,exact_name,Name equals DCS division 'Kandaketiya' in district 81,agent; lead review pending,2026-12-22
+81,Soranathota,LK8115,exact_name,Name equals DCS division 'Soranathota' in district 81,agent; lead review pending,2026-12-22
+81,Passara,LK8118,exact_name,Name equals DCS division 'Passara' in district 81,agent; lead review pending,2026-12-22
+81,Lunugala,LK8119,exact_name,Name equals DCS division 'Lunugala' in district 81,agent; lead review pending,2026-12-22
+81,Badulla,LK8121,exact_name,Name equals DCS division 'Badulla' in district 81,agent; lead review pending,2026-12-22
+81,Hali Ela,LK8124,exact_name,Name equals DCS division 'Hali-Ela' in district 81,agent; lead review pending,2026-12-22
+81,Uva Paranagama,LK8127,exact_name,Name equals DCS division 'Uva Paranagama' in district 81,agent; lead review pending,2026-12-22
+81,Welimada,LK8130,exact_name,Name equals DCS division 'Welimada' in district 81,agent; lead review pending,2026-12-22
+81,Bandarawela,LK8133,exact_name,Name equals DCS division 'Bandarawela' in district 81,agent; lead review pending,2026-12-22
+81,Ella,LK8136,exact_name,Name equals DCS division 'Ella' in district 81,agent; lead review pending,2026-12-22
+81,Haputhale,LK8139,manual,"Spelling variant of 'Haputale'; paired within district 81 after exact matches, one row to one division",agent; lead review pending,2026-12-22
+81,Haldummulla,LK8142,exact_name,Name equals DCS division 'Haldummulla' in district 81,agent; lead review pending,2026-12-22
+82,Bibila,LK8203,manual,"Spelling variant of 'Bibile'; paired within district 82 after exact matches, one row to one division",agent; lead review pending,2026-12-22
+82,Madulla,LK8206,exact_name,Name equals DCS division 'Madulla' in district 82,agent; lead review pending,2026-12-22
+82,Medagama,LK8209,exact_name,Name equals DCS division 'Medagama' in district 82,agent; lead review pending,2026-12-22
+82,Siyambalanduwa,LK8212,exact_name,Name equals DCS division 'Siyambalanduwa' in district 82,agent; lead review pending,2026-12-22
+82,Moneragala,LK8215,exact_name,Name equals DCS division 'Moneragala' in district 82,agent; lead review pending,2026-12-22
+82,Badalkumbura,LK8218,exact_name,Name equals DCS division 'Badalkumbura' in district 82,agent; lead review pending,2026-12-22
+82,Wellawaya,LK8221,exact_name,Name equals DCS division 'Wellawaya' in district 82,agent; lead review pending,2026-12-22
+82,Buttala,LK8224,exact_name,Name equals DCS division 'Buttala' in district 82,agent; lead review pending,2026-12-22
+82,Katharagama,LK8227,exact_name,Name equals DCS division 'Katharagama' in district 82,agent; lead review pending,2026-12-22
+82,Thanamalwila,LK8230,manual,"Spelling variant of 'Thanamalvila'; paired within district 82 after exact matches, one row to one division",agent; lead review pending,2026-12-22
+82,Sewanagala,LK8233,manual,"Spelling variant of 'Sevanagala'; paired within district 82 after exact matches, one row to one division",agent; lead review pending,2026-12-22
+91,Eheliyagoda,LK9103,exact_name,Name equals DCS division 'Eheliyagoda' in district 91,agent; lead review pending,2026-12-22
+91,Kuruwita,LK9106,manual,"Spelling variant of 'Kuruvita'; paired within district 91 after exact matches, one row to one division",agent; lead review pending,2026-12-22
+91,Kiriella,LK9109,exact_name,Name equals DCS division 'Kiriella' in district 91,agent; lead review pending,2026-12-22
+91,Ratnapura,LK9112,exact_name,Name equals DCS division 'Ratnapura' in district 91,agent; lead review pending,2026-12-22
+91,Imbulpe,LK9115,exact_name,Name equals DCS division 'Imbulpe' in district 91,agent; lead review pending,2026-12-22
+91,Balangoda,LK-ADM3-V2012-91-06,exact_name,Name equals DCS division 'Balangoda' in district 91,agent; lead review pending,2026-12-22
+91,Opanayaka,LK9121,manual,"Spelling variant of 'Opanayake'; paired within district 91 after exact matches, one row to one division",agent; lead review pending,2026-12-22
+91,Pelmadulla,LK9124,exact_name,Name equals DCS division 'Pelmadulla' in district 91,agent; lead review pending,2026-12-22
+91,Elapatha,LK9127,exact_name,Name equals DCS division 'Elapatha' in district 91,agent; lead review pending,2026-12-22
+91,Ayagama,LK9130,exact_name,Name equals DCS division 'Ayagama' in district 91,agent; lead review pending,2026-12-22
+91,Kalawana,LK9133,exact_name,Name equals DCS division 'Kalawana' in district 91,agent; lead review pending,2026-12-22
+91,Nivithigala,LK9136,exact_name,Name equals DCS division 'Nivithigala' in district 91,agent; lead review pending,2026-12-22
+91,Kahawaththa,LK9139,manual,"Spelling variant of 'Kahawatta'; paired within district 91 after exact matches, one row to one division",agent; lead review pending,2026-12-22
+91,Godakawela,LK9142,exact_name,Name equals DCS division 'Godakawela' in district 91,agent; lead review pending,2026-12-22
+91,Weligepola,LK9145,exact_name,Name equals DCS division 'Weligepola' in district 91,agent; lead review pending,2026-12-22
+91,Embilipitiya,LK9148,exact_name,Name equals DCS division 'Embilipitiya' in district 91,agent; lead review pending,2026-12-22
+91,Kolonna,LK9151,exact_name,Name equals DCS division 'Kolonna' in district 91,agent; lead review pending,2026-12-22
+92,Rambukkana,LK9203,exact_name,Name equals DCS division 'Rambukkana' in district 92,agent; lead review pending,2026-12-22
+92,Mawanella,LK9206,exact_name,Name equals DCS division 'Mawanella' in district 92,agent; lead review pending,2026-12-22
+92,Aranayaka,LK9209,exact_name,Name equals DCS division 'Aranayaka' in district 92,agent; lead review pending,2026-12-22
+92,Kegalle,LK9212,exact_name,Name equals DCS division 'Kegalle' in district 92,agent; lead review pending,2026-12-22
+92,Galigamuwa,LK9215,exact_name,Name equals DCS division 'Galigamuwa' in district 92,agent; lead review pending,2026-12-22
+92,Warakapola,LK9218,exact_name,Name equals DCS division 'Warakapola' in district 92,agent; lead review pending,2026-12-22
+92,Ruwanwella,LK9221,exact_name,Name equals DCS division 'Ruwanwella' in district 92,agent; lead review pending,2026-12-22
+92,Bulathkohupitiya,LK9224,exact_name,Name equals DCS division 'Bulathkohupitiya' in district 92,agent; lead review pending,2026-12-22
+92,Yatiyanthota,LK9227,exact_name,Name equals DCS division 'Yatiyanthota' in district 92,agent; lead review pending,2026-12-22
+92,Dehiovita,LK9230,exact_name,Name equals DCS division 'Dehiovita' in district 92,agent; lead review pending,2026-12-22
+92,Deraniyagala,LK9233,exact_name,Name equals DCS division 'Deraniyagala' in district 92,agent; lead review pending,2026-12-22

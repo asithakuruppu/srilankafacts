@@ -1,0 +1,18 @@
+id: establishments_non_agricultural
+name: "Non-agricultural establishments (2013)"
+short_name: "Establishments"
+topic: [labour]
+measure_type: count
+unit: "establishments"
+universe: establishments
+numerator: null
+denominator: null
+aggregation: none
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Number of non-agricultural economic establishments in the division. Counted in the listing phase of the Economic Census, October/November 2013, on the DS divisions of that year. Agriculture is excluded. It describes where activity is, not where workers live or how they travel.
+source_definition_ref: "Economic Census 2013/14, listing phase, annex tables A1"
+methodology_notes: docs/methods/economic-census-2013.md

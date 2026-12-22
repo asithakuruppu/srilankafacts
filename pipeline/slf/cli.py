@@ -1620,6 +1620,48 @@ def hazard_access_checks(
     typer.echo(f"report -> {path}")
 
 
+economic_app = typer.Typer(
+    help="Economic Census 2013/14 by DS division (private build).", no_args_is_help=True
+)
+app.add_typer(economic_app, name="economic-census")
+
+
+@economic_app.command("snapshot")
+def economic_census_snapshot() -> None:
+    """Fetch the DCS listing report into raw/ (never overwrites)."""
+    from slf import economic_census
+
+    ref = economic_census.snapshot(from_env())
+    state = "reused existing" if ref.reused else "stored new"
+    typer.echo(f"{state} snapshot {ref.key} sha256={ref.sha256}")
+
+
+@economic_app.command("build")
+def economic_census_build(
+    pages_dir: Annotated[
+        Path, typer.Option(help="PDF text per page (page-044.txt, page-053..061.txt).")
+    ] = Path("./data/build/economic-census/pdf-pages"),
+    raw_root: Annotated[Path, typer.Option(help="Folder holding raw/<source>/<dataset>/.")] = Path(
+        "./data/raw"
+    ),
+    catalog_root: Annotated[Path, typer.Option(help="Catalogue folder.")] = Path("../catalog"),
+    out_dir: Annotated[Path, typer.Option(help="Output folder.")] = Path(
+        "./data/build/economic-census"
+    ),
+) -> None:
+    """Parse jobs and establishments by DS division into private observations."""
+    from slf import economic_census
+
+    res = economic_census.build(
+        raw_root=raw_root, catalog_root=catalog_root, pages_dir=pages_dir, out_dir=out_dir
+    )
+    failed = [name for name, ok, _ in res.checks if not ok]
+    typer.echo(f"{len(res.rows)} observations; {len(res.unmatched)} unmatched rows")
+    if failed:
+        typer.echo(f"failed checks: {failed}", err=True)
+        raise typer.Exit(1)
+
+
 stat_app = typer.Typer(help="Statistical tables (HIES, LFS, paddy).", no_args_is_help=True)
 app.add_typer(stat_app, name="stat-tables")
 
