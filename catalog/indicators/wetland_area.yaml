@@ -1,0 +1,19 @@
+id: wetland_area
+name: "Wetland area by type"
+short_name: "Wetland area by type"
+topic: [landscape]
+measure_type: count
+unit: hectares
+universe: land_area_measured
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: neutral
+distribution: downloads_only
+decimals: 1
+sensitivity: public
+definition: >
+  Area of each wetland type on a 30 m satellite map (permanent water, swamp, marsh, flooded flat,
+  saline, mangrove, salt marsh, tidal flat). Paddy fields may be read as wetland.
+source_definition_ref: "wetlands-gwl-fcs30 (catalog/datasets/wetlands-gwl-fcs30.yaml)"
+methodology_notes: docs/methods/research-layers.md

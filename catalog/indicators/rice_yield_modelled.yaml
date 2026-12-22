@@ -1,0 +1,19 @@
+id: rice_yield_modelled
+name: "Rice yield (modelled from satellites)"
+short_name: "Rice yield (modelled from satellites)"
+topic: [agriculture]
+measure_type: mean
+unit: tonnes per hectare
+universe: paddy_fields
+numerator: null
+denominator: null
+aggregation: none
+higher_is: neutral
+distribution: downloads_only
+decimals: 2
+sensitivity: public
+definition: >
+  Modelled rice yield, mean of the 1 km cells with a harvest in the calendar year, by satellite.
+  Not the official yield.
+source_definition_ref: "rice-yield-1km (catalog/datasets/rice-yield-1km.yaml)"
+methodology_notes: docs/methods/research-layers.md

@@ -1,0 +1,19 @@
+id: ditwah_flood_mapped_area
+name: "Area examined for flooding (Copernicus)"
+short_name: "Area examined for flooding (Copernicus)"
+topic: [hazard]
+measure_type: count
+unit: hectares
+universe: land_area_measured
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: neutral
+distribution: downloads_only
+decimals: 1
+sensitivity: public
+definition: >
+  Area inside the Copernicus map frames for Cyclone Ditwah that was analysed. Places outside the
+  frames have no value.
+source_definition_ref: "emsr851-ditwah (catalog/datasets/emsr851-ditwah.yaml)"
+methodology_notes: docs/methods/research-layers.md

@@ -1,0 +1,19 @@
+id: tidal_flat_area
+name: "Tidal flat area"
+short_name: "Tidal flat area"
+topic: [landscape]
+measure_type: count
+unit: hectares
+universe: land_area_measured
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: neutral
+distribution: downloads_only
+decimals: 1
+sensitivity: public
+definition: >
+  Tidal flat on a 30 m satellite map, inside the place boundary only. Flats seaward of the
+  boundary are not counted.
+source_definition_ref: "tidal-flats-gtf30 (catalog/datasets/tidal-flats-gtf30.yaml)"
+methodology_notes: docs/methods/research-layers.md

@@ -1,0 +1,38 @@
+id: soil-depth
+source: mendeley
+title: "Soil depth map of Sri Lanka with kriging variance"
+landing_page: https://doi.org/10.17632/z4p8d2j2rt
+pipeline_module: slf.research_layers
+schedule: manual
+geography_scheme: grid
+geography_vintage: null
+reference_period: null
+rights:
+  status: open
+  licence: "CC BY 4.0"
+  commercial_reuse: "yes"
+  attribution: "Mendeley Data doi:10.17632/z4p8d2j2rt"
+  evidence:
+    - "https://doi.org/10.17632/z4p8d2j2rt (licence on the record, read 2026-12-23)"
+  last_reviewed: 2026-12-23
+spatial:
+  support: grid
+  scheme: grid
+  level: null
+  vintage: null
+  coverage: LK
+  measured_in: null
+  positional_accuracy: null
+  crs_source: unconfirmed
+  resolution: about 1 km
+  information_unit: grid-1km
+  information_count: null
+  derived_by: zonal_area_v1 (docs/methods/research-layers.md)
+indicators:
+  - soil_depth
+  - soil_depth_kriging_sd
+cross_checks: []
+status: active
+notes: >
+  Unit not stated. The random forest layer has no coordinate system; longitude and latitude assumed.
+  Private; no publication decision. Method: docs/methods/research-layers.md.

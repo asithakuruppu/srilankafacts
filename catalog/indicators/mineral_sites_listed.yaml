@@ -1,0 +1,18 @@
+id: mineral_sites_listed
+name: "Mineral sites listed"
+short_name: "Mineral sites listed"
+topic: [economy]
+measure_type: count
+unit: sites
+universe: mapped_features
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Mines, plants, development projects and exploration sites in the USGS compilation, by kind.
+source_definition_ref: "mineral-industries-indopacific (catalog/datasets/mineral-industries-indopacific.yaml)"
+methodology_notes: docs/methods/research-layers.md

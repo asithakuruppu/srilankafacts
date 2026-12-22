@@ -1,0 +1,37 @@
+id: mineral-industries-indopacific
+source: usgs
+title: "Mineral industries and related infrastructure of the Indo-Pacific (USGS)"
+landing_page: https://doi.org/10.5066/P13YRCDU
+pipeline_module: slf.research_layers
+schedule: manual
+geography_scheme: admin
+geography_vintage: "cod-ab-v03"
+reference_period: null
+rights:
+  status: open
+  licence: "CC0 1.0"
+  commercial_reuse: "yes"
+  attribution: "US Geological Survey, doi:10.5066/P13YRCDU"
+  evidence:
+    - "https://doi.org/10.5066/P13YRCDU (licence on the record, read 2026-12-23)"
+  last_reviewed: 2026-12-23
+spatial:
+  support: point
+  scheme: admin
+  level: null
+  vintage: "cod-ab-v03"
+  coverage: LK
+  measured_in: null
+  positional_accuracy: null
+  crs_source: EPSG:4326
+  resolution: null
+  information_unit: null
+  information_count: null
+  derived_by: null
+indicators:
+  - mineral_sites_listed
+cross_checks: []
+status: active
+notes: >
+  91 Sri Lankan sites. Operator and licence-holder names stay in the snapshot.
+  Private; no publication decision. Method: docs/methods/research-layers.md.

@@ -1,0 +1,39 @@
+id: rainfall-phone-links
+source: 4tu
+title: "Rainfall maps from commercial microwave links, Sri Lanka, Sep 2019 to Dec 2020"
+landing_page: https://doi.org/10.4121/ed60bd81-cf48-4bbc-9934-ed730c5dbd5e
+pipeline_module: slf.research_layers
+schedule: manual
+geography_scheme: grid
+geography_vintage: null
+reference_period: null
+rights:
+  status: open
+  licence: "CC BY 4.0"
+  commercial_reuse: "yes"
+  attribution: "Walraven et al., Commercial Microwave Link gridded rainfall maps for Sri Lanka, 4TU.ResearchData"
+  evidence:
+    - "https://doi.org/10.4121/ed60bd81-cf48-4bbc-9934-ed730c5dbd5e (licence on the record, read 2026-12-23)"
+  last_reviewed: 2026-12-23
+spatial:
+  support: grid
+  scheme: grid
+  level: null
+  vintage: null
+  coverage: LK
+  measured_in: null
+  positional_accuracy: null
+  crs_source: unconfirmed
+  resolution: 2.2 km
+  information_unit: grid-2km
+  information_count: null
+  derived_by: zonal_area_v1 (docs/methods/research-layers.md)
+indicators:
+  - rainfall_phone_links
+cross_checks:
+  - upstream: wfp-chirps-rainfall-subnational
+    note: "District months: pattern agrees, totals run low."
+status: active
+notes: >
+  Rows are stored south to north and are turned over. Nine nearly complete months built. The readme says EPSG:4326 but the files are in a transverse Mercator grid; the files are used.
+  Private; no publication decision. Method: docs/methods/research-layers.md.

@@ -1,0 +1,31 @@
+id: human-water-bodies
+source: zenodo
+title: "Global extent of human-regulated water bodies (Hao et al. 2025)"
+landing_page: https://doi.org/10.5281/zenodo.14990098
+pipeline_module: slf.research_layers
+schedule: manual
+geography_scheme: admin
+geography_vintage: "cod-ab-v03"
+reference_period: null
+rights: inherit
+spatial:
+  support: area
+  scheme: admin
+  level: gn
+  vintage: "cod-ab-v03"
+  coverage: LK
+  measured_in: null
+  positional_accuracy: null
+  crs_source: EPSG:4326
+  resolution: null
+  information_unit: null
+  information_count: null
+  derived_by: null
+indicators:
+  - human_water_bodies
+  - human_water_body_area
+cross_checks: []
+status: active
+notes: >
+  Merges CRD, GeoDAR and GOODD, whose own terms were not read. Complete only above 10 ha, per the authors.
+  Private; no publication decision. Method: docs/methods/research-layers.md.

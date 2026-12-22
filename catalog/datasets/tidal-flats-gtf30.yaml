@@ -1,0 +1,37 @@
+id: tidal-flats-gtf30
+source: zenodo
+title: "GTF30 yearly global tidal flat maps, 30 m, 2000-2022 (Zhang et al.)"
+landing_page: https://doi.org/10.5281/zenodo.8278382
+pipeline_module: slf.research_layers
+schedule: manual
+geography_scheme: grid
+geography_vintage: null
+reference_period: null
+rights:
+  status: open
+  licence: "CC BY 4.0"
+  commercial_reuse: "yes"
+  attribution: "Zhang et al., GTF30, doi:10.5281/zenodo.8278382"
+  evidence:
+    - "https://doi.org/10.5281/zenodo.8278382 (licence on the record, read 2026-12-23)"
+  last_reviewed: 2026-12-23
+spatial:
+  support: grid
+  scheme: grid
+  level: null
+  vintage: null
+  coverage: LK
+  measured_in: null
+  positional_accuracy: null
+  crs_source: EPSG:4326
+  resolution: about 30 m
+  information_unit: grid-30m
+  information_count: null
+  derived_by: zonal_area_v1 (docs/methods/research-layers.md)
+indicators:
+  - tidal_flat_area
+cross_checks: []
+status: active
+notes: >
+  Only flats inside GN boundaries are counted. Same six years as the wetland map. The authors ask scientific users to contact them first.
+  Private; no publication decision. Method: docs/methods/research-layers.md.

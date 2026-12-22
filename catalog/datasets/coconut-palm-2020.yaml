@@ -1,0 +1,37 @@
+id: coconut-palm-2020
+source: zenodo
+title: "Global closed-canopy coconut palm map 2020, 20 m (Descals et al.)"
+landing_page: https://doi.org/10.5281/zenodo.8128183
+pipeline_module: slf.research_layers
+schedule: manual
+geography_scheme: grid
+geography_vintage: null
+reference_period: null
+rights:
+  status: open
+  licence: "CC BY 4.0"
+  commercial_reuse: "yes"
+  attribution: "Descals et al., Global coconut palm layer 2020, doi:10.5281/zenodo.8128183"
+  evidence:
+    - "https://doi.org/10.5281/zenodo.8128183 (licence on the record, read 2026-12-23)"
+  last_reviewed: 2026-12-23
+spatial:
+  support: grid
+  scheme: grid
+  level: null
+  vintage: null
+  coverage: LK
+  measured_in: null
+  positional_accuracy: null
+  crs_source: EPSG:4326
+  resolution: about 20 m
+  information_unit: grid-20m
+  information_count: null
+  derived_by: zonal_area_v1 (docs/methods/research-layers.md)
+indicators:
+  - coconut_area
+cross_checks: []
+status: active
+notes: >
+  Closed canopy only; home gardens and sparse palms are missed.
+  Private; no publication decision. Method: docs/methods/research-layers.md.

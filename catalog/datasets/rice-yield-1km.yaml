@@ -1,0 +1,39 @@
+id: rice-yield-1km
+source: zenodo
+title: "Monthly 1 km rice yield 2012-2023, Sri Lanka (Iizumi et al.)"
+landing_page: https://doi.org/10.5281/zenodo.17076061
+pipeline_module: slf.research_layers
+schedule: manual
+geography_scheme: grid
+geography_vintage: null
+reference_period: null
+rights:
+  status: open
+  licence: "CC BY 4.0"
+  commercial_reuse: "yes"
+  attribution: "Iizumi et al. 2025, doi:10.5281/zenodo.17076061"
+  evidence:
+    - "https://doi.org/10.5281/zenodo.17076061 (licence on the record, read 2026-12-23)"
+  last_reviewed: 2026-12-23
+spatial:
+  support: grid
+  scheme: grid
+  level: null
+  vintage: null
+  coverage: LK
+  measured_in: null
+  positional_accuracy: null
+  crs_source: unconfirmed
+  resolution: about 1 km
+  information_unit: grid-1km
+  information_count: null
+  derived_by: zonal_area_v1 (docs/methods/research-layers.md)
+indicators:
+  - rice_yield_modelled
+cross_checks:
+  - upstream: paddy-district-panel-1979-2026
+    note: "District yields: median near the official one, correlation near zero."
+status: active
+notes: >
+  WITHHELD: no agreement with official district yields. The build only writes the comparison.
+  Private; no publication decision. Method: docs/methods/research-layers.md.

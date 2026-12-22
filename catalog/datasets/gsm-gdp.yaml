@@ -1,0 +1,39 @@
+id: gsm-gdp
+source: zenodo
+title: "GSM-GDP: modelled GDP per person by province, 2001-2025"
+landing_page: https://doi.org/10.5281/zenodo.25039427
+pipeline_module: slf.research_layers
+schedule: manual
+geography_scheme: admin
+geography_vintage: "cod-ab-v03"
+reference_period: null
+rights:
+  status: open
+  licence: "CC BY 4.0"
+  commercial_reuse: "yes"
+  attribution: "GSM-GDP, doi:10.5281/zenodo.25039427 (authors per the record)"
+  evidence:
+    - "https://doi.org/10.5281/zenodo.25039427 (licence on the record, read 2026-12-23)"
+  last_reviewed: 2026-12-23
+spatial:
+  support: area
+  scheme: admin
+  level: province
+  vintage: "cod-ab-v03"
+  coverage: LK
+  measured_in: null
+  positional_accuracy: null
+  crs_source: not_applicable
+  resolution: null
+  information_unit: admin-province
+  information_count: null
+  derived_by: null
+indicators:
+  - gdp_per_capita_gsm
+cross_checks:
+  - upstream: dose-provincial-gdp
+    note: "The model was trained on it, so agreement is no test."
+status: active
+notes: >
+  Machine-learning model trained on DOSE. Sector columns not ingested.
+  Private; no publication decision. Method: docs/methods/research-layers.md.

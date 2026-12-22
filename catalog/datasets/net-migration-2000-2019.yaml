@@ -1,0 +1,37 @@
+id: net-migration-2000-2019
+source: zenodo
+title: "Modelled net migration by district, 2000-2019 (Niva et al.)"
+landing_page: https://doi.org/10.5281/zenodo.7997134
+pipeline_module: slf.research_layers
+schedule: manual
+geography_scheme: admin
+geography_vintage: "cod-ab-v03"
+reference_period: null
+rights:
+  status: open
+  licence: "CC BY 4.0"
+  commercial_reuse: "yes"
+  attribution: "Niva et al., global net migration 2000-2019, doi:10.5281/zenodo.7997134"
+  evidence:
+    - "https://doi.org/10.5281/zenodo.7997134 (licence on the record, read 2026-12-23)"
+  last_reviewed: 2026-12-23
+spatial:
+  support: area
+  scheme: admin
+  level: district
+  vintage: "cod-ab-v03"
+  coverage: LK
+  measured_in: null
+  positional_accuracy: null
+  crs_source: not_applicable
+  resolution: null
+  information_unit: admin-district
+  information_count: null
+  derived_by: null
+indicators:
+  - net_migration_modelled
+cross_checks: []
+status: active
+notes: >
+  War-year values for the northern districts are not believable. DS values not ingested.
+  Private; no publication decision. Method: docs/methods/research-layers.md.

@@ -1,0 +1,38 @@
+id: ceylon-trade-1825-1938
+source: e-cienciadatos
+title: "Trade of Ceylon, 1825-1938 (Federico and Tena-Junguito)"
+landing_page: https://doi.org/10.21950/OIUJSD
+pipeline_module: slf.research_layers
+schedule: manual
+geography_scheme: admin
+geography_vintage: "cod-ab-v03"
+reference_period: null
+rights:
+  status: open
+  licence: "CC BY 4.0"
+  commercial_reuse: "yes"
+  attribution: "Federico and Tena-Junguito, World Trade Historical Database: Ceylon, doi:10.21950/OIUJSD"
+  evidence:
+    - "https://doi.org/10.21950/OIUJSD (licence on the record, read 2026-12-23)"
+  last_reviewed: 2026-12-23
+spatial:
+  support: area
+  scheme: admin
+  level: country
+  vintage: "cod-ab-v03"
+  coverage: LK
+  measured_in: null
+  positional_accuracy: null
+  crs_source: not_applicable
+  resolution: null
+  information_unit: admin-country
+  information_count: null
+  derived_by: null
+indicators:
+  - ceylon_imports
+  - ceylon_exports
+cross_checks: []
+status: active
+notes: >
+  US dollars, current and 1913 prices.
+  Private; no publication decision. Method: docs/methods/research-layers.md.

@@ -1,0 +1,19 @@
+id: rainfall_phone_links
+name: "Monthly rainfall from phone links"
+short_name: "Monthly rainfall from phone links"
+topic: [landscape]
+measure_type: mean
+unit: mm
+universe: land_area_measured
+numerator: null
+denominator: null
+aggregation: none
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Rain in the month, mean over the place, worked out from the weakening of signals between
+  mobile-phone masts.
+source_definition_ref: "rainfall-phone-links (catalog/datasets/rainfall-phone-links.yaml)"
+methodology_notes: docs/methods/research-layers.md

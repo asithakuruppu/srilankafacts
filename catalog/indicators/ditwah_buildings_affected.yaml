@@ -1,0 +1,19 @@
+id: ditwah_buildings_affected
+name: "Buildings marked as affected (Copernicus)"
+short_name: "Buildings marked as affected (Copernicus)"
+topic: [hazard]
+measure_type: count
+unit: buildings
+universe: mapped_features
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: worse
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Buildings Copernicus marked as destroyed, damaged or possibly damaged after Cyclone Ditwah, by
+  grade. From images, not field survey; examined areas only.
+source_definition_ref: "emsr851-ditwah (catalog/datasets/emsr851-ditwah.yaml)"
+methodology_notes: docs/methods/research-layers.md

@@ -1,0 +1,19 @@
+id: soil_depth
+name: "Soil depth"
+short_name: "Soil depth"
+topic: [landscape, soil]
+measure_type: mean
+unit: source units (probably cm)
+universe: land_area_measured
+numerator: null
+denominator: null
+aggregation: none
+higher_is: neutral
+distribution: downloads_only
+decimals: 1
+sensitivity: public
+definition: >
+  Modelled soil depth, mean over the place, from two methods (kriging, random forest). The deposit
+  does not state the unit.
+source_definition_ref: "soil-depth (catalog/datasets/soil-depth.yaml)"
+methodology_notes: docs/methods/research-layers.md

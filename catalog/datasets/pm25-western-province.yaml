@@ -1,0 +1,37 @@
+id: pm25-western-province
+source: zenodo
+title: "Modelled PM2.5 surfaces, Western Province, 2025, 1 km"
+landing_page: https://doi.org/10.5281/zenodo.21836775
+pipeline_module: slf.research_layers
+schedule: manual
+geography_scheme: grid
+geography_vintage: null
+reference_period: null
+rights:
+  status: open
+  licence: "CC BY 4.0"
+  commercial_reuse: "yes"
+  attribution: "Zenodo doi:10.5281/zenodo.21836775 (authors per the record)"
+  evidence:
+    - "https://doi.org/10.5281/zenodo.21836775 (licence on the record, read 2026-12-23)"
+  last_reviewed: 2026-12-23
+spatial:
+  support: grid
+  scheme: grid
+  level: null
+  vintage: null
+  coverage: LK
+  measured_in: null
+  positional_accuracy: null
+  crs_source: EPSG:32644
+  resolution: 1 km
+  information_unit: grid-1km
+  information_count: null
+  derived_by: zonal_area_v1 (docs/methods/research-layers.md)
+indicators:
+  - pm25_modelled
+cross_checks: []
+status: active
+notes: >
+  XGBoost model trained on five ground stations.
+  Private; no publication decision. Method: docs/methods/research-layers.md.

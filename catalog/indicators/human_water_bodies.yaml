@@ -1,0 +1,18 @@
+id: human_water_bodies
+name: "Human-regulated water bodies"
+short_name: "Human-regulated water bodies"
+topic: [water]
+measure_type: count
+unit: water bodies
+universe: mapped_features
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Reservoirs and tanks found by satellite, counted where their centre lies.
+source_definition_ref: "human-water-bodies (catalog/datasets/human-water-bodies.yaml)"
+methodology_notes: docs/methods/research-layers.md
