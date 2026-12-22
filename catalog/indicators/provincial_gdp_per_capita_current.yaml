@@ -1,0 +1,18 @@
+id: provincial_gdp_per_capita_current
+name: "Provincial GDP per person at current market prices"
+short_name: "Provincial GDP per person"
+topic: [economy]
+measure_type: currency
+unit: "LKR per person"
+universe: gross_regional_product
+numerator: null
+denominator: null
+aggregation: none
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Provincial GDP divided by the mid-year population used in DOSE, in rupees at current prices.
+source_definition_ref: "DOSE v2.18, column grp_pc_lcu"
+methodology_notes: docs/methods/research-panels.md

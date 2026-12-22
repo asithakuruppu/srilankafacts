@@ -1,0 +1,18 @@
+id: dengue_cases_monthly
+name: "Dengue cases in the month"
+short_name: "Dengue (month)"
+topic: [health]
+measure_type: count
+unit: "cases"
+universe: notified_cases
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: worse
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Dengue cases reported in the month. Runs well below the weekly series in several years.
+source_definition_ref: "Zenodo 10.5281/zenodo.22556274, column Dengue"
+methodology_notes: docs/methods/research-panels.md

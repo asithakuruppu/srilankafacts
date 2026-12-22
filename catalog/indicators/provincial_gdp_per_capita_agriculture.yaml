@@ -1,0 +1,19 @@
+id: provincial_gdp_per_capita_agriculture
+name: "Provincial GDP per person from agriculture"
+short_name: "GDP per person, agriculture"
+topic: [economy]
+measure_type: currency
+unit: "LKR per person"
+universe: gross_regional_product
+numerator: null
+denominator: null
+aggregation: none
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Output of agriculture per person in the province, in rupees at current prices. The three sectors do not add up
+  to the provincial total.
+source_definition_ref: "DOSE v2.18, column ag_grp_pc_lcu"
+methodology_notes: docs/methods/research-panels.md

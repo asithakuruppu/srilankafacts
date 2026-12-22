@@ -11,6 +11,7 @@ Intended uses assessed everywhere: (1) display on the website; (2) redistributio
 | [census-2024-gnd-tables](census-2024-gnd-tables.md) | `unclear` | No terms anywhere; needs the DCS reply, or a recorded decision by the lead to publish with attribution |
 | [nsdi-admin-boundaries](nsdi-admin-boundaries.md) | `unclear` | No terms; cross-check only; contains personal data we never collect |
 | [dcs-economic-census-2013](dcs-economic-census-2013.md) | `unclear` (inherit) | No reuse statement found in the report; not published |
+| [dengue-weekly-panel-2010-2026, paddy-district-panel-1979-2026, dengue-leptospirosis-monthly, dose-provincial-gdp](research-panels.md) | `unclear` (inherit) | Deposits are CC BY 4.0, but the figures in them come from agencies whose terms are unclear; not published |
 | [meta-commuting-zones](meta-commuting-zones.md) | `open`, CC BY (version unconfirmed), commercial yes | Permitted with attribution; Meta's own page not yet read |
 | [meta-movement-distribution](meta-movement-distribution.md) | `open`, CC BY (version unconfirmed) | Raw snapshots only; readme not yet read |
 | [osm-sri-lanka](osm-sri-lanka.md) | `permitted_with_conditions`, ODbL-1.0 | Permitted with attribution; derived databases stay ODbL |

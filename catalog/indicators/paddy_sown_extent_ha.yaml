@@ -1,0 +1,19 @@
+id: paddy_sown_extent_ha
+name: "Paddy sown extent (hectares)"
+short_name: "Paddy sown (ha)"
+topic: [agriculture]
+measure_type: count
+unit: "hectares"
+universe: paddy_fields
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Extent of paddy sown in the season, in hectares. Series break: scheme areas are folded into
+  districts in some seasons.
+source_definition_ref: "Zenodo 10.5281/zenodo.23039720, column sown_extent_ha"
+methodology_notes: docs/methods/research-panels.md

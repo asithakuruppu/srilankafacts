@@ -1,0 +1,18 @@
+# Reviewed 2026-12-23. Licences read from the Zenodo records; the depositors are named per dataset.
+id: zenodo
+name: "Zenodo: datasets deposited by researchers"
+publisher_type: academic
+homepage: https://zenodo.org
+contact: null
+access_classes: [download_table, api]
+rights:
+  status: unclear
+  licence: null
+  commercial_reuse: unknown
+  attribution: null
+  evidence: []
+  last_reviewed: 2026-12-23
+notes: >
+  Each deposit used here is CC BY 4.0, but it compiles figures of the Epidemiology Unit, DCS or the
+  Central Bank, whose own reuse terms are unclear. A depositor cannot license those, so the status
+  stays unclear. Memo: docs/research/rights/research-panels.md.

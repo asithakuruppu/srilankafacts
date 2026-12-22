@@ -1,0 +1,10 @@
+geography_id,vintage,code_system,external_code,external_name,match_method,confidence,notes
+LK1,cod-ab-v03,dose-gid1,LKA.108_1,Western,name_and_parent,1.0,"name equals one of the nine province names; DOSE's own region code, not a GADM 4.1 code"
+LK2,cod-ab-v03,dose-gid1,LKA.100_1,Central,name_and_parent,1.0,"name equals one of the nine province names; DOSE's own region code, not a GADM 4.1 code"
+LK3,cod-ab-v03,dose-gid1,LKA.106_1,Southern,name_and_parent,1.0,"name equals one of the nine province names; DOSE's own region code, not a GADM 4.1 code"
+LK4,cod-ab-v03,dose-gid1,LKA.104_1,Northern,name_and_parent,1.0,"name equals one of the nine province names; DOSE's own region code, not a GADM 4.1 code"
+LK5,cod-ab-v03,dose-gid1,LKA.101_1,Eastern,name_and_parent,1.0,"name equals one of the nine province names; DOSE's own region code, not a GADM 4.1 code"
+LK6,cod-ab-v03,dose-gid1,LKA.103_1,North Western,name_and_parent,1.0,"name equals one of the nine province names; DOSE's own region code, not a GADM 4.1 code"
+LK7,cod-ab-v03,dose-gid1,LKA.102_1,North Central,name_and_parent,1.0,"name equals one of the nine province names; DOSE's own region code, not a GADM 4.1 code"
+LK8,cod-ab-v03,dose-gid1,LKA.107_1,Uva,name_and_parent,1.0,"name equals one of the nine province names; DOSE's own region code, not a GADM 4.1 code"
+LK9,cod-ab-v03,dose-gid1,LKA.105_1,Sabaragamuwa,name_and_parent,1.0,"name equals one of the nine province names; DOSE's own region code, not a GADM 4.1 code"

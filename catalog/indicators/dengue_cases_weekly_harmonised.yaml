@@ -1,0 +1,19 @@
+id: dengue_cases_weekly_harmonised
+name: "Dengue cases in the week (harmonised)"
+short_name: "Dengue (week, harmonised)"
+topic: [health]
+measure_type: count
+unit: "cases"
+universe: notified_cases
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: worse
+distribution: downloads_only
+decimals: 1
+sensitivity: public
+definition: >
+  Suspected and notified dengue cases in a reporting week, harmonised by the depositor. Some values are
+  rescaled to later totals or interpolated, so they can be fractions; data_nature says which.
+source_definition_ref: "Zenodo 10.5281/zenodo.25038295, column dengue_cases"
+methodology_notes: docs/methods/research-panels.md

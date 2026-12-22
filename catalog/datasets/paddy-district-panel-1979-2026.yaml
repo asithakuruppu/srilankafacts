@@ -1,0 +1,36 @@
+id: paddy-district-panel-1979-2026
+source: zenodo
+title: "Paddy extent, yield and production by district and season, 1979-2026 (Madhushanka)"
+landing_page: https://doi.org/10.5281/zenodo.23039720
+pipeline_module: slf.research_panels
+schedule: manual
+geography_scheme: admin
+geography_vintage: "cod-ab-v03"
+reference_period: null
+rights: inherit
+spatial:
+  support: area
+  scheme: admin
+  level: district
+  vintage: "cod-ab-v03"
+  coverage: LK
+  measured_in: null
+  positional_accuracy: null
+  crs_source: not_applicable
+  resolution: null
+  information_unit: null
+  information_count: null
+  derived_by: null
+indicators:
+  - paddy_sown_extent_ha
+  - paddy_harvested_extent_ha
+  - paddy_yield_kg_per_ha
+  - paddy_production_tonnes
+cross_checks:
+  - upstream: paddy-statistics
+    note: "Same DCS series; Maha 2010/11 differs where schemes are folded into districts."
+status: active
+notes: >
+  Parsed by the depositor from DCS paddy statistics. Mahaweli 'H' and Uda Walawe are listed apart from the
+  districts in some seasons and not in others (series break). No Maha production.
+  No publication decision. Method: docs/methods/research-panels.md.

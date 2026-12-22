@@ -1,0 +1,18 @@
+id: provincial_gdp_current
+name: "Provincial GDP at current market prices"
+short_name: "Provincial GDP"
+topic: [economy]
+measure_type: currency
+unit: "LKR"
+universe: gross_regional_product
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Gross domestic product of the province in the calendar year, in rupees at current prices.
+source_definition_ref: "DOSE v2.18, column grp_lcu"
+methodology_notes: docs/methods/research-panels.md
