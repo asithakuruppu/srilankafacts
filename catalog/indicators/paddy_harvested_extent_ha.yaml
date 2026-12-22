@@ -1,0 +1,19 @@
+id: paddy_harvested_extent_ha
+name: "Paddy harvested extent (hectares)"
+short_name: "Paddy harvested (ha)"
+topic: [agriculture]
+measure_type: count
+unit: "hectares"
+universe: paddy_fields
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Extent of paddy harvested in the season, in hectares. Series break: scheme areas are folded into
+  districts in some seasons.
+source_definition_ref: "Zenodo 10.5281/zenodo.23039720, column harvested_extent_ha"
+methodology_notes: docs/methods/research-panels.md

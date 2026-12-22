@@ -71,6 +71,7 @@ Prerequisites: `uv` (Python 3.12 is fetched by uv), Node.js 20+ and pnpm 12 (`np
 | Crosswalks and district indicators for HeiGIT travel-time access and DesInventar records (writes `catalog/geographies/codes/`; pass `--hazard-dir` to the atlas export) | `uv run slf hazard-access build` |
 | Cross-checks of those indicators against the census, Giga schools, healthsites and ADRC (needs a release for the census figures) | `uv run slf hazard-access checks` |
 | Stat tables: HIES 2019, LFS 2024, paddy (private build; PDF text first with `swift scripts/pdf_pages.swift`, see `docs/methods/stat-tables.md`) | `uv run slf stat-tables build` |
+| Research panels from Zenodo: weekly dengue, paddy, monthly dengue and leptospirosis, provincial GDP (private build; `snapshot` fetches once; see `docs/methods/research-panels.md`) | `uv run slf research-panels snapshot` · `uv run slf research-panels build` |
 | Release calendar (add `--probe` for polite landing-page checks) | `uv run slf freshness` |
 | AI evaluation set (A02) from a release; score the MCP server with `node eval/run.mjs <set> <release> <report>` in `mcp/` | `uv run slf evalset --release-dir <release>` |
 | Events by place: 2025 flood extent, yearly fire detections, storm passes | `uv run slf events` |

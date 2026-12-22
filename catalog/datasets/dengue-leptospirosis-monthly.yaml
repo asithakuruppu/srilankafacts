@@ -1,0 +1,34 @@
+id: dengue-leptospirosis-monthly
+source: zenodo
+title: "Monthly dengue and leptospirosis cases by district, 2007-2025 (Liyanage and Rocklov)"
+landing_page: https://doi.org/10.5281/zenodo.22556274
+pipeline_module: slf.research_panels
+schedule: manual
+geography_scheme: admin
+geography_vintage: "cod-ab-v03"
+reference_period: null
+rights: inherit
+spatial:
+  support: area
+  scheme: admin
+  level: district
+  vintage: "cod-ab-v03"
+  coverage: LK
+  measured_in: null
+  positional_accuracy: null
+  crs_source: not_applicable
+  resolution: null
+  information_unit: null
+  information_count: null
+  derived_by: null
+indicators:
+  - dengue_cases_monthly
+  - leptospirosis_cases_monthly
+cross_checks:
+  - upstream: dengue-weekly-panel-2010-2026
+    note: "Dengue only; both draw on the Epidemiology Unit."
+status: active
+notes: >
+  2019 and 2021 are withheld: the file repeats 2015 under those labels. Dengue counts are well below the
+  weekly panel in several years, so leptospirosis may be incomplete too.
+  No publication decision. Method: docs/methods/research-panels.md.

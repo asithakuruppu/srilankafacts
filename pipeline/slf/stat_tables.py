@@ -54,9 +54,11 @@ class GeoMatch:
     method: str
 
 
-def load_matches(catalog_root: Path, dataset_id: str) -> dict[str, GeoMatch]:
+def load_matches(
+    catalog_root: Path, dataset_id: str, match_file: tuple[str, ...] = MATCH_FILE
+) -> dict[str, GeoMatch]:
     """Source label -> spine id for one dataset, from the reviewed match file."""
-    path = catalog_root.joinpath(*MATCH_FILE)
+    path = catalog_root.joinpath(*match_file)
     out: dict[str, GeoMatch] = {}
     with path.open(newline="", encoding="utf-8") as f:
         for r in csv.DictReader(f):
@@ -1120,6 +1122,8 @@ def qa_markdown(res: Result, title: str, spine_note: str) -> str:
             qa.errors.append(f"{r['claim_id']}: negative value")
     n_geo = len({r["geography_id"] for r in res.rows})
     periods = sorted({r["period"] for r in res.rows})
+    if len(periods) > 60:
+        periods = [f"{len(periods)} from {periods[0]} to {periods[-1]}"]
     lines = [
         f"# QA report: {title} (`{res.dataset_id}`)",
         "",

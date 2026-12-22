@@ -1,0 +1,34 @@
+id: dengue-weekly-panel-2010-2026
+source: zenodo
+title: "Weekly dengue cases by district, 2010-2026 (Siriwardana)"
+landing_page: https://doi.org/10.5281/zenodo.25038295
+pipeline_module: slf.research_panels
+schedule: manual
+geography_scheme: admin
+geography_vintage: "cod-ab-v03"
+reference_period: null
+rights: inherit
+spatial:
+  support: area
+  scheme: admin
+  level: district
+  vintage: "cod-ab-v03"
+  coverage: LK
+  measured_in: null
+  positional_accuracy: null
+  crs_source: not_applicable
+  resolution: null
+  information_unit: null
+  information_count: null
+  derived_by: null
+indicators:
+  - dengue_cases_weekly_harmonised
+  - dengue_cases_weekly_first_reported
+cross_checks:
+  - upstream: dengue-weekly-district
+    note: "Same upstream reports for 2026, so agreement checks the reading, not the counts."
+status: active
+notes: >
+  Compiled by the depositor from the Weekly Epidemiological Report and NDCU weekly updates. Part of the
+  harmonised series is rescaled or interpolated and is labelled modelled_estimate.
+  No publication decision. Method: docs/methods/research-panels.md.

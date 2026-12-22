@@ -1,0 +1,18 @@
+id: paddy_yield_kg_per_ha
+name: "Paddy yield (kg per hectare)"
+short_name: "Paddy yield (kg/ha)"
+topic: [agriculture]
+measure_type: mean
+unit: "kg per hectare"
+universe: paddy_fields
+numerator: null
+denominator: null
+aggregation: none
+higher_is: better
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Average paddy yield in the season, in kilograms per hectare. Bulletin rows from 2015 carry a standard error.
+source_definition_ref: "Zenodo 10.5281/zenodo.23039720, column yield_kg_ha"
+methodology_notes: docs/methods/research-panels.md

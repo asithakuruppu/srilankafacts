@@ -1,0 +1,19 @@
+id: paddy_production_tonnes
+name: "Paddy production (tonnes)"
+short_name: "Paddy production (t)"
+topic: [agriculture]
+measure_type: count
+unit: "tonnes"
+universe: paddy_fields
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Paddy produced in the season, in tonnes. Yala only: the source leaves every Maha value blank. Series break: scheme areas are folded into
+  districts in some seasons.
+source_definition_ref: "Zenodo 10.5281/zenodo.23039720, column production_t"
+methodology_notes: docs/methods/research-panels.md

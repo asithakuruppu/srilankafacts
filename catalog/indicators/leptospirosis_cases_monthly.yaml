@@ -1,0 +1,18 @@
+id: leptospirosis_cases_monthly
+name: "Leptospirosis cases in the month"
+short_name: "Leptospirosis (month)"
+topic: [health]
+measure_type: count
+unit: "cases"
+universe: notified_cases
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: worse
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Leptospirosis cases reported in the month. A zero may be a missing report.
+source_definition_ref: "Zenodo 10.5281/zenodo.22556274, column Leptospirosis"
+methodology_notes: docs/methods/research-panels.md

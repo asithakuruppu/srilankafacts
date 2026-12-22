@@ -1,0 +1,34 @@
+id: dose-provincial-gdp
+source: zenodo
+title: "Provincial GDP 2013-2020, from DOSE v2.18 (Wenz et al.)"
+landing_page: https://doi.org/10.5281/zenodo.24525752
+pipeline_module: slf.research_panels
+schedule: manual
+geography_scheme: admin
+geography_vintage: "cod-ab-v03"
+reference_period: null
+rights: inherit
+spatial:
+  support: area
+  scheme: admin
+  level: province
+  vintage: "cod-ab-v03"
+  coverage: LK
+  measured_in: null
+  positional_accuracy: null
+  crs_source: not_applicable
+  resolution: null
+  information_unit: null
+  information_count: null
+  derived_by: null
+indicators:
+  - provincial_gdp_current
+  - provincial_gdp_per_capita_current
+  - provincial_gdp_per_capita_agriculture
+  - provincial_gdp_per_capita_industry
+  - provincial_gdp_per_capita_services
+cross_checks: []
+status: active
+notes: >
+  Sri Lanka rows only (72: nine provinces, eight years), current prices in rupees.
+  No publication decision. Method: docs/methods/research-panels.md.

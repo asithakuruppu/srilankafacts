@@ -1662,6 +1662,62 @@ def economic_census_build(
         raise typer.Exit(1)
 
 
+panels_app = typer.Typer(
+    help="Dengue, leptospirosis, paddy and provincial GDP panels from Zenodo (private build).",
+    no_args_is_help=True,
+)
+app.add_typer(panels_app, name="research-panels")
+
+
+@panels_app.command("snapshot")
+def research_panels_snapshot() -> None:
+    """Fetch the four Zenodo deposits into raw/ (never overwrites)."""
+    from slf import research_panels
+
+    for ref in research_panels.snapshot(from_env()):
+        state = "reused existing" if ref.reused else "stored new"
+        typer.echo(f"{state} snapshot {ref.key} sha256={ref.sha256}")
+
+
+@panels_app.command("build")
+def research_panels_build(
+    raw_root: Annotated[Path, typer.Option(help="Folder holding raw/<source>/<dataset>/.")] = Path(
+        "./data/raw"
+    ),
+    catalog_root: Annotated[Path, typer.Option(help="Catalogue folder.")] = Path("../catalog"),
+    spine_dir: Annotated[Path, typer.Option(help="Geography spine build folder.")] = Path(
+        "./data/build/geography-spine"
+    ),
+    held_dir: Annotated[
+        Path, typer.Option(help="`slf stat-tables build` output, compared with the panels.")
+    ] = Path("./data/build/stat-tables"),
+    out_dir: Annotated[Path, typer.Option(help="Output folder.")] = Path(
+        "./data/build/research-panels"
+    ),
+) -> None:
+    """Build the four panels into private observations with a QA report each."""
+    from slf import research_panels
+
+    failed = False
+    for res, _ in research_panels.build_all(
+        raw_root=raw_root,
+        catalog_root=catalog_root,
+        spine_dir=spine_dir,
+        held_dir=held_dir,
+        out_dir=out_dir,
+    ):
+        bad = [f"{name}: {detail}" for name, ok, detail in res.checks if not ok]
+        failed = failed or bool(bad)
+        typer.echo(
+            f"{res.dataset_id}: {len(res.rows)} observations, {len(res.unmatched)} unmatched, "
+            f"{len(res.checks) - len(bad)}/{len(res.checks)} checks passed"
+        )
+        for line in bad:
+            typer.echo(f"  FAILED: {line}", err=True)
+    if failed:
+        raise typer.Exit(1)
+
+
 stat_app = typer.Typer(help="Statistical tables (HIES, LFS, paddy).", no_args_is_help=True)
 app.add_typer(stat_app, name="stat-tables")
 

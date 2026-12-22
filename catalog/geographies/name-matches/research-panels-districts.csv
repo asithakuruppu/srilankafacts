@@ -1,0 +1,55 @@
+source_label,geography_id,match_method,datasets,evidence
+Colombo,LK11,exact_name,dengue-weekly-panel-2010-2026;paddy-district-panel-1979-2026;dengue-leptospirosis-monthly,Printed as the spine name_en (COD-AB v03).
+COLOMBO,LK11,exact_name,paddy-district-panel-1979-2026,Printed as the spine name_en in capitals.
+Gampaha,LK12,exact_name,dengue-weekly-panel-2010-2026;paddy-district-panel-1979-2026;dengue-leptospirosis-monthly,Printed as the spine name_en (COD-AB v03).
+GAMPAHA,LK12,exact_name,paddy-district-panel-1979-2026,Printed as the spine name_en in capitals.
+Kalutara,LK13,exact_name,dengue-weekly-panel-2010-2026;paddy-district-panel-1979-2026;dengue-leptospirosis-monthly,Printed as the spine name_en (COD-AB v03).
+KALUTARA,LK13,exact_name,paddy-district-panel-1979-2026,Printed as the spine name_en in capitals.
+Kandy,LK21,exact_name,dengue-weekly-panel-2010-2026;paddy-district-panel-1979-2026;dengue-leptospirosis-monthly,Printed as the spine name_en (COD-AB v03).
+KANDY,LK21,exact_name,paddy-district-panel-1979-2026,Printed as the spine name_en in capitals.
+Matale,LK22,exact_name,dengue-weekly-panel-2010-2026;paddy-district-panel-1979-2026;dengue-leptospirosis-monthly,Printed as the spine name_en (COD-AB v03).
+MATALE,LK22,exact_name,paddy-district-panel-1979-2026,Printed as the spine name_en in capitals.
+Nuwara Eliya,LK23,exact_name,dengue-weekly-panel-2010-2026;paddy-district-panel-1979-2026;dengue-leptospirosis-monthly,Printed as the spine name_en (COD-AB v03).
+NUWARA ELIYA,LK23,exact_name,paddy-district-panel-1979-2026,Printed as the spine name_en in capitals.
+Galle,LK31,exact_name,dengue-weekly-panel-2010-2026;paddy-district-panel-1979-2026;dengue-leptospirosis-monthly,Printed as the spine name_en (COD-AB v03).
+GALLE,LK31,exact_name,paddy-district-panel-1979-2026,Printed as the spine name_en in capitals.
+Matara,LK32,exact_name,dengue-weekly-panel-2010-2026;paddy-district-panel-1979-2026;dengue-leptospirosis-monthly,Printed as the spine name_en (COD-AB v03).
+MATARA,LK32,exact_name,paddy-district-panel-1979-2026,Printed as the spine name_en in capitals.
+Hambantota,LK33,exact_name,dengue-weekly-panel-2010-2026;paddy-district-panel-1979-2026;dengue-leptospirosis-monthly,Printed as the spine name_en (COD-AB v03).
+HAMBANTOTA,LK33,exact_name,paddy-district-panel-1979-2026,Printed as the spine name_en in capitals.
+Jaffna,LK41,exact_name,dengue-weekly-panel-2010-2026;paddy-district-panel-1979-2026;dengue-leptospirosis-monthly,Printed as the spine name_en (COD-AB v03).
+JAFFNA,LK41,exact_name,paddy-district-panel-1979-2026,Printed as the spine name_en in capitals.
+Mannar,LK42,exact_name,dengue-weekly-panel-2010-2026;paddy-district-panel-1979-2026;dengue-leptospirosis-monthly,Printed as the spine name_en (COD-AB v03).
+MANNAR,LK42,exact_name,paddy-district-panel-1979-2026,Printed as the spine name_en in capitals.
+Vavuniya,LK43,exact_name,dengue-weekly-panel-2010-2026;paddy-district-panel-1979-2026;dengue-leptospirosis-monthly,Printed as the spine name_en (COD-AB v03).
+VAVUNIYA,LK43,exact_name,paddy-district-panel-1979-2026,Printed as the spine name_en in capitals.
+Mullaitivu,LK44,exact_name,dengue-weekly-panel-2010-2026;paddy-district-panel-1979-2026;dengue-leptospirosis-monthly,Printed as the spine name_en (COD-AB v03).
+Kilinochchi,LK45,exact_name,dengue-weekly-panel-2010-2026;paddy-district-panel-1979-2026;dengue-leptospirosis-monthly,Printed as the spine name_en (COD-AB v03).
+KILINOCHCHI,LK45,exact_name,paddy-district-panel-1979-2026,Printed as the spine name_en in capitals.
+Batticaloa,LK51,exact_name,dengue-weekly-panel-2010-2026;paddy-district-panel-1979-2026;dengue-leptospirosis-monthly,Printed as the spine name_en (COD-AB v03).
+BATTICALOA,LK51,exact_name,paddy-district-panel-1979-2026,Printed as the spine name_en in capitals.
+Ampara,LK52,exact_name,dengue-weekly-panel-2010-2026;paddy-district-panel-1979-2026;dengue-leptospirosis-monthly,Printed as the spine name_en (COD-AB v03).
+AMPARA,LK52,exact_name,paddy-district-panel-1979-2026,Printed as the spine name_en in capitals.
+Trincomalee,LK53,exact_name,dengue-weekly-panel-2010-2026;paddy-district-panel-1979-2026;dengue-leptospirosis-monthly,Printed as the spine name_en (COD-AB v03).
+TRINCOMALEE,LK53,exact_name,paddy-district-panel-1979-2026,Printed as the spine name_en in capitals.
+Kurunegala,LK61,exact_name,dengue-weekly-panel-2010-2026;paddy-district-panel-1979-2026;dengue-leptospirosis-monthly,Printed as the spine name_en (COD-AB v03).
+KURUNEGALA,LK61,exact_name,paddy-district-panel-1979-2026,Printed as the spine name_en in capitals.
+Puttalam,LK62,exact_name,dengue-weekly-panel-2010-2026;paddy-district-panel-1979-2026;dengue-leptospirosis-monthly,Printed as the spine name_en (COD-AB v03).
+PUTTALAM,LK62,exact_name,paddy-district-panel-1979-2026,Printed as the spine name_en in capitals.
+Anuradhapura,LK71,exact_name,dengue-weekly-panel-2010-2026;paddy-district-panel-1979-2026;dengue-leptospirosis-monthly,Printed as the spine name_en (COD-AB v03).
+ANURADHAPURA,LK71,exact_name,paddy-district-panel-1979-2026,Printed as the spine name_en in capitals.
+Polonnaruwa,LK72,exact_name,dengue-weekly-panel-2010-2026;paddy-district-panel-1979-2026;dengue-leptospirosis-monthly,Printed as the spine name_en (COD-AB v03).
+POLONNARUWA,LK72,exact_name,paddy-district-panel-1979-2026,Printed as the spine name_en in capitals.
+Badulla,LK81,exact_name,dengue-weekly-panel-2010-2026;paddy-district-panel-1979-2026;dengue-leptospirosis-monthly,Printed as the spine name_en (COD-AB v03).
+BADULLA,LK81,exact_name,paddy-district-panel-1979-2026,Printed as the spine name_en in capitals.
+Monaragala,LK82,exact_name,dengue-weekly-panel-2010-2026;dengue-leptospirosis-monthly,Printed as the spine name_en (COD-AB v03).
+MONARAGALA,LK82,exact_name,paddy-district-panel-1979-2026,Printed as the spine name_en in capitals.
+Ratnapura,LK91,exact_name,dengue-weekly-panel-2010-2026;paddy-district-panel-1979-2026;dengue-leptospirosis-monthly,Printed as the spine name_en (COD-AB v03).
+RATNAPURA,LK91,exact_name,paddy-district-panel-1979-2026,Printed as the spine name_en in capitals.
+Kegalle,LK92,exact_name,dengue-weekly-panel-2010-2026;paddy-district-panel-1979-2026;dengue-leptospirosis-monthly,Printed as the spine name_en (COD-AB v03).
+KEGALLE,LK92,exact_name,paddy-district-panel-1979-2026,Printed as the spine name_en in capitals.
+MULLATIVU,LK44,spelling_variant,paddy-district-panel-1979-2026,Spelling variant of spine name 'Mullaitivu'; no other district name is close.
+KILINOCHCHIYA,LK45,spelling_variant,paddy-district-panel-1979-2026,Spelling variant of spine name 'Kilinochchi'; no other district name is close. Its rows fill only cells left blank under the other spellings.
+KILLINOCHCHI,LK45,spelling_variant,paddy-district-panel-1979-2026,Spelling variant of spine name 'Kilinochchi'; no other district name is close. Its rows fill only cells left blank under the other spellings.
+kilinochchi,LK45,spelling_variant,paddy-district-panel-1979-2026,Spelling variant of spine name 'Kilinochchi'; no other district name is close. Its rows fill only cells left blank under the other spellings.
+Moneragala,LK82,spelling_variant,paddy-district-panel-1979-2026,Spelling variant of spine name 'Monaragala'; no other district name is close.

@@ -1,0 +1,18 @@
+id: dengue_cases_weekly_first_reported
+name: "Dengue cases in the week (as first printed)"
+short_name: "Dengue (week, first print)"
+topic: [health]
+measure_type: count
+unit: "cases"
+universe: notified_cases
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: worse
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Dengue cases for the week as first printed in the weekly report, before later corrections.
+source_definition_ref: "Zenodo 10.5281/zenodo.25038295, column cases_first_reported"
+methodology_notes: docs/methods/research-panels.md
