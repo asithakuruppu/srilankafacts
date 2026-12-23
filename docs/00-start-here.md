@@ -44,7 +44,7 @@ docs/
 │   └── organisation-and-business-model.md   Revenue, licensing, governance, partnerships, legal checklist
 ├── research/
 │   ├── ecosystem-landscape.md    Sri Lankan data ecosystem, comparables, seed source register (with sources)
-│   ├── sources/                  One note per source; latest shortlists: new-source-candidates-2026-11-22.md, research-paper-datasets-2026-12-23.md, new-source-candidates-2026-12-23.md, new-source-candidates-2026-12-23b.md
+│   ├── sources/                  One note per source; latest shortlists: new-source-candidates-2026-11-22.md, research-paper-datasets-2026-12-23.md, new-source-candidates-2026-12-23.md, new-source-candidates-2026-12-23b.md, new-source-candidates-2026-12-23c.md
 │   ├── official-series-changes-2026-12-23.md   What changed over time in official yearly figures (private data)
 │   ├── rights/ geography/ profile/ spatial/   Rights notes, crosswalk research, profile and spatial discovery
 ├── architecture/
