@@ -1,0 +1,16 @@
+# Reviewed 2026-12-23.
+id: slbfe
+name: Sri Lanka Bureau of Foreign Employment
+publisher_type: government
+homepage: https://www.slbfe.lk
+contact: null
+access_classes:
+- download_table
+rights:
+  status: unclear
+  licence: null
+  commercial_reuse: unknown
+  attribution: null
+  evidence: []
+  last_reviewed: '2026-12-23'
+notes: 'Rights are recorded per dataset. Memo: docs/research/rights/official-series.md.'

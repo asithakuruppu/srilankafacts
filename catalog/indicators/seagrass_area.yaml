@@ -1,0 +1,19 @@
+id: seagrass_area
+name: "Seagrass seen by satellite"
+short_name: "Seagrass seen by satellite"
+topic: [environment]
+measure_type: count
+unit: hectares
+universe: coastal_waters
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Seagrass on a 10 m satellite map, given to the nearest district coast within 30 km. Deep or
+  turbid water hides seagrass.
+source_definition_ref: "global-seagrass-10m (catalog/datasets/global-seagrass-10m.yaml)"
+methodology_notes: docs/methods/official-series.md

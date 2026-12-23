@@ -1,0 +1,37 @@
+id: daph-livestock-bulletins
+source: daph
+title: 'Livestock Statistical Bulletins 2013 to 2025: animals, milk and meat by district'
+landing_page: https://daph.gov.lk
+pipeline_module: slf.official_series
+schedule: manual
+geography_scheme: admin
+geography_vintage: cod-ab-v03
+reference_period: null
+rights:
+  status: unclear
+  licence: null
+  commercial_reuse: unknown
+  attribution: Department of Animal Production and Health, Sri Lanka
+  evidence: []
+  last_reviewed: '2026-12-23'
+spatial:
+  support: area
+  scheme: admin
+  level: district
+  vintage: cod-ab-v03
+  coverage: LK
+  measured_in: null
+  positional_accuracy: null
+  crs_source: null
+  resolution: null
+  information_unit: null
+  information_count: null
+  derived_by: null
+indicators:
+- livestock_animals
+- meat_production
+- milk_production
+cross_checks: []
+status: active
+notes: 'District tables of 2017, 2019, 2023 and 2025 are pictures; most of those years are filled from
+  the five-year tables of later bulletins. Private; no publication decision. Method: docs/methods/official-series.md.'

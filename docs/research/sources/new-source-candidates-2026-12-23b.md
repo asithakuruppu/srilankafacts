@@ -1,6 +1,6 @@
 # District handbooks and other sources (second scan of 2026-12-23)
 
-Sources this project does not use yet, found after the [first December scan](new-source-candidates-2026-12-23.md) was ingested. Nothing here has been ingested; sample files were opened only to check them.
+Sources this project does not use yet, found after the [first December scan](new-source-candidates-2026-12-23.md) was ingested. **Update:** the main sources were ingested privately later the same day, with older editions; see the [method](../../methods/official-series.md) and [what changed over time](../official-series-changes-2026-12-23.md). The text below is as written before that.
 
 **Legend:** ✅ read or tested by me today · 🟡 stated by the source or a search result, not checked · ❌ not found or failed · ❓ assumption or open question.
 

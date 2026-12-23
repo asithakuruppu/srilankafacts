@@ -1,0 +1,19 @@
+id: vehicle_revenue_licences
+name: "Vehicles with a revenue licence"
+short_name: "Vehicles with a revenue licence"
+topic: [transport]
+measure_type: count
+unit: vehicles
+universe: licensed_vehicles
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Yearly revenue licences issued by the divisional secretariat, by kind of vehicle. A vehicle can
+  be licensed away from where it is kept.
+source_definition_ref: "dcs-district-handbooks (catalog/datasets/dcs-district-handbooks.yaml)"
+methodology_notes: docs/methods/official-series.md

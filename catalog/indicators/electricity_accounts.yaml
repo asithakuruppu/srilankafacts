@@ -1,0 +1,19 @@
+id: electricity_accounts
+name: "Electricity consumer accounts"
+short_name: "Electricity consumer accounts"
+topic: [energy]
+measure_type: count
+unit: accounts
+universe: ceb_customers
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Consumer accounts of the Ceylon Electricity Board in the area at the end of the year. LECO's
+  customers are not included.
+source_definition_ref: "ceb-electricity-sales (catalog/datasets/ceb-electricity-sales.yaml)"
+methodology_notes: docs/methods/official-series.md

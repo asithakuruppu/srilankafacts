@@ -1,0 +1,166 @@
+scheme,source_label,geography_id,match_method,evidence
+admin,Sri Lanka,LK,spelling_variant,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,Sri lanka,LK,spelling_variant,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,COLOMBO,LK11,spelling_variant,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,Colombo,LK11,exact_name,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,GAMPAHA,LK12,spelling_variant,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,Gampaha,LK12,exact_name,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,KALUTARA,LK13,spelling_variant,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,Kalutara,LK13,exact_name,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,KANDY,LK21,spelling_variant,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,Kandy,LK21,exact_name,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,MATALE,LK22,spelling_variant,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,Matale,LK22,exact_name,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,N'ELIYA,LK23,spelling_variant,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,N'Eliya,LK23,spelling_variant,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,NUWARA ELIYA,LK23,spelling_variant,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,NUWARA-ELIYA,LK23,spelling_variant,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,NUWARAELIYA,LK23,spelling_variant,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,Nuwara Eliya,LK23,spelling_variant,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,Nuwara-Eliya,LK23,spelling_variant,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,NuwaraEliya,LK23,spelling_variant,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,Nuwaraeliya,LK23,spelling_variant,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,GALLE,LK31,spelling_variant,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,Galle,LK31,exact_name,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,MATARA,LK32,spelling_variant,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,Matara,LK32,exact_name,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,HAMBANTOTA,LK33,spelling_variant,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,Hambantota,LK33,exact_name,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,JAFFNA,LK41,spelling_variant,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,Jaffna,LK41,exact_name,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,MANNAR,LK42,spelling_variant,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,Mannar,LK42,exact_name,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,VAUNIYA,LK43,spelling_variant,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,VAVUNIYA,LK43,spelling_variant,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,Vauniya,LK43,spelling_variant,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,Vavunia,LK43,spelling_variant,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,Vavuniya,LK43,exact_name,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,Vavunyia,LK43,spelling_variant,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,MULLAITIVU,LK44,spelling_variant,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,MULLAITTIVU,LK44,spelling_variant,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,MULLATIVE,LK44,spelling_variant,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,MULLATIVU,LK44,spelling_variant,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,Mullaitive,LK44,spelling_variant,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,Mullaitivu,LK44,spelling_variant,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,Mullaittivu,LK44,spelling_variant,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,Mullative,LK44,spelling_variant,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,Mullativu,LK44,spelling_variant,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,KILINOCHCHI,LK45,spelling_variant,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,KILINOCHCI,LK45,spelling_variant,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,KILLINOCHCHI,LK45,spelling_variant,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,Kilinochchi,LK45,spelling_variant,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,Kilinochci,LK45,spelling_variant,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,Killinochchi,LK45,spelling_variant,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,BATTICALOA,LK51,spelling_variant,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,Baticaloa,LK51,spelling_variant,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,Batticaloa,LK51,exact_name,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,AMPARA,LK52,spelling_variant,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,AMPARAI,LK52,spelling_variant,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,Ampara,LK52,exact_name,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,Amparai,LK52,spelling_variant,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,TRINCOMALE,LK53,spelling_variant,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,TRINCOMALEE,LK53,spelling_variant,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,Trincomale,LK53,spelling_variant,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,Trincomalee,LK53,exact_name,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,KURUNEGALA,LK61,spelling_variant,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,KURUNEGLA,LK61,spelling_variant,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,Kurunegala,LK61,exact_name,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,Kurunegla,LK61,spelling_variant,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,Kurunrgala,LK61,spelling_variant,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,PUTTALAM,LK62,spelling_variant,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,PUTTALUM,LK62,spelling_variant,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,Puttalam,LK62,exact_name,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,Puttalum,LK62,spelling_variant,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,Puttlam,LK62,spelling_variant,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,ANURADHAPURA,LK71,spelling_variant,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,Anuradhapura,LK71,exact_name,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,POLONNARUWA,LK72,spelling_variant,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,Polonnaruwa,LK72,exact_name,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,BADULLA,LK81,spelling_variant,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,Badulla,LK81,exact_name,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,MONARAGALA,LK82,spelling_variant,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,MONARAGLA,LK82,spelling_variant,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,MONERAGALA,LK82,spelling_variant,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,Monaragala,LK82,spelling_variant,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,Monaragla,LK82,spelling_variant,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,Moneragala,LK82,spelling_variant,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,RATHNAPURA,LK91,spelling_variant,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,RATNAPURA,LK91,spelling_variant,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,Rathnapura,LK91,spelling_variant,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,Ratnapura,LK91,exact_name,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,KEGALLA,LK92,spelling_variant,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,KEGALLE,LK92,spelling_variant,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,Kegalla,LK92,spelling_variant,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+admin,Kegalle,LK92,exact_name,"District name as printed in the livestock, migration, admissions or food security tables; 25 names map to 25 districts."
+ceb,AKURESSA,LK-CEB-AKURESSA,own_scheme,Electricity area as printed by the CEB. Not matched to any district.
+ceb,AMBALANGODA,LK-CEB-AMBALANGODA,own_scheme,Electricity area as printed by the CEB. Not matched to any district.
+ceb,AMPARA,LK-CEB-AMPARA,own_scheme,Electricity area as printed by the CEB. Not matched to any district.
+ceb,ANURADHAPURA,LK-CEB-ANURADHAPURA,own_scheme,Electricity area as printed by the CEB. Not matched to any district.
+ceb,AVISSAWELLE,LK-CEB-AVISSAWELLE,own_scheme,Electricity area as printed by the CEB. Not matched to any district.
+ceb,BADDEGAMA,LK-CEB-BADDEGAMA,own_scheme,Electricity area as printed by the CEB. Not matched to any district.
+ceb,BADULLA,LK-CEB-BADULLA,own_scheme,Electricity area as printed by the CEB. Not matched to any district.
+ceb,BANDARAGAMA,LK-CEB-BANDARAGAMA,own_scheme,Electricity area as printed by the CEB. Not matched to any district.
+ceb,BATTICALOA,LK-CEB-BATTICALOA,own_scheme,Electricity area as printed by the CEB. Not matched to any district.
+ceb,CHILAW,LK-CEB-CHILAW,own_scheme,Electricity area as printed by the CEB. Not matched to any district.
+ceb,COLOMBO - EAST,LK-CEB-COLOMBO-EAST,own_scheme,Electricity area as printed by the CEB. Not matched to any district.
+ceb,COLOMBO - NORTH,LK-CEB-COLOMBO-NORTH,own_scheme,Electricity area as printed by the CEB. Not matched to any district.
+ceb,COLOMBO - SOUTH,LK-CEB-COLOMBO-SOUTH,own_scheme,Electricity area as printed by the CEB. Not matched to any district.
+ceb,COLOMBO - WEST,LK-CEB-COLOMBO-WEST,own_scheme,Electricity area as printed by the CEB. Not matched to any district.
+ceb,DAMBULLA,LK-CEB-DAMBULLA,own_scheme,Electricity area as printed by the CEB. Not matched to any district.
+ceb,DEHIWALA,LK-CEB-DEHIWALA,own_scheme,Electricity area as printed by the CEB. Not matched to any district.
+ceb,DIVLAPITIYA,LK-CEB-DIVLAPITIYA,own_scheme,Electricity area as printed by the CEB. Not matched to any district.
+ceb,DIYATHALAWA,LK-CEB-DIYATHALAWA,own_scheme,Electricity area as printed by the CEB. Not matched to any district.
+ceb,EHELIYAGODA,LK-CEB-EHELIYAGODA,own_scheme,Electricity area as printed by the CEB. Not matched to any district.
+ceb,EMBILIPITIYA,LK-CEB-EMBILIPITIYA,own_scheme,Electricity area as printed by the CEB. Not matched to any district.
+ceb,GALAGEDARA,LK-CEB-GALAGEDARA,own_scheme,Electricity area as printed by the CEB. Not matched to any district.
+ceb,GALLE,LK-CEB-GALLE,own_scheme,Electricity area as printed by the CEB. Not matched to any district.
+ceb,GAMPAHA,LK-CEB-GAMPAHA,own_scheme,Electricity area as printed by the CEB. Not matched to any district.
+ceb,GINIGATHHENA,LK-CEB-GINIGATHHENA,own_scheme,Electricity area as printed by the CEB. Not matched to any district.
+ceb,HAGURANKETHA,LK-CEB-HAGURANKETHA,own_scheme,Electricity area as printed by the CEB. Not matched to any district.
+ceb,HAMBANTOTA,LK-CEB-HAMBANTOTA,own_scheme,Electricity area as printed by the CEB. Not matched to any district.
+ceb,HOMAGAMA,LK-CEB-HOMAGAMA,own_scheme,Electricity area as printed by the CEB. Not matched to any district.
+ceb,HORANA,LK-CEB-HORANA,own_scheme,Electricity area as printed by the CEB. Not matched to any district.
+ceb,JA_ELA,LK-CEB-JA-ELA,own_scheme,Electricity area as printed by the CEB. Not matched to any district.
+ceb,JAFFNA,LK-CEB-JAFFNA,own_scheme,Electricity area as printed by the CEB. Not matched to any district.
+ceb,JAFFNA EAST,LK-CEB-JAFFNA-EAST,own_scheme,Electricity area as printed by the CEB. Not matched to any district.
+ceb,KAHAWATTA,LK-CEB-KAHAWATTA,own_scheme,Electricity area as printed by the CEB. Not matched to any district.
+ceb,KALMUNAI,LK-CEB-KALMUNAI,own_scheme,Electricity area as printed by the CEB. Not matched to any district.
+ceb,KALUTHARA,LK-CEB-KALUTHARA,own_scheme,Electricity area as printed by the CEB. Not matched to any district.
+ceb,KANDY CITY,LK-CEB-KANDY-CITY,own_scheme,Electricity area as printed by the CEB. Not matched to any district.
+ceb,KATUGASTOTA,LK-CEB-KATUGASTOTA,own_scheme,Electricity area as printed by the CEB. Not matched to any district.
+ceb,KEGALLE,LK-CEB-KEGALLE,own_scheme,Electricity area as printed by the CEB. Not matched to any district.
+ceb,KEKIRAWA,LK-CEB-KEKIRAWA,own_scheme,Electricity area as printed by the CEB. Not matched to any district.
+ceb,KELANIYA,LK-CEB-KELANIYA,own_scheme,Electricity area as printed by the CEB. Not matched to any district.
+ceb,KILINOCHCHI,LK-CEB-KILINOCHCHI,own_scheme,Electricity area as printed by the CEB. Not matched to any district.
+ceb,KIRIDIWELA,LK-CEB-KIRIDIWELA,own_scheme,Electricity area as printed by the CEB. Not matched to any district.
+ceb,KULIYAPITIYA,LK-CEB-KULIYAPITIYA,own_scheme,Electricity area as printed by the CEB. Not matched to any district.
+ceb,KUNDASALE,LK-CEB-KUNDASALE,own_scheme,Electricity area as printed by the CEB. Not matched to any district.
+ceb,KURUNEGALA,LK-CEB-KURUNEGALA,own_scheme,Electricity area as printed by the CEB. Not matched to any district.
+ceb,MAHAWA,LK-CEB-MAHAWA,own_scheme,Electricity area as printed by the CEB. Not matched to any district.
+ceb,MAHIYANGANAYA,LK-CEB-MAHIYANGANAYA,own_scheme,Electricity area as printed by the CEB. Not matched to any district.
+ceb,MATALE,LK-CEB-MATALE,own_scheme,Electricity area as printed by the CEB. Not matched to any district.
+ceb,MATARA,LK-CEB-MATARA,own_scheme,Electricity area as printed by the CEB. Not matched to any district.
+ceb,MATUGAMA,LK-CEB-MATUGAMA,own_scheme,Electricity area as printed by the CEB. Not matched to any district.
+ceb,MAWANELLA,LK-CEB-MAWANELLA,own_scheme,Electricity area as printed by the CEB. Not matched to any district.
+ceb,MINNERIYA,LK-CEB-MINNERIYA,own_scheme,Electricity area as printed by the CEB. Not matched to any district.
+ceb,MONARAGALA,LK-CEB-MONARAGALA,own_scheme,Electricity area as printed by the CEB. Not matched to any district.
+ceb,NARAMMALA,LK-CEB-NARAMMALA,own_scheme,Electricity area as printed by the CEB. Not matched to any district.
+ceb,NAWALAPITIYA,LK-CEB-NAWALAPITIYA,own_scheme,Electricity area as printed by the CEB. Not matched to any district.
+ceb,NEGOMBO,LK-CEB-NEGOMBO,own_scheme,Electricity area as printed by the CEB. Not matched to any district.
+ceb,NUWARA ELIYA,LK-CEB-NUWARA-ELIYA,own_scheme,Electricity area as printed by the CEB. Not matched to any district.
+ceb,PERADENIYA,LK-CEB-PERADENIYA,own_scheme,Electricity area as printed by the CEB. Not matched to any district.
+ceb,PUTTALAM,LK-CEB-PUTTALAM,own_scheme,Electricity area as printed by the CEB. Not matched to any district.
+ceb,RATMALANA,LK-CEB-RATMALANA,own_scheme,Electricity area as printed by the CEB. Not matched to any district.
+ceb,RATHNAPURA,LK-CEB-RATNAPURA,own_scheme,Electricity area as printed by the CEB. Not matched to any district.
+ceb,RATNAPURA,LK-CEB-RATNAPURA,own_scheme,Electricity area as printed by the CEB. Not matched to any district.
+ceb,RUWANWELLA,LK-CEB-RUWANWELLA,own_scheme,Electricity area as printed by the CEB. Not matched to any district.
+ceb,SRI JAYE'PURA,LK-CEB-SRI-JAYEPURA,own_scheme,Electricity area as printed by the CEB. Not matched to any district.
+ceb,TANGALLE,LK-CEB-TANGALLE,own_scheme,Electricity area as printed by the CEB. Not matched to any district.
+ceb,TRINCOMALEE,LK-CEB-TRINCOMALEE,own_scheme,Electricity area as printed by the CEB. Not matched to any district.
+ceb,VALACHCHENEI,LK-CEB-VALACHCHENEI,own_scheme,Electricity area as printed by the CEB. Not matched to any district.
+ceb,VAUNIYA,LK-CEB-VAUNIYA,own_scheme,Electricity area as printed by the CEB. Not matched to any district.
+ceb,VEYANGODA,LK-CEB-VEYANGODA,own_scheme,Electricity area as printed by the CEB. Not matched to any district.
+ceb,WALLAWAYA,LK-CEB-WALLAWAYA,own_scheme,Electricity area as printed by the CEB. Not matched to any district.
+ceb,WARIYAPOLA,LK-CEB-WARIYAPOLA,own_scheme,Electricity area as printed by the CEB. Not matched to any district.
+ceb,WELIGAMA,LK-CEB-WELIGAMA,own_scheme,Electricity area as printed by the CEB. Not matched to any district.
+ceb,WENNAPPUWA,LK-CEB-WENNAPPUWA,own_scheme,Electricity area as printed by the CEB. Not matched to any district.

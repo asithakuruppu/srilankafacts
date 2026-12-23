@@ -1,0 +1,19 @@
+indicator_id,part,dataset_id,level,start,end,places,left_out_doubtful,start_total,end_total,percent,places_up,places_down,caution
+government_school_pupils,,dcs-statistical-abstract-series,district,2016,2024,25,0,4143330.0,3816234.0,-7.9,3,22,
+government_schools,,dcs-statistical-abstract-series,district,2016,2024,25,0,10162.0,10076.0,-0.8,8,13,
+marine_fish_catch,,dcs-statistical-abstract-series,own,2014,2024,15,0,459300.0,308430.0,-32.8,3,12,
+livestock_animals,goats,daph-livestock-bulletins,district,2013,2024,25,0,340530.0,742647.0,118.1,22,3,
+livestock_animals,cattle,daph-livestock-bulletins,district,2013,2024,25,0,1265037.0,1551034.0,22.6,10,15,
+livestock_animals,buffalo,daph-livestock-bulletins,district,2013,2024,23,2,470466.0,449521.0,-4.5,9,14,
+livestock_animals,pigs,daph-livestock-bulletins,district,2013,2023,18,7,49380.0,104125.0,110.9,17,1,
+livestock_animals,pigs,daph-livestock-bulletins,district,2023,2024,18,7,104125.0,82322.0,-20.9,3,15,One year only: the count fell sharply. The bulletin's reason was not checked.
+milk_production,cow,daph-livestock-bulletins,district,2013,2024,24,1,310555467.23,344097157.0,10.8,15,9,
+milk_production,buffalo,daph-livestock-bulletins,district,2013,2024,18,7,61496643.21,51821828.0,-15.7,7,11,
+foreign_employment_departures,,slbfe-foreign-employment,district,2017,2025,25,0,211992.0,311223.0,46.8,23,2,Registrations collapsed in 2020 and 2021.
+university_admissions,,ugc-university-admissions,district,2013,2023,25,0,24180.0,42282.0,74.9,25,0,Academic years. Special intake is left out.
+seagrass_area,,global-seagrass-10m,district,2020,2024,7,0,51851.44,48018.05,-7.4,2,5,"Mapping error is not known, so this may not be a real loss."
+government_pensioners,,dcs-district-handbooks,ds,2017,2024,216,10,197695.0,235968.0,19.4,207,8,
+government_school_pupils,,dcs-district-handbooks,ds,2017,2024,256,0,2935382.0,2707690.0,-7.8,59,197,
+vehicle_revenue_licences,motor_cycle,dcs-district-handbooks,ds,2019,2024,191,27,1666738.0,1751709.0,5.1,120,71,"Licences renewed at the division's office, not vehicles kept there."
+vehicle_revenue_licences,car,dcs-district-handbooks,ds,2019,2024,215,3,286539.0,297746.0,3.9,158,55,"Licences renewed at the division's office, not vehicles kept there."
+livestock_animals,goats,dcs-district-handbooks,ds,2017,2024,220,4,161974.0,195365.0,20.6,140,78,

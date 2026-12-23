@@ -1,0 +1,19 @@
+id: government_pensioners
+name: "Government pensioners"
+short_name: "Government pensioners"
+topic: [social_protection]
+measure_type: count
+unit: pensioners
+universe: government_pensioners
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Retired civil government staff paid a pension through the divisional secretariat. Survivors,
+  armed forces and other groups are left out.
+source_definition_ref: "dcs-district-handbooks (catalog/datasets/dcs-district-handbooks.yaml)"
+methodology_notes: docs/methods/official-series.md

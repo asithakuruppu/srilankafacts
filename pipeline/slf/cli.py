@@ -1853,6 +1853,78 @@ def new_sources_build(
         raise typer.Exit(1)
 
 
+series_app = typer.Typer(
+    help="Official yearly series: district handbooks, livestock, migration and others.",
+    no_args_is_help=True,
+)
+app.add_typer(series_app, name="official-series")
+
+
+@series_app.command("snapshot")
+def official_series_snapshot(
+    only: Annotated[str | None, typer.Option(help="One dataset id; default all.")] = None,
+    catalog_root: Annotated[Path, typer.Option(help="Catalogue folder.")] = Path("../catalog"),
+) -> None:
+    """Fetch every edition into raw/ (about 2,500 files; skips files already held)."""
+    from slf import official_series_files
+
+    refs, missing = official_series_files.snapshot(from_env(), catalog_root, only)
+    typer.echo(f"{len(refs)} new files; {len(missing)} not available")
+    for name in sorted(missing):
+        typer.echo(f"  not available: {name}")
+
+
+@series_app.command("build")
+def official_series_build(
+    only: Annotated[list[str] | None, typer.Option(help="Dataset ids; default all.")] = None,
+    raw_root: Annotated[Path, typer.Option(help="Folder holding raw/<source>/<dataset>/.")] = Path(
+        "./data/raw"
+    ),
+    catalog_root: Annotated[Path, typer.Option(help="Catalogue folder.")] = Path("../catalog"),
+    spine_dir: Annotated[Path, typer.Option(help="Geography spine build folder.")] = Path(
+        "./data/build/geography-spine"
+    ),
+    out_dir: Annotated[
+        Path, typer.Option(help="Output folder; also holds words/ and pages/ from the PDFs.")
+    ] = Path("./data/build/official-series"),
+) -> None:
+    """Build private yearly observations, with a QA report each. Known gaps are not fatal."""
+    from slf import official_series
+
+    failed = False
+    for out, errors in official_series.build(
+        raw_root=raw_root,
+        catalog_root=catalog_root,
+        spine_dir=spine_dir,
+        text_dir=out_dir,
+        out_dir=out_dir,
+        only=only or (),
+    ):
+        failed = failed or bool(errors)
+        typer.echo(f"{out.dataset}: {len(out.frame):,} observations, {len(errors)} errors")
+        for name, ok, detail in out.checks:
+            if not ok:
+                typer.echo(f"  gap: {name}: {detail}")
+        for error in errors:
+            typer.echo(f"  FAILED: {error}", err=True)
+    if failed:
+        raise typer.Exit(1)
+
+
+@series_app.command("changes")
+def official_series_changes(
+    build_dir: Annotated[Path, typer.Option(help="Output folder of the build.")] = Path(
+        "./data/build/official-series"
+    ),
+    catalog_root: Annotated[Path, typer.Option(help="Catalogue folder.")] = Path("../catalog"),
+) -> None:
+    """Compare the first and last usable year of each series, like with like."""
+    from slf import official_series_changes as changes
+
+    summary = changes.write(build_dir, catalog_root)
+    typer.echo(summary.drop(columns="caution").to_string(index=False))
+
+
 stat_app = typer.Typer(help="Statistical tables (HIES, LFS, paddy).", no_args_is_help=True)
 app.add_typer(stat_app, name="stat-tables")
 

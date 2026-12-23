@@ -1,0 +1,19 @@
+id: university_admissions
+name: "Students admitted to state universities"
+short_name: "Students admitted to state universities"
+topic: [education]
+measure_type: count
+unit: students
+universe: undergraduate_admissions
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Undergraduates admitted for the academic year, by district of admission. The year shown is the
+  first year of the academic year. District quotas shape these numbers.
+source_definition_ref: "ugc-university-admissions (catalog/datasets/ugc-university-admissions.yaml)"
+methodology_notes: docs/methods/official-series.md

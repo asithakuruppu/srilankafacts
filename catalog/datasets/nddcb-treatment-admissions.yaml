@@ -1,0 +1,34 @@
+id: nddcb-treatment-admissions
+source: nddcb
+title: Drug treatment admissions, annual statistical report
+landing_page: https://www.nddcb.gov.lk
+pipeline_module: slf.official_series
+schedule: manual
+geography_scheme: admin
+geography_vintage: cod-ab-v03
+reference_period: null
+rights:
+  status: unclear
+  licence: null
+  commercial_reuse: unknown
+  attribution: National Dangerous Drugs Control Board, Sri Lanka
+  evidence: []
+  last_reviewed: '2026-12-23'
+spatial:
+  support: area
+  scheme: admin
+  level: district
+  vintage: cod-ab-v03
+  coverage: LK
+  measured_in: null
+  positional_accuracy: null
+  crs_source: null
+  resolution: null
+  information_unit: null
+  information_count: null
+  derived_by: null
+indicators: []
+cross_checks: []
+status: active
+notes: 'File held only; not built, because 27% of cases have no district and the subject is sensitive.
+  Private; no publication decision. Method: docs/methods/official-series.md.'

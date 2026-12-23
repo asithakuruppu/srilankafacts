@@ -1,0 +1,35 @@
+id: slbfe-foreign-employment
+source: slbfe
+title: Registrations for foreign employment by district 2017 to 2025, and by DS division 2023
+landing_page: https://www.slbfe.lk
+pipeline_module: slf.official_series
+schedule: manual
+geography_scheme: admin
+geography_vintage: cod-ab-v03
+reference_period: null
+rights:
+  status: unclear
+  licence: null
+  commercial_reuse: unknown
+  attribution: Sri Lanka Bureau of Foreign Employment
+  evidence: []
+  last_reviewed: '2026-12-23'
+spatial:
+  support: area
+  scheme: admin
+  level: district
+  vintage: cod-ab-v03
+  coverage: LK
+  measured_in: null
+  positional_accuracy: null
+  crs_source: null
+  resolution: null
+  information_unit: null
+  information_count: null
+  derived_by: null
+indicators:
+- foreign_employment_departures
+cross_checks: []
+status: active
+notes: 'DS tables for 2020 to 2022 are not used: many registrations fall on one default division. Private;
+  no publication decision. Method: docs/methods/official-series.md.'
