@@ -65,6 +65,11 @@ A living record of ideas, so none get lost during planning. **Not a roadmap:** a
 | OPP-50 | Data-quality index by place | Next | 4 | S–M | idea |
 | OPP-51 | Scenario layers (sea level, new roads) | Speculative | 4 | L | idea |
 | OPP-52 | Georeferenced historical maps | Speculative | 3 | L | idea (partnership) |
+| OPP-53 | Who was in the Ditwah flood? Reconciling the exposure counts | Next | 5 | M | idea, tested |
+| OPP-54 | What the land cannot tell you: predicting each place from everything else | Later | 5 | L | idea, tested |
+| OPP-55 | The quiet emptying: GN divisions that lost people, 2012 to 2024 | Next | 5 | M | idea, tested |
+| OPP-56 | Tanks and drought: planting against harvest losses | Later | 4 | M | idea, tested |
+| OPP-57 | The 25-district trap: how scale changes relationships | Next | 4 | S | idea, tested |
 
 ---
 
@@ -416,6 +421,8 @@ A living record of ideas, so none get lost during planning. **Not a roadmap:** a
 | Social media mood maps by place | No free lawful bulk access, rare geotags, unrepresentative, real misuse risk; research track only after an ethics review ([details](../architecture/live-events-and-sources.md#62-social-media-mood-park-it-for-four-reasons)) |
 
 Details for OPP-41 to OPP-52 are in [live-events-and-sources.md](../architecture/live-events-and-sources.md) §2–§7; expand each with the template below when it is evaluated (M01).
+
+Details for OPP-53 to OPP-57 are in [research-projects-2026-12-24.md](../research/research-projects-2026-12-24.md).
 
 ---
 
