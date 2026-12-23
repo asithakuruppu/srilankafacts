@@ -82,7 +82,7 @@ Each WER has a table "Selected notifiable diseases reported by Medical Officers 
 |---|---|---|
 | Global Data Lab subnational HDI | "Commercial use is only possible after written permission" ✅ | Non-commercial only (rule 4); not acquired |
 | DCS microdata (Lanka Datta, `nada.statistics.gov.lk`) | Priced files (LFS 2024 USD 804.28, HIES 2019 USD 3,431.40) and no onward sharing without the Director General's approval 🟡 | Not for publication. The catalogue's variable lists are useful metadata, and the files could support small-area work with a partner (OPP-27) |
-| Aswesuma beneficiary lists (Welfare Benefits Board) | Lists of named households displayed at DS and GN offices and on wbb.gov.lk 🟡 | **Do not scrape** (rule 11). Ask the Board for aggregate counts by DS or GN instead |
+| Aswesuma beneficiary lists (Welfare Benefits Board) | Lists of named households displayed at DS and GN offices and on wbb.gov.lk 🟡 | **Do not scrape** (rule 11). Ask the Board for aggregate counts by DS or GN instead. **Update 2026-12-23:** DCS handbooks print family counts by DS division, see the [second December scan](new-source-candidates-2026-12-23b.md) |
 | HREA electricity access | Licence given as GPLv3 on GitHub and CC BY 4.0 on Planetary Computer 🟡; site 403 ❌; covers countries not fully electrified by 2015, so Sri Lanka may be absent ❓ | Skip |
 | Police crime data on data.gov.lk | 2010–2012 only, "License Not Specified" 🟡 | Too old. **Corrected 2026-12-23:** police.lk has 2022 and 2023 by police division, see the [December scan](new-source-candidates-2026-12-23.md) |
 
