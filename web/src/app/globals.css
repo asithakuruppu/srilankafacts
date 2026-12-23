@@ -2249,6 +2249,21 @@ main:focus {
   }
 }
 
+/* Shown once zoomed in: a second row under the style switch. */
+.dot-switch.dot-backdrop {
+  top: 46px;
+}
+
+.atlas .dot-switch.dot-backdrop {
+  top: 102px;
+}
+
+@media (max-width: 899px) {
+  .atlas .dot-switch.dot-backdrop {
+    top: 148px;
+  }
+}
+
 .dot-legend {
   display: flex;
   align-items: center;

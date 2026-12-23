@@ -741,7 +741,7 @@ These were stated by you or are standing rules in [brainstorm-decisions.md](../b
 - **Context:** The map-first home page did not read as a data product. The lead asked for a colourful, striking start page and maps finer than district or GN areas. D-056 built a population-weighted H3 grid but kept it local until a weight source and bundle size were settled.
 - **Decision:**
   - `/` opens a scrolling start page over a dot map; the atlas moves to `/?view=map`. Old atlas links with `place`, `lens`, `ind` and similar parameters still open the atlas.
-  - Sri Lanka maps (atlas, embed, place and indicator maps, areas, finest view) offer Dots, 3D and Areas. Dots come from `slf grid dots`: D-056's WorldPop weights scaled to 2024 GN census totals, resolution 9 for the island and resolution 10 per district.
+  - Sri Lanka maps (atlas, embed, place and indicator maps, areas, finest view) offer Dots, 3D and Areas. Dots and 3D draw boundaries only, with no area colours; once zoomed in the background can be switched from "Borders only" (default) to "Black". Dots come from `slf grid dots`: D-056's WorldPop weights scaled to 2024 GN census totals, resolution 9 for the island and resolution 10 per district.
   - This adopts D-056's WorldPop weights for web display only. `/area` estimates and the resolver keep the D-048 equal-share grid.
   - A new "vivid" map palette is the default; "blue" and "classic" remain.
   - No emojis.
