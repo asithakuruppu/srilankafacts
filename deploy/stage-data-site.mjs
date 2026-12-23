@@ -29,6 +29,8 @@ if (!latest.publishable && process.env.SLF_ALLOW_PREVIEW !== "1") {
 fs.rmSync(outDir, { recursive: true, force: true });
 fs.mkdirSync(outDir, { recursive: true });
 
+// SLF_API_ONLY=1: serve the JSON API (api/) only, with no file downloads.
+const apiOnly = process.env.SLF_API_ONLY === "1";
 const large = [];
 let count = 0;
 let bytes = 0;
@@ -41,6 +43,7 @@ const walk = (dir) => {
       walk(source);
       continue;
     }
+    if (apiOnly && !rel.startsWith("api/")) continue;
     const size = fs.statSync(source).size;
     if (size > MAX_FILE_BYTES) {
       large.push({ rel, size });

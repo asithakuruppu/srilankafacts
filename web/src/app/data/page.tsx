@@ -71,6 +71,9 @@ const ENDPOINTS = [
 
 /** Download address of a release file on a public static deploy, or null (docs/ops/deploy.md). */
 function downloadUrl(file: string, bytes: number | null): string | null {
+  if (process.env.NEXT_PUBLIC_DOWNLOADS === "off") {
+    return null;
+  }
   if (bytes !== null && bytes > LARGE_FILE_BYTES) {
     return LARGE_FILES_BASE ? `${LARGE_FILES_BASE}/${file.split("/").pop()}` : null;
   }
