@@ -935,6 +935,7 @@ const AtlasMap = forwardRef<AtlasMapHandle, Props>(function AtlasMap(props, ref)
         colors={props.dotsByCrowding ? null : props.colors}
         fills={FILL_IDS}
         before="mesh"
+        borders={["mesh", "mesh-detail", "mesh-fine", "ed-mesh"]}
         unitOf={level === "ed" ? edOf : undefined}
         disabled={Boolean(finestUrl)}
       />
