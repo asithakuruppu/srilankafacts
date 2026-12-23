@@ -1,0 +1,19 @@
+id: oil_palm_area
+name: "Oil palm seen by satellite"
+short_name: "Oil palm seen by satellite"
+topic: [landscape]
+measure_type: count
+unit: hectares
+universe: land_area_measured
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: neutral
+distribution: downloads_only
+decimals: 1
+sensitivity: public
+definition: >
+  Closed-canopy oil palm in 2019 on a 10 m satellite map, on industrial and smallholder plots.
+  Young palms are missed.
+source_definition_ref: "oil-palm-2019 (catalog/datasets/oil-palm-2019.yaml)"
+methodology_notes: docs/methods/sector-tables.md

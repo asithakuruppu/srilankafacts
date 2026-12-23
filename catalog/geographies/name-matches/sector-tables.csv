@@ -1,0 +1,48 @@
+scheme,source_label,geography_id,match_method,evidence
+admin,Polinnaruwa,LK72,spelling_variant,"Name as printed in the third-scan tables; the 25 names of each table map to 25 districts."
+admin,Puttulam,LK62,spelling_variant,"Name as printed in the third-scan tables; the 25 names of each table map to 25 districts."
+admin,Kegalla,LK92,spelling_variant,"Name as printed in the third-scan tables; the 25 names of each table map to 25 districts."
+admin,Monaragala,LK82,spelling_variant,"Name as printed in the third-scan tables; the 25 names of each table map to 25 districts."
+admin,Nuwara eliya,LK23,spelling_variant,Name as printed in the third-scan tables; the 25 names of each table map to 25 districts.
+admin,Mulathivu,LK44,spelling_variant,Name as printed in the third-scan tables; the 25 names of each table map to 25 districts.
+admin,Kaluthara,LK13,spelling_variant,Name as printed in the third-scan tables; the 25 names of each table map to 25 districts.
+admin,Hambanthota,LK33,spelling_variant,Name as printed in the third-scan tables; the 25 names of each table map to 25 districts.
+admin,Rathnapura,LK91,spelling_variant,Name as printed in the third-scan tables; the 25 names of each table map to 25 districts.
+admin,Trincomnalee,LK53,spelling_variant,Name as printed in the third-scan tables; the 25 names of each table map to 25 districts.
+fisheries,Mullativu,LK-FD-MULLAITHIVU,spelling_variant,Name as printed in the third-scan tables; 15 names map to 15 fishing districts.
+fisheries,Mullaitivu,LK-FD-MULLAITHIVU,spelling_variant,Name as printed in the third-scan tables; 15 names map to 15 fishing districts.
+fisheries,Killinochchi,LK-FD-KILINOCHCHI,spelling_variant,Name as printed in the third-scan tables; 15 names map to 15 fishing districts.
+fisheries,Tangalla,LK-FD-TANGALLE,spelling_variant,Name as printed in the third-scan tables; 15 names map to 15 fishing districts.
+admin-1971,Colombo,LK-D71-COLOMBO,own_scheme,"District of 1971, before the new districts of 1978 and 1984. Rough present-day match, not used to join: LK11;LK12."
+admin-1971,Kalutara,LK-D71-KALUTARA,own_scheme,"District of 1971, before the new districts of 1978 and 1984. Rough present-day match, not used to join: LK13."
+admin-1971,Gampaha. Kalutara,LK-D71-KALUTARA,own_scheme,"District of 1971, before the new districts of 1978 and 1984. Rough present-day match, not used to join: LK13."
+admin-1971,Kandy,LK-D71-KANDY,own_scheme,"District of 1971, before the new districts of 1978 and 1984. Rough present-day match, not used to join: LK21."
+admin-1971,Matale,LK-D71-MATALE,own_scheme,"District of 1971, before the new districts of 1978 and 1984. Rough present-day match, not used to join: LK22."
+admin-1971,Nuwara Eliya,LK-D71-NUWARA-ELIYA,own_scheme,"District of 1971, before the new districts of 1978 and 1984. Rough present-day match, not used to join: LK23."
+admin-1971,N'Eliya,LK-D71-NUWARA-ELIYA,own_scheme,"District of 1971, before the new districts of 1978 and 1984. Rough present-day match, not used to join: LK23."
+admin-1971,Nuwaraeliya,LK-D71-NUWARA-ELIYA,own_scheme,"District of 1971, before the new districts of 1978 and 1984. Rough present-day match, not used to join: LK23."
+admin-1971,Nuwara-Eliya,LK-D71-NUWARA-ELIYA,own_scheme,"District of 1971, before the new districts of 1978 and 1984. Rough present-day match, not used to join: LK23."
+admin-1971,Galle,LK-D71-GALLE,own_scheme,"District of 1971, before the new districts of 1978 and 1984. Rough present-day match, not used to join: LK31."
+admin-1971,Matara,LK-D71-MATARA,own_scheme,"District of 1971, before the new districts of 1978 and 1984. Rough present-day match, not used to join: LK32."
+admin-1971,Hambantota,LK-D71-HAMBANTOTA,own_scheme,"District of 1971, before the new districts of 1978 and 1984. Rough present-day match, not used to join: LK33."
+admin-1971,H'tota,LK-D71-HAMBANTOTA,own_scheme,"District of 1971, before the new districts of 1978 and 1984. Rough present-day match, not used to join: LK33."
+admin-1971,Jaffna,LK-D71-JAFFNA,own_scheme,"District of 1971, before the new districts of 1978 and 1984. Rough present-day match, not used to join: LK41;LK45."
+admin-1971,Mannar,LK-D71-MANNAR,own_scheme,"District of 1971, before the new districts of 1978 and 1984. Rough present-day match, not used to join: LK42."
+admin-1971,Vavuniya,LK-D71-VAVUNIYA,own_scheme,"District of 1971, before the new districts of 1978 and 1984. Rough present-day match, not used to join: LK43;LK44."
+admin-1971,Batticaloa,LK-D71-BATTICALOA,own_scheme,"District of 1971, before the new districts of 1978 and 1984. Rough present-day match, not used to join: LK51."
+admin-1971,Amparai,LK-D71-AMPARA,own_scheme,"District of 1971, before the new districts of 1978 and 1984. Rough present-day match, not used to join: LK52."
+admin-1971,Ampara,LK-D71-AMPARA,own_scheme,"District of 1971, before the new districts of 1978 and 1984. Rough present-day match, not used to join: LK52."
+admin-1971,Trincomalee,LK-D71-TRINCOMALEE,own_scheme,"District of 1971, before the new districts of 1978 and 1984. Rough present-day match, not used to join: LK53."
+admin-1971,Kurunegala,LK-D71-KURUNEGALA,own_scheme,"District of 1971, before the new districts of 1978 and 1984. Rough present-day match, not used to join: LK61."
+admin-1971,Puttalam,LK-D71-PUTTALAM,own_scheme,"District of 1971, before the new districts of 1978 and 1984. Rough present-day match, not used to join: LK62."
+admin-1971,Anuradhapura,LK-D71-ANURADHAPURA,own_scheme,"District of 1971, before the new districts of 1978 and 1984. Rough present-day match, not used to join: LK71."
+admin-1971,Polonnaruwa,LK-D71-POLONNARUWA,own_scheme,"District of 1971, before the new districts of 1978 and 1984. Rough present-day match, not used to join: LK72."
+admin-1971,Badulla,LK-D71-BADULLA,own_scheme,"District of 1971, before the new districts of 1978 and 1984. Rough present-day match, not used to join: LK81."
+admin-1971,Moneragala,LK-D71-MONERAGALA,own_scheme,"District of 1971, before the new districts of 1978 and 1984. Rough present-day match, not used to join: LK82."
+admin-1971,Monaragala,LK-D71-MONERAGALA,own_scheme,"District of 1971, before the new districts of 1978 and 1984. Rough present-day match, not used to join: LK82."
+admin-1971,Ratnapura,LK-D71-RATNAPURA,own_scheme,"District of 1971, before the new districts of 1978 and 1984. Rough present-day match, not used to join: LK91."
+admin-1971,Kegalle,LK-D71-KEGALLE,own_scheme,"District of 1971, before the new districts of 1978 and 1984. Rough present-day match, not used to join: LK92."
+admin-1971,Kegalla,LK-D71-KEGALLE,own_scheme,"District of 1971, before the new districts of 1978 and 1984. Rough present-day match, not used to join: LK92."
+admin-1971,Sri Lanka,LK,exact_name,The whole country.
+admin-1971,Sri Lanka(All Districts),LK,exact_name,The whole country.
+admin-1971,Sri - Lanka,LK,exact_name,The whole country.

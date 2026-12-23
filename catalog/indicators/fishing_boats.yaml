@@ -1,0 +1,19 @@
+id: fishing_boats
+name: "Sea-fishing boats in use"
+short_name: "Sea-fishing boats in use"
+topic: [fisheries]
+measure_type: count
+unit: boats
+universe: fishing_boats
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Boats in use for sea fishing, by type. Estimated from fisheries inspectors' monthly reports and
+  log books.
+source_definition_ref: "fisheries-statistics (catalog/datasets/fisheries-statistics.yaml)"
+methodology_notes: docs/methods/sector-tables.md

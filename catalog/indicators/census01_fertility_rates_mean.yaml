@@ -1,0 +1,19 @@
+id: census01_fertility_rates_mean
+name: "Children born per married woman, 2001"
+short_name: "Children born per married woman, 2001"
+topic: [population]
+measure_type: mean
+unit: children per woman
+universe: population
+numerator: null
+denominator: null
+aggregation: none
+higher_is: neutral
+distribution: downloads_only
+decimals: 2
+sensitivity: public
+definition: >
+  Children born per married woman, 2001 census. 18 districts only; the other seven were not fully
+  counted.
+source_definition_ref: "census-2001-district-tables (catalog/datasets/census-2001-district-tables.yaml)"
+methodology_notes: docs/methods/sector-tables.md

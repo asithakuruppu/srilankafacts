@@ -1,0 +1,34 @@
+id: port-activity
+source: imf-portwatch
+title: Daily ship calls and estimated cargo at four ports, 2019 to 2026
+landing_page: https://data.humdata.org/dataset/sri-lanka-daily-port-activity-data-and-shipment-estimates
+pipeline_module: slf.sector_tables
+schedule: manual
+geography_scheme: admin
+geography_vintage: cod-ab-v03
+reference_period: null
+rights:
+  status: unclear
+  licence: null
+  commercial_reuse: unknown
+  attribution: UN Global Platform; IMF PortWatch
+  evidence:
+  - https://www.imf.org/en/about/copyright-and-terms (named by HDX; refused our request 2026-12-23)
+  last_reviewed: '2026-12-24'
+spatial:
+  support: area
+  scheme: admin
+  level: country
+  vintage: cod-ab-v03
+  coverage: LK
+  measured_in: null
+  positional_accuracy: null
+  crs_source: null
+  resolution: null
+  information_unit: null
+  information_count: null
+  derived_by: null
+indicators: []
+cross_checks: []
+status: active
+notes: 'Kept as tables by port, not as values of a place. Private; no publication decision. Method: docs/methods/sector-tables.md.'

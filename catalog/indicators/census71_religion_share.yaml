@@ -1,0 +1,18 @@
+id: census71_religion_share
+name: "Religions, 1971"
+short_name: "Religions, 1971"
+topic: [population]
+measure_type: ratio
+unit: percent
+universe: population
+numerator: null
+denominator: null
+aggregation: none
+higher_is: neutral
+distribution: downloads_only
+decimals: 1
+sensitivity: public
+definition: >
+  Share of the district's people of each religion, 1971 census.
+source_definition_ref: "census-1971-district-tables (catalog/datasets/census-1971-district-tables.yaml)"
+methodology_notes: docs/methods/sector-tables.md

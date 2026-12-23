@@ -43,7 +43,7 @@ from slf.new_sources import SPECS as NEW_SPECS
 from slf.official_series_files import HANDBOOKS, handbook_tables
 from slf.research_layers import METRIC, Context, Out, _spec, _year, qa
 from slf.spatial.build import Emitter, Held, Hierarchy, Layer, check_frame, load_zones
-from slf.spatial.layers import indicator_yaml
+from slf.spatial.layers import IndicatorSpec, indicator_yaml
 
 METHOD = "docs/methods/official-series.md"
 MATCHES = ("geographies", "name-matches", "official-series.csv")
@@ -99,12 +99,13 @@ def districts(catalog: Path) -> dict[str, str]:
 
 def emit(
     layer: Layer, indicator: str, values: Values, locator: str,
-    breakdown: dict[str, str] | None = None, vintage: str | None = None, **kw: Any,
+    breakdown: dict[str, str] | None = None, vintage: str | None = None,
+    specs: dict[str, IndicatorSpec] | None = None, **kw: Any,
 ) -> list[pd.DataFrame]:  # fmt: skip
     frames = []
     for period, by_place in sorted(values.items()):
         ids = sorted(by_place)
-        out = Emitter(Hierarchy(ids, {}, {}), specs=ALL_SPECS)
+        out = Emitter(Hierarchy(ids, {}, {}), specs=specs or ALL_SPECS)
         when = _season(period) if period.endswith(("maha", "yala")) else _year(period)
         out.add(
             layer, indicator, np.array([by_place[g] for g in ids], dtype=float),

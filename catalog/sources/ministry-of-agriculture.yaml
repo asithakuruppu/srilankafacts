@@ -1,0 +1,15 @@
+id: ministry-of-agriculture
+name: Ministry of Agriculture, Sri Lanka
+publisher_type: government
+homepage: https://agrimin.gov.lk
+contact: null
+access_classes:
+- download_table
+rights:
+  status: unclear
+  licence: null
+  commercial_reuse: unknown
+  attribution: null
+  evidence: []
+  last_reviewed: '2026-12-24'
+notes: 'Rights are recorded per dataset. Memo: docs/research/rights/sector-tables.md.'

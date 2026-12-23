@@ -1,0 +1,19 @@
+id: census71_net_migration
+name: "Net migration between censuses"
+short_name: "Net migration between censuses"
+topic: [population]
+measure_type: count
+unit: persons
+universe: population
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  People gained or lost by migration since the census before (1946 to 1953, 1953 to 1963, 1963 to
+  1971), in the districts of 1971. Worked out by the census office from births, deaths and counts.
+source_definition_ref: "census-1971-district-tables (catalog/datasets/census-1971-district-tables.yaml)"
+methodology_notes: docs/methods/sector-tables.md

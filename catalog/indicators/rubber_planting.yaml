@@ -1,0 +1,19 @@
+id: rubber_planting
+name: "Rubber planted by smallholders"
+short_name: "Rubber planted by smallholders"
+topic: [agriculture]
+measure_type: count
+unit: hectares
+universe: rubber_smallholdings
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: neutral
+distribution: downloads_only
+decimals: 2
+sensitivity: public
+definition: >
+  Rubber smallholders' land planted in the year under licence, as replanting or new planting.
+  Plantation companies are not included.
+source_definition_ref: "rubber-planting (catalog/datasets/rubber-planting.yaml)"
+methodology_notes: docs/methods/sector-tables.md

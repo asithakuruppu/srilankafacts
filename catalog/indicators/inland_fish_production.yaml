@@ -1,0 +1,18 @@
+id: inland_fish_production
+name: "Inland and farmed fish production"
+short_name: "Inland and farmed fish production"
+topic: [fisheries]
+measure_type: count
+unit: tonnes
+universe: fish_production
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Fish from tanks, rivers and farms. An estimate by the aquaculture authority's field staff.
+source_definition_ref: "fisheries-statistics (catalog/datasets/fisheries-statistics.yaml)"
+methodology_notes: docs/methods/sector-tables.md

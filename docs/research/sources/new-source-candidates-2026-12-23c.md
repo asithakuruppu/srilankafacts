@@ -1,6 +1,6 @@
 # Fisheries, tea, landmines, older censuses and others (third scan of 2026-12-23)
 
-Sources this project does not use yet, found after the [second scan](new-source-candidates-2026-12-23b.md) was ingested. **Nothing here has been ingested.**
+Sources this project does not use yet, found after the [second scan](new-source-candidates-2026-12-23b.md) was ingested. **Ingested on 2026-12-24 as private data**, except the irrigation schemes; see [the method note](../../methods/sector-tables.md).
 
 **Legend:** ✅ read or tested by me today · 🟡 stated by the source or a search result, not checked · ❌ not found or failed · ❓ assumption or open question.
 

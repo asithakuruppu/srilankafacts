@@ -1,0 +1,18 @@
+id: inland_fishers
+name: "People who fish inland or farm fish"
+short_name: "People who fish inland or farm fish"
+topic: [fisheries]
+measure_type: count
+unit: persons
+universe: fishers
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  People active in inland fishing and in fish or shrimp farming, by sector and sex.
+source_definition_ref: "fisheries-statistics (catalog/datasets/fisheries-statistics.yaml)"
+methodology_notes: docs/methods/sector-tables.md

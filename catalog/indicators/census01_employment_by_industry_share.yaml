@@ -1,0 +1,19 @@
+id: census01_employment_by_industry_share
+name: "Workers by industry, 2001 (share)"
+short_name: "Workers by industry, 2001 (share)"
+topic: [labour]
+measure_type: ratio
+unit: percent
+universe: employed_population
+numerator: null
+denominator: null
+aggregation: none
+higher_is: neutral
+distribution: downloads_only
+decimals: 1
+sensitivity: public
+definition: >
+  Workers by industry: percentages as printed, 2001 census. 18 districts only; the other seven
+  were not fully counted.
+source_definition_ref: "census-2001-district-tables (catalog/datasets/census-2001-district-tables.yaml)"
+methodology_notes: docs/methods/sector-tables.md

@@ -1,0 +1,18 @@
+id: fish_production
+name: "Fish production"
+short_name: "Fish production"
+topic: [fisheries]
+measure_type: count
+unit: tonnes
+universe: fish_production
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Fish landed or farmed in the district, sea and inland together. An estimate.
+source_definition_ref: "fisheries-statistics (catalog/datasets/fisheries-statistics.yaml)"
+methodology_notes: docs/methods/sector-tables.md

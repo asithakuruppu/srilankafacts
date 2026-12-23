@@ -1,0 +1,79 @@
+id: census-2001-district-tables
+source: dcs
+title: 'Census 2001: housing, people, work and schooling, 18 districts'
+landing_page: https://www.statistics.gov.lk/Population/StaticalInformation/CPH2001
+pipeline_module: slf.sector_tables
+schedule: manual
+geography_scheme: admin
+geography_vintage: cod-ab-v03
+reference_period: null
+rights:
+  status: unclear
+  licence: null
+  commercial_reuse: unknown
+  attribution: Department of Census and Statistics
+  evidence: []
+  last_reviewed: '2026-12-24'
+spatial:
+  support: area
+  scheme: admin
+  level: district
+  vintage: cod-ab-v03
+  coverage: LK
+  measured_in: null
+  positional_accuracy: null
+  crs_source: null
+  resolution: null
+  information_unit: null
+  information_count: null
+  derived_by: null
+indicators:
+- census01_agricultural_occupations
+- census01_agricultural_occupations_share
+- census01_construction_materials
+- census01_cooking_fuel
+- census01_dependency_ratios
+- census01_disability_prevalence
+- census01_district_age_distribution
+- census01_economically_not_active
+- census01_economically_not_active_share
+- census01_educational_attainment
+- census01_educational_attainment_share
+- census01_educational_enrollment
+- census01_educational_enrollment_share
+- census01_electricity_access
+- census01_employment_by_industry
+- census01_employment_by_industry_share
+- census01_employment_sectors
+- census01_employment_status
+- census01_employment_status_share
+- census01_ethnicity
+- census01_fertility_rates_mean
+- census01_household_structure
+- census01_housing_tenure
+- census01_housing_types
+- census01_housing_units
+- census01_informal_housing
+- census01_laborforce_participation
+- census01_laborforce_participation_share
+- census01_literacy_rates_share
+- census01_marital_status
+- census01_migration_patterns
+- census01_non_agricultural_employment
+- census01_non_agricultural_employment_share
+- census01_occupations
+- census01_occupations_share
+- census01_population_overview
+- census01_religion
+- census01_room_count_mean
+- census01_school_attendance_share
+- census01_school_not_attending_share
+- census01_sectoral_distribution
+- census01_speaking_capacity_share
+- census01_toilets
+- census01_unemployment_education_share
+- census01_water_access
+cross_checks: []
+status: active
+notes: '18 districts; seven were not fully counted. The printed total is not Sri Lanka and is not stored
+  as such. Private; no publication decision. Method: docs/methods/sector-tables.md.'

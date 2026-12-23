@@ -1,0 +1,18 @@
+id: marine_fishing_households
+name: "Sea-fishing households"
+short_name: "Sea-fishing households"
+topic: [fisheries]
+measure_type: count
+unit: households
+universe: fishing_households
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Households that live from sea fishing, estimated from fisheries inspectors' yearly reports.
+source_definition_ref: "fisheries-statistics (catalog/datasets/fisheries-statistics.yaml)"
+methodology_notes: docs/methods/sector-tables.md

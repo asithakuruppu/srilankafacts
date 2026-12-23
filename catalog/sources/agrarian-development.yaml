@@ -1,0 +1,15 @@
+id: agrarian-development
+name: ArcGIS account that appears to be the Department of Agrarian Development
+publisher_type: government
+homepage: https://services-ap1.arcgis.com/1ZCLYVuEleuUE9sH/arcgis/rest/services
+contact: null
+access_classes:
+- download_table
+rights:
+  status: unclear
+  licence: null
+  commercial_reuse: unknown
+  attribution: null
+  evidence: []
+  last_reviewed: '2026-12-24'
+notes: 'Rights are recorded per dataset. Memo: docs/research/rights/sector-tables.md.'

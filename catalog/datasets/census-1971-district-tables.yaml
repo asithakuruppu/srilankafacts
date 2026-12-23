@@ -1,0 +1,42 @@
+id: census-1971-district-tables
+source: dcs
+title: 'Census 1971, General Report: tables by district, 1946 to 1971'
+landing_page: https://github.com/nuuuwan/lk_census_1971
+pipeline_module: slf.sector_tables
+schedule: manual
+geography_scheme: admin-1971
+geography_vintage: districts-1971
+reference_period: null
+rights:
+  status: unclear
+  licence: null
+  commercial_reuse: unknown
+  attribution: Department of Census and Statistics
+  evidence: []
+  last_reviewed: '2026-12-24'
+spatial:
+  support: area
+  scheme: admin-1971
+  level: district
+  vintage: districts-1971
+  coverage: LK
+  measured_in: null
+  positional_accuracy: null
+  crs_source: null
+  resolution: null
+  information_unit: null
+  information_count: null
+  derived_by: null
+indicators:
+- census71_ethnicity_share
+- census71_lifetime_migrants
+- census71_literacy_rate
+- census71_net_migration
+- census71_population
+- census71_religion_share
+- census71_school_attendance
+- census71_urban_population
+cross_checks: []
+status: active
+notes: 'Read from scans by an AI model in the community copy and compared with the page images by an AI
+  agent. Districts of 1971 with their own ids. Private; no publication decision. Method: docs/methods/sector-tables.md.'

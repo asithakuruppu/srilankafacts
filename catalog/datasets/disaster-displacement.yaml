@@ -1,0 +1,36 @@
+id: disaster-displacement
+source: idmc
+title: People displaced by disasters 2008 to 2025, and still displaced by conflict
+landing_page: https://data.humdata.org/dataset/idmc-idp-data-lka
+pipeline_module: slf.sector_tables
+schedule: manual
+geography_scheme: admin
+geography_vintage: cod-ab-v03
+reference_period: null
+rights:
+  status: open
+  licence: CC BY-IGO
+  commercial_reuse: 'yes'
+  attribution: Internal Displacement Monitoring Centre
+  evidence:
+  - https://data.humdata.org/dataset/idmc-idp-data-lka (licence field, read 2026-12-23)
+  last_reviewed: '2026-12-24'
+spatial:
+  support: area
+  scheme: admin
+  level: country
+  vintage: cod-ab-v03
+  coverage: LK
+  measured_in: null
+  positional_accuracy: null
+  crs_source: null
+  resolution: null
+  information_unit: null
+  information_count: null
+  derived_by: null
+indicators:
+- conflict_displaced_people
+- disaster_displacements
+cross_checks: []
+status: active
+notes: 'National only. Movements, not people. Private; no publication decision. Method: docs/methods/sector-tables.md.'

@@ -1,0 +1,42 @@
+id: fisheries-statistics
+source: mof-fisheries
+title: Fishers, boats, households and fish production by district, 1972 to 2024 (nine editions)
+landing_page: https://www.fisheries.gov.lk/web/index.php/en/statistics/annual-statistics-reports
+pipeline_module: slf.sector_tables
+schedule: manual
+geography_scheme: fisheries
+geography_vintage: fisheries-2024
+reference_period: null
+rights:
+  status: unclear
+  licence: null
+  commercial_reuse: unknown
+  attribution: Statistics Unit, Ministry of Fisheries, Aquatic and Ocean Resources
+  evidence: []
+  last_reviewed: '2026-12-24'
+spatial:
+  support: area
+  scheme: fisheries
+  level: district
+  vintage: fisheries-2024
+  coverage: LK
+  measured_in: null
+  positional_accuracy: null
+  crs_source: null
+  resolution: null
+  information_unit: null
+  information_count: null
+  derived_by: null
+indicators:
+- fish_production
+- fishing_boats
+- inland_fish_production
+- inland_fishers
+- inland_fishing_boats
+- marine_fish_catch
+- marine_fishers
+- marine_fishing_households
+cross_checks: []
+status: active
+notes: 'Sea tables use the 15 fishing districts, inland tables the 25 districts. Read from a community
+  copy at a fixed commit. Private; no publication decision. Method: docs/methods/sector-tables.md.'

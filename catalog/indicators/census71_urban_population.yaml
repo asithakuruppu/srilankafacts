@@ -1,0 +1,18 @@
+id: census71_urban_population
+name: "Urban population, 1971"
+short_name: "Urban population, 1971"
+topic: [population]
+measure_type: count
+unit: persons
+universe: population
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  People in municipal, urban and town council areas, in the districts of 1971.
+source_definition_ref: "census-1971-district-tables (catalog/datasets/census-1971-district-tables.yaml)"
+methodology_notes: docs/methods/sector-tables.md

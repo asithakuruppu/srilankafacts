@@ -1,0 +1,19 @@
+id: mine_contaminated_area
+name: "Area still marked as mined or suspected"
+short_name: "Area still marked as mined or suspected"
+topic: [hazard]
+measure_type: count
+unit: square metres
+universe: land_area_measured
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: worse
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Area the National Mine Action Centre lists as confirmed or suspected to hold mines or
+  explosives. Preliminary. A place that is not listed must not be read as safe.
+source_definition_ref: "mine-contamination (catalog/datasets/mine-contamination.yaml)"
+methodology_notes: docs/methods/sector-tables.md

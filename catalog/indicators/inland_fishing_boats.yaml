@@ -1,0 +1,18 @@
+id: inland_fishing_boats
+name: "Inland fishing boats"
+short_name: "Inland fishing boats"
+topic: [fisheries]
+measure_type: count
+unit: boats
+universe: fishing_boats
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Canoes, rafts and similar craft used to fish in tanks, rivers and lagoons.
+source_definition_ref: "fisheries-statistics (catalog/datasets/fisheries-statistics.yaml)"
+methodology_notes: docs/methods/sector-tables.md

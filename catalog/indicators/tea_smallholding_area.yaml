@@ -1,0 +1,19 @@
+id: tea_smallholding_area
+name: "Tea smallholding area"
+short_name: "Tea smallholding area"
+topic: [agriculture]
+measure_type: count
+unit: hectares
+universe: tea_smallholdings
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Tea land in holdings of less than 10 acres. The 2005 figure is a census and the 2024 figure an
+  updated land register, so the difference is not a trend.
+source_definition_ref: "tea-smallholdings (catalog/datasets/tea-smallholdings.yaml)"
+methodology_notes: docs/methods/sector-tables.md

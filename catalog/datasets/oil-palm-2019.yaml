@@ -1,0 +1,36 @@
+id: oil-palm-2019
+source: zenodo
+title: Oil palm seen by satellite, 2019
+landing_page: https://zenodo.org/records/4473715
+pipeline_module: slf.sector_tables
+schedule: manual
+geography_scheme: admin
+geography_vintage: cod-ab-v03
+reference_period: null
+rights:
+  status: open
+  licence: CC BY 4.0
+  commercial_reuse: 'yes'
+  attribution: Descals and others, 2021
+  evidence:
+  - https://zenodo.org/records/4473715 (licence field, read 2026-12-24)
+  last_reviewed: '2026-12-24'
+spatial:
+  support: area
+  scheme: admin
+  level: gn
+  vintage: cod-ab-v03
+  coverage: LK
+  measured_in: null
+  positional_accuracy: null
+  crs_source: null
+  resolution: 10 m
+  information_unit: null
+  information_count: null
+  derived_by: null
+indicators:
+- oil_palm_area
+cross_checks: []
+status: active
+notes: 'Do not use by district: much of the area lies in coconut districts, so coconut was probably mistaken
+  for oil palm. Private; no publication decision. Method: docs/methods/sector-tables.md.'

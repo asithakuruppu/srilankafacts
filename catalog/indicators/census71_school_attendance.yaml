@@ -1,0 +1,18 @@
+id: census71_school_attendance
+name: "Children aged 6 to 14 at school, 1971"
+short_name: "Children aged 6 to 14 at school, 1971"
+topic: [education]
+measure_type: ratio
+unit: percent
+universe: children_6_14
+numerator: null
+denominator: null
+aggregation: none
+higher_is: neutral
+distribution: downloads_only
+decimals: 1
+sensitivity: public
+definition: >
+  Share of children aged 6 to 14 attending school, 1971 census.
+source_definition_ref: "census-1971-district-tables (catalog/datasets/census-1971-district-tables.yaml)"
+methodology_notes: docs/methods/sector-tables.md

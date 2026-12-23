@@ -89,6 +89,28 @@ schemes:
     notes: >
       72 names from the CEB sales books 2016 to 2024. No boundaries held; areas were redrawn in
       2021. Never joined to divisions of the same name (Rule 5).
+  - id: admin-1971
+    name: Districts of 1971
+    authority: Department of Census and Statistics
+    id_prefix: LK-D71-
+    levels:
+      - {level: 0, id: district, name: District of 1971}
+    nests_in_admin: unknown
+    stage: "3+"
+    notes: >
+      22 names from the General Report of the 1971 census. No boundaries held. Gampaha, Mullaitivu and
+      Kilinochchi did not exist. Never joined to today's districts of the same name (Rule 5).
+  - id: agrarian
+    name: Agrarian service areas
+    authority: Department of Agrarian Development (assumed, not confirmed)
+    id_prefix: LK-ASC-
+    levels:
+      - {level: 0, id: service_area, name: Agrarian service area}
+    nests_in_admin: unknown
+    stage: "3+"
+    notes: >
+      565 areas from an ArcGIS layer whose owner and terms are unknown. Provisional ids from the
+      layer's row number. Private; no relation file is published.
   - id: grid
     name: H3 hexagonal cells (derived)
     authority: null

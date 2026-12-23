@@ -1,0 +1,36 @@
+id: crop-plan-2026
+source: ministry-of-agriculture
+title: Paddy targets by district, Maha 2025/26 and Yala 2026
+landing_page: https://agrimin.gov.lk
+pipeline_module: slf.sector_tables
+schedule: manual
+geography_scheme: admin
+geography_vintage: cod-ab-v03
+reference_period: null
+rights:
+  status: unclear
+  licence: null
+  commercial_reuse: unknown
+  attribution: Ministry of Agriculture
+  evidence: []
+  last_reviewed: '2026-12-24'
+spatial:
+  support: area
+  scheme: admin
+  level: district
+  vintage: cod-ab-v03
+  coverage: LK
+  measured_in: null
+  positional_accuracy: null
+  crs_source: null
+  resolution: null
+  information_unit: null
+  information_count: null
+  derived_by: null
+indicators:
+- paddy_target_extent
+- paddy_target_production
+cross_checks: []
+status: active
+notes: 'Targets, not harvests. Vegetable, fruit and field crop targets are held, not built. Private; no
+  publication decision. Method: docs/methods/sector-tables.md.'

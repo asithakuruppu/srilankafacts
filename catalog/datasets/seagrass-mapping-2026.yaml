@@ -1,0 +1,35 @@
+id: seagrass-mapping-2026
+source: jncc
+title: Seagrass area of Sri Lanka, 2020 to 2025 images
+landing_page: https://data.jncc.gov.uk/data/ec03c9e2-08b0-4865-982c-28fb3703fea1/ocpp-sri-lanka-seagrass-mapping-2026.pdf
+pipeline_module: slf.sector_tables
+schedule: manual
+geography_scheme: admin
+geography_vintage: cod-ab-v03
+reference_period: null
+rights:
+  status: open
+  licence: OGL v3.0
+  commercial_reuse: 'yes'
+  attribution: JNCC, Ocean Country Partnership Programme
+  evidence:
+  - The report states Open Government Licence v3.0 (read 2026-12-23)
+  last_reviewed: '2026-12-24'
+spatial:
+  support: area
+  scheme: admin
+  level: country
+  vintage: cod-ab-v03
+  coverage: LK
+  measured_in: null
+  positional_accuracy: null
+  crs_source: null
+  resolution: null
+  information_unit: null
+  information_count: null
+  derived_by: null
+indicators:
+- seagrass_area
+cross_checks: []
+status: active
+notes: 'One national figure; the map file was not found. Private; no publication decision. Method: docs/methods/sector-tables.md.'

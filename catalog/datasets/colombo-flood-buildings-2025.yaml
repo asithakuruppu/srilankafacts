@@ -1,0 +1,37 @@
+id: colombo-flood-buildings-2025
+source: microsoft-ai-for-good
+title: Buildings marked as affected by flooding around Colombo, 30 November 2025 (AI)
+landing_page: https://data.humdata.org/dataset/sri-lanka-floods-building-damage-assessment-in-colombo
+pipeline_module: slf.sector_tables
+schedule: manual
+geography_scheme: admin
+geography_vintage: cod-ab-v03
+reference_period: null
+rights:
+  status: open
+  licence: CC BY
+  commercial_reuse: 'yes'
+  attribution: Microsoft AI for Good Lab; image by Planet
+  evidence:
+  - https://data.humdata.org/dataset/sri-lanka-floods-building-damage-assessment-in-colombo (licence field,
+    read 2026-12-23)
+  last_reviewed: '2026-12-24'
+spatial:
+  support: area
+  scheme: admin
+  level: gn
+  vintage: cod-ab-v03
+  coverage: LK
+  measured_in: null
+  positional_accuracy: null
+  crs_source: null
+  resolution: null
+  information_unit: null
+  information_count: null
+  derived_by: null
+indicators:
+- flood_marked_buildings
+cross_checks: []
+status: active
+notes: 'AI prediction. Totals for areas only; never show a single building (rule 11). Private; no publication
+  decision. Method: docs/methods/sector-tables.md.'

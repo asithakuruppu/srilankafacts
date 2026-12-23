@@ -1,0 +1,19 @@
+id: mine_area_released
+name: "Area released by mine clearance"
+short_name: "Area released by mine clearance"
+topic: [hazard]
+measure_type: count
+unit: square metres
+universe: land_area_measured
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Land released since clearance began, by clearance, survey or cancellation. Not a guarantee that
+  a place is safe.
+source_definition_ref: "mine-contamination (catalog/datasets/mine-contamination.yaml)"
+methodology_notes: docs/methods/sector-tables.md
