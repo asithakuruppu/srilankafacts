@@ -80,7 +80,7 @@ Smaller items: [IOM displacement data](https://data.humdata.org/dataset/lka-iom-
 
 - Mapped landslides (areas that actually slid) ❌. Only warnings and news counts.
 - Elephant deaths or conflict by district ❌, except inside papers.
-- Vehicles **in use** by district ❌. Road accidents by district ❌: the police [2025 summary](https://police.lk/wp-content/uploads/2026/03/Summary-Report-on-Road-Traffic-Accidents-New-2-2.pdf) gives national totals on its first page ✅.
+- Vehicles **in use** by district ❌. Road accidents by district ❌ (**corrected the same day:** the DCS handbooks have accidents by district and vehicle licences by DS division, see the [second scan](new-source-candidates-2026-12-23b.md)): the police [2025 summary](https://police.lk/wp-content/uploads/2026/03/Summary-Report-on-Road-Traffic-Accidents-New-2-2.pdf) gives national totals on its first page ✅.
 - Revenue for each local council ❌.
 - Open house or rent prices ❌. Listing sites have them, but we should not scrape those.
 - Useful earthquakes: USGS returned none for the box around the island ✅.
