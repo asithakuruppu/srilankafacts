@@ -1,0 +1,36 @@
+id: tea-smallholdings
+source: tshda
+title: Tea smallholders and their land by district, 2005 and 2024
+landing_page: https://www.parliament.lk/uploads/businessdocs/english/23804_english_2026-06-25.pdf
+pipeline_module: slf.sector_tables
+schedule: manual
+geography_scheme: admin
+geography_vintage: cod-ab-v03
+reference_period: null
+rights:
+  status: unclear
+  licence: null
+  commercial_reuse: unknown
+  attribution: Tea Small Holdings Development Authority
+  evidence: []
+  last_reviewed: '2026-12-24'
+spatial:
+  support: area
+  scheme: admin
+  level: district
+  vintage: cod-ab-v03
+  coverage: LK
+  measured_in: null
+  positional_accuracy: null
+  crs_source: null
+  resolution: null
+  information_unit: null
+  information_count: null
+  derived_by: null
+indicators:
+- tea_smallholders
+- tea_smallholding_area
+cross_checks: []
+status: active
+notes: '2005 is a census and 2024 a register, so never a trend. Private; no publication decision. Method:
+  docs/methods/sector-tables.md.'

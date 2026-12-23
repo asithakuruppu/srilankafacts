@@ -1,0 +1,19 @@
+id: disaster_displacements
+name: "People displaced by disasters"
+short_name: "People displaced by disasters"
+topic: [hazard]
+measure_type: count
+unit: displacements
+universe: displacements
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: worse
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Movements forced by disasters in the year, by hazard, counted by IDMC. A person displaced twice
+  counts twice. Recording has improved, so recent years hold more small events.
+source_definition_ref: "disaster-displacement (catalog/datasets/disaster-displacement.yaml)"
+methodology_notes: docs/methods/sector-tables.md

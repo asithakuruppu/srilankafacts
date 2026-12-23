@@ -1,0 +1,18 @@
+id: census71_literacy_rate
+name: "Literacy, 1963 and 1971"
+short_name: "Literacy, 1963 and 1971"
+topic: [education]
+measure_type: ratio
+unit: percent
+universe: population_10_plus
+numerator: null
+denominator: null
+aggregation: none
+higher_is: neutral
+distribution: downloads_only
+decimals: 1
+sensitivity: public
+definition: >
+  Share of people aged 10 and over who could read and write, censuses of 1963 and 1971.
+source_definition_ref: "census-1971-district-tables (catalog/datasets/census-1971-district-tables.yaml)"
+methodology_notes: docs/methods/sector-tables.md

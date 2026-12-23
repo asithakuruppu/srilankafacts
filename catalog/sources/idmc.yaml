@@ -1,0 +1,15 @@
+id: idmc
+name: Internal Displacement Monitoring Centre
+publisher_type: civil_society
+homepage: https://www.internal-displacement.org
+contact: null
+access_classes:
+- download_table
+rights:
+  status: unclear
+  licence: null
+  commercial_reuse: unknown
+  attribution: null
+  evidence: []
+  last_reviewed: '2026-12-24'
+notes: 'Rights are recorded per dataset. Memo: docs/research/rights/sector-tables.md.'

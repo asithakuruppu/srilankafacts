@@ -1,0 +1,19 @@
+id: census01_economically_not_active
+name: "People not in the labour force, 2001"
+short_name: "People not in the labour force, 2001"
+topic: [labour]
+measure_type: count
+unit: persons
+universe: employed_population
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  People not in the labour force: numbers, 2001 census. 18 districts only; the other seven were
+  not fully counted.
+source_definition_ref: "census-2001-district-tables (catalog/datasets/census-2001-district-tables.yaml)"
+methodology_notes: docs/methods/sector-tables.md

@@ -1,0 +1,18 @@
+id: estates
+name: "Estates"
+short_name: "Estates"
+topic: [agriculture]
+measure_type: count
+unit: estates
+universe: estates
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Farm holdings of 20 acres or more in the 2002 agriculture census.
+source_definition_ref: "agriculture-census-2002 (catalog/datasets/agriculture-census-2002.yaml)"
+methodology_notes: docs/methods/sector-tables.md

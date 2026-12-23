@@ -1,0 +1,19 @@
+id: census01_disability_prevalence
+name: "Disabled people by type, 2001"
+short_name: "Disabled people by type, 2001"
+topic: [population]
+measure_type: count
+unit: persons
+universe: population
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Disabled people by type: numbers, 2001 census. 18 districts only; the other seven were not fully
+  counted.
+source_definition_ref: "census-2001-district-tables (catalog/datasets/census-2001-district-tables.yaml)"
+methodology_notes: docs/methods/sector-tables.md

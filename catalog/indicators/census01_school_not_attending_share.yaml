@@ -1,0 +1,19 @@
+id: census01_school_not_attending_share
+name: "Children aged 6 to 14 not at school, 2001 (share)"
+short_name: "Children aged 6 to 14 not at school, 2001 (share)"
+topic: [education]
+measure_type: ratio
+unit: percent
+universe: population
+numerator: null
+denominator: null
+aggregation: none
+higher_is: neutral
+distribution: downloads_only
+decimals: 1
+sensitivity: public
+definition: >
+  Children aged 6 to 14 not at school: percentages as printed, 2001 census. 18 districts only; the
+  other seven were not fully counted.
+source_definition_ref: "census-2001-district-tables (catalog/datasets/census-2001-district-tables.yaml)"
+methodology_notes: docs/methods/sector-tables.md

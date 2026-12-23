@@ -1,0 +1,41 @@
+id: agriculture-census-2002
+source: dcs
+title: 'Census of Agriculture 2002: estates and very small holdings by district'
+landing_page: https://www.statistics.gov.lk/Agriculture/StaticalInformation/AgriculturalCensus2002/EstateSector
+pipeline_module: slf.sector_tables
+schedule: manual
+geography_scheme: admin
+geography_vintage: cod-ab-v03
+reference_period: null
+rights:
+  status: unclear
+  licence: null
+  commercial_reuse: unknown
+  attribution: Department of Census and Statistics
+  evidence: []
+  last_reviewed: '2026-12-24'
+spatial:
+  support: area
+  scheme: admin
+  level: district
+  vintage: cod-ab-v03
+  coverage: LK
+  measured_in: null
+  positional_accuracy: null
+  crs_source: null
+  resolution: null
+  information_unit: null
+  information_count: null
+  derived_by: null
+indicators:
+- estate_crop_area
+- estate_land
+- estate_livestock
+- estates
+- home_garden_livestock
+- home_garden_plants
+- home_gardens
+cross_checks: []
+status: active
+notes: 'The main smallholding tables are not online, so the parts must not be added up. Areas in acres.
+  Private; no publication decision. Method: docs/methods/sector-tables.md.'

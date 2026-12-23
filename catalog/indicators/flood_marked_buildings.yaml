@@ -1,0 +1,19 @@
+id: flood_marked_buildings
+name: "Buildings marked as affected by the 2025 flood (AI)"
+short_name: "Buildings marked as affected by the 2025 flood (AI)"
+topic: [hazard]
+measure_type: count
+unit: buildings
+universe: mapped_features
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: worse
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Buildings a Microsoft model marked as affected, on a satellite image of the Colombo area of 30
+  November 2025, and all buildings it looked at. Not checked on the ground.
+source_definition_ref: "colombo-flood-buildings-2025 (catalog/datasets/colombo-flood-buildings-2025.yaml)"
+methodology_notes: docs/methods/sector-tables.md

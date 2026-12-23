@@ -1,0 +1,19 @@
+id: conflict_displaced_people
+name: "People still displaced by conflict"
+short_name: "People still displaced by conflict"
+topic: [population]
+measure_type: count
+unit: persons
+universe: displaced_people
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: worse
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  People still internally displaced by conflict and violence at the end of the year, as estimated
+  by IDMC.
+source_definition_ref: "disaster-displacement (catalog/datasets/disaster-displacement.yaml)"
+methodology_notes: docs/methods/sector-tables.md

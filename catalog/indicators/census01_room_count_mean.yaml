@@ -1,0 +1,18 @@
+id: census01_room_count_mean
+name: "Rooms per home, 2001"
+short_name: "Rooms per home, 2001"
+topic: [housing]
+measure_type: mean
+unit: rooms per home
+universe: occupied_housing_units
+numerator: null
+denominator: null
+aggregation: none
+higher_is: neutral
+distribution: downloads_only
+decimals: 2
+sensitivity: public
+definition: >
+  Rooms per home, 2001 census. 18 districts only; the other seven were not fully counted.
+source_definition_ref: "census-2001-district-tables (catalog/datasets/census-2001-district-tables.yaml)"
+methodology_notes: docs/methods/sector-tables.md

@@ -1,0 +1,18 @@
+id: estate_land
+name: "Estate land by use"
+short_name: "Estate land by use"
+topic: [agriculture]
+measure_type: count
+unit: acres
+universe: estates
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Land of holdings of 20 acres or more, by use, in the 2002 agriculture census.
+source_definition_ref: "agriculture-census-2002 (catalog/datasets/agriculture-census-2002.yaml)"
+methodology_notes: docs/methods/sector-tables.md

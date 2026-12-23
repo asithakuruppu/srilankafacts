@@ -1,0 +1,18 @@
+id: census71_ethnicity_share
+name: "Ethnic groups, 1971"
+short_name: "Ethnic groups, 1971"
+topic: [population]
+measure_type: ratio
+unit: percent
+universe: population
+numerator: null
+denominator: null
+aggregation: none
+higher_is: neutral
+distribution: downloads_only
+decimals: 1
+sensitivity: public
+definition: >
+  Share of the district's people in each ethnic group, with the names the 1971 census used.
+source_definition_ref: "census-1971-district-tables (catalog/datasets/census-1971-district-tables.yaml)"
+methodology_notes: docs/methods/sector-tables.md

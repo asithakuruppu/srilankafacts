@@ -1,0 +1,34 @@
+id: minor-tanks
+source: agrarian-development
+title: Minor tanks, mostly in Kurunegala (held, not built)
+landing_page: https://services-ap1.arcgis.com/1ZCLYVuEleuUE9sH/arcgis/rest/services/Minor_Tanks_of_Sri_Lanka/FeatureServer
+pipeline_module: slf.sector_tables
+schedule: manual
+geography_scheme: admin
+geography_vintage: cod-ab-v03
+reference_period: null
+rights:
+  status: unclear
+  licence: null
+  commercial_reuse: unknown
+  attribution: null
+  evidence: []
+  last_reviewed: '2026-12-24'
+spatial:
+  support: area
+  scheme: admin
+  level: gn
+  vintage: cod-ab-v03
+  coverage: LK
+  measured_in: null
+  positional_accuracy: null
+  crs_source: null
+  resolution: null
+  information_unit: null
+  information_count: null
+  derived_by: null
+indicators: []
+cross_checks: []
+status: active
+notes: 'Held only. 5,205 of 5,996 shapes are in Kurunegala, so it is not a national count, and it carries
+  OpenStreetMap ids, so ODbL may apply. Private; no publication decision. Method: docs/methods/sector-tables.md.'

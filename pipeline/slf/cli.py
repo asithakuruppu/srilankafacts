@@ -1925,6 +1925,64 @@ def official_series_changes(
     typer.echo(summary.drop(columns="caution").to_string(index=False))
 
 
+sector_app = typer.Typer(
+    help="Fisheries, tea, mines, rubber, 2001 and 1971 censuses, ports and others (private build).",
+    no_args_is_help=True,
+)
+app.add_typer(sector_app, name="sector-tables")
+
+
+@sector_app.command("snapshot")
+def sector_tables_snapshot(
+    only: Annotated[str | None, typer.Option(help="One dataset id; default all.")] = None,
+    catalog_root: Annotated[Path, typer.Option(help="Catalogue folder.")] = Path("../catalog"),
+) -> None:
+    """Fetch every file into raw/ (about 300 MB; skips files already held)."""
+    from slf import sector_tables_files
+
+    refs, failed = sector_tables_files.snapshot(from_env(), catalog_root, only)
+    typer.echo(f"{len(refs)} new files; {len(failed)} failed")
+    for name in failed:
+        typer.echo(f"  failed: {name}")
+    if failed:
+        raise typer.Exit(1)
+
+
+@sector_app.command("build")
+def sector_tables_build(
+    only: Annotated[list[str] | None, typer.Option(help="Dataset ids; default all.")] = None,
+    raw_root: Annotated[Path, typer.Option(help="Folder holding raw/<source>/<dataset>/.")] = Path(
+        "./data/raw"
+    ),
+    catalog_root: Annotated[Path, typer.Option(help="Catalogue folder.")] = Path("../catalog"),
+    spine_dir: Annotated[Path, typer.Option(help="Geography spine build folder.")] = Path(
+        "./data/build/geography-spine"
+    ),
+    out_dir: Annotated[
+        Path, typer.Option(help="Output folder; also holds words/ from the PDFs.")
+    ] = Path("./data/build/sector-tables"),
+) -> None:
+    """Build private observations, with a QA report each. Known gaps are not fatal."""
+    from slf import sector_tables
+
+    failed = False
+    for out, errors in sector_tables.build(
+        raw_root=raw_root,
+        catalog_root=catalog_root,
+        spine_dir=spine_dir,
+        text_dir=out_dir,
+        out_dir=out_dir,
+        only=only or (),
+    ):
+        failed = failed or bool(errors)
+        typer.echo(f"{out.dataset}: {len(out.frame):,} observations, {len(errors)} errors")
+        for name, ok, detail in out.checks:
+            if not ok:
+                typer.echo(f"  gap: {name}: {detail}")
+    if failed:
+        raise typer.Exit(1)
+
+
 stat_app = typer.Typer(help="Statistical tables (HIES, LFS, paddy).", no_args_is_help=True)
 app.add_typer(stat_app, name="stat-tables")
 

@@ -1,0 +1,19 @@
+id: paddy_target_extent
+name: "Paddy sowing target"
+short_name: "Paddy sowing target"
+topic: [agriculture]
+measure_type: count
+unit: hectares
+universe: paddy_fields
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Area the Ministry of Agriculture plans to be sown with paddy in the season. A target, not what
+  was sown.
+source_definition_ref: "crop-plan-2026 (catalog/datasets/crop-plan-2026.yaml)"
+methodology_notes: docs/methods/sector-tables.md

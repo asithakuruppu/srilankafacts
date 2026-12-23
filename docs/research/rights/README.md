@@ -15,6 +15,7 @@ Intended uses assessed everywhere: (1) display on the website; (2) redistributio
 | [21 map layers and tables from research papers](research-layers.md) | 17 `open` (CC BY 4.0, one CC0); 4 `unclear` | Dams, water bodies, Puttalam health areas and Copernicus flood maps are unclear; nothing published yet |
 | [16 datasets from the December source scan](new-sources.md) | 7 `open`, 1 `permitted_with_conditions` (ODbL), 8 `unclear` | Official Sri Lankan sources state no licence; nothing published yet |
 | [10 official series and seagrass](official-series.md) | 2 `open` (CC BY), 8 `unclear` | District handbooks, livestock, migration, admissions and electricity state no licence; nothing published yet |
+| [15 datasets of the third scan: fisheries, tea, mines, older censuses and others](sector-tables.md) | 4 `open`, 11 `unclear` | Government tables state no licence; IMF terms not read; nothing published yet |
 | [meta-commuting-zones](meta-commuting-zones.md) | `open`, CC BY (version unconfirmed), commercial yes | Permitted with attribution; Meta's own page not yet read |
 | [meta-movement-distribution](meta-movement-distribution.md) | `open`, CC BY (version unconfirmed) | Raw snapshots only; readme not yet read |
 | [osm-sri-lanka](osm-sri-lanka.md) | `permitted_with_conditions`, ODbL-1.0 | Permitted with attribution; derived databases stay ODbL |

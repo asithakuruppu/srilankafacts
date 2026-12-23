@@ -1,0 +1,18 @@
+id: estate_livestock
+name: "Cattle and buffaloes on estates"
+short_name: "Cattle and buffaloes on estates"
+topic: [agriculture]
+measure_type: count
+unit: animals
+universe: estates
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Cattle and buffaloes on holdings of 20 acres or more in the 2002 agriculture census.
+source_definition_ref: "agriculture-census-2002 (catalog/datasets/agriculture-census-2002.yaml)"
+methodology_notes: docs/methods/sector-tables.md

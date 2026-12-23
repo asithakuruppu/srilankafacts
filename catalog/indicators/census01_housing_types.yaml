@@ -1,0 +1,19 @@
+id: census01_housing_types
+name: "Permanent and other homes, 2001"
+short_name: "Permanent and other homes, 2001"
+topic: [housing]
+measure_type: count
+unit: households
+universe: occupied_housing_units
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Permanent and other homes: numbers, 2001 census. 18 districts only; the other seven were not
+  fully counted.
+source_definition_ref: "census-2001-district-tables (catalog/datasets/census-2001-district-tables.yaml)"
+methodology_notes: docs/methods/sector-tables.md

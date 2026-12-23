@@ -1,0 +1,19 @@
+id: census01_educational_enrollment
+name: "People aged 5 to 34 in education, 2001"
+short_name: "People aged 5 to 34 in education, 2001"
+topic: [education]
+measure_type: count
+unit: persons
+universe: population
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  People aged 5 to 34 in education: numbers, 2001 census. 18 districts only; the other seven were
+  not fully counted.
+source_definition_ref: "census-2001-district-tables (catalog/datasets/census-2001-district-tables.yaml)"
+methodology_notes: docs/methods/sector-tables.md

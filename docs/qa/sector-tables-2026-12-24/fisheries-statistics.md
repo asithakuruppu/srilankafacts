@@ -1,0 +1,100 @@
+# QA report: `fisheries-statistics`
+
+- Observations: 4,998 across 41 places; 30 periods from 1972 to 2024
+- Without a value (`not_available`): 72
+- Generic observation checks: 0 errors
+- All rows `machine_extracted`
+
+## Checks
+
+- ✅ 2016 marine_fishers: 15 places and a total: 16 rows, 11 years; none odd
+- ✅ 2016 marine_fishing_households: 15 places and a total: 16 rows, 11 years; none odd
+- ✅ 2016 inland_fishing_boats: 25 places and a total: 26 rows, 10 years; none odd
+- ✅ 2016 fish_production: 25 places and a total: 26 rows, 9 years; none odd
+- ✅ 2016 marine_fish_catch: 15 places and a total: 16 rows, 13 years; none odd
+- ✅ 2016 inland_fish_production: 25 places and a total: 26 rows, 12 years; none odd
+- ❌ 2016 boats in 2015: 15 places, each adding up across: 16 rows; adding up wrongly: ['LK-FD-NEGOMBO', 'LK-FD-COLOMBO', 'LK-FD-KALUTARA', 'LK-FD-GALLE', 'LK-FD-MATARA', 'LK-FD-TANGALLE', 'LK-FD-KALMUNAI', 'LK-FD-BATTICALOA', 'LK-FD-TRINCOMALEE', 'LK-FD-MULLAITHIVU', 'LK-FD-KILINOCHCHI', 'LK-FD-JAFFNA', 'LK-FD-MANNAR', 'LK-FD-PUTTALAM', 'LK-FD-CHILAW']; none odd
+- ✅ 2016 boats in 2016: 15 places, each adding up across: 16 rows; adding up wrongly: none; none odd
+- ✅ 2017 marine_fishers: 15 places and a total: 16 rows, 10 years; none odd
+- ✅ 2017 marine_fishing_households: 15 places and a total: 16 rows, 10 years; none odd
+- ✅ 2017 inland_fishing_boats: 25 places and a total: 26 rows, 10 years; none odd
+- ✅ 2017 fish_production: 25 places and a total: 26 rows, 10 years; none odd
+- ✅ 2017 marine_fish_catch: 15 places and a total: 16 rows, 13 years; none odd
+- ✅ 2017 inland_fish_production: 25 places and a total: 26 rows, 13 years; none odd
+- ✅ 2017 boats in 2016: 15 places, each adding up across: 16 rows; adding up wrongly: none; none odd
+- ✅ 2017 boats in 2017: 15 places, each adding up across: 16 rows; adding up wrongly: none; none odd
+- ✅ 2018 marine_fishers: 15 places and a total: 16 rows, 10 years; none odd
+- ✅ 2018 marine_fishing_households: 15 places and a total: 16 rows, 10 years; none odd
+- ✅ 2018 inland_fishing_boats: 25 places and a total: 26 rows, 11 years; none odd
+- ✅ 2018 fish_production: 25 places and a total: 26 rows, 11 years; none odd
+- ✅ 2018 marine_fish_catch: 15 places and a total: 16 rows, 14 years; none odd
+- ✅ 2018 inland_fish_production: 25 places and a total: 26 rows, 11 years; none odd
+- ✅ 2018 boats in 2017: 15 places, each adding up across: 16 rows; adding up wrongly: none; none odd
+- ✅ 2018 boats in 2018: 15 places, each adding up across: 16 rows; adding up wrongly: none; none odd
+- ✅ 2019 marine_fishers: 15 places and a total: 16 rows, 12 years; none odd
+- ✅ 2019 marine_fishing_households: 15 places and a total: 16 rows, 12 years; none odd
+- ✅ 2019 inland_fishing_boats: 25 places and a total: 26 rows, 11 years; none odd
+- ✅ 2019 fish_production: 25 places and a total: 26 rows, 11 years; none odd
+- ✅ 2019 marine_fish_catch: 15 places and a total: 16 rows, 13 years; none odd
+- ✅ 2019 inland_fish_production: 25 places and a total: 26 rows, 12 years; none odd
+- ✅ 2019 boats in 2018: 15 places, each adding up across: 16 rows; adding up wrongly: none; none odd
+- ✅ 2019 boats in 2019: 15 places, each adding up across: 16 rows; adding up wrongly: none; none odd
+- ✅ 2020 marine_fishers: 15 places and a total: 16 rows, 11 years; none odd
+- ✅ 2020 marine_fishing_households: 15 places and a total: 16 rows, 11 years; none odd
+- ✅ 2020 inland_fishing_boats: 25 places and a total: 26 rows, 10 years; none odd
+- ✅ 2020 fish_production: 25 places and a total: 26 rows, 11 years; none odd
+- ✅ 2020 marine_fish_catch: 15 places and a total: 16 rows, 12 years; none odd
+- ✅ 2020 inland_fish_production: 25 places and a total: 26 rows, 13 years; none odd
+- ✅ 2020 boats in 2019: 15 places, each adding up across: 16 rows; adding up wrongly: none; none odd
+- ✅ 2020 boats in 2020: 15 places, each adding up across: 16 rows; adding up wrongly: none; none odd
+- ✅ 2021 marine_fishers: 15 places and a total: 16 rows, 12 years; none odd
+- ✅ 2021 marine_fishing_households: 15 places and a total: 16 rows, 12 years; none odd
+- ✅ 2021 inland_fishing_boats: 25 places and a total: 26 rows, 9 years; none odd
+- ✅ 2021 fish_production: 25 places and a total: 26 rows, 10 years; none odd
+- ✅ 2021 marine_fish_catch: 15 places and a total: 16 rows, 11 years; none odd
+- ✅ 2021 inland_fish_production: 25 places and a total: 26 rows, 11 years; none odd
+- ✅ 2021 boats in 2020: 15 places, each adding up across: 16 rows; adding up wrongly: none; none odd
+- ✅ 2021 boats in 2021: 15 places, each adding up across: 16 rows; adding up wrongly: none; none odd
+- ✅ 2022 marine_fishers: 15 places and a total: 16 rows, 12 years; none odd
+- ✅ 2022 marine_fishing_households: 15 places and a total: 16 rows, 12 years; none odd
+- ✅ 2022 inland_fishing_boats: 25 places and a total: 26 rows, 10 years; none odd
+- ✅ 2022 fish_production: 25 places and a total: 26 rows, 11 years; none odd
+- ✅ 2022 marine_fish_catch: 15 places and a total: 16 rows, 12 years; none odd
+- ✅ 2022 inland_fish_production: 25 places and a total: 26 rows, 12 years; none odd
+- ✅ 2022 boats in 2021: 15 places, each adding up across: 16 rows; adding up wrongly: none; none odd
+- ✅ 2022 boats in 2022: 15 places, each adding up across: 16 rows; adding up wrongly: none; none odd
+- ✅ 2023 marine_fishers: 15 places and a total: 16 rows, 11 years; none odd
+- ✅ 2023 marine_fishing_households: 15 places and a total: 16 rows, 11 years; none odd
+- ✅ 2023 inland_fishing_boats: 25 places and a total: 26 rows, 6 years; none odd
+- ✅ 2023 fish_production: 25 places and a total: 26 rows, 8 years; none odd
+- ✅ 2023 marine_fish_catch: 15 places and a total: 16 rows, 11 years; none odd
+- ✅ 2023 inland_fish_production: 25 places and a total: 26 rows, 13 years; none odd
+- ✅ 2023 boats in 2022: 15 places, each adding up across: 16 rows; adding up wrongly: none; none odd
+- ✅ 2023 boats in 2023: 15 places, each adding up across: 16 rows; adding up wrongly: none; none odd
+- ✅ 2024 marine_fishers: 15 places and a total: 16 rows, 10 years; none odd
+- ✅ 2024 marine_fishing_households: 15 places and a total: 16 rows, 10 years; none odd
+- ✅ 2024 inland_fishing_boats: 25 places and a total: 26 rows, 7 years; none odd
+- ✅ 2024 fish_production: 25 places and a total: 26 rows, 9 years; none odd
+- ✅ 2024 marine_fish_catch: 15 places and a total: 16 rows, 12 years; none odd
+- ✅ 2024 inland_fish_production: 25 places and a total: 26 rows, 10 years; none odd
+- ✅ 2024 boats in 2023: 15 places, each adding up across: 16 rows; adding up wrongly: none; none odd
+- ✅ 2024 boats in 2024: 15 places, each adding up across: 16 rows; adding up wrongly: none; none odd
+- ✅ 2016 inland fishers: 25 districts, men and women add up: 26 rows, not adding up and withheld: none, with 0 totals; none odd
+- ✅ 2017 inland fishers: 25 districts, men and women add up: 26 rows, not adding up and withheld: ['LK41'], with 4 totals; none odd
+- ✅ 2018 inland fishers: 25 districts, men and women add up: 26 rows, not adding up and withheld: none, with 0 totals; none odd
+- ✅ 2019 inland fishers: 25 districts, men and women add up: 26 rows, not adding up and withheld: none, with 0 totals; none odd
+- ✅ 2020 inland fishers: 25 districts, men and women add up: 26 rows, not adding up and withheld: none, with 0 totals; none odd
+- ✅ 2021 inland fishers: 25 districts, men and women add up: 26 rows, not adding up and withheld: none, with 0 totals; none odd
+- ✅ 2022 inland fishers: 25 districts, men and women add up: 26 rows, not adding up and withheld: none, with 0 totals; none odd
+- ✅ 2023 inland fishers: 25 districts, men and women add up: 26 rows, not adding up and withheld: none, with 0 totals; none odd
+- ✅ 2024 inland fishers: 25 districts, men and women add up: 26 rows, not adding up and withheld: none, with 0 totals; none odd
+
+## Notes
+
+- 2016 boats in 2015: the printed totals of 15 districts count beach seine craft twice and are withheld.
+- Fisheries, nine editions: 147 figures differ between editions, 11 by more than 10%. The newest edition is used. Largest: inland_fish_production LK61 2009: 0 then 3,590; fish_production LK43 2000: 0 then 270; fish_production LK44 2000: 770 then 500; fish_production LK92 2014: 15 then 20; fish_production LK92 2016: 15 then 20.
+- Printed totals withheld because the places do not add up: 2016 inland_fish_production 2009 (46,560 printed, places give 42,970); 2016 boats 2015 all (50,338 printed, places give 0).
+- The 1996 figures of Kilinochchi (35,000 fishers, 25,000 households) stand in for the whole north, whose other districts are blank. They are withheld; the national totals stand.
+- Read from a community copy: the ministry's own links did not answer on 2026-12-24.
+- 'na' and 'ne' (negligible) are kept as not available. In 1972 Chilaw and Kilinochchi have a dash, kept as not available: they were probably counted with Puttalam and Jaffna.
+- Held but not built: tanks (1.2), ice plants (2.x), and catch by kind of fish and district (4.6 to 4.8, printed sideways).

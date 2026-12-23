@@ -1,0 +1,18 @@
+id: paddy_target_production
+name: "Paddy production target"
+short_name: "Paddy production target"
+topic: [agriculture]
+measure_type: count
+unit: tonnes
+universe: paddy_fields
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Paddy the Ministry of Agriculture plans to be produced in the season. A target, not a harvest.
+source_definition_ref: "crop-plan-2026 (catalog/datasets/crop-plan-2026.yaml)"
+methodology_notes: docs/methods/sector-tables.md

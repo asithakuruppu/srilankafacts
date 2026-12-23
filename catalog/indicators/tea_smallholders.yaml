@@ -1,0 +1,19 @@
+id: tea_smallholders
+name: "Tea smallholders"
+short_name: "Tea smallholders"
+topic: [agriculture]
+measure_type: count
+unit: growers
+universe: tea_smallholders
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Growers with tea land of less than 10 acres. The 2005 figure is a census and the 2024 figure an
+  updated land register, so the difference is not a trend.
+source_definition_ref: "tea-smallholdings (catalog/datasets/tea-smallholdings.yaml)"
+methodology_notes: docs/methods/sector-tables.md
