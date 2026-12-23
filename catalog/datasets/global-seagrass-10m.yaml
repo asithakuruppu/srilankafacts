@@ -1,0 +1,36 @@
+id: global-seagrass-10m
+source: zenodo
+title: Seagrass maps at 10 m, 2019-20 and 2023-24
+landing_page: https://zenodo.org/records/18612240
+pipeline_module: slf.official_series
+schedule: manual
+geography_scheme: admin
+geography_vintage: cod-ab-v03
+reference_period: null
+rights:
+  status: open
+  licence: CC BY 4.0
+  commercial_reuse: 'yes'
+  attribution: Authors of Zenodo record 18612240
+  evidence:
+  - https://zenodo.org/records/18612240 (licence field, read 2026-12-23)
+  last_reviewed: '2026-12-23'
+spatial:
+  support: area
+  scheme: admin
+  level: district
+  vintage: cod-ab-v03
+  coverage: LK
+  measured_in: null
+  positional_accuracy: null
+  crs_source: null
+  resolution: 10 m
+  information_unit: null
+  information_count: null
+  derived_by: null
+indicators:
+- seagrass_area
+cross_checks: []
+status: active
+notes: 'Model map from satellite images. Cells are given to the nearest district coast by us. Private;
+  no publication decision. Method: docs/methods/official-series.md.'

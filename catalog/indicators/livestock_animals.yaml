@@ -1,0 +1,18 @@
+id: livestock_animals
+name: "Farm animals"
+short_name: "Farm animals"
+topic: [agriculture]
+measure_type: count
+unit: animals
+universe: livestock
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Farm animals counted by the livestock offices, by kind.
+source_definition_ref: "dcs-district-handbooks (catalog/datasets/dcs-district-handbooks.yaml)"
+methodology_notes: docs/methods/official-series.md

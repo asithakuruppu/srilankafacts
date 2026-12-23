@@ -1,0 +1,34 @@
+id: psmsl-colombo-sea-level
+source: psmsl
+title: Monthly mean sea level at Colombo (stations 2194 and 2494)
+landing_page: https://psmsl.org
+pipeline_module: slf.official_series
+schedule: manual
+geography_scheme: admin
+geography_vintage: cod-ab-v03
+reference_period: null
+rights:
+  status: unclear
+  licence: null
+  commercial_reuse: unknown
+  attribution: Permanent Service for Mean Sea Level
+  evidence: []
+  last_reviewed: '2026-12-23'
+spatial:
+  support: point
+  scheme: admin
+  level: district
+  vintage: cod-ab-v03
+  coverage: LK
+  measured_in: null
+  positional_accuracy: null
+  crs_source: null
+  resolution: null
+  information_unit: null
+  information_count: null
+  derived_by: null
+indicators: []
+cross_checks: []
+status: active
+notes: 'Files held only; nothing built. The two stations are separate records and must not be joined without
+  a common datum check. Private; no publication decision. Method: docs/methods/official-series.md.'

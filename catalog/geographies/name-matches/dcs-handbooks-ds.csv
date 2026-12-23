@@ -1,0 +1,529 @@
+district_id,source_label,geography_id,match_method,evidence
+LK11,Colombo,LK1103,exact_name,Printed as the spine name_en (COD-AB v03).
+LK11,Dehiwala,LK1130,exact_name,Printed as the spine name_en (COD-AB v03).
+LK11,Homagama,LK1112,exact_name,Printed as the spine name_en (COD-AB v03).
+LK11,Kaduwela,LK1109,exact_name,Printed as the spine name_en (COD-AB v03).
+LK11,Kesbewa,LK1136,exact_name,Printed as the spine name_en (COD-AB v03).
+LK11,Kolonnawa,LK1106,exact_name,Printed as the spine name_en (COD-AB v03).
+LK11,Maharagama,LK1121,exact_name,Printed as the spine name_en (COD-AB v03).
+LK11,Moratuwa,LK1133,exact_name,Printed as the spine name_en (COD-AB v03).
+LK11,Padukka,LK1118,exact_name,Printed as the spine name_en (COD-AB v03).
+LK11,Rathmalana,LK1131,reviewed_label,Same label and district in dcs-economic-census-2013-ds.csv.
+LK11,Ratmalana,LK1131,exact_name,Printed as the spine name_en (COD-AB v03).
+LK11,Seethawaka,LK1115,exact_name,Printed as the spine name_en (COD-AB v03).
+LK11,Seethawake,LK1115,spelling_variant,"Spelling, bracketed note or running-together of the name in the handbook; the only division of this district it can be."
+LK11,Sri Jayawardanapura,LK1124,spelling_variant,"Spelling, bracketed note or running-together of the name in the handbook; the only division of this district it can be."
+LK11,Sri Jayawardanapura Kotte,LK1124,exact_name,Printed as the spine name_en (COD-AB v03).
+LK11,Sri Jayawardenapura,LK1124,spelling_variant,"Spelling, bracketed note or running-together of the name in the handbook; the only division of this district it can be."
+LK11,Sri Jayawardenapura Kotte,LK1124,spelling_variant,"Spelling, bracketed note or running-together of the name in the handbook; the only division of this district it can be."
+LK11,Thimbirigasyaya,LK1127,exact_name,Printed as the spine name_en (COD-AB v03).
+LK12,Attanagalla,LK1227,exact_name,Printed as the spine name_en (COD-AB v03).
+LK12,Biyagama,LK1239,exact_name,Printed as the spine name_en (COD-AB v03).
+LK12,Divulapitiya,LK1209,exact_name,Printed as the spine name_en (COD-AB v03).
+LK12,Dompe,LK1230,exact_name,Printed as the spine name_en (COD-AB v03).
+LK12,Gampaha,LK1224,exact_name,Printed as the spine name_en (COD-AB v03).
+LK12,Ja Ela,LK1221,exact_name,Printed as the spine name_en (COD-AB v03).
+LK12,Katana,LK1206,exact_name,Printed as the spine name_en (COD-AB v03).
+LK12,Kelaniya,LK1236,exact_name,Printed as the spine name_en (COD-AB v03).
+LK12,Mahara,LK1233,exact_name,Printed as the spine name_en (COD-AB v03).
+LK12,Minuwangoda,LK1215,exact_name,Printed as the spine name_en (COD-AB v03).
+LK12,Mirigama,LK1212,exact_name,Printed as the spine name_en (COD-AB v03).
+LK12,Negombo,LK1203,exact_name,Printed as the spine name_en (COD-AB v03).
+LK12,Wattala,LK1218,exact_name,Printed as the spine name_en (COD-AB v03).
+LK13,Agalawatta,LK1333,exact_name,Printed as the spine name_en (COD-AB v03).
+LK13,Bandaragama,LK1306,exact_name,Printed as the spine name_en (COD-AB v03).
+LK13,Beruwala,LK1324,exact_name,Printed as the spine name_en (COD-AB v03).
+LK13,Bulathsinhala,LK1312,exact_name,Printed as the spine name_en (COD-AB v03).
+LK13,Dodangoda,LK1327,exact_name,Printed as the spine name_en (COD-AB v03).
+LK13,Horana,LK1309,exact_name,Printed as the spine name_en (COD-AB v03).
+LK13,Ingiriya,LK1310,exact_name,Printed as the spine name_en (COD-AB v03).
+LK13,Kalutara,LK1321,exact_name,Printed as the spine name_en (COD-AB v03).
+LK13,Kaluthara,LK1321,reviewed_label,Same label and district in dcs-economic-census-2013-ds.csv.
+LK13,Madurawala,LK1315,exact_name,Printed as the spine name_en (COD-AB v03).
+LK13,Mathugama,LK1330,reviewed_label,Same label and district in dcs-census2024-population-a-series-ds.csv.
+LK13,Matugama,LK1330,exact_name,Printed as the spine name_en (COD-AB v03).
+LK13,Millaniya,LK1318,exact_name,Printed as the spine name_en (COD-AB v03).
+LK13,Palindanuwara,LK1336,exact_name,Printed as the spine name_en (COD-AB v03).
+LK13,Panadura,LK1303,exact_name,Printed as the spine name_en (COD-AB v03).
+LK13,Walallavita,LK1339,reviewed_label,Same label and district in dcs-census2024-population-a-series-ds.csv.
+LK13,Walallawita,LK1339,exact_name,Printed as the spine name_en (COD-AB v03).
+LK21,Akurana,LK2109,exact_name,Printed as the spine name_en (COD-AB v03).
+LK21,Delthota,LK2148,reviewed_label,Same label and district in dcs-census2024-population-a-series-ds.csv.
+LK21,Deltota,LK2148,exact_name,Printed as the spine name_en (COD-AB v03).
+LK21,Doluwa,LK2142,exact_name,Printed as the spine name_en (COD-AB v03).
+LK21,Gagawata Korale,LK2130,spelling_variant,"Spelling, bracketed note or running-together of the name in the handbook; the only division of this district it can be."
+LK21,Ganga Ihala Korale,LK2154,exact_name,Printed as the spine name_en (COD-AB v03).
+LK21,Gangawata Korale,LK2130,exact_name,Printed as the spine name_en (COD-AB v03).
+LK21,Haripaththuwa,LK2133,spelling_variant,"Spelling, bracketed note or running-together of the name in the handbook; the only division of this district it can be."
+LK21,Harispaththuwa,LK2133,spelling_variant,"Spelling, bracketed note or running-together of the name in the handbook; the only division of this district it can be."
+LK21,Harispattuwa,LK2133,exact_name,Printed as the spine name_en (COD-AB v03).
+LK21,Hataraliyadda,LK2134,spelling_variant,"Spelling, bracketed note or running-together of the name in the handbook; the only division of this district it can be."
+LK21,Hatharaliyadda,LK2134,exact_name,Printed as the spine name_en (COD-AB v03).
+LK21,Kandy Four Gravets & Gangawata Korale,LK2130,reviewed_label,Same label and district in dcs-census2024-population-a-series-ds.csv.
+LK21,Kundasale,LK2127,exact_name,Printed as the spine name_en (COD-AB v03).
+LK21,Medadumbara,LK2124,exact_name,Printed as the spine name_en (COD-AB v03).
+LK21,Minipe,LK2121,exact_name,Printed as the spine name_en (COD-AB v03).
+LK21,Panvila,LK2115,exact_name,Printed as the spine name_en (COD-AB v03).
+LK21,Pasbagekorale,LK2157,exact_name,Printed as the spine name_en (COD-AB v03).
+LK21,Pathadumbara,LK2112,exact_name,Printed as the spine name_en (COD-AB v03).
+LK21,Pathahewaheta,LK2145,exact_name,Printed as the spine name_en (COD-AB v03).
+LK21,Poojapitiya,LK2106,exact_name,Printed as the spine name_en (COD-AB v03).
+LK21,Pujapitiya,LK2106,reviewed_label,Same label and district in dcs-census2024-population-a-series-ds.csv.
+LK21,Thumpane,LK2103,reviewed_label,Same label and district in dcs-census2024-population-a-series-ds.csv.
+LK21,Tumpane,LK2103,exact_name,Printed as the spine name_en (COD-AB v03).
+LK21,Udadumbara,LK2118,reviewed_label,Same label and district in dcs-census2024-population-a-series-ds.csv.
+LK21,Udapalatha,LK2151,exact_name,Printed as the spine name_en (COD-AB v03).
+LK21,Ududumbara,LK2118,exact_name,Printed as the spine name_en (COD-AB v03).
+LK21,Udunuwara,LK2139,exact_name,Printed as the spine name_en (COD-AB v03).
+LK21,Yatinuwara,LK2136,exact_name,Printed as the spine name_en (COD-AB v03).
+LK22,Ambanganga,LK2221,exact_name,Printed as the spine name_en (COD-AB v03).
+LK22,Ambanganga Koralaya,LK2221,spelling_variant,"Spelling, bracketed note or running-together of the name in the handbook; the only division of this district it can be."
+LK22,Ambanganga Korale,LK2221,reviewed_label,Same label and district in dcs-census2024-population-a-series-ds.csv.
+LK22,Dambulla,LK2206,exact_name,Printed as the spine name_en (COD-AB v03).
+LK22,Galewela,LK2203,exact_name,Printed as the spine name_en (COD-AB v03).
+LK22,Laggala,LK2224,exact_name,Printed as the spine name_en (COD-AB v03).
+LK22,Laggala-Pallegama,LK2224,reviewed_label,Same label and district in dcs-census2024-population-a-series-ds.csv.
+LK22,Matale,LK2218,exact_name,Printed as the spine name_en (COD-AB v03).
+LK22,Naula,LK2209,exact_name,Printed as the spine name_en (COD-AB v03).
+LK22,Pallepola,LK2212,exact_name,Printed as the spine name_en (COD-AB v03).
+LK22,Rattota,LK2230,exact_name,Printed as the spine name_en (COD-AB v03).
+LK22,Ukuwela,LK2233,exact_name,Printed as the spine name_en (COD-AB v03).
+LK22,Wilgamuwa,LK2227,exact_name,Printed as the spine name_en (COD-AB v03).
+LK22,Yatawatta,LK2215,exact_name,Printed as the spine name_en (COD-AB v03).
+LK23,Ambagamuwa,LK2315,reviewed_label,Same label and district in dcs-census2024-population-a-series-ds.csv.
+LK23,Ambagamuwa Korale,LK2315,exact_name,Printed as the spine name_en (COD-AB v03).
+LK23,Hanguranketa,LK2306,exact_name,Printed as the spine name_en (COD-AB v03).
+LK23,Hanguranketha,LK2306,reviewed_label,Same label and district in dcs-census2024-population-a-series-ds.csv.
+LK23,Kothmale,LK-ADM3-V2012-23-01,reviewed_label,Same label and district in dcs-economic-census-2013-ds.csv.
+LK23,Kothmale East,LK2303,exact_name,Printed as the spine name_en (COD-AB v03).
+LK23,Kothmale West,LK2321,exact_name,Printed as the spine name_en (COD-AB v03).
+LK23,Kotmale,LK2321,spelling_variant,"Spelling, bracketed note or running-together of the name in the handbook; the only division of this district it can be."
+LK23,Kotmale East,LK2303,spelling_variant,"Spelling, bracketed note or running-together of the name in the handbook; the only division of this district it can be."
+LK23,Kotmale West,LK2321,spelling_variant,"Spelling, bracketed note or running-together of the name in the handbook; the only division of this district it can be."
+LK23,Mathurata,LK2318,exact_name,Printed as the spine name_en (COD-AB v03).
+LK23,Nildandahinna,LK2309,exact_name,Printed as the spine name_en (COD-AB v03).
+LK23,Nildandahinne,LK2309,spelling_variant,"Spelling, bracketed note or running-together of the name in the handbook; the only division of this district it can be."
+LK23,Nildhandahinna,LK2309,spelling_variant,"Spelling, bracketed note or running-together of the name in the handbook; the only division of this district it can be."
+LK23,Norwood,LK2330,exact_name,Printed as the spine name_en (COD-AB v03).
+LK23,Nuwara Eliya,LK2312,exact_name,Printed as the spine name_en (COD-AB v03).
+LK23,Talawakele,LK2327,spelling_variant,"Spelling, bracketed note or running-together of the name in the handbook; the only division of this district it can be."
+LK23,Thalawakele,LK2327,exact_name,Printed as the spine name_en (COD-AB v03).
+LK23,Thalawakelle,LK2327,spelling_variant,"Spelling, bracketed note or running-together of the name in the handbook; the only division of this district it can be."
+LK23,Walapane,LK2324,exact_name,Printed as the spine name_en (COD-AB v03).
+LK31,Akmeemana,LK3145,exact_name,Printed as the spine name_en (COD-AB v03).
+LK31,Ambalangoda,LK3133,exact_name,Printed as the spine name_en (COD-AB v03).
+LK31,Baddegama,LK3127,exact_name,Printed as the spine name_en (COD-AB v03).
+LK31,Balapitiya,LK3106,exact_name,Printed as the spine name_en (COD-AB v03).
+LK31,Benthota,LK3103,reviewed_label,Same label and district in dcs-census2024-population-a-series-ds.csv.
+LK31,Bentota,LK3103,exact_name,Printed as the spine name_en (COD-AB v03).
+LK31,Bope-Poddala,LK3142,exact_name,Printed as the spine name_en (COD-AB v03).
+LK31,Elpitiya,LK3112,exact_name,Printed as the spine name_en (COD-AB v03).
+LK31,Four Gravets,LK3139,spelling_variant,"Spelling, bracketed note or running-together of the name in the handbook; the only division of this district it can be."
+LK31,Galle 4 Gravets,LK3139,exact_name,Printed as the spine name_en (COD-AB v03).
+LK31,Galle Four Gravets,LK3139,reviewed_label,Same label and district in dcs-census2024-population-a-series-ds.csv.
+LK31,Galle four,LK3139,spelling_variant,"Spelling, bracketed note or running-together of the name in the handbook; the only division of this district it can be."
+LK31,Gonapeenuwala,LK3134,reviewed_label,Same label and district in dcs-census2024-population-a-series-ds.csv.
+LK31,Gonapinuwala,LK3134,exact_name,Printed as the spine name_en (COD-AB v03).
+LK31,Habaraduwa,LK3154,exact_name,Printed as the spine name_en (COD-AB v03).
+LK31,Hikkaduwa,LK3136,exact_name,Printed as the spine name_en (COD-AB v03).
+LK31,Imaduwa,LK3151,exact_name,Printed as the spine name_en (COD-AB v03).
+LK31,Karandeniya,LK3109,exact_name,Printed as the spine name_en (COD-AB v03).
+LK31,Madampagama,LK3160,exact_name,Printed as the spine name_en (COD-AB v03).
+LK31,Nagoda,LK3124,exact_name,Printed as the spine name_en (COD-AB v03).
+LK31,Neluwa,LK3121,exact_name,Printed as the spine name_en (COD-AB v03).
+LK31,Niyagama,LK3115,exact_name,Printed as the spine name_en (COD-AB v03).
+LK31,Rathgama,LK3163,exact_name,Printed as the spine name_en (COD-AB v03).
+LK31,Thawalama,LK3118,exact_name,Printed as the spine name_en (COD-AB v03).
+LK31,Waduramba,LK3157,spelling_variant,"Spelling, bracketed note or running-together of the name in the handbook; the only division of this district it can be."
+LK31,Wanduraba,LK3157,spelling_variant,"Spelling, bracketed note or running-together of the name in the handbook; the only division of this district it can be."
+LK31,Wanduramba,LK3157,exact_name,Printed as the spine name_en (COD-AB v03).
+LK31,Welivitiya-Divithura,LK3130,reviewed_label,Same label and district in dcs-census2024-population-a-series-ds.csv.
+LK31,Welivitiya-Divitura,LK3130,exact_name,Printed as the spine name_en (COD-AB v03).
+LK31,Yakkalamulla,LK3148,exact_name,Printed as the spine name_en (COD-AB v03).
+LK32,Akuressa,LK3218,exact_name,Printed as the spine name_en (COD-AB v03).
+LK32,Athuraliya,LK3215,exact_name,Printed as the spine name_en (COD-AB v03).
+LK32,Devinuwara,LK3245,exact_name,Printed as the spine name_en (COD-AB v03).
+LK32,Dickwella,LK3248,reviewed_label,Same label and district in dcs-census2024-population-a-series-ds.csv.
+LK32,Dikwella,LK3248,exact_name,Printed as the spine name_en (COD-AB v03).
+LK32,Four Gravets,LK3242,spelling_variant,"Spelling, bracketed note or running-together of the name in the handbook; the only division of this district it can be."
+LK32,Hakmana,LK3230,exact_name,Printed as the spine name_en (COD-AB v03).
+LK32,Kaburupitiya,LK3227,exact_name,Printed as the spine name_en (COD-AB v03).
+LK32,Kamburupitiya,LK3227,reviewed_label,Same label and district in dcs-census2024-population-a-series-ds.csv.
+LK32,Kirinda Puhulwella,LK3233,exact_name,Printed as the spine name_en (COD-AB v03).
+LK32,Kotapola,LK3206,exact_name,Printed as the spine name_en (COD-AB v03).
+LK32,Malimbada,LK3224,exact_name,Printed as the spine name_en (COD-AB v03).
+LK32,Matara,LK3242,spelling_variant,"Spelling, bracketed note or running-together of the name in the handbook; the only division of this district it can be."
+LK32,Matara 4 Gravets,LK3242,spelling_variant,"Spelling, bracketed note or running-together of the name in the handbook; the only division of this district it can be."
+LK32,Matara Four Gravets,LK3242,exact_name,Printed as the spine name_en (COD-AB v03).
+LK32,Mulatiyana,LK3212,exact_name,Printed as the spine name_en (COD-AB v03).
+LK32,Pasgoda,LK3209,exact_name,Printed as the spine name_en (COD-AB v03).
+LK32,Pitabaddara,LK3203,exact_name,Printed as the spine name_en (COD-AB v03).
+LK32,Pitabeddara,LK3203,reviewed_label,Same label and district in dcs-census2024-population-a-series-ds.csv.
+LK32,Thihagoda,LK3236,exact_name,Printed as the spine name_en (COD-AB v03).
+LK32,Weligam,LK3239,reviewed_label,Same label and district in dcs-census2024-population-a-series-ds.csv.
+LK32,Weligama,LK3239,exact_name,Printed as the spine name_en (COD-AB v03).
+LK32,Welipitiya,LK3221,exact_name,Printed as the spine name_en (COD-AB v03).
+LK33,Agunukolapelessa,LK3318,spelling_variant,"Spelling, bracketed note or running-together of the name in the handbook; the only division of this district it can be."
+LK33,Ambalantota,LK3315,exact_name,Printed as the spine name_en (COD-AB v03).
+LK33,Angunakolapelassa,LK3318,spelling_variant,"Spelling, bracketed note or running-together of the name in the handbook; the only division of this district it can be."
+LK33,Angunakolapelessa,LK3318,exact_name,Printed as the spine name_en (COD-AB v03).
+LK33,Angunukolapelass,LK3318,spelling_variant,"Spelling, bracketed note or running-together of the name in the handbook; the only division of this district it can be."
+LK33,Angunukolapelassa,LK3318,spelling_variant,"Spelling, bracketed note or running-together of the name in the handbook; the only division of this district it can be."
+LK33,Angunukolapeles,LK3318,reviewed_label,Same label and district in dcs-economic-census-2013-ds.csv.
+LK33,Beliatta,LK3330,exact_name,Printed as the spine name_en (COD-AB v03).
+LK33,Hambantota,LK3312,exact_name,Printed as the spine name_en (COD-AB v03).
+LK33,Katuwana,LK3324,exact_name,Printed as the spine name_en (COD-AB v03).
+LK33,Lunugamvehera,LK3306,reviewed_label,Same label and district in dcs-economic-census-2013-ds.csv.
+LK33,Lunugamwehera,LK3306,exact_name,Printed as the spine name_en (COD-AB v03).
+LK33,Okewela,LK3327,exact_name,Printed as the spine name_en (COD-AB v03).
+LK33,Sooriyawewa,LK3303,exact_name,Printed as the spine name_en (COD-AB v03).
+LK33,Tangalle,LK3333,exact_name,Printed as the spine name_en (COD-AB v03).
+LK33,Thissamaharama,LK3309,exact_name,Printed as the spine name_en (COD-AB v03).
+LK33,Tissamaharama,LK3309,reviewed_label,Same label and district in dcs-economic-census-2013-ds.csv.
+LK33,Walasmulla,LK3325,exact_name,Printed as the spine name_en (COD-AB v03).
+LK33,Weeraketiya,LK3321,exact_name,Printed as the spine name_en (COD-AB v03).
+LK41,Delft,LK4142,exact_name,Printed as the spine name_en (COD-AB v03).
+LK41,Island North,LK4103,spelling_variant,"Spelling, bracketed note or running-together of the name in the handbook; the only division of this district it can be."
+LK41,Island North (Kayts),LK4103,reviewed_label,Same label and district in dcs-census2024-population-a-series-ds.csv.
+LK41,Island South,LK4139,spelling_variant,"Spelling, bracketed note or running-together of the name in the handbook; the only division of this district it can be."
+LK41,Island South (Velanai),LK4139,reviewed_label,Same label and district in dcs-census2024-population-a-series-ds.csv.
+LK41,Islands North,LK4103,spelling_variant,"Spelling, bracketed note or running-together of the name in the handbook; the only division of this district it can be."
+LK41,Islands North (Kayts),LK4103,exact_name,Printed as the spine name_en (COD-AB v03).
+LK41,Islands South,LK4139,spelling_variant,"Spelling, bracketed note or running-together of the name in the handbook; the only division of this district it can be."
+LK41,Islands South (Velanai),LK4139,exact_name,Printed as the spine name_en (COD-AB v03).
+LK41,Jaffna,LK4136,exact_name,Printed as the spine name_en (COD-AB v03).
+LK41,Karainagar,LK4104,exact_name,Printed as the spine name_en (COD-AB v03).
+LK41,Karaveddy (Vadamaradchi South-West),LK4121,reviewed_label,Same label and district in dcs-economic-census-2013-ds.csv.
+LK41,Kayts (Island North),LK4103,reviewed_label,Same label and district in dcs-economic-census-2013-ds.csv.
+LK41,Kopay (Valikamam East),LK4118,reviewed_label,Same label and district in dcs-economic-census-2013-ds.csv.
+LK41,Nalllur,LK4133,spelling_variant,"Spelling, bracketed note or running-together of the name in the handbook; the only division of this district it can be."
+LK41,Nallur,LK4133,exact_name,Printed as the spine name_en (COD-AB v03).
+LK41,Thenmaradchi,LK4130,spelling_variant,"Spelling, bracketed note or running-together of the name in the handbook; the only division of this district it can be."
+LK41,Thenmaradchi (Chavakachcheri),LK4130,exact_name,Printed as the spine name_en (COD-AB v03).
+LK41,Thenmaradchy,LK4130,spelling_variant,"Spelling, bracketed note or running-together of the name in the handbook; the only division of this district it can be."
+LK41,Thenmaradchy (Chavakachcheri),LK4130,reviewed_label,Same label and district in dcs-census2024-population-a-series-ds.csv.
+LK41,Vadamaradchchi East,LK4124,exact_name,Printed as the spine name_en (COD-AB v03).
+LK41,Vadamaradchchi North,LK4127,spelling_variant,"Spelling, bracketed note or running-together of the name in the handbook; the only division of this district it can be."
+LK41,Vadamaradchchi South-West (Karaveddy),LK4121,exact_name,Printed as the spine name_en (COD-AB v03).
+LK41,Vadamaradchi East,LK4124,spelling_variant,"Spelling, bracketed note or running-together of the name in the handbook; the only division of this district it can be."
+LK41,Vadamaradchi North,LK4127,spelling_variant,"Spelling, bracketed note or running-together of the name in the handbook; the only division of this district it can be."
+LK41,Vadamaradchi North (Point Pedro),LK4127,exact_name,Printed as the spine name_en (COD-AB v03).
+LK41,Vadamaradchi South West,LK4121,spelling_variant,"Spelling, bracketed note or running-together of the name in the handbook; the only division of this district it can be."
+LK41,Vadamaradchy East,LK4124,reviewed_label,Same label and district in dcs-census2024-population-a-series-ds.csv.
+LK41,Vadamaradchy North,LK4127,reviewed_label,Same label and district in dcs-economic-census-2013-ds.csv.
+LK41,Vadamaradchy North (Point Perdro),LK4127,reviewed_label,Same label and district in dcs-census2024-population-a-series-ds.csv.
+LK41,Vadamaradchy South-West (Karaveddy),LK4121,reviewed_label,Same label and district in dcs-census2024-population-a-series-ds.csv.
+LK41,Valikamam East,LK4118,spelling_variant,"Spelling, bracketed note or running-together of the name in the handbook; the only division of this district it can be."
+LK41,Valikamam East (Kopay),LK4118,exact_name,Printed as the spine name_en (COD-AB v03).
+LK41,Valikamam North,LK4112,reviewed_label,Same label and district in dcs-census2024-population-a-series-ds.csv.
+LK41,Valikamam North (Tellipallai),LK4112,reviewed_label,Same label and district in dcs-economic-census-2013-ds.csv.
+LK41,Valikamam North (Thllippalai),LK4112,exact_name,Printed as the spine name_en (COD-AB v03).
+LK41,Valikamam South,LK4115,spelling_variant,"Spelling, bracketed note or running-together of the name in the handbook; the only division of this district it can be."
+LK41,Valikamam South (Uduvil),LK4115,exact_name,Printed as the spine name_en (COD-AB v03).
+LK41,Valikamam South West,LK4109,spelling_variant,"Spelling, bracketed note or running-together of the name in the handbook; the only division of this district it can be."
+LK41,Valikamam South West (Sandilipay),LK4109,exact_name,Printed as the spine name_en (COD-AB v03).
+LK41,Valikamam West,LK4106,spelling_variant,"Spelling, bracketed note or running-together of the name in the handbook; the only division of this district it can be."
+LK41,Valikamam West (Chankanai),LK4106,exact_name,Printed as the spine name_en (COD-AB v03).
+LK42,Madhu,LK4209,exact_name,Printed as the spine name_en (COD-AB v03).
+LK42,Mannar Town,LK4203,exact_name,Printed as the spine name_en (COD-AB v03).
+LK42,Manthai West,LK4206,exact_name,Printed as the spine name_en (COD-AB v03).
+LK42,Musalai,LK4215,reviewed_label,Same label and district in dcs-economic-census-2013-ds.csv.
+LK42,Musali,LK4215,exact_name,Printed as the spine name_en (COD-AB v03).
+LK42,Nanaddan,LK4212,exact_name,Printed as the spine name_en (COD-AB v03).
+LK42,Nanattan,LK4212,reviewed_label,Same label and district in dcs-census2024-population-a-series-ds.csv.
+LK43,Vavuniya,LK4309,exact_name,Printed as the spine name_en (COD-AB v03).
+LK43,Vavuniya North,LK4303,exact_name,Printed as the spine name_en (COD-AB v03).
+LK43,Vavuniya South,LK4306,exact_name,Printed as the spine name_en (COD-AB v03).
+LK43,Vengalacheddikulam,LK4312,exact_name,Printed as the spine name_en (COD-AB v03).
+LK44,Manthai East,LK4406,exact_name,Printed as the spine name_en (COD-AB v03).
+LK44,Manthai ast,LK4406,spelling_variant,"Spelling, bracketed note or running-together of the name in the handbook; the only division of this district it can be."
+LK44,Maritimepattu,LK4415,exact_name,Printed as the spine name_en (COD-AB v03).
+LK44,Mathai East,LK4406,reviewed_label,Same label and district in dcs-economic-census-2013-ds.csv.
+LK44,Oddusudan,LK4412,reviewed_label,Same label and district in dcs-census2024-population-a-series-ds.csv.
+LK44,Oddusuddan,LK4412,exact_name,Printed as the spine name_en (COD-AB v03).
+LK44,Puthukkudiyirippu,LK4409,spelling_variant,"Spelling, bracketed note or running-together of the name in the handbook; the only division of this district it can be."
+LK44,Puthukkudiyiruppu,LK4409,exact_name,Printed as the spine name_en (COD-AB v03).
+LK44,Puthukudiyiruppu,LK4409,reviewed_label,Same label and district in dcs-census2024-population-a-series-ds.csv.
+LK44,Puthukudiyruppu,LK4409,spelling_variant,"Spelling, bracketed note or running-together of the name in the handbook; the only division of this district it can be."
+LK44,Thunukkai,LK4403,exact_name,Printed as the spine name_en (COD-AB v03).
+LK44,Tunukkai,LK4403,reviewed_label,Same label and district in dcs-economic-census-2013-ds.csv.
+LK44,Welioya,LK4418,exact_name,Printed as the spine name_en (COD-AB v03).
+LK45,Kandavalai,LK4506,exact_name,Printed as the spine name_en (COD-AB v03).
+LK45,Kandawalai,LK4506,spelling_variant,"Spelling, bracketed note or running-together of the name in the handbook; the only division of this district it can be."
+LK45,Karachchi,LK4509,exact_name,Printed as the spine name_en (COD-AB v03).
+LK45,Pachchilaipalli,LK4503,exact_name,Printed as the spine name_en (COD-AB v03).
+LK45,Pachchilapalli,LK4503,spelling_variant,"Spelling, bracketed note or running-together of the name in the handbook; the only division of this district it can be."
+LK45,Poonakari,LK4512,spelling_variant,"Spelling, bracketed note or running-together of the name in the handbook; the only division of this district it can be."
+LK45,Poonakary,LK4512,exact_name,Printed as the spine name_en (COD-AB v03).
+LK51,Araiyampathy,LK5127,spelling_variant,"Spelling, bracketed note or running-together of the name in the handbook; the only division of this district it can be."
+LK51,Eravur Pattu,LK5115,exact_name,Printed as the spine name_en (COD-AB v03).
+LK51,Eravur Town,LK5139,exact_name,Printed as the spine name_en (COD-AB v03).
+LK51,Kattankudy,LK5124,exact_name,Printed as the spine name_en (COD-AB v03).
+LK51,Koralai Pattu,LK5109,exact_name,Printed as the spine name_en (COD-AB v03).
+LK51,Koralai Pattu (Valach.),LK5109,reviewed_label,Same label and district in dcs-economic-census-2013-ds.csv.
+LK51,Koralai Pattu (Valachchenai),LK5109,reviewed_label,Same label and district in dcs-census2024-population-a-series-ds.csv.
+LK51,Koralai Pattu (Valachennai),LK5109,spelling_variant,"Spelling, bracketed note or running-together of the name in the handbook; the only division of this district it can be."
+LK51,Koralai Pattu Central,LK5104,exact_name,Printed as the spine name_en (COD-AB v03).
+LK51,Koralai Pattu North,LK5103,exact_name,Printed as the spine name_en (COD-AB v03).
+LK51,Koralai Pattu North (Vaharai),LK5103,reviewed_label,Same label and district in dcs-census2024-population-a-series-ds.csv.
+LK51,Koralai Pattu South,LK5110,exact_name,Printed as the spine name_en (COD-AB v03).
+LK51,Koralai Pattu South (Kiran),LK5110,reviewed_label,Same label and district in dcs-census2024-population-a-series-ds.csv.
+LK51,Koralai Pattu West,LK5106,exact_name,Printed as the spine name_en (COD-AB v03).
+LK51,Koralai Pattu West (Oddamavadi),LK5106,reviewed_label,Same label and district in dcs-census2024-population-a-series-ds.csv.
+LK51,Korale Pattu West,LK5106,reviewed_label,Same label and district in dcs-economic-census-2013-ds.csv.
+LK51,Manmunai North,LK5118,exact_name,Printed as the spine name_en (COD-AB v03).
+LK51,Manmunai P. (Araipattai),LK5127,reviewed_label,Same label and district in dcs-economic-census-2013-ds.csv.
+LK51,Manmunai Pattu,LK5127,exact_name,Printed as the spine name_en (COD-AB v03).
+LK51,Manmunai Pattu (Araipattai),LK5127,reviewed_label,Same label and district in dcs-census2024-population-a-series-ds.csv.
+LK51,Manmunai Pattu Araiyampathy,LK5127,spelling_variant,"Spelling, bracketed note or running-together of the name in the handbook; the only division of this district it can be."
+LK51,Manmunai S & E Pattu,LK5136,spelling_variant,"Spelling, bracketed note or running-together of the name in the handbook; the only division of this district it can be."
+LK51,Manmunai S. and Eruvilpattu,LK5136,reviewed_label,Same label and district in dcs-economic-census-2013-ds.csv.
+LK51,Manmunai South,LK5136,spelling_variant,"Spelling, bracketed note or running-together of the name in the handbook; the only division of this district it can be."
+LK51,Manmunai South & Eruvil Pattu,LK5136,exact_name,Printed as the spine name_en (COD-AB v03).
+LK51,Manmunai South Eravil Pattu,LK5136,spelling_variant,"Spelling, bracketed note or running-together of the name in the handbook; the only division of this district it can be."
+LK51,Manmunai South West,LK5130,exact_name,Printed as the spine name_en (COD-AB v03).
+LK51,Manmunai South and Eravil Pattu,LK5136,spelling_variant,"Spelling, bracketed note or running-together of the name in the handbook; the only division of this district it can be."
+LK51,Manmunai South and Eruvil Pattu,LK5136,spelling_variant,"Spelling, bracketed note or running-together of the name in the handbook; the only division of this district it can be."
+LK51,Manmunai West,LK5121,exact_name,Printed as the spine name_en (COD-AB v03).
+LK51,Poratheevu Pattu,LK5133,reviewed_label,Same label and district in dcs-census2024-population-a-series-ds.csv.
+LK51,Porativu Pattu,LK5133,exact_name,Printed as the spine name_en (COD-AB v03).
+LK51,Portivu Pattu,LK5133,spelling_variant,"Spelling, bracketed note or running-together of the name in the handbook; the only division of this district it can be."
+LK52,Addalachchenai,LK5233,reviewed_label,Same label and district in dcs-census2024-population-a-series-ds.csv.
+LK52,Addalaichenai,LK5233,exact_name,Printed as the spine name_en (COD-AB v03).
+LK52,Akkaraipattu,LK5236,exact_name,Printed as the spine name_en (COD-AB v03).
+LK52,Alayadivembu,LK5239,exact_name,Printed as the spine name_en (COD-AB v03).
+LK52,Alayadiwembu,LK5239,reviewed_label,Same label and district in dcs-census2024-population-a-series-ds.csv.
+LK52,Alaydiwempu,LK5239,spelling_variant,"Spelling, bracketed note or running-together of the name in the handbook; the only division of this district it can be."
+LK52,Ampara,LK5215,exact_name,Printed as the spine name_en (COD-AB v03).
+LK52,Ampra,LK5215,spelling_variant,"Spelling, bracketed note or running-together of the name in the handbook; the only division of this district it can be."
+LK52,Damana,LK5242,exact_name,Printed as the spine name_en (COD-AB v03).
+LK52,Dehiattakandiya,LK5203,exact_name,Printed as the spine name_en (COD-AB v03).
+LK52,Eragama,LK5234,reviewed_label,Same label and district in dcs-economic-census-2013-ds.csv.
+LK52,Irakkamam,LK5234,exact_name,Printed as the spine name_en (COD-AB v03).
+LK52,Kalmunai,LK5221,exact_name,Printed as the spine name_en (COD-AB v03).
+LK52,Kalmunai North,LK-ADM3-P0001,spelling_variant,"Spelling, bracketed note or running-together of the name in the handbook; the only division of this district it can be."
+LK52,Kalmunai North Sub,LK-ADM3-P0001,reviewed_label,Same label and district in dcs-census2024-population-a-series-ds.csv.
+LK52,Kalmunai Sub Div,LK-ADM3-P0001,spelling_variant,"Spelling, bracketed note or running-together of the name in the handbook; the only division of this district it can be."
+LK52,Kalmunai Tamil,LK-ADM3-P0001,reviewed_label,Same label and district in dcs-economic-census-2013-ds.csv.
+LK52,Kalmunai Tamil Sub Div,LK-ADM3-P0001,spelling_variant,"Spelling, bracketed note or running-together of the name in the handbook; the only division of this district it can be."
+LK52,Karaitheevu,LK5227,reviewed_label,Same label and district in dcs-census2024-population-a-series-ds.csv.
+LK52,Karaitivu,LK5227,exact_name,Printed as the spine name_en (COD-AB v03).
+LK52,Lahugala,LK5251,exact_name,Printed as the spine name_en (COD-AB v03).
+LK52,Mahaoya,LK5209,exact_name,Printed as the spine name_en (COD-AB v03).
+LK52,Navithanveli,LK5216,exact_name,Printed as the spine name_en (COD-AB v03).
+LK52,Nintavur,LK5230,exact_name,Printed as the spine name_en (COD-AB v03).
+LK52,Ninthavur,LK5230,reviewed_label,Same label and district in dcs-census2024-population-a-series-ds.csv.
+LK52,Padiyathalawa,LK5206,exact_name,Printed as the spine name_en (COD-AB v03).
+LK52,Pothuvil,LK5248,reviewed_label,Same label and district in dcs-census2024-population-a-series-ds.csv.
+LK52,Pottuvil,LK5248,exact_name,Printed as the spine name_en (COD-AB v03).
+LK52,Sainthamararath,LK5225,spelling_variant,"Spelling, bracketed note or running-together of the name in the handbook; the only division of this district it can be."
+LK52,Sainthamarathu,LK5225,reviewed_label,Same label and district in dcs-census2024-population-a-series-ds.csv.
+LK52,Sainthamaruthu,LK5225,exact_name,Printed as the spine name_en (COD-AB v03).
+LK52,Samanthurai,LK5218,reviewed_label,Same label and district in dcs-census2024-population-a-series-ds.csv.
+LK52,Sammanthurai,LK5218,exact_name,Printed as the spine name_en (COD-AB v03).
+LK52,Thirukkovil,LK5245,reviewed_label,Same label and district in dcs-census2024-population-a-series-ds.csv.
+LK52,Tirukkovil,LK5245,exact_name,Printed as the spine name_en (COD-AB v03).
+LK52,Uhana,LK5212,exact_name,Printed as the spine name_en (COD-AB v03).
+LK53,Gomarankadawala,LK5309,exact_name,Printed as the spine name_en (COD-AB v03).
+LK53,Kantalai,LK5321,spelling_variant,"Spelling, bracketed note or running-together of the name in the handbook; the only division of this district it can be."
+LK53,Kantale,LK5321,exact_name,Printed as the spine name_en (COD-AB v03).
+LK53,Kanthalai,LK5321,spelling_variant,"Spelling, bracketed note or running-together of the name in the handbook; the only division of this district it can be."
+LK53,Kanthale,LK5321,reviewed_label,Same label and district in dcs-census2024-population-a-series-ds.csv.
+LK53,Kiniya,LK5324,spelling_variant,"Spelling, bracketed note or running-together of the name in the handbook; the only division of this district it can be."
+LK53,Kinniya,LK5324,exact_name,Printed as the spine name_en (COD-AB v03).
+LK53,Kuchchaveli,LK5306,reviewed_label,Same label and district in dcs-census2024-population-a-series-ds.csv.
+LK53,Kuchchaweli,LK5306,exact_name,Printed as the spine name_en (COD-AB v03).
+LK53,Kuchchiweli,LK5306,spelling_variant,"Spelling, bracketed note or running-together of the name in the handbook; the only division of this district it can be."
+LK53,Morawewa,LK5312,exact_name,Printed as the spine name_en (COD-AB v03).
+LK53,Muthur,LK5327,exact_name,Printed as the spine name_en (COD-AB v03).
+LK53,Muttur,LK5327,reviewed_label,Same label and district in dcs-census2024-population-a-series-ds.csv.
+LK53,Padavi Sri Pura,LK5303,exact_name,Printed as the spine name_en (COD-AB v03).
+LK53,Padavisiripura,LK5303,reviewed_label,Same label and district in dcs-census2024-a-series-ds.csv.
+LK53,Seruvila,LK5330,exact_name,Printed as the spine name_en (COD-AB v03).
+LK53,Sripura,LK5303,spelling_variant,"Spelling, bracketed note or running-together of the name in the handbook; the only division of this district it can be."
+LK53,Thambalagamuwa,LK5318,exact_name,Printed as the spine name_en (COD-AB v03).
+LK53,Town & Gravets,LK5315,exact_name,Printed as the spine name_en (COD-AB v03).
+LK53,Trincomalee Town & Gravets,LK5315,reviewed_label,Same label and district in dcs-economic-census-2013-ds.csv.
+LK53,Trincomalee Town and Gravets,LK5315,reviewed_label,Same label and district in dcs-census2024-population-a-series-ds.csv.
+LK53,Verugal,LK5333,exact_name,Printed as the spine name_en (COD-AB v03).
+LK53,Verugal (Eachchilampattu),LK5333,reviewed_label,Same label and district in dcs-census2024-population-a-series-ds.csv.
+LK61,Alawwa,LK6184,exact_name,Printed as the spine name_en (COD-AB v03).
+LK61,Ambanpola,LK6112,exact_name,Printed as the spine name_en (COD-AB v03).
+LK61,Bamunakotuwa,LK6149,exact_name,Printed as the spine name_en (COD-AB v03).
+LK61,Bingiriya,LK6142,exact_name,Printed as the spine name_en (COD-AB v03).
+LK61,Ehetuwewa,LK6109,exact_name,Printed as the spine name_en (COD-AB v03).
+LK61,Galgamuwa,LK6106,exact_name,Printed as the spine name_en (COD-AB v03).
+LK61,Ganewatta,LK6133,exact_name,Printed as the spine name_en (COD-AB v03).
+LK61,Giribawa,LK6103,exact_name,Printed as the spine name_en (COD-AB v03).
+LK61,Ibbagamuwa,LK6130,exact_name,Printed as the spine name_en (COD-AB v03).
+LK61,Kobeigane,LK6139,exact_name,Printed as the spine name_en (COD-AB v03).
+LK61,Kotavehera,LK6115,reviewed_label,Same label and district in dcs-census2024-population-a-series-ds.csv.
+LK61,Kotawehera,LK6115,exact_name,Printed as the spine name_en (COD-AB v03).
+LK61,Kuliyapitiya East,LK6169,exact_name,Printed as the spine name_en (COD-AB v03).
+LK61,Kuliyapitiya West,LK6172,exact_name,Printed as the spine name_en (COD-AB v03).
+LK61,Kurunegala,LK6154,exact_name,Printed as the spine name_en (COD-AB v03).
+LK61,Mahawa,LK6124,spelling_variant,"Spelling, bracketed note or running-together of the name in the handbook; the only division of this district it can be."
+LK61,Maho,LK6124,exact_name,Printed as the spine name_en (COD-AB v03).
+LK61,Mallawapitiya,LK6157,exact_name,Printed as the spine name_en (COD-AB v03).
+LK61,Maspotha,LK6151,exact_name,Printed as the spine name_en (COD-AB v03).
+LK61,Mawathagama,LK6160,exact_name,Printed as the spine name_en (COD-AB v03).
+LK61,Narammala,LK6181,exact_name,Printed as the spine name_en (COD-AB v03).
+LK61,Nikaweratiya,LK6121,exact_name,Printed as the spine name_en (COD-AB v03).
+LK61,Paduwasnuwara East,LK6148,reviewed_label,Same label and district in dcs-economic-census-2013-ds.csv.
+LK61,Paduwasnuwara West,LK6145,reviewed_label,Same label and district in dcs-economic-census-2013-ds.csv.
+LK61,Panduwasnuwara,LK6145,spelling_variant,"Spelling, bracketed note or running-together of the name in the handbook; the only division of this district it can be."
+LK61,Panduwasnuwara East,LK6148,exact_name,Printed as the spine name_en (COD-AB v03).
+LK61,Panduwasnuwara West,LK6145,exact_name,Printed as the spine name_en (COD-AB v03).
+LK61,Pannala,LK6178,exact_name,Printed as the spine name_en (COD-AB v03).
+LK61,Polgahawela,LK6187,exact_name,Printed as the spine name_en (COD-AB v03).
+LK61,Polpithigama,LK6127,reviewed_label,Same label and district in dcs-census2024-population-a-series-ds.csv.
+LK61,Polpitigama,LK6127,exact_name,Printed as the spine name_en (COD-AB v03).
+LK61,Rasnayakapura,LK6118,exact_name,Printed as the spine name_en (COD-AB v03).
+LK61,Rideegama,LK6163,exact_name,Printed as the spine name_en (COD-AB v03).
+LK61,Udubaddawa,LK6175,exact_name,Printed as the spine name_en (COD-AB v03).
+LK61,Wariyapola,LK6136,exact_name,Printed as the spine name_en (COD-AB v03).
+LK61,Weerabugedara,LK6166,exact_name,Printed as the spine name_en (COD-AB v03).
+LK61,Weerambugedara,LK6166,reviewed_label,Same label and district in dcs-census2024-population-a-series-ds.csv.
+LK62,Anamaduwa,LK6224,exact_name,Printed as the spine name_en (COD-AB v03).
+LK62,Arachchikattuwa,LK6230,exact_name,Printed as the spine name_en (COD-AB v03).
+LK62,Chilaw,LK6233,exact_name,Printed as the spine name_en (COD-AB v03).
+LK62,Dankotuwa,LK6248,exact_name,Printed as the spine name_en (COD-AB v03).
+LK62,Kalpitiya,LK6203,exact_name,Printed as the spine name_en (COD-AB v03).
+LK62,Karuwalagaswewa,LK6209,exact_name,Printed as the spine name_en (COD-AB v03).
+LK62,Madampe,LK6236,exact_name,Printed as the spine name_en (COD-AB v03).
+LK62,Mahakubukkadaw,LK6221,spelling_variant,"Spelling, bracketed note or running-together of the name in the handbook; the only division of this district it can be."
+LK62,Mahakubukkadawala,LK6221,spelling_variant,"Spelling, bracketed note or running-together of the name in the handbook; the only division of this district it can be."
+LK62,Mahakumbukkadawala,LK6221,exact_name,Printed as the spine name_en (COD-AB v03).
+LK62,Mahawewa,LK6239,exact_name,Printed as the spine name_en (COD-AB v03).
+LK62,Mundalama,LK6218,reviewed_label,Same label and district in dcs-economic-census-2013-ds.csv.
+LK62,Mundel,LK6218,exact_name,Printed as the spine name_en (COD-AB v03).
+LK62,Namaduwa,LK6224,spelling_variant,"Spelling, bracketed note or running-together of the name in the handbook; the only division of this district it can be."
+LK62,Nattandiya,LK6242,exact_name,Printed as the spine name_en (COD-AB v03).
+LK62,Nawagattegama,LK6212,exact_name,Printed as the spine name_en (COD-AB v03).
+LK62,Pallama,LK6227,exact_name,Printed as the spine name_en (COD-AB v03).
+LK62,Puttalam,LK6215,exact_name,Printed as the spine name_en (COD-AB v03).
+LK62,Vanathavilluwa,LK6206,exact_name,Printed as the spine name_en (COD-AB v03).
+LK62,Vanathawilluwa,LK6206,reviewed_label,Same label and district in dcs-census2024-population-a-series-ds.csv.
+LK62,Wennappuwa,LK6245,exact_name,Printed as the spine name_en (COD-AB v03).
+LK71,Galenbidunuwawe,LK7127,reviewed_label,Same label and district in dcs-economic-census-2013-ds.csv.
+LK71,Galenbidunuwewa,LK7127,exact_name,Printed as the spine name_en (COD-AB v03).
+LK71,Galenbindunuwewa,LK7127,reviewed_label,Same label and district in dcs-census2024-population-a-series-ds.csv.
+LK71,Galnewa,LK7163,exact_name,Printed as the spine name_en (COD-AB v03).
+LK71,Horowpathana,LK7124,exact_name,Printed as the spine name_en (COD-AB v03).
+LK71,Horowpothana,LK7124,reviewed_label,Same label and district in dcs-census2024-population-a-series-ds.csv.
+LK71,Ipalogama,LK7160,exact_name,Printed as the spine name_en (COD-AB v03).
+LK71,Kahatagasdigiliya,LK7121,exact_name,Printed as the spine name_en (COD-AB v03).
+LK71,Kebithigollewa,LK7106,exact_name,Printed as the spine name_en (COD-AB v03).
+LK71,Kekirawa,LK7154,exact_name,Printed as the spine name_en (COD-AB v03).
+LK71,Maha Vilachchiya,LK7112,reviewed_label,Same label and district in dcs-economic-census-2013-ds.csv.
+LK71,Mahawilachchiya,LK7112,exact_name,Printed as the spine name_en (COD-AB v03).
+LK71,Medawachchiya,LK7109,exact_name,Printed as the spine name_en (COD-AB v03).
+LK71,Mihintale,LK7130,reviewed_label,Same label and district in dcs-economic-census-2013-ds.csv.
+LK71,Mihinthale,LK7130,exact_name,Printed as the spine name_en (COD-AB v03).
+LK71,N.P.C.,LK7115,spelling_variant,"Spelling, bracketed note or running-together of the name in the handbook; the only division of this district it can be."
+LK71,N.P.E.,LK7133,spelling_variant,"Spelling, bracketed note or running-together of the name in the handbook; the only division of this district it can be."
+LK71,Nachchadoowa,LK7136,reviewed_label,Same label and district in dcs-economic-census-2013-ds.csv.
+LK71,Nachchaduwa,LK7136,exact_name,Printed as the spine name_en (COD-AB v03).
+LK71,Nochchiyagama,LK7139,exact_name,Printed as the spine name_en (COD-AB v03).
+LK71,Nuwaragam Palatha Central,LK7115,exact_name,Printed as the spine name_en (COD-AB v03).
+LK71,Nuwaragam Palatha East,LK7133,exact_name,Printed as the spine name_en (COD-AB v03).
+LK71,Padaviya,LK7103,exact_name,Printed as the spine name_en (COD-AB v03).
+LK71,Palagala,LK7166,exact_name,Printed as the spine name_en (COD-AB v03).
+LK71,Palugaswewa,LK7157,exact_name,Printed as the spine name_en (COD-AB v03).
+LK71,Rajanganaya,LK7142,exact_name,Printed as the spine name_en (COD-AB v03).
+LK71,Rambawewa,LK7118,spelling_variant,"Spelling, bracketed note or running-together of the name in the handbook; the only division of this district it can be."
+LK71,Rambewa,LK7118,exact_name,Printed as the spine name_en (COD-AB v03).
+LK71,Thalawa,LK7148,exact_name,Printed as the spine name_en (COD-AB v03).
+LK71,Thambuththegama,LK7145,exact_name,Printed as the spine name_en (COD-AB v03).
+LK71,Thambuttegama,LK7145,reviewed_label,Same label and district in dcs-census2024-population-a-series-ds.csv.
+LK71,Thirappane,LK7151,exact_name,Printed as the spine name_en (COD-AB v03).
+LK72,Dimbulagala,LK7212,exact_name,Printed as the spine name_en (COD-AB v03).
+LK72,Elahera,LK7218,exact_name,Printed as the spine name_en (COD-AB v03).
+LK72,Higurakgoda,LK7203,exact_name,Printed as the spine name_en (COD-AB v03).
+LK72,Hingurakgoda,LK7203,reviewed_label,Same label and district in dcs-census2024-population-a-series-ds.csv.
+LK72,Lankapura,LK7209,exact_name,Printed as the spine name_en (COD-AB v03).
+LK72,Medirigiriya,LK7206,exact_name,Printed as the spine name_en (COD-AB v03).
+LK72,Thamankaduwa,LK7215,exact_name,Printed as the spine name_en (COD-AB v03).
+LK72,Welikanda,LK7210,exact_name,Printed as the spine name_en (COD-AB v03).
+LK81,Badulla,LK8121,exact_name,Printed as the spine name_en (COD-AB v03).
+LK81,Bandarawela,LK8133,exact_name,Printed as the spine name_en (COD-AB v03).
+LK81,Ella,LK8136,exact_name,Printed as the spine name_en (COD-AB v03).
+LK81,Haldummulla,LK8142,exact_name,Printed as the spine name_en (COD-AB v03).
+LK81,Hali-Ela,LK8124,exact_name,Printed as the spine name_en (COD-AB v03).
+LK81,Haputale,LK8139,exact_name,Printed as the spine name_en (COD-AB v03).
+LK81,Haputhale,LK8139,reviewed_label,Same label and district in dcs-economic-census-2013-ds.csv.
+LK81,Kaddaketiya,LK8112,spelling_variant,"Spelling, bracketed note or running-together of the name in the handbook; the only division of this district it can be."
+LK81,Kandaketiya,LK8112,reviewed_label,Same label and district in dcs-census2024-population-a-series-ds.csv.
+LK81,Kandeketiya,LK8112,exact_name,Printed as the spine name_en (COD-AB v03).
+LK81,Keddaketiya,LK8112,spelling_variant,"Spelling, bracketed note or running-together of the name in the handbook; the only division of this district it can be."
+LK81,Lunugala,LK8119,exact_name,Printed as the spine name_en (COD-AB v03).
+LK81,Lunugla,LK8119,spelling_variant,"Spelling, bracketed note or running-together of the name in the handbook; the only division of this district it can be."
+LK81,Mahiyanganaya,LK8103,exact_name,Printed as the spine name_en (COD-AB v03).
+LK81,Meegahakiula,LK8109,exact_name,Printed as the spine name_en (COD-AB v03).
+LK81,Meegahakivula,LK8109,reviewed_label,Same label and district in dcs-census2024-population-a-series-ds.csv.
+LK81,Meegahakiwula,LK8109,spelling_variant,"Spelling, bracketed note or running-together of the name in the handbook; the only division of this district it can be."
+LK81,Passara,LK8118,exact_name,Printed as the spine name_en (COD-AB v03).
+LK81,Rideemaliyadda,LK8106,exact_name,Printed as the spine name_en (COD-AB v03).
+LK81,Soranathota,LK8115,exact_name,Printed as the spine name_en (COD-AB v03).
+LK81,Uvaparanagama,LK8127,exact_name,Printed as the spine name_en (COD-AB v03).
+LK81,Welimada,LK8130,exact_name,Printed as the spine name_en (COD-AB v03).
+LK82,Badalkubura,LK8218,spelling_variant,"Spelling, bracketed note or running-together of the name in the handbook; the only division of this district it can be."
+LK82,Badalkumbura,LK8218,exact_name,Printed as the spine name_en (COD-AB v03).
+LK82,Bibila,LK8203,reviewed_label,Same label and district in dcs-economic-census-2013-ds.csv.
+LK82,Bibile,LK8203,exact_name,Printed as the spine name_en (COD-AB v03).
+LK82,Buttala,LK8224,exact_name,Printed as the spine name_en (COD-AB v03).
+LK82,Kataragama,LK8227,spelling_variant,"Spelling, bracketed note or running-together of the name in the handbook; the only division of this district it can be."
+LK82,Katharagama,LK8227,exact_name,Printed as the spine name_en (COD-AB v03).
+LK82,Madagama,LK8209,spelling_variant,"Spelling, bracketed note or running-together of the name in the handbook; the only division of this district it can be."
+LK82,Madulla,LK8206,exact_name,Printed as the spine name_en (COD-AB v03).
+LK82,Medagama,LK8209,exact_name,Printed as the spine name_en (COD-AB v03).
+LK82,Monaragala,LK8215,exact_name,Printed as the spine name_en (COD-AB v03).
+LK82,Moneragala,LK8215,reviewed_label,Same label and district in dcs-census2024-population-a-series-ds.csv.
+LK82,Sevanagala,LK8233,exact_name,Printed as the spine name_en (COD-AB v03).
+LK82,Sewanagala,LK8233,reviewed_label,Same label and district in dcs-economic-census-2013-ds.csv.
+LK82,Siyabalanduwa,LK8212,spelling_variant,"Spelling, bracketed note or running-together of the name in the handbook; the only division of this district it can be."
+LK82,Siyambalanduwa,LK8212,exact_name,Printed as the spine name_en (COD-AB v03).
+LK82,Tanamalwila,LK8230,spelling_variant,"Spelling, bracketed note or running-together of the name in the handbook; the only division of this district it can be."
+LK82,Thanamalvila,LK8230,reviewed_label,Same label and district in dcs-census2024-population-a-series-ds.csv.
+LK82,Thanamalwila,LK8230,exact_name,Printed as the spine name_en (COD-AB v03).
+LK82,Wallavaya,LK8221,spelling_variant,"Spelling, bracketed note or running-together of the name in the handbook; the only division of this district it can be."
+LK82,Wallawaya,LK8221,spelling_variant,"Spelling, bracketed note or running-together of the name in the handbook; the only division of this district it can be."
+LK82,Wellawaya,LK8221,exact_name,Printed as the spine name_en (COD-AB v03).
+LK91,Ayagama,LK9130,exact_name,Printed as the spine name_en (COD-AB v03).
+LK91,Balangoda,LK9118,exact_name,Printed as the spine name_en (COD-AB v03).
+LK91,Eheliyagoda,LK9103,exact_name,Printed as the spine name_en (COD-AB v03).
+LK91,Elapatha,LK9127,exact_name,Printed as the spine name_en (COD-AB v03).
+LK91,Embilipitiya,LK9148,exact_name,Printed as the spine name_en (COD-AB v03).
+LK91,Godakawela,LK9142,exact_name,Printed as the spine name_en (COD-AB v03).
+LK91,Imbulpe,LK9115,exact_name,Printed as the spine name_en (COD-AB v03).
+LK91,Kahawaththa,LK9139,reviewed_label,Same label and district in dcs-economic-census-2013-ds.csv.
+LK91,Kahawatta,LK9139,reviewed_label,Same label and district in dcs-census2024-population-a-series-ds.csv.
+LK91,Kahawattha,LK9139,exact_name,Printed as the spine name_en (COD-AB v03).
+LK91,Kalawana,LK9133,exact_name,Printed as the spine name_en (COD-AB v03).
+LK91,Kalthota,LK9154,exact_name,Printed as the spine name_en (COD-AB v03).
+LK91,Kiriella,LK9109,exact_name,Printed as the spine name_en (COD-AB v03).
+LK91,Kolonna,LK9151,exact_name,Printed as the spine name_en (COD-AB v03).
+LK91,Kuruvita,LK9106,exact_name,Printed as the spine name_en (COD-AB v03).
+LK91,Kuruwita,LK9106,reviewed_label,Same label and district in dcs-economic-census-2013-ds.csv.
+LK91,Nivithigala,LK9136,exact_name,Printed as the spine name_en (COD-AB v03).
+LK91,Opanayaka,LK9121,reviewed_label,Same label and district in dcs-economic-census-2013-ds.csv.
+LK91,Opanayake,LK9121,exact_name,Printed as the spine name_en (COD-AB v03).
+LK91,Pelmadulla,LK9124,exact_name,Printed as the spine name_en (COD-AB v03).
+LK91,Ratnapura,LK9112,exact_name,Printed as the spine name_en (COD-AB v03).
+LK91,Weligepola,LK9145,exact_name,Printed as the spine name_en (COD-AB v03).
+LK92,Aranayaka,LK9209,reviewed_label,Same label and district in dcs-census2024-population-a-series-ds.csv.
+LK92,Aranayake,LK9209,exact_name,Printed as the spine name_en (COD-AB v03).
+LK92,Bulathkohipitiya,LK9224,exact_name,Printed as the spine name_en (COD-AB v03).
+LK92,Bulathkohupitiya,LK9224,reviewed_label,Same label and district in dcs-census2024-population-a-series-ds.csv.
+LK92,Bulathkohuptiya,LK9224,spelling_variant,"Spelling, bracketed note or running-together of the name in the handbook; the only division of this district it can be."
+LK92,Dehiovita,LK9230,reviewed_label,Same label and district in dcs-census2024-population-a-series-ds.csv.
+LK92,Dehiowita,LK9230,exact_name,Printed as the spine name_en (COD-AB v03).
+LK92,Deraniyagala,LK9233,exact_name,Printed as the spine name_en (COD-AB v03).
+LK92,Galigamuwa,LK9215,exact_name,Printed as the spine name_en (COD-AB v03).
+LK92,Kegalle,LK9212,exact_name,Printed as the spine name_en (COD-AB v03).
+LK92,Mawanella,LK9206,exact_name,Printed as the spine name_en (COD-AB v03).
+LK92,Rambukkana,LK9203,exact_name,Printed as the spine name_en (COD-AB v03).
+LK92,Ruwanwella,LK9221,exact_name,Printed as the spine name_en (COD-AB v03).
+LK92,Warakapola,LK9218,exact_name,Printed as the spine name_en (COD-AB v03).
+LK92,Yatiyanthota,LK9227,reviewed_label,Same label and district in dcs-census2024-population-a-series-ds.csv.
+LK92,Yatiyantota,LK9227,exact_name,Printed as the spine name_en (COD-AB v03).

@@ -1,0 +1,37 @@
+id: fews-net-food-insecurity
+source: fews-net
+title: Food insecurity phase by district, June and October 2026
+landing_page: https://fews.net/
+pipeline_module: slf.official_series
+schedule: manual
+geography_scheme: admin
+geography_vintage: cod-ab-v03
+reference_period: null
+rights:
+  status: open
+  licence: CC BY (HDX licence field)
+  commercial_reuse: 'yes'
+  attribution: FEWS NET
+  evidence:
+  - https://data.humdata.org/dataset/lka-acute-food-insecurity-classification-historical (licence field
+    CC BY, read 2026-12-23; the API we fetch from says only 'Public')
+  last_reviewed: '2026-12-23'
+spatial:
+  support: area
+  scheme: admin
+  level: district
+  vintage: cod-ab-v03
+  coverage: LK
+  measured_in: null
+  positional_accuracy: null
+  crs_source: null
+  resolution: null
+  information_unit: null
+  information_count: null
+  derived_by: null
+indicators:
+- food_insecurity_phase
+cross_checks: []
+status: active
+notes: 'Expert assessment, not a count. Projections are held but not built. Private; no publication decision.
+  Method: docs/methods/official-series.md.'

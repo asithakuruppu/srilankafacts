@@ -1,0 +1,19 @@
+id: foreign_employment_departures
+name: "Registrations for foreign employment"
+short_name: "Registrations for foreign employment"
+topic: [economy]
+measure_type: count
+unit: registrations
+universe: registered_migrant_workers
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  People registered with the Sri Lanka Bureau of Foreign Employment before leaving for work, by
+  home district. Not a count of people abroad.
+source_definition_ref: "slbfe-foreign-employment (catalog/datasets/slbfe-foreign-employment.yaml)"
+methodology_notes: docs/methods/official-series.md

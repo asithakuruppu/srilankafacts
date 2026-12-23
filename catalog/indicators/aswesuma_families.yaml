@@ -1,0 +1,18 @@
+id: aswesuma_families
+name: "Families receiving Aswesuma"
+short_name: "Families receiving Aswesuma"
+topic: [social_protection]
+measure_type: count
+unit: families
+universe: aswesuma_families
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Families receiving the Aswesuma welfare benefit, all payment levels.
+source_definition_ref: "dcs-district-handbooks (catalog/datasets/dcs-district-handbooks.yaml)"
+methodology_notes: docs/methods/official-series.md

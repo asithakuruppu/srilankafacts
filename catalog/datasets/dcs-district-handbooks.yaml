@@ -1,0 +1,45 @@
+id: dcs-district-handbooks
+source: dcs
+title: 'District Statistical Handbooks 2018 to 2025: tables by DS division'
+landing_page: https://www.statistics.gov.lk
+pipeline_module: slf.official_series
+schedule: manual
+geography_scheme: admin
+geography_vintage: cod-ab-v03
+reference_period: null
+rights:
+  status: unclear
+  licence: null
+  commercial_reuse: unknown
+  attribution: Department of Census and Statistics, Sri Lanka
+  evidence: []
+  last_reviewed: '2026-12-23'
+spatial:
+  support: area
+  scheme: admin
+  level: ds
+  vintage: cod-ab-v03
+  coverage: LK
+  measured_in: null
+  positional_accuracy: null
+  crs_source: null
+  resolution: null
+  information_unit: null
+  information_count: null
+  derived_by: null
+indicators:
+- aswesuma_families
+- eggs_per_day
+- government_pensioners
+- government_school_pupils
+- government_school_teachers
+- government_schools
+- livestock_animals
+- milk_per_day
+- samurdhi_families
+- vehicle_revenue_licences
+cross_checks: []
+status: active
+notes: '1,941 of 2,000 tables held; figures are for the year before the edition. Crimes, road accidents,
+  births and business places are held but not built. 510-row name file: catalog/geographies/name-matches/dcs-handbooks-ds.csv.
+  Private; no publication decision. Method: docs/methods/official-series.md.'

@@ -1,0 +1,18 @@
+# Reviewed 2026-12-23.
+id: fews-net
+name: FEWS NET (Famine Early Warning Systems Network)
+publisher_type: international
+homepage: https://fews.net
+contact: null
+access_classes:
+- api
+rights:
+  status: open
+  licence: CC BY (HDX licence field)
+  commercial_reuse: 'yes'
+  attribution: FEWS NET
+  evidence:
+  - https://data.humdata.org/dataset/lka-acute-food-insecurity-classification-historical (licence field
+    CC BY, read 2026-12-23; the API we fetch from says only 'Public')
+  last_reviewed: '2026-12-23'
+notes: 'Rights are recorded per dataset. Memo: docs/research/rights/official-series.md.'

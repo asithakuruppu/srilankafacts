@@ -12,7 +12,7 @@ import hashlib
 import json
 import ssl
 import urllib.request
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 from datetime import UTC, datetime
 
 from slf.storage import Storage
@@ -45,11 +45,18 @@ def snapshot_bytes(
     url: str | None = None,
     licence_note: str | None = None,
     now: datetime | None = None,
+    known: dict[str, SnapshotRef] | None = None,
 ) -> SnapshotRef:
-    """Store ``content`` as a new snapshot, or return the existing one with the same hash."""
+    """Store ``content`` as a new snapshot, or return the existing one with the same hash.
+
+    ``known`` (sha256 to snapshot) replaces the search of the dataset's folder. Pass it when storing
+    thousands of files, so that each one does not read every record already there.
+    """
     digest = hashlib.sha256(content).hexdigest()
     prefix = f"raw/{source}/{dataset}"
-    for key in storage.list(prefix):
+    if known is not None and digest in known:
+        return replace(known[digest], reused=True)
+    for key in storage.list(prefix) if known is None else ():
         if key.endswith(".meta.json"):
             meta = json.loads(storage.get(key))
             if meta.get("sha256") == digest:

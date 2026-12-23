@@ -1,0 +1,19 @@
+id: electricity_sales
+name: "Electricity sold"
+short_name: "Electricity sold"
+topic: [energy]
+measure_type: count
+unit: gigawatt hours
+universe: ceb_customers
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: neutral
+distribution: downloads_only
+decimals: 3
+sensitivity: public
+definition: >
+  Electricity sold by the Ceylon Electricity Board in the area. LECO's customers are not included.
+  Electricity areas are not districts.
+source_definition_ref: "ceb-electricity-sales (catalog/datasets/ceb-electricity-sales.yaml)"
+methodology_notes: docs/methods/official-series.md

@@ -1,0 +1,44 @@
+id: dcs-statistical-abstract-series
+source: dcs
+title: 'Statistical Abstracts 2022, 2023 and 2025: selected tables by district'
+landing_page: https://www.statistics.gov.lk
+pipeline_module: slf.official_series
+schedule: manual
+geography_scheme: admin
+geography_vintage: cod-ab-v03
+reference_period: null
+rights:
+  status: unclear
+  licence: null
+  commercial_reuse: unknown
+  attribution: Department of Census and Statistics, Sri Lanka
+  evidence: []
+  last_reviewed: '2026-12-23'
+spatial:
+  support: area
+  scheme: admin
+  level: district
+  vintage: cod-ab-v03
+  coverage: LK
+  measured_in: null
+  positional_accuracy: null
+  crs_source: null
+  resolution: null
+  information_unit: null
+  information_count: null
+  derived_by: null
+indicators:
+- government_school_pupils
+- government_school_teachers
+- government_schools
+- highland_crop_extent
+- libraries
+- literacy_rate_10plus
+- marine_fish_catch
+- new_building_floor_space
+- new_buildings
+- paddy_farm_gate_price_samba
+cross_checks: []
+status: active
+notes: 'Companion to dcs-statistical-abstract-2024. Older editions give the history. Private; no publication
+  decision. Method: docs/methods/official-series.md.'

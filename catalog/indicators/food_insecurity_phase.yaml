@@ -1,0 +1,19 @@
+id: food_insecurity_phase
+name: "Food insecurity phase (FEWS NET)"
+short_name: "Food insecurity phase (FEWS NET)"
+topic: [food_security]
+measure_type: index
+unit: IPC phase
+universe: land_area_measured
+numerator: null
+denominator: null
+aggregation: none
+higher_is: worse
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Area phase of acute food insecurity judged by FEWS NET analysts, from 1 (minimal) to 5 (famine).
+  An expert classification, not a survey.
+source_definition_ref: "fews-net-food-insecurity (catalog/datasets/fews-net-food-insecurity.yaml)"
+methodology_notes: docs/methods/official-series.md

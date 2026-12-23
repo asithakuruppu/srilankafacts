@@ -1,0 +1,18 @@
+id: eggs_per_day
+name: "Egg production per day"
+short_name: "Egg production per day"
+topic: [agriculture]
+measure_type: count
+unit: eggs per day
+universe: egg_production
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Daily production of hen eggs.
+source_definition_ref: "dcs-district-handbooks (catalog/datasets/dcs-district-handbooks.yaml)"
+methodology_notes: docs/methods/official-series.md

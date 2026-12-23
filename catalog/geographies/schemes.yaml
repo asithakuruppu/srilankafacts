@@ -78,6 +78,17 @@ schemes:
     notes: >
       15 names from Statistical Abstract 2024 table 5.34. No boundaries held; never joined to
       administrative districts of the same name (Rule 5).
+  - id: ceb
+    name: Electricity supply areas
+    authority: Ceylon Electricity Board
+    id_prefix: LK-CEB-
+    levels:
+      - {level: 0, id: area, name: CEB area}
+    nests_in_admin: unknown
+    stage: "3+"
+    notes: >
+      72 names from the CEB sales books 2016 to 2024. No boundaries held; areas were redrawn in
+      2021. Never joined to divisions of the same name (Rule 5).
   - id: grid
     name: H3 hexagonal cells (derived)
     authority: null

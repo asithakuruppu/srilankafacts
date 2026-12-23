@@ -1,0 +1,19 @@
+id: samurdhi_families
+name: "Families receiving Samurdhi"
+short_name: "Families receiving Samurdhi"
+topic: [social_protection]
+measure_type: count
+unit: families
+universe: samurdhi_families
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Families receiving Samurdhi assistance. Aswesuma began to replace it in 2023, so later falls are
+  a change of scheme.
+source_definition_ref: "dcs-district-handbooks (catalog/datasets/dcs-district-handbooks.yaml)"
+methodology_notes: docs/methods/official-series.md

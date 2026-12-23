@@ -1,0 +1,35 @@
+id: ugc-university-admissions
+source: ugc
+title: University admissions by district, 2013/14 to 2023/24
+landing_page: https://www.ugc.ac.lk
+pipeline_module: slf.official_series
+schedule: manual
+geography_scheme: admin
+geography_vintage: cod-ab-v03
+reference_period: null
+rights:
+  status: unclear
+  licence: null
+  commercial_reuse: unknown
+  attribution: University Grants Commission, Sri Lanka
+  evidence: []
+  last_reviewed: '2026-12-23'
+spatial:
+  support: area
+  scheme: admin
+  level: district
+  vintage: cod-ab-v03
+  coverage: LK
+  measured_in: null
+  positional_accuracy: null
+  crs_source: null
+  resolution: null
+  information_unit: null
+  information_count: null
+  derived_by: null
+indicators:
+- university_admissions
+cross_checks: []
+status: active
+notes: 'Five editions are pictures and were read by eye into overrides/ugc-university-admissions.csv.
+  Private; no publication decision. Method: docs/methods/official-series.md.'

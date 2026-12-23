@@ -1,0 +1,18 @@
+id: meat_production
+name: "Beef and mutton production"
+short_name: "Beef and mutton production"
+topic: [agriculture]
+measure_type: count
+unit: kilograms
+universe: recorded_slaughter
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Beef and mutton from recorded slaughter in the year.
+source_definition_ref: "daph-livestock-bulletins (catalog/datasets/daph-livestock-bulletins.yaml)"
+methodology_notes: docs/methods/official-series.md

@@ -1,0 +1,18 @@
+id: milk_per_day
+name: "Milk production per day"
+short_name: "Milk production per day"
+topic: [agriculture]
+measure_type: count
+unit: litres per day
+universe: milk_production
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Daily milk production, from cows and from buffaloes.
+source_definition_ref: "dcs-district-handbooks (catalog/datasets/dcs-district-handbooks.yaml)"
+methodology_notes: docs/methods/official-series.md

@@ -14,6 +14,7 @@ Intended uses assessed everywhere: (1) display on the website; (2) redistributio
 | [dengue-weekly-panel-2010-2026, paddy-district-panel-1979-2026, dengue-leptospirosis-monthly, dose-provincial-gdp](research-panels.md) | `unclear` (inherit) | Deposits are CC BY 4.0, but the figures in them come from agencies whose terms are unclear; not published |
 | [21 map layers and tables from research papers](research-layers.md) | 17 `open` (CC BY 4.0, one CC0); 4 `unclear` | Dams, water bodies, Puttalam health areas and Copernicus flood maps are unclear; nothing published yet |
 | [16 datasets from the December source scan](new-sources.md) | 7 `open`, 1 `permitted_with_conditions` (ODbL), 8 `unclear` | Official Sri Lankan sources state no licence; nothing published yet |
+| [10 official series and seagrass](official-series.md) | 2 `open` (CC BY), 8 `unclear` | District handbooks, livestock, migration, admissions and electricity state no licence; nothing published yet |
 | [meta-commuting-zones](meta-commuting-zones.md) | `open`, CC BY (version unconfirmed), commercial yes | Permitted with attribution; Meta's own page not yet read |
 | [meta-movement-distribution](meta-movement-distribution.md) | `open`, CC BY (version unconfirmed) | Raw snapshots only; readme not yet read |
 | [osm-sri-lanka](osm-sri-lanka.md) | `permitted_with_conditions`, ODbL-1.0 | Permitted with attribution; derived databases stay ODbL |

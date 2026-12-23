@@ -1,0 +1,36 @@
+id: ceb-electricity-sales
+source: ceb
+title: Electricity sales and accounts by CEB area, 2015 to 2024
+landing_page: https://www.ceb.lk
+pipeline_module: slf.official_series
+schedule: manual
+geography_scheme: ceb
+geography_vintage: null
+reference_period: null
+rights:
+  status: unclear
+  licence: null
+  commercial_reuse: unknown
+  attribution: Ceylon Electricity Board
+  evidence: []
+  last_reviewed: '2026-12-23'
+spatial:
+  support: area
+  scheme: ceb
+  level: area
+  vintage: null
+  coverage: LK
+  measured_in: null
+  positional_accuracy: null
+  crs_source: null
+  resolution: null
+  information_unit: null
+  information_count: null
+  derived_by: null
+indicators:
+- electricity_accounts
+- electricity_sales
+cross_checks: []
+status: active
+notes: 'Supply areas have their own ids (LK-CEB-…), no boundary held, and changed in 2021. Leaves out
+  LECO customers. Private; no publication decision. Method: docs/methods/official-series.md.'

@@ -68,6 +68,9 @@ addopts = "-q"
 "slf/datasets/electoral_geography.py" = ["E501"]
 "slf/datasets/election_results.py" = ["E501"]
 # Indicator definitions, source locators and QA tables are long prose lines.
+"slf/official_series.py" = ["E501"]
+"slf/official_series_changes.py" = ["E501"]
+"slf/official_series_files.py" = ["E501"]
 "slf/spatial/build.py" = ["E501"]
 "slf/spatial/layers.py" = ["E501"]
 "slf/spatial/points.py" = ["E501"]

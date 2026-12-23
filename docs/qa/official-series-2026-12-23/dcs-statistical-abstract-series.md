@@ -1,0 +1,114 @@
+# QA report: `dcs-statistical-abstract-series`
+
+- Observations: 4,154 across 41 places; 18 periods from 2012 to 2024
+- Without a value (`not_available`): 59
+- Generic observation checks: 0 errors
+- All rows `machine_extracted`
+
+## Checks
+
+- ✅ 2022 14.11 schools: 25 districts: 26 rows
+- ✅ 2022 14.11 pupils: 25 districts: 26 rows
+- ✅ 2022 14.11 teachers: 25 districts: 26 rows
+- ✅ 2023 14.11 schools: 25 districts: 26 rows
+- ✅ 2023 14.11 pupils: 25 districts: 26 rows
+- ✅ 2023 14.11 teachers: 25 districts: 26 rows
+- ✅ 2025 14.11 schools: 25 districts: 26 rows
+- ✅ 2025 14.11 pupils: 25 districts: 26 rows
+- ❌ 2025 14.11 teachers: 25 districts: 25 rows
+- ✅ 2022 5.34: 15 fishing districts: 16 rows; none odd
+- ✅ 2023 5.34: 15 fishing districts: 16 rows; none odd
+- ✅ 2025 5.34: 15 fishing districts: 16 rows; none odd
+- ❌ 2022 6.7: 25 districts: 25 rows; ['Batticaloa: 5 numbers']
+- ❌ 2023 6.7: 25 districts: 25 rows; ['Nuwara - Eliya: 5 numbers']
+- ✅ 2025 6.7: 25 districts: 26 rows; none odd
+- ✅ 2022 7.20: 25 districts: 26 rows; none odd
+- ✅ 2023 7.20: 25 districts: 26 rows; none odd
+- ❌ 2025 7.20: 25 districts: 3 rows; ['Gampaha: 14 numbers', 'Kalutara: 14 numbers', 'Matale: 10 numbers', 'Nuwara Eliya: 14 numbers', 'Galle: 14 numbers', 'Matara: 16 numbers', 'Hambantota: 14 numbers', 'Mannar: 10 numbers', 'Vavuniya: 14 numbers', 'Kilinochchi: 8 numbers', 'Ampara: 12 numbers', 'Kurunegala: 16 numbers', 'Anuradhapura: 14 numbers', 'Polonnaruwa: 14 numbers', 'Badulla: 14 numbers', 'Monaragala: 10 numbers', 'Ratnapura: 14 numbers', 'Kegalle: 10 numbers']
+- ✅ 2022 8.5: 25 districts, prices in a believable range: 25 rows, highest 82.83; none odd
+- ✅ 2023 8.5: 25 districts, prices in a believable range: 25 rows, highest 118.33; none odd
+- ❌ 2025 8.5: 25 districts, prices in a believable range: 14 rows, highest 125.33; ['Gampaha: 3 numbers', 'Kalutara: 1 numbers', 'Jaffna: 3 numbers', 'Ampara: 4 numbers', 'Trincomalee: 4 numbers', 'Ratnapura: 1 numbers']
+- ✅ 2023 14.2: 25 districts, both sexes between male and female: 26 rows; ['Total: 6 numbers', 'Total: 6 numbers', 'Total: 6 numbers']
+- ✅ 2025 14.2: 25 districts, both sexes between male and female: 26 rows; ['Total: 7 numbers', 'Total: 7 numbers', 'Total: 7 numbers']
+- ❌ 2022 5.17: 26 rows on each page: 6 of 8 pages
+- ❌ 2023 5.17: 26 rows on each page: 6 of 8 pages
+- ❌ 2025 5.17: 26 rows on each page: 0 of 12 pages
+
+## Notes
+
+- 2022 table 14.11, column 6: places add up to 13,146, not the printed total. Total withheld.
+- 2023 table 14.11, column 5: places add up to 10,133, not the printed total. Total withheld.
+- 2025 table 14.11, column 3: places add up to 10,133, not the printed total. Total withheld.
+- 2025 table 14.11, column 1: places add up to 236,045, not the printed total. Total withheld.
+- 2025 table 14.11, column 2: places add up to 238,966, not the printed total. Total withheld.
+- 2025 table 14.11, column 3: places add up to 230,907, not the printed total. Total withheld.
+- 2025 table 14.11, column 4: places add up to 226,515, not the printed total. Total withheld.
+- 2025 table 14.11, column 5: places add up to 227,652, not the printed total. Total withheld.
+- 2025 table 14.11, column 6: places add up to 228,434, not the printed total. Total withheld.
+- 2025 table 5.34, column 6: places add up to 293,945, not the printed total. Total withheld.
+- 2022 table 6.7, column 1: places add up to 10,850, not the printed total. Total withheld.
+- 2022 table 6.7, column 2: places add up to 21,686,989, not the printed total. Total withheld.
+- 2022 table 6.7, column 3: places add up to 1,261, not the printed total. Total withheld.
+- 2023 table 6.7, column 1: places add up to 5,349, not the printed total. Total withheld.
+- 2023 table 6.7, column 2: places add up to 46,641, not the printed total. Total withheld.
+- 2023 table 6.7, column 3: places add up to 523, not the printed total. Total withheld.
+- 2023 table 6.7, column 4: places add up to 99,061, not the printed total. Total withheld.
+- 2023 table 6.7, column 6: places add up to 19,507, not the printed total. Total withheld.
+- 2023 edition 6.7: floor space for 2021 withheld. 46,641 for 5,349 new homes cannot be square feet, and the unit is not stated.
+- 2022 table 7.20, column 18: places add up to 8,821, not the printed total. Total withheld.
+- 2023 table 7.20, column 17: places add up to 8,821, not the printed total. Total withheld.
+- 2023 table 7.20, column 18: places add up to 8,821, not the printed total. Total withheld.
+- 2023 7.20: both years print the same figures, so they are one count.
+- 2025 table 7.20, column 3: places add up to 26, not the printed total. Total withheld.
+- 2025 table 7.20, column 4: places add up to 26, not the printed total. Total withheld.
+- 2025 table 7.20, column 5: places add up to 864, not the printed total. Total withheld.
+- 2025 table 7.20, column 6: places add up to 864, not the printed total. Total withheld.
+- 2025 table 7.20, column 7: places add up to 160, not the printed total. Total withheld.
+- 2025 table 7.20, column 8: places add up to 160, not the printed total. Total withheld.
+- 2025 table 7.20, column 9: places add up to 132, not the printed total. Total withheld.
+- 2025 table 7.20, column 10: places add up to 132, not the printed total. Total withheld.
+- 2025 table 7.20, column 11: places add up to 5, not the printed total. Total withheld.
+- 2025 table 7.20, column 12: places add up to 5, not the printed total. Total withheld.
+- 2025 table 7.20, column 13: places add up to 6, not the printed total. Total withheld.
+- 2025 table 7.20, column 14: places add up to 6, not the printed total. Total withheld.
+- 2025 table 7.20, column 15: places add up to 58, not the printed total. Total withheld.
+- 2025 table 7.20, column 16: places add up to 58, not the printed total. Total withheld.
+- 2025 table 7.20, column 17: places add up to 1,285, not the printed total. Total withheld.
+- 2025 table 7.20, column 18: places add up to 1,285, not the printed total. Total withheld.
+- 2025 7.20: blank cells cannot be placed in 18 rows; edition not used.
+- 2022 5.17 page 4: season or columns not recognised; not used.
+- 2022 5.17 page 8: season or columns not recognised; not used.
+- 2023 5.17 page 4: season or columns not recognised; not used.
+- 2023 5.17 page 8: season or columns not recognised; not used.
+- 2025 5.17 2021/22-maha: rows with another number of cells: ['Gampaha: 2 numbers', 'Matara: 4 numbers', 'Mannar: 6 numbers', 'Mullaitivu: 6 numbers', 'Kilinochchi: 6 numbers', 'Trincomalee: 6 numbers', 'Kegalle: 4 numbers'].
+- 2025 5.17 2021/22-maha: total withheld for kurakkan, maize, green_gram, cowpea, gingelly, groundnut.
+- 2025 5.17 2021/22-maha: only 15 rows read; page not used.
+- 2025 5.17 2021/22-maha: rows with another number of cells: ['Colombo: 5 numbers', 'Gampaha: 5 numbers', 'Kalutara: 5 numbers', 'Matale: 7 numbers', 'Galle: 5 numbers', 'Matara: 5 numbers', 'Hambantota: 6 numbers', 'Jaffna: 6 numbers', 'Mannar: 4 numbers', 'Vavuniya: 6 numbers', 'Kilinochchi: 4 numbers', 'Batticaloa: 6 numbers', 'Ampara: 7 numbers', 'Trincomalee: 6 numbers', 'Moneragala: 7 numbers', 'Kegalle: 5 numbers'].
+- 2025 5.17 2021/22-maha: total withheld for manioc, sweet_potato, potato, red_onion, big_onion, green_chilli, ginger, turmeric.
+- 2025 5.17 2021/22-maha: only 10 rows read; page not used.
+- 2025 5.17 2022-yala: rows with another number of cells: ['Kalutara: 2 numbers', 'Matale: 6 numbers', 'Matara: 5 numbers', 'Vavuniya: 6 numbers', 'Mullaitivu: 6 numbers', 'Kilinochchi: 6 numbers', 'Trincomalee: 6 numbers', 'Kurunegala: 6 numbers', 'Puttalam: 6 numbers', 'Polonnaruwa: 6 numbers', 'Badulla: 6 numbers', 'Kegalle: 3 numbers'].
+- 2025 5.17 2022-yala: total withheld for kurakkan, maize, green_gram, cowpea, gingelly, groundnut.
+- 2025 5.17 2022-yala: only 10 rows read; page not used.
+- 2025 5.17 page 4: season or columns not recognised; not used.
+- 2025 5.17 2022/23-maha: rows with another number of cells: ['Gampaha: 2 numbers', 'Matale: 6 numbers', 'Matara: 4 numbers', 'Mannar: 6 numbers', 'Mullaitivu: 6 numbers', 'Kilinochchi: 6 numbers', 'Trincomalee: 6 numbers', 'Polonnaruwa: 6 numbers', 'Kegalle: 3 numbers'].
+- 2025 5.17 2022/23-maha: total withheld for kurakkan, maize, green_gram, cowpea, gingelly, groundnut.
+- 2025 5.17 2022/23-maha: only 14 rows read; page not used.
+- 2025 5.17 2022/23-maha: rows with another number of cells: ['Colombo: 4 numbers', 'Gampaha: 4 numbers', 'Kalutara: 4 numbers', 'Matale: 6 numbers', 'Galle: 4 numbers', 'Matara: 4 numbers', 'Hambantota: 6 numbers', 'Jaffna: 5 numbers', 'Mannar: 6 numbers', 'Mullaitivu: 5 numbers', 'Kilinochchi: 4 numbers', 'Batticaloa: 5 numbers', 'Ampara: 6 numbers', 'Trincomalee: 6 numbers', 'Polonnaruwa: 5 numbers', 'Badulla: 6 numbers', 'Moneragala: 6 numbers', 'Kegalle: 4 numbers'].
+- 2025 5.17 2022/23-maha: total withheld for manioc, sweet_potato, potato, red_onion, big_onion, green_chilli, ginger.
+- 2025 5.17 2022/23-maha: only 8 rows read; page not used.
+- 2025 5.17 2023-yala: rows with another number of cells: ['Kalutara: 1 numbers', 'Matale: 6 numbers', 'Nuwara Eliya: 5 numbers', 'Matara: 5 numbers', 'Jaffna: 7 numbers', 'Vavuniya: 6 numbers', 'Mullaitivu: 6 numbers', 'Kilinochchi: 6 numbers', 'Ampara: 6 numbers', 'Trincomalee: 6 numbers', 'Kurunegala: 6 numbers', 'Puttalam: 6 numbers', 'Anuradhapura: 6 numbers', 'Kegalle: 2 numbers'].
+- 2025 5.17 2023-yala: total withheld for kurakkan, maize, green_gram, cowpea, gingelly, groundnut.
+- 2025 5.17 2023-yala: only 8 rows read; page not used.
+- 2025 5.17 page 8: season or columns not recognised; not used.
+- 2025 5.17 2023/24-maha: rows with another number of cells: ['Gampaha: 1 numbers', 'Matara: 5 numbers', 'Vavuniya: 6 numbers', 'Mullaitivu: 6 numbers', 'Kilinochchi: 6 numbers', 'Trincomalee: 6 numbers', 'Anuradhapura: 6 numbers', 'Polonnaruwa: 6 numbers', 'Kegalle: 2 numbers'].
+- 2025 5.17 2023/24-maha: total withheld for kurakkan, maize, green_gram, cowpea, gingelly, groundnut.
+- 2025 5.17 2023/24-maha: only 13 rows read; page not used.
+- 2025 5.17 2023/24-maha: rows with another number of cells: ['Colombo: 5 numbers', 'Gampaha: 5 numbers', 'Kalutara: 6 numbers', 'Galle: 5 numbers', 'Matara: 5 numbers', 'Hambantota: 7 numbers', 'Jaffna: 4 numbers', 'Mannar: 5 numbers', 'Vavuniya: 7 numbers', 'Mullaitivu: 6 numbers', 'Kilinochchi: 4 numbers', 'Batticaloa: 6 numbers', 'Ampara: 6 numbers', 'Trincomalee: 6 numbers', 'Polonnaruwa: 7 numbers', 'Moneragala: 7 numbers', 'Kegalle: 5 numbers'].
+- 2025 5.17 2023/24-maha: total withheld for manioc, sweet_potato, red_onion, big_onion, green_chilli, ginger, turmeric.
+- 2025 5.17 2023/24-maha: only 9 rows read; page not used.
+- 2025 5.17 2024-yala: rows with another number of cells: ['Gampaha: 1 numbers', 'Nuwara Eliya: 6 numbers', 'Matara: 6 numbers', 'Jaffna: 7 numbers', 'Vavuniya: 6 numbers', 'Mullaitivu: 6 numbers', 'Kilinochchi: 6 numbers', 'Trincomalee: 6 numbers', 'Kurunegala: 6 numbers', 'Polonnaruwa: 6 numbers', 'Kegalle: 3 numbers'].
+- 2025 5.17 2024-yala: total withheld for kurakkan, maize, green_gram, cowpea, gingelly, groundnut.
+- 2025 5.17 2024-yala: only 11 rows read; page not used.
+- 2025 5.17 page 12: season or columns not recognised; not used.
+- Statistical Abstracts 2022, 2023 and 2025: 31 figures differ between editions, 3 by more than 10%. The newest edition is used. Largest: marine_fish_catch LK-FD-JAFFNA 2020: 6,910 then 32,450; government_schools LK32 2021: 3,358 then 358; marine_fish_catch LK-FD-KILINOCHCHI 2020: 32,450 then 6,910.
+- The 2024 edition is the dataset dcs-statistical-abstract-2024. Held but not built here: 15.1 and 16.5.
