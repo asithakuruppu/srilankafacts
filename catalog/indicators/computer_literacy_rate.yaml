@@ -1,0 +1,18 @@
+id: computer_literacy_rate
+name: "Computer literacy"
+short_name: "Computer literacy"
+topic: [education]
+measure_type: ratio
+unit: percent
+universe: persons_5_69
+numerator: null
+denominator: null
+aggregation: none
+higher_is: neutral
+distribution: downloads_only
+decimals: 1
+sensitivity: public
+definition: >
+  People aged 5 to 69 who can use a computer on their own. A sample survey, by province.
+source_definition_ref: "computer-literacy (catalog/datasets/computer-literacy.yaml)"
+methodology_notes: docs/methods/recorded-tables.md

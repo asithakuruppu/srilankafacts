@@ -1,0 +1,38 @@
+id: prison-statistics
+source: department-of-prisons
+title: Prison admissions by district, 2001 to 2023 (twelve volumes)
+landing_page: http://prisons.gov.lk/web/en/statistics-information-en/
+pipeline_module: slf.recorded_tables
+schedule: manual
+geography_scheme: admin
+geography_vintage: cod-ab-v03
+reference_period: null
+rights:
+  status: restricted
+  licence: All rights reserved (site footer)
+  commercial_reuse: 'no'
+  attribution: Department of Prisons
+  evidence:
+  - http://prisons.gov.lk (site footer, read 2026-12-24)
+  last_reviewed: '2026-12-24'
+spatial:
+  support: area
+  scheme: admin
+  level: district
+  vintage: cod-ab-v03
+  coverage: LK
+  measured_in: null
+  positional_accuracy: null
+  crs_source: null
+  resolution: null
+  information_unit: null
+  information_count: null
+  derived_by: null
+indicators:
+- convicted_admissions
+- drug_offender_admissions
+- remand_admissions
+cross_checks: []
+status: active
+notes: 'Admissions, not people and not crime. Agree the wording before any display. Private; no publication
+  decision. Method: docs/methods/recorded-tables.md.'

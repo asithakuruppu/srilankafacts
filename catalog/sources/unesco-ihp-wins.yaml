@@ -1,0 +1,15 @@
+id: unesco-ihp-wins
+name: UNESCO Intergovernmental Hydrological Programme, Water Information Network System
+publisher_type: international
+homepage: https://ihp-wins.unesco.org
+contact: null
+access_classes:
+- download_table
+rights:
+  status: unclear
+  licence: null
+  commercial_reuse: unknown
+  attribution: null
+  evidence: []
+  last_reviewed: '2026-12-24'
+notes: 'Rights are recorded per dataset. Memo: docs/research/rights/recorded-tables.md.'

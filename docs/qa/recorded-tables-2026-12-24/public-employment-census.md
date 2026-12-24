@@ -1,0 +1,97 @@
+# QA report: `public-employment-census`
+
+- Observations: 3,246 across 381 places; 8 periods from 1980 to 2016
+- Without a value (`not_available`): 7
+- Generic observation checks: 0 errors
+- All rows `machine_extracted`
+
+## Checks
+
+- ✅ 2016 work, by sex (626 people work in other countries): 25 districts; outside them [626.0, 381.0, 245.0]
+- ✅ 2016 home, by sector (the rest gave no district): 25 districts; outside them [65986.0, 50622.0, 4614.0, 10750.0]
+- ✅ 2016 divisions add up to the districts: 331 divisions, 1,108,849 people; not matched: none
+- ✅ 2016 home-to-work rows add up to the printed totals: 26 rows; lines not read: none
+- ✅ home-to-work agrees with tables 21 and 22: 25 districts each way
+- ✅ home-to-work columns fall short only by the 626 working abroad: 626 people
+- ✅ 1980 by work, corporation, all: 24 districts; adds up
+- ✅ 1980 by work, corporation, male: 24 districts; adds up
+- ✅ 1980 by work, corporation, female: 24 districts; adds up
+- ✅ 1980 by work, public, all: 24 districts; adds up
+- ✅ 1980 by work, public, male: 24 districts; adds up
+- ✅ 1980 by work, public, female: 24 districts; adds up
+- ✅ 1985 by work, corporation, all: 25 districts; adds up
+- ✅ 1985 by work, corporation, male: 25 districts; adds up
+- ❌ 1985 by work, corporation, female: 25 districts; the report prints 45,100, its districts and others give 45,094
+- ❌ 1985 by work, public, all: 25 districts; the report prints 406,359, its districts and others give 414,975
+- ❌ 1985 by work, public, male: 25 districts; the report prints 260,576, its districts and others give 269,090
+- ❌ 1985 by work, public, female: 25 districts; the report prints 145,783, its districts and others give 145,885
+- ✅ 1990 by work, provincial, all: 25 districts; adds up
+- ✅ 1990 by work, provincial, male: 25 districts; adds up
+- ✅ 1990 by work, provincial, female: 25 districts; adds up
+- ✅ 1990 by work, semi_government, all: 25 districts; adds up
+- ✅ 1990 by work, semi_government, male: 25 districts; adds up
+- ✅ 1990 by work, semi_government, female: 25 districts; adds up
+- ✅ 1990 by work, state, all: 25 districts; adds up
+- ✅ 1990 by work, state, male: 25 districts; adds up
+- ✅ 1990 by work, state, female: 25 districts; adds up
+- ✅ 1994 by home, provincial, all: 25 districts; adds up
+- ✅ 1994 by home, semi_government, all: 25 districts; adds up
+- ✅ 1994 by home, state, all: 25 districts; adds up
+- ✅ 1994 by work, provincial, all: 25 districts; adds up
+- ✅ 1994 by work, semi_government, all: 25 districts; adds up
+- ✅ 1994 by work, state, all: 25 districts; adds up
+- ✅ 1998 by home, provincial, all: 25 districts; adds up
+- ✅ 1998 by home, semi_government, all: 25 districts; adds up
+- ✅ 1998 by home, state, all: 25 districts; adds up
+- ✅ 1998 by work, provincial, all: 25 districts; adds up
+- ✅ 1998 by work, semi_government, all: 25 districts; adds up
+- ✅ 1998 by work, state, all: 25 districts; adds up
+- ✅ 2002 by home, provincial, all: 25 districts; adds up
+- ✅ 2002 by home, provincial, male: 25 districts; adds up
+- ✅ 2002 by home, provincial, female: 25 districts; adds up
+- ✅ 2002 by home, semi_government, all: 25 districts; adds up
+- ✅ 2002 by home, semi_government, male: 25 districts; adds up
+- ✅ 2002 by home, semi_government, female: 25 districts; adds up
+- ✅ 2002 by home, state, all: 25 districts; adds up
+- ✅ 2002 by home, state, male: 25 districts; adds up
+- ✅ 2002 by home, state, female: 25 districts; adds up
+- ✅ 2002 by work, provincial, all: 25 districts; adds up
+- ✅ 2002 by work, provincial, male: 25 districts; adds up
+- ✅ 2002 by work, provincial, female: 25 districts; adds up
+- ✅ 2002 by work, semi_government, all: 25 districts; adds up
+- ✅ 2002 by work, semi_government, male: 25 districts; adds up
+- ✅ 2002 by work, semi_government, female: 25 districts; adds up
+- ✅ 2002 by work, state, all: 25 districts; adds up
+- ✅ 2002 by work, state, male: 25 districts; adds up
+- ✅ 2002 by work, state, female: 25 districts; adds up
+- ✅ 2006 by home, provincial, all: 25 districts; adds up
+- ✅ 2006 by home, provincial, male: 25 districts; adds up
+- ✅ 2006 by home, provincial, female: 25 districts; adds up
+- ✅ 2006 by home, state, all: 25 districts; adds up
+- ✅ 2006 by home, state, male: 25 districts; adds up
+- ✅ 2006 by home, state, female: 25 districts; adds up
+- ✅ 2006 by work, provincial, all: 25 districts; adds up
+- ✅ 2006 by work, provincial, male: 25 districts; adds up
+- ✅ 2006 by work, provincial, female: 25 districts; adds up
+- ✅ 2006 by work, state, all: 25 districts; adds up
+- ✅ 2006 by work, state, male: 25 districts; adds up
+- ✅ 2006 by work, state, female: 25 districts; adds up
+- ✅ 2006 stay-to-work, provincial: columns add up to the table by place of work: 25 columns, 292,715 people
+- ✅ 2006 stay-to-work, state: columns add up to the table by place of work: 26 columns, 334,277 people
+
+## Notes
+
+- 2016: 26.4% of public employees who gave a home district work in another one. Highest by district of work: LK11 57.9%, LK44 47.0%, LK45 44.9%.
+- **A permanent home is not proof of daily travel.** Some employees stay near work. Only the 2006 `commuting` figures are about where people travel from.
+- 2016: 65,986 employees (5.9%) gave no home district. They are in the totals and in `home-to-work.parquet`, not in the shares.
+- 1985 corporation, Ratnapura: men and women do not add up to the total in the report. Kept as printed.
+- 1994: 28.4% of public employees did not have their permanent home in the district of work. This counts the under 1% who gave no home, which 2016 leaves out.
+- 1998: 28.2% of public employees did not have their permanent home in the district of work. This counts the under 1% who gave no home, which 2016 leaves out.
+- 2006, provincial (state and provincial staff only): 5.5% travelled to work from another district.
+- 2006, state (state and provincial staff only): 15.7% travelled to work from another district.
+- 2006, both (state and provincial staff only): 10.9% travelled to work from another district.
+- **Before comparing years:** 1980 and 1985 count corporations apart from the public sector; provincial councils appear from 1990; 2006 leaves out the semi-government sector; 2002 calls its figures 'enumerated', and how completely offices replied differs between censuses.
+- The 1980 figures use the 24 districts of that year (`LK-D80-…`). Jaffna then included Kilinochchi. From 1985 the 25 districts have today's names; small boundary changes since then have not been checked.
+- 1980 to 2006 were read by an AI from page images. No person has checked them. A misread figure would have to be hidden by another to pass the sums.
+- Held, not built: 1951 (only school and local government staff by district), 2002 and 2006 by division, the other home and stay tables of 1994 to 2006, and the 2024 preliminary report (regional administration only by district).
+- Lines with another number of figures in tables 21 and 22 of 2016: none.

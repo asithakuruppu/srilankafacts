@@ -100,6 +100,17 @@ schemes:
     notes: >
       22 names from the General Report of the 1971 census. No boundaries held. Gampaha, Mullaitivu and
       Kilinochchi did not exist. Never joined to today's districts of the same name (Rule 5).
+  - id: admin-1980
+    name: Districts of 1980
+    authority: Department of Census and Statistics
+    id_prefix: LK-D80-
+    levels:
+      - {level: 0, id: district, name: District of 1980}
+    nests_in_admin: unknown
+    stage: "3+"
+    notes: >
+      24 names from the public employment census of 1980. No boundaries held. Kilinochchi was still part
+      of Jaffna. Never joined to today's districts of the same name (Rule 5).
   - id: agrarian
     name: Agrarian service areas
     authority: Department of Agrarian Development (assumed, not confirmed)

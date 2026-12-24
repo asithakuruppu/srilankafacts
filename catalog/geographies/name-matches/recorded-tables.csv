@@ -1,0 +1,44 @@
+scheme,source_label,geography_id,match_method,evidence
+admin,Anuradapura,LK71,spelling_variant,Name as printed in the fourth-scan tables; the 25 names of each table map to 25 districts.
+admin,Baticoloa,LK51,spelling_variant,Name as printed in the fourth-scan tables; the 25 names of each table map to 25 districts.
+admin,Kagalle,LK92,spelling_variant,Name as printed in the fourth-scan tables; the 25 names of each table map to 25 districts.
+admin,Kelinochchi,LK45,spelling_variant,Name as printed in the fourth-scan tables; the 25 names of each table map to 25 districts.
+admin,Kurunagala,LK61,spelling_variant,Name as printed in the fourth-scan tables; the 25 names of each table map to 25 districts.
+admin,Mullaithivu,LK44,spelling_variant,Name as printed in the fourth-scan tables; the 25 names of each table map to 25 districts.
+admin,Nuwara Eiya,LK23,spelling_variant,Name as printed in the fourth-scan tables; the 25 names of each table map to 25 districts.
+admin,Puttalama,LK62,spelling_variant,Name as printed in the fourth-scan tables; the 25 names of each table map to 25 districts.
+admin,Puttlum,LK62,spelling_variant,Name as printed in the fourth-scan tables; the 25 names of each table map to 25 districts.
+admin,Trincomali,LK53,spelling_variant,Name as printed in the fourth-scan tables; the 25 names of each table map to 25 districts.
+admin,Trncomali,LK53,spelling_variant,Name as printed in the fourth-scan tables; the 25 names of each table map to 25 districts.
+ds,Gangawata Kandy Four Korale Gravets &,LK2130,spelling_variant,"Printed over two lines as Kandy Four Gravets & Gangawata Korale (table 3.16, rank 3)."
+ds,Hanwella,LK1115,spelling_variant,"Division is officially Seethawaka, whose office is at Hanwella. Public employment census 2016, table 3.16. The only division of the district left unmatched after exact names."
+ds,Manmunai South & Eruvil,LK5136,spelling_variant,"Public employment census 2016, table 3.16. The only division of the district left unmatched after exact names."
+ds,Kalmunai Tamil Division,LK-ADM3-P0001,spelling_variant,"Kalmunai North sub-division. Public employment census 2016, table 3.16. The only division of the district left unmatched after exact names."
+ds,(Oddamavadi),LK5106,spelling_variant,"Second printed line of Koralai Pattu West (Oddamavadi). Public employment census 2016, table 3.16. The only division of the district left unmatched after exact names."
+ds,Karativu,LK5227,spelling_variant,"Public employment census 2016, table 3.16. The only division of the district left unmatched after exact names."
+ds,Verugal/ Echchilampattai,LK5333,spelling_variant,"Public employment census 2016, table 3.16. The only division of the district left unmatched after exact names."
+admin-1980,Colombo,LK-D80-COLOMBO,historical_unit,"Public employment census 1980, tables 3 and 3A. Kilinochchi was not yet a district."
+admin-1980,Gampaha,LK-D80-GAMPAHA,historical_unit,"Public employment census 1980, tables 3 and 3A. Kilinochchi was not yet a district."
+admin-1980,Kalutara,LK-D80-KALUTARA,historical_unit,"Public employment census 1980, tables 3 and 3A. Kilinochchi was not yet a district."
+admin-1980,Kandy,LK-D80-KANDY,historical_unit,"Public employment census 1980, tables 3 and 3A. Kilinochchi was not yet a district."
+admin-1980,Matale,LK-D80-MATALE,historical_unit,"Public employment census 1980, tables 3 and 3A. Kilinochchi was not yet a district."
+admin-1980,Nuwara Eliya,LK-D80-NUWARA-ELIYA,historical_unit,"Public employment census 1980, tables 3 and 3A. Kilinochchi was not yet a district."
+admin-1980,Galle,LK-D80-GALLE,historical_unit,"Public employment census 1980, tables 3 and 3A. Kilinochchi was not yet a district."
+admin-1980,Matara,LK-D80-MATARA,historical_unit,"Public employment census 1980, tables 3 and 3A. Kilinochchi was not yet a district."
+admin-1980,Hambantota,LK-D80-HAMBANTOTA,historical_unit,"Public employment census 1980, tables 3 and 3A. Kilinochchi was not yet a district."
+admin-1980,Jaffna,LK-D80-JAFFNA,historical_unit,"Public employment census 1980, tables 3 and 3A. Kilinochchi was not yet a district."
+admin-1980,Mannar,LK-D80-MANNAR,historical_unit,"Public employment census 1980, tables 3 and 3A. Kilinochchi was not yet a district."
+admin-1980,Vavuniya,LK-D80-VAVUNIYA,historical_unit,"Public employment census 1980, tables 3 and 3A. Kilinochchi was not yet a district."
+admin-1980,Mullaitivu,LK-D80-MULLAITIVU,historical_unit,"Public employment census 1980, tables 3 and 3A. Kilinochchi was not yet a district."
+admin-1980,Batticaloa,LK-D80-BATTICALOA,historical_unit,"Public employment census 1980, tables 3 and 3A. Kilinochchi was not yet a district."
+admin-1980,Amparai,LK-D80-AMPARAI,historical_unit,"Public employment census 1980, tables 3 and 3A. Kilinochchi was not yet a district."
+admin-1980,Trincomalee,LK-D80-TRINCOMALEE,historical_unit,"Public employment census 1980, tables 3 and 3A. Kilinochchi was not yet a district."
+admin-1980,Kurunegala,LK-D80-KURUNEGALA,historical_unit,"Public employment census 1980, tables 3 and 3A. Kilinochchi was not yet a district."
+admin-1980,Puttalam,LK-D80-PUTTALAM,historical_unit,"Public employment census 1980, tables 3 and 3A. Kilinochchi was not yet a district."
+admin-1980,Anuradhapura,LK-D80-ANURADHAPURA,historical_unit,"Public employment census 1980, tables 3 and 3A. Kilinochchi was not yet a district."
+admin-1980,Polonnaruwa,LK-D80-POLONNARUWA,historical_unit,"Public employment census 1980, tables 3 and 3A. Kilinochchi was not yet a district."
+admin-1980,Badulla,LK-D80-BADULLA,historical_unit,"Public employment census 1980, tables 3 and 3A. Kilinochchi was not yet a district."
+admin-1980,Moneragala,LK-D80-MONERAGALA,historical_unit,"Public employment census 1980, tables 3 and 3A. Kilinochchi was not yet a district."
+admin-1980,Ratnapura,LK-D80-RATNAPURA,historical_unit,"Public employment census 1980, tables 3 and 3A. Kilinochchi was not yet a district."
+admin-1980,Kegalle,LK-D80-KEGALLE,historical_unit,"Public employment census 1980, tables 3 and 3A. Kilinochchi was not yet a district."
+admin-1980,Total,LK,exact_name,Printed total row.

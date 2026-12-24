@@ -1,0 +1,18 @@
+id: dhs_sample_size
+name: "People or homes behind a survey figure"
+short_name: "People or homes behind a survey figure"
+topic: [health]
+measure_type: count
+unit: respondents
+universe: survey_respondents
+numerator: null
+denominator: null
+aggregation: none
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Weighted number of people or households on which each 2016 health survey figure rests.
+source_definition_ref: "dhs-2016 (catalog/datasets/dhs-2016.yaml)"
+methodology_notes: docs/methods/recorded-tables.md

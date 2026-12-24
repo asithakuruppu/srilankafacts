@@ -2,7 +2,7 @@
 
 A web-search scan, not a systematic review. Tags: ✅ verified by me · 🟡 claimed by a source or search snippet, not opened · ❌ not found · ❓ assumption. **I opened no full papers or datasets**, so everything below is 🟡 unless marked.
 
-> **Update 2026-12-24:** the 2016 public employment census has a district table of home against work, for public employees only. See the [fourth scan](sources/new-source-candidates-2026-12-24.md).
+> **Update 2026-12-24:** the 2016 public employment census has a district table of home against work, for public employees only. The 2006 report goes further: where state and provincial employees **stay to travel to work**, against where they work. Both are held; see [the method note](../methods/recorded-tables.md).
 
 ## Short answer
 

@@ -1,0 +1,19 @@
+id: ditwah_landslide_marked_area
+name: "Land marked as landslide after Cyclone Ditwah"
+short_name: "Land marked as landslide after Cyclone Ditwah"
+topic: [hazard]
+measure_type: count
+unit: hectares
+universe: land_area_measured
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: worse
+distribution: downloads_only
+decimals: 1
+sensitivity: public
+definition: >
+  Cells marked as landslide on a layer shared by UNESCO. The source gives no method, and the layer
+  covers only part of the island.
+source_definition_ref: "ditwah-landslide-cells (catalog/datasets/ditwah-landslide-cells.yaml)"
+methodology_notes: docs/methods/recorded-tables.md

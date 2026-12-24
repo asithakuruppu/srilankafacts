@@ -1,0 +1,19 @@
+id: dhs_fertility_rate
+name: "Fertility rate"
+short_name: "Fertility rate"
+topic: [population]
+measure_type: ratio
+unit: children per woman
+universe: women_15_49
+numerator: null
+denominator: null
+aggregation: none
+higher_is: neutral
+distribution: downloads_only
+decimals: 1
+sensitivity: public
+definition: >
+  Children a woman would have at the rates of the three years before the interview. 2016 health
+  survey (a sample, so small districts are uncertain).
+source_definition_ref: "dhs-2016 (catalog/datasets/dhs-2016.yaml)"
+methodology_notes: docs/methods/recorded-tables.md

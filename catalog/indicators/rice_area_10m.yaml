@@ -1,0 +1,19 @@
+id: rice_area_10m
+name: "Rice land seen by satellite, 2021"
+short_name: "Rice land seen by satellite, 2021"
+topic: [agriculture]
+measure_type: count
+unit: hectares
+universe: land_area_measured
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Land under rice in 2021 on a 10 m satellite map, by the number of crops in the year. Model
+  output, not the official paddy extent.
+source_definition_ref: "rice-map-2021 (catalog/datasets/rice-map-2021.yaml)"
+methodology_notes: docs/methods/recorded-tables.md

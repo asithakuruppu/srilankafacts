@@ -1,0 +1,19 @@
+id: dhs_women_employed
+name: "Women in work"
+short_name: "Women in work"
+topic: [economy]
+measure_type: ratio
+unit: percent
+universe: ever_married_women_15_49
+numerator: null
+denominator: null
+aggregation: none
+higher_is: neutral
+distribution: downloads_only
+decimals: 1
+sensitivity: public
+definition: >
+  Ever-married women aged 15 to 49 who had worked in the past seven days or had a job. 2016 health
+  survey (a sample, so small districts are uncertain).
+source_definition_ref: "dhs-2016 (catalog/datasets/dhs-2016.yaml)"
+methodology_notes: docs/methods/recorded-tables.md

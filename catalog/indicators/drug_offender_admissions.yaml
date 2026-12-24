@@ -1,0 +1,20 @@
+id: drug_offender_admissions
+name: "Prison admissions for drug offences"
+short_name: "Prison admissions for drug offences"
+topic: [justice]
+measure_type: count
+unit: admissions
+universe: prison_admissions
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Convicted drug offenders admitted to prison in the year, by district. It counts admissions, not
+  people: one person can be admitted more than once. It reflects policing and courts as well as
+  offending.
+source_definition_ref: "prison-statistics (catalog/datasets/prison-statistics.yaml)"
+methodology_notes: docs/methods/recorded-tables.md

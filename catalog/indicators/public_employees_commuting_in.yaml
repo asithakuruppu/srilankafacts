@@ -1,0 +1,20 @@
+id: public_employees_commuting_in
+name: "Public employees who travel in from another district"
+short_name: "Public employees who travel in from another district"
+topic: [economy]
+measure_type: ratio
+unit: percent
+universe: public_employees
+numerator: null
+denominator: null
+aggregation: none
+higher_is: neutral
+distribution: downloads_only
+decimals: 1
+sensitivity: public
+definition: >
+  Of the state and provincial employees working in the district, the share who travel to work from
+  another one, 2006. Based on where they stay to travel to work, not on their permanent home.
+  Worked out by us from the census tables.
+source_definition_ref: "public-employment-census (catalog/datasets/public-employment-census.yaml)"
+methodology_notes: docs/methods/recorded-tables.md

@@ -1,0 +1,19 @@
+id: public_employees_by_workplace
+name: "Public employees, by place of work"
+short_name: "Public employees, by place of work"
+topic: [economy]
+measure_type: count
+unit: persons
+universe: public_employees
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Government and semi-government employees by the place where they work. In 1980 the state
+  corporations were counted in a separate table; coverage differs between censuses.
+source_definition_ref: "public-employment-census (catalog/datasets/public-employment-census.yaml)"
+methodology_notes: docs/methods/recorded-tables.md
