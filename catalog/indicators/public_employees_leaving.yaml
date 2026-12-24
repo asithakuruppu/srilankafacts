@@ -1,0 +1,19 @@
+id: public_employees_leaving
+name: "Public employees who work in another district"
+short_name: "Public employees who work in another district"
+topic: [economy]
+measure_type: ratio
+unit: percent
+universe: public_employees
+numerator: null
+denominator: null
+aggregation: none
+higher_is: neutral
+distribution: downloads_only
+decimals: 1
+sensitivity: public
+definition: >
+  Of the public employees with a permanent home in the district, the share who work in another
+  one. Worked out by us from the census table.
+source_definition_ref: "public-employment-census (catalog/datasets/public-employment-census.yaml)"
+methodology_notes: docs/methods/recorded-tables.md

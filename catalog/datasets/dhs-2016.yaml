@@ -1,0 +1,57 @@
+id: dhs-2016
+source: dcs
+title: Demographic and Health Survey 2016, district tables
+landing_page: https://www.aidsdatahub.org/resource/sri-lanka-demographic-and-health-survey-2016
+pipeline_module: slf.recorded_tables
+schedule: manual
+geography_scheme: admin
+geography_vintage: cod-ab-v03
+reference_period: null
+rights:
+  status: unclear
+  licence: null
+  commercial_reuse: unknown
+  attribution: Department of Census and Statistics; Ministry of Health
+  evidence: []
+  last_reviewed: '2026-12-24'
+spatial:
+  support: area
+  scheme: admin
+  level: district
+  vintage: cod-ab-v03
+  coverage: LK
+  measured_in: null
+  positional_accuracy: null
+  crs_source: null
+  resolution: null
+  information_unit: null
+  information_count: null
+  derived_by: null
+indicators:
+- dhs_child_ari
+- dhs_child_diarrhoea
+- dhs_child_fever
+- dhs_child_overweight
+- dhs_contraception
+- dhs_fertility_rate
+- dhs_long_term_illness
+- dhs_low_birth_weight
+- dhs_modern_contraception
+- dhs_mosquito_net
+- dhs_obstetrician_care
+- dhs_sample_size
+- dhs_stunting
+- dhs_tobacco
+- dhs_underweight
+- dhs_unmet_need
+- dhs_wasting
+- dhs_women_bank_account
+- dhs_women_employed
+- dhs_women_internet
+- dhs_women_mobile_phone
+- dhs_women_overweight
+- dhs_women_thin
+cross_checks: []
+status: active
+notes: 'Read from a copy on AIDS Data Hub. A sample survey: show dhs_sample_size with every figure. Private;
+  no publication decision. Method: docs/methods/recorded-tables.md.'

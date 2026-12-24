@@ -1,0 +1,19 @@
+id: child_protection_complaints
+name: "Child protection complaints"
+short_name: "Child protection complaints"
+topic: [social_protection]
+measure_type: count
+unit: complaints
+universe: complaints
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Complaints received by the National Child Protection Authority. They show what was reported, not
+  how much abuse happens: a district with more complaints may simply report more.
+source_definition_ref: "child-protection-complaints (catalog/datasets/child-protection-complaints.yaml)"
+methodology_notes: docs/methods/recorded-tables.md

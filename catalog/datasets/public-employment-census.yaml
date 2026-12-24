@@ -1,0 +1,40 @@
+id: public-employment-census
+source: dcs
+title: Public employees by place of work and home, 1980 to 2016 (eight censuses)
+landing_page: https://www.statistics.gov.lk/PublicEmployment/StaticalInformation/CensusReports
+pipeline_module: slf.recorded_tables
+schedule: manual
+geography_scheme: admin
+geography_vintage: cod-ab-v03
+reference_period: null
+rights:
+  status: unclear
+  licence: null
+  commercial_reuse: unknown
+  attribution: Department of Census and Statistics
+  evidence: []
+  last_reviewed: '2026-12-24'
+spatial:
+  support: area
+  scheme: admin
+  level: district
+  vintage: cod-ab-v03
+  coverage: LK
+  measured_in: null
+  positional_accuracy: null
+  crs_source: null
+  resolution: null
+  information_unit: null
+  information_count: null
+  derived_by: null
+indicators:
+- public_employees_by_home
+- public_employees_by_workplace
+- public_employees_commuting_in
+- public_employees_commuting_out
+- public_employees_from_elsewhere
+- public_employees_leaving
+cross_checks: []
+status: active
+notes: '1980 to 2006 read by an AI from page images. The 1980 figures use the scheme admin-1980. Coverage
+  differs between censuses. Private; no publication decision. Method: docs/methods/recorded-tables.md.'

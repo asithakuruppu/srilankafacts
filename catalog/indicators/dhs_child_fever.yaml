@@ -1,0 +1,19 @@
+id: dhs_child_fever
+name: "Children with recent fever"
+short_name: "Children with recent fever"
+topic: [health]
+measure_type: ratio
+unit: percent
+universe: children_under_5
+numerator: null
+denominator: null
+aggregation: none
+higher_is: worse
+distribution: downloads_only
+decimals: 1
+sensitivity: public
+definition: >
+  Children under five with a fever in the two weeks before the interview. 2016 health survey (a
+  sample, so small districts are uncertain).
+source_definition_ref: "dhs-2016 (catalog/datasets/dhs-2016.yaml)"
+methodology_notes: docs/methods/recorded-tables.md

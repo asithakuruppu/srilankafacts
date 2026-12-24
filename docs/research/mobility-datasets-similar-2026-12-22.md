@@ -2,7 +2,7 @@
 
 Follows `commuter-data-scan-2026-12-18.md`. A search of HDX, Figshare and web results, not a systematic review. **No data file was downloaded**; only catalogue records and web pages were read. Tags: ✅ read by me in the catalogue record · 🟡 from a web page summary or search result · ❓ assumption · ❌ not found.
 
-> **Update 2026-12-24:** the 2016 public employment census has a district table of home against work, for public employees only. See the [fourth scan](sources/new-source-candidates-2026-12-24.md).
+> **Update 2026-12-24:** the 2016 public employment census has a district table of home against work, for public employees only. The 2006 report goes further: where state and provincial employees **stay to travel to work**, against where they work. Both are held; see [the method note](../methods/recorded-tables.md).
 
 ## Short answer
 

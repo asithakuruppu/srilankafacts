@@ -1,0 +1,36 @@
+id: rice-map-2021
+source: zenodo
+title: Rice land and crops per year seen by satellite, 2021 (Open-SARice-10)
+landing_page: https://doi.org/10.5281/zenodo.20923150
+pipeline_module: slf.recorded_tables
+schedule: manual
+geography_scheme: admin
+geography_vintage: cod-ab-v03
+reference_period: null
+rights:
+  status: open
+  licence: CC BY 4.0
+  commercial_reuse: 'yes'
+  attribution: Fatchurrachman and others, 2026
+  evidence:
+  - https://zenodo.org/records/20923150 (licence field, read 2026-12-24)
+  last_reviewed: '2026-12-24'
+spatial:
+  support: area
+  scheme: admin
+  level: gn
+  vintage: cod-ab-v03
+  coverage: LK
+  measured_in: null
+  positional_accuracy: null
+  crs_source: null
+  resolution: 10 m
+  information_unit: null
+  information_count: null
+  derived_by: null
+indicators:
+- rice_area_10m
+cross_checks: []
+status: active
+notes: 'Model output. Lower than the official paddy extent. Private; no publication decision. Method:
+  docs/methods/recorded-tables.md.'

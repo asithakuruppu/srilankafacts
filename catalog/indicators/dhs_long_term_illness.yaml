@@ -1,0 +1,20 @@
+id: dhs_long_term_illness
+name: "People with a long-term illness"
+short_name: "People with a long-term illness"
+topic: [health]
+measure_type: ratio
+unit: percent
+universe: household_members
+numerator: null
+denominator: null
+aggregation: none
+higher_is: worse
+distribution: downloads_only
+decimals: 1
+sensitivity: public
+definition: >
+  Household members said to have had the illness in the past 12 months. Not adjusted for age:
+  districts with older people show more. 2016 health survey (a sample, so small districts are
+  uncertain).
+source_definition_ref: "dhs-2016 (catalog/datasets/dhs-2016.yaml)"
+methodology_notes: docs/methods/recorded-tables.md

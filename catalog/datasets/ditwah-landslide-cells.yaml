@@ -1,0 +1,36 @@
+id: ditwah-landslide-cells
+source: unesco-ihp-wins
+title: Cells marked as landslide after Cyclone Ditwah, November 2025
+landing_page: https://ihp-wins.unesco.org/dataset/cyclone-ditwah-and-floods-in-sri-lanka-november-2025
+pipeline_module: slf.recorded_tables
+schedule: manual
+geography_scheme: admin
+geography_vintage: cod-ab-v03
+reference_period: null
+rights:
+  status: permitted_with_conditions
+  licence: CC BY-SA
+  commercial_reuse: 'yes'
+  attribution: UNESCO IHP-WINS
+  evidence:
+  - https://ihp-wins.unesco.org (licence field of the dataset page, read 2026-12-24)
+  last_reviewed: '2026-12-24'
+spatial:
+  support: area
+  scheme: admin
+  level: gn
+  vintage: cod-ab-v03
+  coverage: LK (central highlands and south only)
+  measured_in: null
+  positional_accuracy: null
+  crs_source: null
+  resolution: about 11 m
+  information_unit: null
+  information_count: null
+  derived_by: null
+indicators:
+- ditwah_landslide_marked_area
+cross_checks: []
+status: active
+notes: 'The source gives no method. Places outside the layer have no value. Private; no publication decision.
+  Method: docs/methods/recorded-tables.md.'

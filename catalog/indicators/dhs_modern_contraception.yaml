@@ -1,0 +1,19 @@
+id: dhs_modern_contraception
+name: "Use of modern contraception"
+short_name: "Use of modern contraception"
+topic: [health]
+measure_type: ratio
+unit: percent
+universe: married_women_15_49
+numerator: null
+denominator: null
+aggregation: none
+higher_is: neutral
+distribution: downloads_only
+decimals: 1
+sensitivity: public
+definition: >
+  Married women aged 15 to 49 using a modern method. 2016 health survey (a sample, so small
+  districts are uncertain).
+source_definition_ref: "dhs-2016 (catalog/datasets/dhs-2016.yaml)"
+methodology_notes: docs/methods/recorded-tables.md
