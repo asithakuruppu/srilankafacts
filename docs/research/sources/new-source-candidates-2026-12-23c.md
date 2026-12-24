@@ -66,7 +66,7 @@ They open without a login, but **open to view is not permission to reuse**.
 ## 6. Looked for and not found
 
 - Cancer, tuberculosis and leprosy by district ❌. Reports probably exist, but the cancer programme page was missing (404) and the Epidemiology Unit site is still down (500). Press reports give only a few districts.
-- Child nutrition by district ❌, elephant deaths by district ❌, railway passengers by station ❌ (searched the 2024 report's text).
+- Child nutrition by district ❌ (**found 2026-12-24**, see the [fourth scan](new-source-candidates-2026-12-24.md)), elephant deaths by district ❌, railway passengers by station ❌ (searched the 2024 report's text).
 - Landslides that happened during Cyclone Ditwah ❌. UNDP says about 1,200 🟡.
 - 2025 local election results as data ❌.
 - Phone or broadband subscribers by district ❌.

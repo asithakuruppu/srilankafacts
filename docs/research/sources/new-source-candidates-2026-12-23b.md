@@ -77,7 +77,7 @@ Useful district tables: crimes 2020 to 2024 (12.1*), road accidents 2020 to 2024
 
 - Landslides that happened, as open data ❌. NASA's landslide service returned errors today, so its Sri Lankan coverage is unknown ❓.
 - Elephant deaths by district ❌. Press reports give wildlife zones only 🟡.
-- Prison admissions by district ❌ in the 2025 performance report (searched its text).
+- Prison admissions by district ❌ (**found 2026-12-24**, see the [fourth scan](new-source-candidates-2026-12-24.md)) in the 2025 performance report (searched its text).
 - Water Board connections by district ❌ in the 2023 annual report (searched its text). Handbook tables 12.10 and 12.11 fill this gap.
 - Child nutrition by district as a table ❌. Press coverage says a yearly report exists 🟡.
 - Phone towers or broadband by district ❌.
