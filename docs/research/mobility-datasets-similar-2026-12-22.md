@@ -2,6 +2,8 @@
 
 Follows `commuter-data-scan-2026-12-18.md`. A search of HDX, Figshare and web results, not a systematic review. **No data file was downloaded**; only catalogue records and web pages were read. Tags: ✅ read by me in the catalogue record · 🟡 from a web page summary or search result · ❓ assumption · ❌ not found.
 
+> **Update 2026-12-24:** the 2016 public employment census has a district table of home against work, for public employees only. See the [fourth scan](sources/new-source-candidates-2026-12-24.md).
+
 ## Short answer
 
 Nothing new gives **measured commuter flows** for Sri Lanka ❌. Two open Meta datasets are the closest additions: who is connected to whom (Social Connectedness Index), and how far people move each day (Movement Distribution).

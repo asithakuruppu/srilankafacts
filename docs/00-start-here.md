@@ -45,7 +45,7 @@ docs/
 ├── research/
 │   ├── research-projects-2026-12-24.md  Five research projects our data allows, with feasibility tests
 │   ├── ecosystem-landscape.md    Sri Lankan data ecosystem, comparables, seed source register (with sources)
-│   ├── sources/                  One note per source; latest shortlists: new-source-candidates-2026-11-22.md, research-paper-datasets-2026-12-23.md, new-source-candidates-2026-12-23.md, new-source-candidates-2026-12-23b.md, new-source-candidates-2026-12-23c.md
+│   ├── sources/                  One note per source; latest shortlists: new-source-candidates-2026-11-22.md, research-paper-datasets-2026-12-23.md, new-source-candidates-2026-12-23.md, new-source-candidates-2026-12-23b.md, new-source-candidates-2026-12-23c.md, new-source-candidates-2026-12-24.md
 │   ├── official-series-changes-2026-12-23.md   What changed over time in official yearly figures (private data)
 │   ├── rights/ geography/ profile/ spatial/   Rights notes, crosswalk research, profile and spatial discovery
 ├── architecture/

@@ -2,6 +2,8 @@
 
 A web-search scan, not a systematic review. Tags: ✅ verified by me · 🟡 claimed by a source or search snippet, not opened · ❌ not found · ❓ assumption. **I opened no full papers or datasets**, so everything below is 🟡 unless marked.
 
+> **Update 2026-12-24:** the 2016 public employment census has a district table of home against work, for public employees only. See the [fourth scan](sources/new-source-candidates-2026-12-24.md).
+
 ## Short answer
 
 There is **no open, official, national commuter (origin-destination) dataset** for Sri Lanka ❌. The census (2012) did not publish a journey-to-work matrix that I could find ❌. What exists falls into four groups:
