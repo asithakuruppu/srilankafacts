@@ -44,6 +44,7 @@ docs/
 │   └── organisation-and-business-model.md   Revenue, licensing, governance, partnerships, legal checklist
 ├── research/
 │   ├── research-projects-2026-12-24.md  Five research projects our data allows, with feasibility tests
+│   ├── research-projects-2-2026-12-24.md  Seven more, second round
 │   ├── ecosystem-landscape.md    Sri Lankan data ecosystem, comparables, seed source register (with sources)
 │   ├── sources/                  One note per source; latest shortlists: new-source-candidates-2026-11-22.md, research-paper-datasets-2026-12-23.md, new-source-candidates-2026-12-23.md, new-source-candidates-2026-12-23b.md, new-source-candidates-2026-12-23c.md, new-source-candidates-2026-12-24.md
 │   ├── official-series-changes-2026-12-23.md   What changed over time in official yearly figures (private data)
