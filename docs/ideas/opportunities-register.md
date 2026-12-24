@@ -70,6 +70,13 @@ A living record of ideas, so none get lost during planning. **Not a roadmap:** a
 | OPP-55 | The quiet emptying: GN divisions that lost people, 2012 to 2024 | Next | 5 | M | idea, tested |
 | OPP-56 | Tanks and drought: planting against harvest losses | Later | 4 | M | idea, tested |
 | OPP-57 | The 25-district trap: how scale changes relationships | Next | 4 | S | idea, tested |
+| OPP-58 | The empty classroom: where schools will run short of children | Next | 5 | S | idea, tested |
+| OPP-59 | Where people stopped drinking from the well: filtered water by place | Next | 5 | M | idea, tested |
+| OPP-60 | Cut off: who lost every road to a hospital in the Ditwah flood | Next | 5 | M | idea, tested |
+| OPP-61 | How urban is Sri Lanka? One census, several rules | Next | 4 | S | idea, tested |
+| OPP-62 | Fields and fever: leptospirosis and the paddy calendar | Later | 4 | M | idea, tested |
+| OPP-63 | Keeping the census fresh: GN population between censuses | Later | 4 | M | idea, tested |
+| OPP-64 | What AI gets wrong about Sri Lanka (extends OPP-10) | Later | 4 | S | idea |
 
 ---
 
@@ -422,7 +429,7 @@ A living record of ideas, so none get lost during planning. **Not a roadmap:** a
 
 Details for OPP-41 to OPP-52 are in [live-events-and-sources.md](../architecture/live-events-and-sources.md) §2–§7; expand each with the template below when it is evaluated (M01).
 
-Details for OPP-53 to OPP-57 are in [research-projects-2026-12-24.md](../research/research-projects-2026-12-24.md).
+Details for OPP-53 to OPP-57 are in [research-projects-2026-12-24.md](../research/research-projects-2026-12-24.md), and for OPP-58 to OPP-64 in [research-projects-2-2026-12-24.md](../research/research-projects-2-2026-12-24.md).
 
 ---
 
