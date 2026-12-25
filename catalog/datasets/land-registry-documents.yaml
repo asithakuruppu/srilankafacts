@@ -1,0 +1,34 @@
+id: land-registry-documents
+source: registrar-general
+title: Documents received and registered by land registry, monthly, 2021 to 2024
+landing_page: https://www.rgd.gov.lk/web/index.php/en/statistics/document-registration
+pipeline_module: slf.district_tables
+schedule: manual
+geography_scheme: null
+geography_vintage: null
+reference_period: null
+rights:
+  status: unclear
+  licence: null
+  commercial_reuse: unknown
+  attribution: Registrar General's Department
+  evidence: []
+  last_reviewed: '2026-12-25'
+spatial:
+  support: national
+  scheme: null
+  level: null
+  vintage: null
+  coverage: LK
+  measured_in: null
+  positional_accuracy: null
+  crs_source: unconfirmed
+  resolution: null
+  information_unit: null
+  information_count: null
+  derived_by: null
+indicators: []
+cross_checks: []
+status: active
+notes: 'Registry areas are not districts. Many blanks. A table only, no observations. Private; no publication decision.
+  Method: docs/methods/district-tables.md.'

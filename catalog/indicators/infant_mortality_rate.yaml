@@ -1,0 +1,19 @@
+id: infant_mortality_rate
+name: "Infant death rate"
+short_name: "Infant death rate"
+topic: [health]
+measure_type: ratio
+unit: deaths per 1,000 live births
+universe: live_births
+numerator: null
+denominator: null
+aggregation: none
+higher_is: worse
+distribution: downloads_only
+decimals: 1
+sensitivity: public
+definition: >
+  Deaths under one year for every 1,000 live births. The source does not say whether the district
+  is that of residence or registration.
+source_definition_ref: "rgd-vital-statistics (catalog/datasets/rgd-vital-statistics.yaml)"
+methodology_notes: docs/methods/district-tables.md

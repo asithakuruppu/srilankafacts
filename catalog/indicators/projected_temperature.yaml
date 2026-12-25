@@ -1,0 +1,19 @@
+id: projected_temperature
+name: "Projected average temperature"
+short_name: "Projected average temperature"
+topic: [climate]
+measure_type: mean
+unit: degrees Celsius
+universe: ambient_air
+numerator: null
+denominator: null
+aggregation: none
+higher_is: neutral
+distribution: downloads_only
+decimals: 2
+sensitivity: public
+definition: >
+  Middle of many climate models, with the 10th and 90th percentile. A projection under an
+  emissions scenario, not a forecast and not a fact.
+source_definition_ref: "climate-projections (catalog/datasets/climate-projections.yaml)"
+methodology_notes: docs/methods/district-tables.md

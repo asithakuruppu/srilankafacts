@@ -1,0 +1,18 @@
+id: forest_plantation_1992
+name: "Timber plantations, 1992"
+short_name: "Timber plantations, 1992"
+topic: [environment]
+measure_type: count
+unit: hectares
+universe: land_area_measured
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Planted timber forest by kind of tree, 1992.
+source_definition_ref: "forest-tree-crops-1992 (catalog/datasets/forest-tree-crops-1992.yaml)"
+methodology_notes: docs/methods/district-tables.md

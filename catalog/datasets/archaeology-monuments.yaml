@@ -1,0 +1,34 @@
+id: archaeology-monuments
+source: archaeology-department
+title: Declared ancient monuments by district, end of 2024
+landing_page: https://www.parliament.lk/uploads/businessdocs/english/23079_english_2026-01-20.pdf
+pipeline_module: slf.district_tables
+schedule: manual
+geography_scheme: admin
+geography_vintage: cod-ab-v03
+reference_period: null
+rights:
+  status: unclear
+  licence: null
+  commercial_reuse: unknown
+  attribution: Department of Archaeology
+  evidence: []
+  last_reviewed: '2026-12-25'
+spatial:
+  support: area
+  scheme: admin
+  level: district
+  vintage: cod-ab-v03
+  coverage: LK
+  measured_in: null
+  positional_accuracy: null
+  crs_source: null
+  resolution: null
+  information_unit: null
+  information_count: null
+  derived_by: null
+indicators:
+- declared_monuments
+cross_checks: []
+status: active
+notes: 'Counts only, without locations. Private; no publication decision. Method: docs/methods/district-tables.md.'

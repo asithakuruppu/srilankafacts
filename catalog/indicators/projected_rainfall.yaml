@@ -1,0 +1,19 @@
+id: projected_rainfall
+name: "Projected yearly rain"
+short_name: "Projected yearly rain"
+topic: [climate]
+measure_type: mean
+unit: mm
+universe: rainfall
+numerator: null
+denominator: null
+aggregation: none
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Middle of many climate models, with the 10th and 90th percentile. A projection under an
+  emissions scenario, not a forecast and not a fact.
+source_definition_ref: "climate-projections (catalog/datasets/climate-projections.yaml)"
+methodology_notes: docs/methods/district-tables.md

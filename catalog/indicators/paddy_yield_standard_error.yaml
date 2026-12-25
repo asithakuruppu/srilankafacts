@@ -1,0 +1,19 @@
+id: paddy_yield_standard_error
+name: "Paddy yield, margin of error"
+short_name: "Paddy yield, margin of error"
+topic: [agriculture]
+measure_type: ratio
+unit: kilograms per hectare
+universe: paddy_fields
+numerator: null
+denominator: null
+aggregation: none
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Standard error of the official average paddy yield. The true yield is likely to lie within two
+  of these on either side.
+source_definition_ref: "paddy-yield-errors (catalog/datasets/paddy-yield-errors.yaml)"
+methodology_notes: docs/methods/district-tables.md

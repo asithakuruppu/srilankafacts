@@ -1,0 +1,20 @@
+id: deaths_by_cause
+name: "Deaths, by cause"
+short_name: "Deaths, by cause"
+topic: [health]
+measure_type: count
+unit: deaths
+universe: deaths
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: worse
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Registered deaths by cause, on the WHO short list of causes. Group headings and their parts are
+  both given, so do not add all rows. Counted where the death was registered, often at a hospital,
+  not where the person lived. Districts with large hospitals show more.
+source_definition_ref: "rgd-vital-statistics (catalog/datasets/rgd-vital-statistics.yaml)"
+methodology_notes: docs/methods/district-tables.md

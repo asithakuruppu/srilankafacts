@@ -1,6 +1,6 @@
 # Causes of death, private jobs, bank branches, old forest cover and others (fifth scan, 2026-12-24)
 
-Sources this project does not use yet, found after the [fourth scan](new-source-candidates-2026-12-24.md) was ingested. Nothing here has been added to the catalogue.
+Sources this project does not use yet, found after the [fourth scan](new-source-candidates-2026-12-24.md) was ingested. **Update 2026-12-25:** all but two were taken in; see the [method note](../../methods/district-tables.md). The Central Bank refuses our program, and the leishmaniasis paper has no district table.
 
 **Legend:** ✅ read or tested by me today · 🟡 stated by the source or a search result, not checked · ❌ not found or failed · ❓ assumption or open question.
 
@@ -10,7 +10,7 @@ Best finds, in order:
 
 1. **Registrar General's yearly tables, by district.** Births, deaths, infant deaths and marriages, mostly back to 1992, and **causes of death by district for 2021 and 2022**. We hold only 2019 to 2025 totals from this subject.
 2. **Private-sector jobs by district**, 2020 to 2022. This complements the public employment censuses we just added.
-3. **Central Bank district tables** as Excel files: bank branches, road lengths, doctors and nurses, school sizes. The third scan could not open this site; it works now.
+3. **Central Bank district tables** as Excel files: bank branches, road lengths, doctors and nurses, school sizes. The third scan could not open this site. **Correction:** it opened for this scan only because my request used a browser-style name; it refuses the project's own program.
 4. **Official poverty index by district, 2019**, with error margins.
 5. **Forest and tree crops by district, 1983 and 1992**. Earlier scans found no forest figures by district from official sources.
 
@@ -20,7 +20,7 @@ Best finds, in order:
 
 | # | Source | What it adds | Level and period | Caution |
 |---|---|---|---|---|
-| 1 | [Vital statistics tables](https://www.rgd.gov.lk/web/index.php/en/statistics/vital-statistics), Registrar General's Department | Causes of death; deaths by age; births by mother's age; birth weight; infant deaths; age at marriage. About 1,000 files listed ✅. Years are in the next table | District, mostly 1992 to 2022 ✅ | Most deaths tables count where the death was **registered**, not where the person lived, so districts with large hospitals look worse ✅. Some old files are pictures and need text recognition ✅. Tables by ethnicity need care (rule 12) |
+| 1 | [Vital statistics tables](https://www.rgd.gov.lk/web/index.php/en/statistics/vital-statistics), Registrar General's Department | Causes of death; deaths by age; births by mother's age; birth weight; infant deaths; age at marriage. About 1,000 files listed ✅. Years are in the next table | District, mostly 1992 to 2022 ✅ | Tables 2.2 and 4.2 count where people **lived** (found on 2026-12-25). Other deaths tables count where the death was **registered**, not where the person lived, so districts with large hospitals look worse ✅. Some old files are pictures and need text recognition ✅. Tables by ethnicity need care (rule 12) |
 | 2 | [Private and semi-government employment survey](https://labourdept.gov.lk/wp-content/uploads/2025/07/Annual-Survey-of-Private-and-Semi-Government-Sector-Employment-2022.pdf), Department of Labour; also [2021](https://labourdept.gov.lk/downloads/stat/privete%20and%20semi%20government%20secoter%20employment%202021%20.pdf) and [2020](https://labourdept.gov.lk/downloads/stat/as2020.pdf) | Employees and share of establishments ✅ | District, 2020 to 2022 ✅ | A postal survey: firms with 100 or more workers were all approached, smaller ones only sampled ✅. **Small districts are unreliable:** Mannar has 1,332 employees in 2020 and 302 in 2022 ✅ |
 | 3 | [Economic and Social Statistics 2026](https://www.cbsl.gov.lk/en/statistics/economic-and-social-statistics/chapter-7), Central Bank | See "Central Bank tables" below | District, mostly 2021 or 2022 to 2025 ✅ | Several tables repeat sources we already hold. Latest years are provisional ✅ |
 | 4 | [Multidimensional Poverty Index 2019](https://www.unicef.org/srilanka/media/3706/file/Sri%20Lanka%E2%80%99s%20Multidimensional%20Poverty%20Index%202019%20Results:%20National%20and%20Child%20Analysis.pdf), DCS, OPHI and UNICEF | Share of people who are poor on several measures, with 95% ranges ✅. We hold the international version, by province only | 25 districts, 2019 ✅ | A sample survey with wide ranges: Mullaitivu 13.8%, range 6.2% to 28.1% ✅ |

@@ -1,0 +1,19 @@
+id: births_by_mother_age
+name: "Births, by age of mother"
+short_name: "Births, by age of mother"
+topic: [population]
+measure_type: count
+unit: births
+universe: live_births
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Live births by the age of the mother. Counted where the birth was registered, often at a
+  hospital, not where the mother lives.
+source_definition_ref: "rgd-vital-statistics (catalog/datasets/rgd-vital-statistics.yaml)"
+methodology_notes: docs/methods/district-tables.md

@@ -1,0 +1,19 @@
+id: expressway_daily_traffic
+name: "Vehicles a day on expressways"
+short_name: "Vehicles a day on expressways"
+topic: [transport]
+measure_type: count
+unit: vehicles per day
+universe: expressway_traffic
+numerator: null
+denominator: null
+aggregation: none
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Average daily traffic by expressway. Until 2022 the southern and outer circular roads are
+  counted together.
+source_definition_ref: "expressway-traffic (catalog/datasets/expressway-traffic.yaml)"
+methodology_notes: docs/methods/district-tables.md

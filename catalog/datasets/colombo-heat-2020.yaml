@@ -1,0 +1,34 @@
+id: colombo-heat-2020
+source: zenodo
+title: Heat stress in Colombo during one heatwave, 2020
+landing_page: https://doi.org/10.5281/zenodo.7734967
+pipeline_module: slf.district_tables
+schedule: manual
+geography_scheme: null
+geography_vintage: null
+reference_period: null
+rights:
+  status: open
+  licence: CC BY 4.0
+  commercial_reuse: 'yes'
+  attribution: Zenodo deposit 7734967
+  evidence:
+  - https://zenodo.org/records/7734967 (licence field, read 2026-12-24)
+  last_reviewed: '2026-12-25'
+spatial:
+  support: grid
+  scheme: null
+  level: null
+  vintage: null
+  coverage: Colombo
+  measured_in: null
+  positional_accuracy: null
+  crs_source: unconfirmed
+  resolution: 500 m
+  information_unit: null
+  information_count: null
+  derived_by: null
+indicators: []
+cross_checks: []
+status: active
+notes: 'One city, one event. A map layer only. Private; no publication decision. Method: docs/methods/district-tables.md.'

@@ -1,0 +1,18 @@
+id: birth_weight_mean
+name: "Average birth weight"
+short_name: "Average birth weight"
+topic: [health]
+measure_type: ratio
+unit: grams
+universe: live_births
+numerator: null
+denominator: null
+aggregation: none
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Average weight of babies at birth, by the mother's usual district of residence.
+source_definition_ref: "rgd-vital-statistics (catalog/datasets/rgd-vital-statistics.yaml)"
+methodology_notes: docs/methods/district-tables.md

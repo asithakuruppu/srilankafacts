@@ -1,0 +1,19 @@
+id: deaths_by_residence
+name: "Deaths, by where the person lived"
+short_name: "Deaths, by where the person lived"
+topic: [population]
+measure_type: count
+unit: deaths
+universe: deaths
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Registered deaths by the person's usual district of residence. Counted by where the person
+  usually lived, not by where it was registered.
+source_definition_ref: "rgd-vital-statistics (catalog/datasets/rgd-vital-statistics.yaml)"
+methodology_notes: docs/methods/district-tables.md

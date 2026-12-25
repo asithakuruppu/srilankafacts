@@ -1,0 +1,18 @@
+id: births_by_residence
+name: "Births, by where the mother lives"
+short_name: "Births, by where the mother lives"
+topic: [population]
+measure_type: count
+unit: births
+universe: live_births
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Live births by the mother's usual district of residence.
+source_definition_ref: "rgd-vital-statistics (catalog/datasets/rgd-vital-statistics.yaml)"
+methodology_notes: docs/methods/district-tables.md

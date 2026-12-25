@@ -1,0 +1,19 @@
+id: declared_monuments
+name: "Declared ancient monuments"
+short_name: "Declared ancient monuments"
+topic: [culture]
+measure_type: count
+unit: monuments
+universe: declared_monuments
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Ancient monuments declared by gazette up to the end of 2024. It shows what has been declared,
+  not all that exists.
+source_definition_ref: "archaeology-monuments (catalog/datasets/archaeology-monuments.yaml)"
+methodology_notes: docs/methods/district-tables.md

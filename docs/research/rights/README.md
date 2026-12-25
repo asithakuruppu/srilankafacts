@@ -17,6 +17,7 @@ Intended uses assessed everywhere: (1) display on the website; (2) redistributio
 | [10 official series and seagrass](official-series.md) | 2 `open` (CC BY), 8 `unclear` | District handbooks, livestock, migration, admissions and electricity state no licence; nothing published yet |
 | [15 datasets of the third scan: fisheries, tea, mines, older censuses and others](sector-tables.md) | 4 `open`, 11 `unclear` | Government tables state no licence; IMF terms not read; nothing published yet |
 | [7 datasets of the fourth scan: public employees, health survey, child protection, prisons and others](recorded-tables.md) | 1 `open`, 1 `permitted_with_conditions`, 3 `unclear`, 2 `restricted` | Two sites say all rights reserved; typed figures kept off Git; nothing published yet |
+| [15 datasets of the fifth scan: births, deaths, causes, private jobs, poverty, old forest and others](district-tables.md) | 5 `open`, 1 `permitted_with_conditions`, 8 `unclear`, 1 `restricted` | Government tables state no licence; the Labour Department says all rights reserved; nothing published yet |
 | [meta-commuting-zones](meta-commuting-zones.md) | `open`, CC BY (version unconfirmed), commercial yes | Permitted with attribution; Meta's own page not yet read |
 | [meta-movement-distribution](meta-movement-distribution.md) | `open`, CC BY (version unconfirmed) | Raw snapshots only; readme not yet read |
 | [osm-sri-lanka](osm-sri-lanka.md) | `permitted_with_conditions`, ODbL-1.0 | Permitted with attribution; derived databases stay ODbL |

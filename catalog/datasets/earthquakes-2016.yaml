@@ -1,0 +1,34 @@
+id: earthquakes-2016
+source: figshare
+title: Small earthquakes recorded in 2016 and 2017
+landing_page: https://doi.org/10.6084/m9.figshare.29539207
+pipeline_module: slf.district_tables
+schedule: manual
+geography_scheme: null
+geography_vintage: null
+reference_period: null
+rights:
+  status: open
+  licence: CC BY 4.0
+  commercial_reuse: 'yes'
+  attribution: Figshare 29539207, Seismotectonics of Sri Lanka
+  evidence:
+  - https://api.figshare.com/v2/articles/29539207 (licence field, read 2026-12-24)
+  last_reviewed: '2026-12-25'
+spatial:
+  support: point
+  scheme: null
+  level: null
+  vintage: null
+  coverage: LK
+  measured_in: null
+  positional_accuracy: null
+  crs_source: unconfirmed
+  resolution: null
+  information_unit: null
+  information_count: null
+  derived_by: null
+indicators: []
+cross_checks: []
+status: active
+notes: 'One short study. Not a hazard map. Private; no publication decision. Method: docs/methods/district-tables.md.'

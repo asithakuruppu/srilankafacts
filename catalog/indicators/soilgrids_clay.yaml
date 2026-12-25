@@ -1,0 +1,19 @@
+id: soilgrids_clay
+name: "Clay in soil (world model)"
+short_name: "Clay in soil (world model)"
+topic: [landscape, soil]
+measure_type: mean
+unit: percent
+universe: land_area_measured
+numerator: null
+denominator: null
+aggregation: none
+higher_is: neutral
+distribution: downloads_only
+decimals: 1
+sensitivity: public
+definition: >
+  Clay share of the soil. Modelled worldwide by ISRIC on a 250 m grid, mean over the place, top 30
+  cm. A model, not a local survey.
+source_definition_ref: "soilgrids (catalog/datasets/soilgrids.yaml)"
+methodology_notes: docs/methods/district-tables.md

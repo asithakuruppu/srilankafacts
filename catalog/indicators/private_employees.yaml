@@ -1,0 +1,19 @@
+id: private_employees
+name: "Private and semi-government employees"
+short_name: "Private and semi-government employees"
+topic: [economy]
+measure_type: count
+unit: persons
+universe: private_employees
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Employees of private and semi-government workplaces, estimated from a postal survey. Small
+  districts are unreliable: Mannar goes from 1,332 to 302 in two years.
+source_definition_ref: "private-employment-survey (catalog/datasets/private-employment-survey.yaml)"
+methodology_notes: docs/methods/district-tables.md

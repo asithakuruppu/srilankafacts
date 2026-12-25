@@ -1,0 +1,35 @@
+id: mpi-2019
+source: dcs
+title: National multidimensional poverty index by district, 2019
+landing_page: https://www.unicef.org/srilanka/
+pipeline_module: slf.district_tables
+schedule: manual
+geography_scheme: admin
+geography_vintage: cod-ab-v03
+reference_period: null
+rights:
+  status: unclear
+  licence: null
+  commercial_reuse: unknown
+  attribution: Department of Census and Statistics; OPHI; UNICEF
+  evidence: []
+  last_reviewed: '2026-12-25'
+spatial:
+  support: area
+  scheme: admin
+  level: district
+  vintage: cod-ab-v03
+  coverage: LK
+  measured_in: null
+  positional_accuracy: null
+  crs_source: null
+  resolution: null
+  information_unit: null
+  information_count: null
+  derived_by: null
+indicators:
+- mpi_headcount
+- mpi_value
+cross_checks: []
+status: active
+notes: 'A sample survey: always show the 95% range. Private; no publication decision. Method: docs/methods/district-tables.md.'

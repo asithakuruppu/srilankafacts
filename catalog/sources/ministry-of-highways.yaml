@@ -1,0 +1,15 @@
+id: ministry-of-highways
+name: Ministry of Transport and Highways, Sri Lanka (highways sector)
+publisher_type: government
+homepage: https://www.parliament.lk
+contact: null
+access_classes:
+- download_table
+rights:
+  status: unclear
+  licence: null
+  commercial_reuse: unknown
+  attribution: null
+  evidence: []
+  last_reviewed: '2026-12-25'
+notes: 'Rights are recorded per dataset. Memo: docs/research/rights/district-tables.md.'

@@ -1,0 +1,19 @@
+id: infant_deaths_registered
+name: "Deaths of babies under one year"
+short_name: "Deaths of babies under one year"
+topic: [health]
+measure_type: count
+unit: deaths
+universe: infant_deaths
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: worse
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Registered deaths of children under one year. Counted where the death was registered, often at a
+  hospital, not where the person lived. Districts with large hospitals show more.
+source_definition_ref: "rgd-vital-statistics (catalog/datasets/rgd-vital-statistics.yaml)"
+methodology_notes: docs/methods/district-tables.md

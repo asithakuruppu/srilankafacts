@@ -1,0 +1,19 @@
+id: deaths_by_age
+name: "Deaths, by age"
+short_name: "Deaths, by age"
+topic: [population]
+measure_type: count
+unit: deaths
+universe: deaths
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Registered deaths by age group. Counted where the death was registered, often at a hospital, not
+  where the person lived. Districts with large hospitals show more.
+source_definition_ref: "rgd-vital-statistics (catalog/datasets/rgd-vital-statistics.yaml)"
+methodology_notes: docs/methods/district-tables.md
