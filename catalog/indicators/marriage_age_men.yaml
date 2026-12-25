@@ -1,0 +1,18 @@
+id: marriage_age_men
+name: "Average age of men at marriage"
+short_name: "Average age of men at marriage"
+topic: [population]
+measure_type: ratio
+unit: years
+universe: marriages
+numerator: null
+denominator: null
+aggregation: none
+higher_is: neutral
+distribution: downloads_only
+decimals: 1
+sensitivity: public
+definition: >
+  Average age of men at registered marriages in the year, first and later marriages together.
+source_definition_ref: "rgd-vital-statistics (catalog/datasets/rgd-vital-statistics.yaml)"
+methodology_notes: docs/methods/district-tables.md

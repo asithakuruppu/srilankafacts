@@ -1,0 +1,36 @@
+id: climate-projections
+source: worldbank
+title: Climate projections for Sri Lanka to 2099 (CMIP6)
+landing_page: https://climateknowledgeportal.worldbank.org
+pipeline_module: slf.district_tables
+schedule: manual
+geography_scheme: admin
+geography_vintage: cod-ab-v03
+reference_period: null
+rights:
+  status: unclear
+  licence: null
+  commercial_reuse: unknown
+  attribution: World Bank Climate Change Knowledge Portal
+  evidence: []
+  last_reviewed: '2026-12-25'
+spatial:
+  support: area
+  scheme: admin
+  level: country
+  vintage: cod-ab-v03
+  coverage: LK
+  measured_in: null
+  positional_accuracy: null
+  crs_source: null
+  resolution: about 25 km
+  information_unit: null
+  information_count: null
+  derived_by: null
+indicators:
+- projected_rainfall
+- projected_temperature
+cross_checks: []
+status: active
+notes: 'Projections, not facts. The terms of this portal have not been read. Private; no publication decision. Method:
+  docs/methods/district-tables.md.'

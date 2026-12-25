@@ -1,0 +1,36 @@
+id: private-employment-survey
+source: labour-department
+title: Private and semi-government employees by district, 2020 to 2022
+landing_page: https://labourdept.gov.lk
+pipeline_module: slf.district_tables
+schedule: manual
+geography_scheme: admin
+geography_vintage: cod-ab-v03
+reference_period: null
+rights:
+  status: restricted
+  licence: All rights reserved (site footer)
+  commercial_reuse: 'no'
+  attribution: Department of Labour
+  evidence:
+  - https://labourdept.gov.lk (site footer, read 2026-12-24)
+  last_reviewed: '2026-12-25'
+spatial:
+  support: area
+  scheme: admin
+  level: district
+  vintage: cod-ab-v03
+  coverage: LK
+  measured_in: null
+  positional_accuracy: null
+  crs_source: null
+  resolution: null
+  information_unit: null
+  information_count: null
+  derived_by: null
+indicators:
+- private_employees
+cross_checks: []
+status: active
+notes: 'A postal survey. 14 districts are marked as too uncertain to show. Private; no publication decision. Method:
+  docs/methods/district-tables.md.'

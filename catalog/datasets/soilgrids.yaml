@@ -1,0 +1,39 @@
+id: soilgrids
+source: isric
+title: 'SoilGrids 2.0: acidity, carbon, clay, sand and nitrogen'
+landing_page: https://www.isric.org/explore/soilgrids
+pipeline_module: slf.district_tables
+schedule: manual
+geography_scheme: admin
+geography_vintage: cod-ab-v03
+reference_period: null
+rights:
+  status: open
+  licence: CC BY 4.0
+  commercial_reuse: 'yes'
+  attribution: ISRIC SoilGrids 2.0
+  evidence:
+  - https://www.isric.org/explore/soilgrids (read 2026-12-24)
+  last_reviewed: '2026-12-25'
+spatial:
+  support: area
+  scheme: admin
+  level: gn
+  vintage: cod-ab-v03
+  coverage: LK
+  measured_in: null
+  positional_accuracy: null
+  crs_source: null
+  resolution: 250 m
+  information_unit: null
+  information_count: null
+  derived_by: null
+indicators:
+- soilgrids_clay
+- soilgrids_nitrogen
+- soilgrids_phh2o
+- soilgrids_sand
+- soilgrids_soc
+cross_checks: []
+status: active
+notes: 'World model. Prefer the Sri Lankan soil maps held. Private; no publication decision. Method: docs/methods/district-tables.md.'

@@ -1,0 +1,34 @@
+id: climate-risk-starter-kit
+source: zenodo
+title: Climate and infrastructure starter kit for Sri Lanka
+landing_page: https://doi.org/10.5281/zenodo.16540042
+pipeline_module: slf.district_tables
+schedule: manual
+geography_scheme: null
+geography_vintage: null
+reference_period: null
+rights:
+  status: permitted_with_conditions
+  licence: CC BY-SA 4.0
+  commercial_reuse: 'yes'
+  attribution: Zenodo deposit 16540042
+  evidence:
+  - https://zenodo.org/records/16540042 (licence field, read 2026-12-24)
+  last_reviewed: '2026-12-25'
+spatial:
+  support: grid
+  scheme: null
+  level: null
+  vintage: null
+  coverage: LK
+  measured_in: null
+  positional_accuracy: null
+  crs_source: unconfirmed
+  resolution: various
+  information_unit: null
+  information_count: null
+  derived_by: null
+indicators: []
+cross_checks: []
+status: active
+notes: 'Held, not built. Private; no publication decision. Method: docs/methods/district-tables.md.'

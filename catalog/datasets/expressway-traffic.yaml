@@ -1,0 +1,34 @@
+id: expressway-traffic
+source: ministry-of-highways
+title: Average daily traffic on expressways, 2013 to 2023
+landing_page: https://www.parliament.lk/uploads/documents/paperspresented/1721882192099406.pdf
+pipeline_module: slf.district_tables
+schedule: manual
+geography_scheme: admin
+geography_vintage: cod-ab-v03
+reference_period: null
+rights:
+  status: unclear
+  licence: null
+  commercial_reuse: unknown
+  attribution: Ministry of Transport and Highways
+  evidence: []
+  last_reviewed: '2026-12-25'
+spatial:
+  support: area
+  scheme: admin
+  level: country
+  vintage: cod-ab-v03
+  coverage: LK
+  measured_in: null
+  positional_accuracy: null
+  crs_source: null
+  resolution: null
+  information_unit: null
+  information_count: null
+  derived_by: null
+indicators:
+- expressway_daily_traffic
+cross_checks: []
+status: active
+notes: 'Kept under the country: roads cross districts. Private; no publication decision. Method: docs/methods/district-tables.md.'

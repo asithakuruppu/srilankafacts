@@ -1,0 +1,39 @@
+id: forest-tree-crops-1992
+source: fao
+title: Natural forest, plantations, home gardens and tree crops by district, 1983 and 1992
+landing_page: https://www.fao.org/4/ad678e/AD678E10.htm
+pipeline_module: slf.district_tables
+schedule: manual
+geography_scheme: admin
+geography_vintage: cod-ab-v03
+reference_period: null
+rights:
+  status: unclear
+  licence: null
+  commercial_reuse: unknown
+  attribution: FAO, Forest Resources of Sri Lanka, country report
+  evidence: []
+  last_reviewed: '2026-12-25'
+spatial:
+  support: area
+  scheme: admin
+  level: district
+  vintage: cod-ab-v03
+  coverage: LK
+  measured_in: null
+  positional_accuracy: null
+  crs_source: null
+  resolution: null
+  information_unit: null
+  information_count: null
+  derived_by: null
+indicators:
+- closed_forest_area
+- forest_plantation_1992
+- home_garden_area
+- natural_forest_1992
+- tree_crop_area_1992
+cross_checks: []
+status: active
+notes: 'Old definitions. Changes from 1983 to 1992 may come from different methods. Private; no publication decision.
+  Method: docs/methods/district-tables.md.'

@@ -1,0 +1,34 @@
+id: inscriptions-index
+source: zenodo
+title: Index of ancient inscriptions
+landing_page: https://doi.org/10.5281/zenodo.6606679
+pipeline_module: slf.district_tables
+schedule: manual
+geography_scheme: null
+geography_vintage: null
+reference_period: null
+rights:
+  status: open
+  licence: CC BY 4.0
+  commercial_reuse: 'yes'
+  attribution: Zenodo deposit 6606679
+  evidence:
+  - https://zenodo.org/records/6606679 (licence field, read 2026-12-24)
+  last_reviewed: '2026-12-25'
+spatial:
+  support: point
+  scheme: null
+  level: null
+  vintage: null
+  coverage: LK
+  measured_in: null
+  positional_accuracy: null
+  crs_source: unconfirmed
+  resolution: null
+  information_unit: null
+  information_count: null
+  derived_by: null
+indicators: []
+cross_checks: []
+status: active
+notes: 'No coordinates. Private; no publication decision. Method: docs/methods/district-tables.md.'

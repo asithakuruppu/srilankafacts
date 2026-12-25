@@ -1,0 +1,19 @@
+id: mpi_value
+name: "Multidimensional poverty index"
+short_name: "Multidimensional poverty index"
+topic: [economy, poverty]
+measure_type: index
+unit: index
+universe: population
+numerator: null
+denominator: null
+aggregation: none
+higher_is: worse
+distribution: downloads_only
+decimals: 3
+sensitivity: public
+definition: >
+  Share of people poor on several measures times how many measures they lack, 2019, with its 95%
+  range.
+source_definition_ref: "mpi-2019 (catalog/datasets/mpi-2019.yaml)"
+methodology_notes: docs/methods/district-tables.md

@@ -1,0 +1,20 @@
+id: mpi_headcount
+name: "People poor on several measures"
+short_name: "People poor on several measures"
+topic: [economy, poverty]
+measure_type: ratio
+unit: percent
+universe: population
+numerator: null
+denominator: null
+aggregation: none
+higher_is: worse
+distribution: downloads_only
+decimals: 1
+sensitivity: public
+definition: >
+  People who lack at least a third of the weighted measures of the national poverty index (health,
+  education, living standard), 2019. A sample survey: read the 95% range (`estimate` low and
+  high).
+source_definition_ref: "mpi-2019 (catalog/datasets/mpi-2019.yaml)"
+methodology_notes: docs/methods/district-tables.md

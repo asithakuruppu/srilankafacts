@@ -1,0 +1,47 @@
+id: rgd-vital-statistics
+source: registrar-general
+title: 'Vital statistics by district: births, deaths, causes, birth weight and marriage age, 1992 to 2022'
+landing_page: https://www.rgd.gov.lk/web/index.php/en/statistics/vital-statistics
+pipeline_module: slf.district_tables
+schedule: manual
+geography_scheme: admin
+geography_vintage: cod-ab-v03
+reference_period: null
+rights:
+  status: unclear
+  licence: null
+  commercial_reuse: unknown
+  attribution: Registrar General's Department
+  evidence: []
+  last_reviewed: '2026-12-25'
+spatial:
+  support: area
+  scheme: admin
+  level: district
+  vintage: cod-ab-v03
+  coverage: LK
+  measured_in: null
+  positional_accuracy: null
+  crs_source: null
+  resolution: null
+  information_unit: null
+  information_count: null
+  derived_by: null
+indicators:
+- birth_weight_mean
+- births_by_mother_age
+- births_by_residence
+- deaths_by_age
+- deaths_by_cause
+- deaths_by_residence
+- infant_deaths_registered
+- infant_mortality_rate
+- marriage_age_men
+- marriage_age_women
+- maternal_mortality_ratio
+- neonatal_mortality_rate
+- under_five_mortality_rate
+cross_checks: []
+status: active
+notes: 'Prefer figures by residence. Suicide, assault and disappearance are built for the country only. Private;
+  no publication decision. Method: docs/methods/district-tables.md.'

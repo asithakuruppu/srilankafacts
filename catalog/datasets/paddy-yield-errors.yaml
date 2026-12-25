@@ -1,0 +1,35 @@
+id: paddy-yield-errors
+source: zenodo
+title: Standard errors of official paddy yields by district and season, 2015 to 2025
+landing_page: https://doi.org/10.5281/zenodo.23039719
+pipeline_module: slf.district_tables
+schedule: manual
+geography_scheme: admin
+geography_vintage: cod-ab-v03
+reference_period: null
+rights:
+  status: unclear
+  licence: null
+  commercial_reuse: unknown
+  attribution: Zenodo deposit 23039719; figures from the Department of Census and Statistics
+  evidence: []
+  last_reviewed: '2026-12-25'
+spatial:
+  support: area
+  scheme: admin
+  level: district
+  vintage: cod-ab-v03
+  coverage: LK
+  measured_in: null
+  positional_accuracy: null
+  crs_source: null
+  resolution: null
+  information_unit: null
+  information_count: null
+  derived_by: null
+indicators:
+- paddy_yield_standard_error
+cross_checks: []
+status: active
+notes: 'The deposit is CC BY 4.0, but the figures come from DCS bulletins without terms. Private; no publication
+  decision. Method: docs/methods/district-tables.md.'

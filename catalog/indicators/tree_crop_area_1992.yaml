@@ -1,0 +1,18 @@
+id: tree_crop_area_1992
+name: "Rubber, coconut and tea land, 1992"
+short_name: "Rubber, coconut and tea land, 1992"
+topic: [agriculture]
+measure_type: count
+unit: hectares
+universe: land_area_measured
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Land under rubber, coconut and tea in 1992.
+source_definition_ref: "forest-tree-crops-1992 (catalog/datasets/forest-tree-crops-1992.yaml)"
+methodology_notes: docs/methods/district-tables.md
