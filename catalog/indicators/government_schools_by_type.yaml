@@ -1,0 +1,19 @@
+id: government_schools_by_type
+name: "Government schools by type, 2006 to 2008"
+short_name: "Government schools by type, 2006 to 2008"
+topic: [education]
+measure_type: count
+unit: schools
+universe: government_schools
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Government schools by the grades they teach (1AB and 1C reach A/L, type 2 reaches O/L, type 3 is
+  primary). Provisional.
+source_definition_ref: "school-census-2006-2008 (catalog/datasets/school-census-2006-2008.yaml)"
+methodology_notes: docs/methods/archive-tables.md

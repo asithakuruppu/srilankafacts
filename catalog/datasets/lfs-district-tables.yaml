@@ -1,0 +1,41 @@
+id: lfs-district-tables
+source: dcs
+title: Labour force survey by district, 2002 to 2023
+landing_page: https://nada.statistics.gov.lk/index.php/catalog/489
+pipeline_module: slf.archive_tables
+schedule: manual
+geography_scheme: admin
+geography_vintage: cod-ab-v03
+reference_period: null
+rights:
+  status: unclear
+  licence: null
+  commercial_reuse: unknown
+  attribution: Department of Census and Statistics
+  evidence: []
+  last_reviewed: '2026-12-26'
+spatial:
+  support: area
+  scheme: admin
+  level: district
+  vintage: cod-ab-v03
+  coverage: LK
+  measured_in: null
+  positional_accuracy: null
+  crs_source: null
+  resolution: null
+  information_unit: null
+  information_count: null
+  derived_by: null
+indicators:
+- lfs_series_employed
+- lfs_series_employed_by_sector
+- lfs_series_labour_force
+- lfs_series_participation_rate
+- lfs_series_population
+- lfs_series_unemployed
+- lfs_series_unemployment_rate
+cross_checks: []
+status: active
+notes: 'Sample surveys. Ages change in 2014; coverage of the north and east changes. Private; no publication decision.
+  Method: docs/methods/archive-tables.md.'

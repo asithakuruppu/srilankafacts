@@ -1,0 +1,18 @@
+id: dhs06_contraception
+name: "Contraceptive use, 2006/07"
+short_name: "Contraceptive use, 2006/07"
+topic: [health]
+measure_type: ratio
+unit: percent
+universe: married_women_15_49
+numerator: null
+denominator: null
+aggregation: none
+higher_is: neutral
+distribution: downloads_only
+decimals: 1
+sensitivity: public
+definition: >
+  Married women aged 15 to 49 using any method, or a modern method (`method`). Provisional.
+source_definition_ref: "dhs-2006 (catalog/datasets/dhs-2006.yaml)"
+methodology_notes: docs/methods/archive-tables.md

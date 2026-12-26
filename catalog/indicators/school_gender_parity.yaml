@@ -1,0 +1,18 @@
+id: school_gender_parity
+name: "Girls per 100 boys in school, 1991 to 2007"
+short_name: "Girls per 100 boys in school, 1991 to 2007"
+topic: [education]
+measure_type: ratio
+unit: girls per 100 boys
+universe: school_pupils
+numerator: null
+denominator: null
+aggregation: none
+higher_is: neutral
+distribution: downloads_only
+decimals: 1
+sensitivity: public
+definition: >
+  Girls per 100 boys at primary, junior secondary and secondary level.
+source_definition_ref: "school-census-2006-2008 (catalog/datasets/school-census-2006-2008.yaml)"
+methodology_notes: docs/methods/archive-tables.md

@@ -1,0 +1,15 @@
+id: wildlife-department
+name: Department of Wildlife Conservation, Sri Lanka
+publisher_type: government
+homepage: https://www.dwc.gov.lk
+contact: null
+access_classes:
+- download_table
+rights:
+  status: unclear
+  licence: null
+  commercial_reuse: unknown
+  attribution: null
+  evidence: []
+  last_reviewed: '2026-12-26'
+notes: 'Rights are recorded per dataset. Memo: docs/research/rights/archive-tables.md.'

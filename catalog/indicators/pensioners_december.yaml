@@ -1,0 +1,18 @@
+id: pensioners_december
+name: "Government pensioners in December"
+short_name: "Government pensioners in December"
+topic: [social_protection]
+measure_type: count
+unit: persons
+universe: government_pensioners
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  People drawing a government pension, by district where the pension is paid.
+source_definition_ref: "pension-payments (catalog/datasets/pension-payments.yaml)"
+methodology_notes: docs/methods/archive-tables.md

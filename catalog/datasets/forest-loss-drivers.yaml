@@ -1,0 +1,35 @@
+id: forest-loss-drivers
+source: zenodo
+title: Main causes of forest loss at 1 km, 2001 to 2025
+landing_page: https://doi.org/10.5281/zenodo.19485190
+pipeline_module: slf.archive_tables
+schedule: manual
+geography_scheme: null
+geography_vintage: null
+reference_period: null
+rights:
+  status: open
+  licence: CC BY 4.0
+  commercial_reuse: 'yes'
+  attribution: World Resources Institute and Google DeepMind
+  evidence:
+  - https://zenodo.org/api/records/19485190 (licence field cc-by-4.0, read 2026-12-26)
+  last_reviewed: '2026-12-26'
+spatial:
+  support: grid
+  scheme: null
+  level: null
+  vintage: null
+  coverage: LK
+  measured_in: null
+  positional_accuracy: null
+  crs_source: EPSG:4326
+  resolution: 1000 m
+  information_unit: null
+  information_count: null
+  derived_by: null
+indicators:
+- forest_loss_driver_area
+cross_checks: []
+status: active
+notes: 'A world model. Marked as not preferred. Private; no publication decision. Method: docs/methods/archive-tables.md.'

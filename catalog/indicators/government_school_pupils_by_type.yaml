@@ -1,0 +1,18 @@
+id: government_school_pupils_by_type
+name: "Pupils by type of government school, 2006 to 2008"
+short_name: "Pupils by type of government school, 2006 to 2008"
+topic: [education]
+measure_type: count
+unit: pupils
+universe: government_schools
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Pupils in government schools by type of school. Provisional.
+source_definition_ref: "school-census-2006-2008 (catalog/datasets/school-census-2006-2008.yaml)"
+methodology_notes: docs/methods/archive-tables.md

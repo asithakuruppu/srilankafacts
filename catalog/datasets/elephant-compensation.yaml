@@ -1,0 +1,34 @@
+id: elephant-compensation
+source: wildlife-department
+title: Compensation for wild elephant attacks by district, 2023 and 2024
+landing_page: https://www.parliament.lk/uploads/documents/paperspresented/1760331579006998.pdf
+pipeline_module: slf.archive_tables
+schedule: manual
+geography_scheme: admin
+geography_vintage: cod-ab-v03
+reference_period: null
+rights:
+  status: unclear
+  licence: null
+  commercial_reuse: unknown
+  attribution: Department of Wildlife Conservation
+  evidence: []
+  last_reviewed: '2026-12-26'
+spatial:
+  support: area
+  scheme: admin
+  level: district
+  vintage: cod-ab-v03
+  coverage: LK
+  measured_in: null
+  positional_accuracy: null
+  crs_source: null
+  resolution: null
+  information_unit: null
+  information_count: null
+  derived_by: null
+indicators:
+- elephant_compensation_cases
+cross_checks: []
+status: active
+notes: 'Payments made, not all incidents. Private; no publication decision. Method: docs/methods/archive-tables.md.'

@@ -1,0 +1,19 @@
+id: legal_aid_clients
+name: "People given legal advice"
+short_name: "People given legal advice"
+topic: [justice]
+measure_type: count
+unit: clients
+universe: legal_aid_clients
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  People advised by the Legal Aid Commission in the year, first and repeat visits. The country
+  only; centres are in a table.
+source_definition_ref: "legal-aid-2024 (catalog/datasets/legal-aid-2024.yaml)"
+methodology_notes: docs/methods/archive-tables.md

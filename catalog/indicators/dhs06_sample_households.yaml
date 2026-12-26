@@ -1,0 +1,18 @@
+id: dhs06_sample_households
+name: "Households interviewed, 2006/07"
+short_name: "Households interviewed, 2006/07"
+topic: [health]
+measure_type: count
+unit: households
+universe: households
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Households interviewed in the district: how much the survey rests on.
+source_definition_ref: "dhs-2006 (catalog/datasets/dhs-2006.yaml)"
+methodology_notes: docs/methods/archive-tables.md

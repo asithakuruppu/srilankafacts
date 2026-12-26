@@ -1,0 +1,19 @@
+id: marriages_1993
+name: "Marriages by type, 1993"
+short_name: "Marriages by type, 1993"
+topic: [population]
+measure_type: count
+unit: marriages
+universe: marriages
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Marriages registered in 1993 under the general, Kandyan and Muslim marriage laws, by district of
+  registration.
+source_definition_ref: "marriages-1993 (catalog/datasets/marriages-1993.yaml)"
+methodology_notes: docs/methods/archive-tables.md

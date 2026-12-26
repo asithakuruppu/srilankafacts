@@ -1,0 +1,19 @@
+id: hies_poverty_gap
+name: "Poverty gap, 2009/10"
+short_name: "Poverty gap, 2009/10"
+topic: [poverty]
+measure_type: index
+unit: percent
+universe: population
+numerator: null
+denominator: null
+aggregation: none
+higher_is: worse
+distribution: downloads_only
+decimals: 1
+sensitivity: public
+definition: >
+  How far below the poverty line people are on average, as a percent of the line, counting others
+  as zero.
+source_definition_ref: "hies-district-tables (catalog/datasets/hies-district-tables.yaml)"
+methodology_notes: docs/methods/archive-tables.md

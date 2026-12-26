@@ -1,0 +1,19 @@
+id: dhs06_households_with
+name: "Household conditions, 2006/07"
+short_name: "Household conditions, 2006/07"
+topic: [housing]
+measure_type: ratio
+unit: percent
+universe: households
+numerator: null
+denominator: null
+aggregation: none
+higher_is: neutral
+distribution: downloads_only
+decimals: 1
+sensitivity: public
+definition: >
+  Share of households with the item (`item`): electricity, water-sealed toilet, phones and
+  appliances. Provisional.
+source_definition_ref: "dhs-2006 (catalog/datasets/dhs-2006.yaml)"
+methodology_notes: docs/methods/archive-tables.md

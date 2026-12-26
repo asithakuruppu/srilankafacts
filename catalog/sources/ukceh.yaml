@@ -1,0 +1,15 @@
+id: ukceh
+name: UK Centre for Ecology & Hydrology, Environmental Information Data Centre
+publisher_type: academic
+homepage: https://eidc.ac.uk
+contact: null
+access_classes:
+- download_table
+rights:
+  status: unclear
+  licence: null
+  commercial_reuse: unknown
+  attribution: null
+  evidence: []
+  last_reviewed: '2026-12-26'
+notes: 'Rights are recorded per dataset. Memo: docs/research/rights/archive-tables.md.'

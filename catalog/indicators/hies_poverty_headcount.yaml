@@ -1,0 +1,19 @@
+id: hies_poverty_headcount
+name: "People below the poverty line, 2009/10"
+short_name: "People below the poverty line, 2009/10"
+topic: [poverty]
+measure_type: ratio
+unit: percent
+universe: population
+numerator: null
+denominator: null
+aggregation: none
+higher_is: worse
+distribution: downloads_only
+decimals: 1
+sensitivity: public
+definition: >
+  Share of people below the official poverty line of that time. The line was changed later: do not
+  compare with 2019.
+source_definition_ref: "hies-district-tables (catalog/datasets/hies-district-tables.yaml)"
+methodology_notes: docs/methods/archive-tables.md

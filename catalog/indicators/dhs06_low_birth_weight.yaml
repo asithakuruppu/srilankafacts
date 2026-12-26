@@ -1,0 +1,18 @@
+id: dhs06_low_birth_weight
+name: "Low birth weight, 2006/07"
+short_name: "Low birth weight, 2006/07"
+topic: [health]
+measure_type: ratio
+unit: percent
+universe: children_under_5
+numerator: null
+denominator: null
+aggregation: none
+higher_is: worse
+distribution: downloads_only
+decimals: 1
+sensitivity: public
+definition: >
+  Children under five with a health record who weighed under 2.5 kg at birth. Provisional.
+source_definition_ref: "dhs-2006 (catalog/datasets/dhs-2006.yaml)"
+methodology_notes: docs/methods/archive-tables.md

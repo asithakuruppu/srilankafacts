@@ -1,0 +1,46 @@
+scheme,source_label,geography_id,match_method,evidence
+admin,Srl Lanka,LK,spelling_variant,Name as printed or as read from the scan; each table has at most one row per district.
+admin,SRI LANKA,LK,spelling_variant,Name as printed or as read from the scan; each table has at most one row per district.
+admin,Gampaba,LK12,spelling_variant,Name as printed or as read from the scan; each table has at most one row per district.
+admin,9ampaha,LK12,spelling_variant,Name as printed or as read from the scan; each table has at most one row per district.
+admin,Kaluthara,LK13,spelling_variant,Name as printed or as read from the scan; each table has at most one row per district.
+admin,Kalutar.a,LK13,spelling_variant,Name as printed or as read from the scan; each table has at most one row per district.
+admin,MATALI,LK22,spelling_variant,Name as printed or as read from the scan; each table has at most one row per district.
+admin,Nuwara Ei 1 ya,LK23,spelling_variant,Name as printed or as read from the scan; each table has at most one row per district.
+admin,Nuwara-El iya,LK23,spelling_variant,Name as printed or as read from the scan; each table has at most one row per district.
+admin,Nuwara eliya,LK23,spelling_variant,Name as printed or as read from the scan; each table has at most one row per district.
+admin,NuwaraEliy,LK23,spelling_variant,Name as printed or as read from the scan; each table has at most one row per district.
+admin,NuwaraEliya,LK23,spelling_variant,Name as printed or as read from the scan; each table has at most one row per district.
+admin,Nuwaraeliy,LK23,spelling_variant,Name as printed or as read from the scan; each table has at most one row per district.
+admin,"NUWARA-EX,IYA",LK23,spelling_variant,Name as printed or as read from the scan; each table has at most one row per district.
+admin,Nuwaraeliya,LK23,spelling_variant,Name as printed or as read from the scan; each table has at most one row per district.
+admin,Hallbantota,LK33,spelling_variant,Name as printed or as read from the scan; each table has at most one row per district.
+admin,Hambantho,LK33,spelling_variant,Name as printed or as read from the scan; each table has at most one row per district.
+admin,Hambanthota,LK33,spelling_variant,Name as printed or as read from the scan; each table has at most one row per district.
+admin,Hambantot,LK33,spelling_variant,Name as printed or as read from the scan; each table has at most one row per district.
+admin,Hampantota,LK33,spelling_variant,Name as printed or as read from the scan; each table has at most one row per district.
+admin,laffna,LK41,spelling_variant,Name as printed or as read from the scan; each table has at most one row per district.
+admin,Vavunia,LK43,spelling_variant,Name as printed or as read from the scan; each table has at most one row per district.
+admin,Mullativu,LK44,spelling_variant,Name as printed or as read from the scan; each table has at most one row per district.
+admin,Mulathivu,LK44,spelling_variant,Name as printed or as read from the scan; each table has at most one row per district.
+admin,Mulaitivu,LK44,spelling_variant,Name as printed or as read from the scan; each table has at most one row per district.
+admin,Kilinochchci,LK45,spelling_variant,Name as printed or as read from the scan; each table has at most one row per district.
+admin,Kilinochchi',LK45,spelling_variant,Name as printed or as read from the scan; each table has at most one row per district.
+admin,Baticaloa,LK51,spelling_variant,Name as printed or as read from the scan; each table has at most one row per district.
+admin,Batticoloa,LK51,spelling_variant,Name as printed or as read from the scan; each table has at most one row per district.
+admin,Batticaloe,LK51,spelling_variant,Name as printed or as read from the scan; each table has at most one row per district.
+admin,Trincomale,LK53,spelling_variant,Name as printed or as read from the scan; each table has at most one row per district.
+admin,Puttlam,LK62,spelling_variant,Name as printed or as read from the scan; each table has at most one row per district.
+admin,Puttalama,LK62,spelling_variant,Name as printed or as read from the scan; each table has at most one row per district.
+admin,PUTTLAM,LK62,spelling_variant,Name as printed or as read from the scan; each table has at most one row per district.
+admin,Anuradhap,LK71,spelling_variant,Name as printed or as read from the scan; each table has at most one row per district.
+admin,Anuradapu,LK71,spelling_variant,Name as printed or as read from the scan; each table has at most one row per district.
+admin,Anuradapura,LK71,spelling_variant,Name as printed or as read from the scan; each table has at most one row per district.
+admin,PoIonnaruwa,LK72,spelling_variant,Name as printed or as read from the scan; each table has at most one row per district.
+admin,Polonnaruw,LK72,spelling_variant,Name as printed or as read from the scan; each table has at most one row per district.
+admin,Moneragala,LK82,spelling_variant,Name as printed or as read from the scan; each table has at most one row per district.
+admin,Monaragala,LK82,spelling_variant,Name as printed or as read from the scan; each table has at most one row per district.
+admin,Rathnapura,LK91,spelling_variant,Name as printed or as read from the scan; each table has at most one row per district.
+admin,Kuruegala,LK61,spelling_variant,Name as printed or as read from the scan; each table has at most one row per district.
+admin,Kilinochcchi,LK45,spelling_variant,"Name as printed or as read from the scan; each table has at most one row per district."
+admin,Mathale,LK22,spelling_variant,"Name as printed or as read from the scan; each table has at most one row per district."

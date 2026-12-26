@@ -1,6 +1,6 @@
 # Incomes, jobs, industry and schools over time, weekly diseases and others (sixth scan, 2026-12-26)
 
-Sources this project does not use yet, found after the [fifth scan](new-source-candidates-2026-12-24b.md) was ingested. Nothing here has been ingested.
+Sources this project does not use yet, found after the [fifth scan](new-source-candidates-2026-12-24b.md) was ingested. **Update, same day:** 17 of the 21 were taken in; see the [method note](../../methods/archive-tables.md). Not taken: HIV clinic counts (14), Kayankerni water quality (19, download gone), Yala land cover (20, the files hold no maps) and the elephant paper (21).
 
 **Legend:** ✅ read or tested by me today · 🟡 stated by the source or a search result, not checked · ❌ not found or failed · ❓ assumption or open question.
 
@@ -52,7 +52,7 @@ The archive also has births and deaths tables for 1992 to 2003. These look like 
 |---|---|---|---|---|---|
 | 15 | [Causes of forest loss](https://doi.org/10.5281/zenodo.19485190), World Resources Institute and Google | Main cause of tree loss: farming, logging, fire, settlement and others ✅ | 1 km, 2001 to 2025 ✅ | CC BY 4.0 ✅ | Worldwide model; explains the forest-loss map we hold |
 | 16 | [Aqueduct 4.0](https://www.wri.org/data/aqueduct-global-maps-40-data) | Water stress, drought and flood risk 🟡 | River basin 🟡; 262 MB ✅ | CC BY 4.0 🟡 | Coarse for a small island ❓ |
-| 17 | [Chinese-financed projects](https://github.com/aiddata/gcdf-geospatial-data), AidData | Shapes of roads, ports and other projects 🟡 | Project, 2000 to 2021 ✅ | ODC-By; shapes from OpenStreetMap are ODbL, which requires sharing alike ✅ | I did not finish the 496 MB download, so **the number in Sri Lanka is unknown** ❓. Needs neutral wording |
+| 17 | [Chinese-financed projects](https://github.com/aiddata/gcdf-geospatial-data), AidData | Shapes of roads, ports and other projects 🟡 | Project, 2000 to 2021 ✅ | ODC-By; shapes from OpenStreetMap are ODbL, which requires sharing alike ✅ | I did not finish the 496 MB download, so the number in Sri Lanka was unknown (**found on ingest: 143**). Needs neutral wording |
 | 18 | [Karainagar groundwater](https://doi.org/10.5285/ba22d53b-4eee-48a1-b6f3-653d252c0358) | Water level, salinity and acidity in 36 wells 🟡 | One island off Jaffna, 2019 to 2024 🟡 | UK Open Government Licence ✅ | Extends the Jaffna groundwater we hold |
 | 19 | [Kayankerni water quality](https://doi.org/10.14466/cefasdatahub.200) | Monthly river and sea water quality 🟡 | One marine sanctuary, 2024 to 2025 🟡 | UK Open Government Licence ✅ | One place, one year |
 | 20 | [Yala land cover](https://doi.org/10.6084/m9.figshare.28942187) | Land-cover change from satellite 🟡 | One national park, 2000 to 2022 🟡 | CC BY 4.0 ✅ | We hold island-wide land cover already |

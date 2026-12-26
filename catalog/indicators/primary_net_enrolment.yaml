@@ -1,0 +1,19 @@
+id: primary_net_enrolment
+name: "Net enrolment in primary school, 1998 to 2007"
+short_name: "Net enrolment in primary school, 1998 to 2007"
+topic: [education]
+measure_type: ratio
+unit: per 100 children
+universe: primary_age_children
+numerator: null
+denominator: null
+aggregation: none
+higher_is: neutral
+distribution: downloads_only
+decimals: 1
+sensitivity: public
+definition: >
+  Primary pupils of primary age per 100 children of that age. Values above 100 come from poor
+  population estimates, mostly in the north and east during the war.
+source_definition_ref: "school-census-2006-2008 (catalog/datasets/school-census-2006-2008.yaml)"
+methodology_notes: docs/methods/archive-tables.md

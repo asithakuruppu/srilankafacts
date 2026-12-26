@@ -1,0 +1,35 @@
+id: pension-payments
+source: pensions-department
+title: Government pensioners and pensions paid by district, December 2023 and 2024
+landing_page: https://pensions.gov.lk/index.php/en/resources/annual-reports
+pipeline_module: slf.archive_tables
+schedule: manual
+geography_scheme: admin
+geography_vintage: cod-ab-v03
+reference_period: null
+rights:
+  status: unclear
+  licence: null
+  commercial_reuse: unknown
+  attribution: Department of Pensions
+  evidence: []
+  last_reviewed: '2026-12-26'
+spatial:
+  support: area
+  scheme: admin
+  level: district
+  vintage: cod-ab-v03
+  coverage: LK
+  measured_in: null
+  positional_accuracy: null
+  crs_source: null
+  resolution: null
+  information_unit: null
+  information_count: null
+  derived_by: null
+indicators:
+- pension_payments_monthly
+- pensioners_december
+cross_checks: []
+status: active
+notes: 'Government pensions only. Private; no publication decision. Method: docs/methods/archive-tables.md.'
