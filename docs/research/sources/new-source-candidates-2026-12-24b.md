@@ -86,7 +86,7 @@ The files also cover suicide and assault. **I recommend not showing those by dis
 
 - **Courts:** the Ministry of Justice files for 2018, 2021 and 2022 are gone (404) ❌, as in the last scan.
 - **Women's Wellbeing Survey 2019:** I found no district tables in the text ❌.
-- **Industry survey by district:** a 2006 table is listed on the statistics archive 🟡. The file I opened was the questionnaire instead ✅.
+- **Industry survey by district:** a 2006 table is listed on the statistics archive 🟡. The file I opened was the questionnaire instead ✅. (**Found 2026-12-26**, see the [sixth scan](new-source-candidates-2026-12-26.md).)
 - **Welfare recipients by division:** a Treasury file lists only the divisions in one programme ✅.
 - **Railway passengers by station** ❌, **crop insurance by district** ❌, **waste by local authority** ❌ and **landslide zones as open data** ❌.
 - **Nutrition survey 2022 by district** and **cancer cases by district** ❌. The Registrar General's 2019 to 2022 mortality report does give **cancer deaths** by district of residence ✅.
