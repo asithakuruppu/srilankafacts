@@ -1,0 +1,19 @@
+id: elephant_compensation_cases
+name: "Compensation cases for wild elephant attacks"
+short_name: "Compensation cases for wild elephant attacks"
+topic: [environment, safety]
+measure_type: count
+unit: cases
+universe: compensation_cases
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: worse
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Cases paid by the district compensation committees: deaths, injuries and property damage. It
+  counts payments in the year, not all incidents; 2024 deaths include two caused by crocodiles.
+source_definition_ref: "elephant-compensation (catalog/datasets/elephant-compensation.yaml)"
+methodology_notes: docs/methods/archive-tables.md

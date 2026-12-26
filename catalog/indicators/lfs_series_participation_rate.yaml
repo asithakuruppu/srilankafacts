@@ -1,0 +1,19 @@
+id: lfs_series_participation_rate
+name: "Labour force participation over time"
+short_name: "Labour force participation over time"
+topic: [labour]
+measure_type: ratio
+unit: percent
+universe: persons
+numerator: null
+denominator: null
+aggregation: none
+higher_is: neutral
+distribution: downloads_only
+decimals: 1
+sensitivity: public
+definition: >
+  Labour force as a percent of the people covered. Until 2013 the survey counts people aged 10 and
+  over, from 2014 aged 15 and over (`ages`): do not join the two into one line.
+source_definition_ref: "lfs-district-tables (catalog/datasets/lfs-district-tables.yaml)"
+methodology_notes: docs/methods/archive-tables.md

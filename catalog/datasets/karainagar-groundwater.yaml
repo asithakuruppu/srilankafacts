@@ -1,0 +1,34 @@
+id: karainagar-groundwater
+source: ukceh
+title: Groundwater level, salinity and acidity on Karainagar, 2019 to 2024
+landing_page: https://doi.org/10.5285/ba22d53b-4eee-48a1-b6f3-653d252c0358
+pipeline_module: slf.archive_tables
+schedule: manual
+geography_scheme: null
+geography_vintage: null
+reference_period: null
+rights:
+  status: open
+  licence: OGL-UK-3.0
+  commercial_reuse: 'yes'
+  attribution: UK Centre for Ecology & Hydrology, Environmental Information Data Centre
+  evidence:
+  - https://api.datacite.org/dois/10.5285/ba22d53b-4eee-48a1-b6f3-653d252c0358 (rights ogl-uk-3.0, read 2026-12-26)
+  last_reviewed: '2026-12-26'
+spatial:
+  support: point
+  scheme: null
+  level: null
+  vintage: null
+  coverage: LK
+  measured_in: null
+  positional_accuracy: null
+  crs_source: unconfirmed
+  resolution: null
+  information_unit: null
+  information_count: null
+  derived_by: null
+indicators: []
+cross_checks: []
+status: active
+notes: 'Household wells: do not show exact positions. Private; no publication decision. Method: docs/methods/archive-tables.md.'

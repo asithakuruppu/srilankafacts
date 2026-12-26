@@ -1,0 +1,19 @@
+id: hies_household_spending
+name: "Household spending a month"
+short_name: "Household spending a month"
+topic: [economy, poverty]
+measure_type: currency
+unit: rupees a month
+universe: households
+numerator: null
+denominator: null
+aggregation: none
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Average household spending a month: all, food and drink, and other. Rupees of the survey year:
+  adjust for prices before comparing years. 1990/91 and 1995/96 leave out the north and east.
+source_definition_ref: "hies-district-tables (catalog/datasets/hies-district-tables.yaml)"
+methodology_notes: docs/methods/archive-tables.md

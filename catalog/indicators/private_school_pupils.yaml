@@ -1,0 +1,18 @@
+id: private_school_pupils
+name: "Private school pupils, 2006 to 2008"
+short_name: "Private school pupils, 2006 to 2008"
+topic: [education]
+measure_type: count
+unit: pupils
+universe: private_schools
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Pupils in the private schools counted.
+source_definition_ref: "school-census-2006-2008 (catalog/datasets/school-census-2006-2008.yaml)"
+methodology_notes: docs/methods/archive-tables.md

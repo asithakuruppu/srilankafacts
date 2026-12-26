@@ -1,0 +1,34 @@
+id: aqueduct-water-risk
+source: wri
+title: Aqueduct 4.0 water risk by river basin
+landing_page: https://www.wri.org/data/aqueduct-global-maps-40-data
+pipeline_module: slf.archive_tables
+schedule: manual
+geography_scheme: null
+geography_vintage: null
+reference_period: null
+rights:
+  status: open
+  licence: CC BY 4.0
+  commercial_reuse: 'yes'
+  attribution: WRI Aqueduct
+  evidence:
+  - https://github.com/wri/Aqueduct40 (README, read 2026-12-26)
+  last_reviewed: '2026-12-26'
+spatial:
+  support: line
+  scheme: null
+  level: null
+  vintage: null
+  coverage: LK
+  measured_in: null
+  positional_accuracy: null
+  crs_source: EPSG:4326
+  resolution: null
+  information_unit: null
+  information_count: null
+  derived_by: null
+indicators: []
+cross_checks: []
+status: active
+notes: 'A map layer only. Too coarse for figures by place. Private; no publication decision. Method: docs/methods/archive-tables.md.'

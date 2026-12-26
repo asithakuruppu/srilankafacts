@@ -1,0 +1,19 @@
+id: farm_household_population
+name: "People in farming households, 1988/89"
+short_name: "People in farming households, 1988/89"
+topic: [agriculture]
+measure_type: count
+unit: persons
+universe: farm_households
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  People living in households with farming activity, estimated from a sample. The north and most
+  of the east were not covered.
+source_definition_ref: "agriculture-households-1988 (catalog/datasets/agriculture-households-1988.yaml)"
+methodology_notes: docs/methods/archive-tables.md

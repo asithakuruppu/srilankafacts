@@ -1,0 +1,18 @@
+id: pension_payments_monthly
+name: "Government pensions paid in December"
+short_name: "Government pensions paid in December"
+topic: [social_protection]
+measure_type: currency
+unit: rupees
+universe: government_pensioners
+numerator: null
+denominator: null
+aggregation: none
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Pensions paid in the month before deductions, by district where the pension is paid.
+source_definition_ref: "pension-payments (catalog/datasets/pension-payments.yaml)"
+methodology_notes: docs/methods/archive-tables.md

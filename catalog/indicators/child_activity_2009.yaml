@@ -1,0 +1,19 @@
+id: child_activity_2009
+name: "Children by activity, 2009"
+short_name: "Children by activity, 2009"
+topic: [labour]
+measure_type: count
+unit: children
+universe: children_5_17
+numerator: null
+denominator: null
+aggregation: none
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Children aged 5 to 17: all, working and in child labour. The country only; district figures rest
+  on few children.
+source_definition_ref: "child-activity-2009 (catalog/datasets/child-activity-2009.yaml)"
+methodology_notes: docs/methods/archive-tables.md

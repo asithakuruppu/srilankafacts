@@ -1,0 +1,20 @@
+id: hies_income_per_person
+name: "Income per person a month"
+short_name: "Income per person a month"
+topic: [economy, poverty]
+measure_type: currency
+unit: rupees a month
+universe: households
+numerator: null
+denominator: null
+aggregation: none
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Household income divided by the people in the household, average a month. Rupees of the survey
+  year: adjust for prices before comparing years. 1990/91 and 1995/96 leave out the north and
+  east.
+source_definition_ref: "hies-district-tables (catalog/datasets/hies-district-tables.yaml)"
+methodology_notes: docs/methods/archive-tables.md

@@ -1,0 +1,19 @@
+id: primary_survival_rate
+name: "Pupils reaching grade 5, 1996 to 2007"
+short_name: "Pupils reaching grade 5, 1996 to 2007"
+topic: [education]
+measure_type: ratio
+unit: per 100 pupils
+universe: primary_pupils
+numerator: null
+denominator: null
+aggregation: none
+higher_is: neutral
+distribution: downloads_only
+decimals: 1
+sensitivity: public
+definition: >
+  Pupils reaching grade 5 per 100 starting grade 1, worked out from yearly counts. Values above
+  100 come from pupils who move or repeat.
+source_definition_ref: "school-census-2006-2008 (catalog/datasets/school-census-2006-2008.yaml)"
+methodology_notes: docs/methods/archive-tables.md

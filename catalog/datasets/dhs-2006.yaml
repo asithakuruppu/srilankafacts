@@ -1,0 +1,39 @@
+id: dhs-2006
+source: dcs
+title: Demographic and Health Survey 2006/07, district bulletins
+landing_page: https://nada.statistics.gov.lk/index.php/catalog/45
+pipeline_module: slf.archive_tables
+schedule: manual
+geography_scheme: admin
+geography_vintage: cod-ab-v03
+reference_period: null
+rights:
+  status: unclear
+  licence: null
+  commercial_reuse: unknown
+  attribution: Department of Census and Statistics
+  evidence: []
+  last_reviewed: '2026-12-26'
+spatial:
+  support: area
+  scheme: admin
+  level: district
+  vintage: cod-ab-v03
+  coverage: LK
+  measured_in: null
+  positional_accuracy: null
+  crs_source: null
+  resolution: null
+  information_unit: null
+  information_count: null
+  derived_by: null
+indicators:
+- dhs06_contraception
+- dhs06_household_size
+- dhs06_households_with
+- dhs06_low_birth_weight
+- dhs06_sample_households
+cross_checks: []
+status: active
+notes: 'Provisional sample survey. 19 districts; no Gampaha bulletin and no Northern Province. Private; no publication
+  decision. Method: docs/methods/archive-tables.md.'

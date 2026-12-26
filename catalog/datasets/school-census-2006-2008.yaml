@@ -1,0 +1,42 @@
+id: school-census-2006-2008
+source: dcs
+title: School census by district, 2006 to 2008, with rates from 1991
+landing_page: https://nada.statistics.gov.lk/index.php/catalog/210
+pipeline_module: slf.archive_tables
+schedule: manual
+geography_scheme: admin
+geography_vintage: cod-ab-v03
+reference_period: null
+rights:
+  status: unclear
+  licence: null
+  commercial_reuse: unknown
+  attribution: Department of Census and Statistics
+  evidence: []
+  last_reviewed: '2026-12-26'
+spatial:
+  support: area
+  scheme: admin
+  level: district
+  vintage: cod-ab-v03
+  coverage: LK
+  measured_in: null
+  positional_accuracy: null
+  crs_source: null
+  resolution: null
+  information_unit: null
+  information_count: null
+  derived_by: null
+indicators:
+- government_school_pupils_by_type
+- government_school_teachers_by_training
+- government_schools_by_type
+- primary_net_enrolment
+- primary_survival_rate
+- private_school_pupils
+- private_schools
+- school_gender_parity
+cross_checks: []
+status: active
+notes: 'Provisional. Enrolment rates above 100 come from poor population estimates. Private; no publication decision.
+  Method: docs/methods/archive-tables.md.'

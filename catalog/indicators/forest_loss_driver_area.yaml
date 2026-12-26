@@ -1,0 +1,20 @@
+id: forest_loss_driver_area
+name: "Main cause of forest loss"
+short_name: "Main cause of forest loss"
+topic: [landscape, forest]
+measure_type: count
+unit: hectares
+universe: land_area_measured
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Area of the 1 km cells where each cause drove most of the tree cover loss from 2001 to 2025.
+  **Not the area of forest lost:** a cell counts whole even if little was lost in it. From a world
+  model.
+source_definition_ref: "forest-loss-drivers (catalog/datasets/forest-loss-drivers.yaml)"
+methodology_notes: docs/methods/archive-tables.md

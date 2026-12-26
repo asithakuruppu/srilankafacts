@@ -604,13 +604,21 @@ BUILDERS: dict[str, Callable[[Context], Out]] = {
 
 
 def build(
-    *, raw_root: Path, catalog_root: Path, spine_dir: Path, out_dir: Path, only: Iterable[str] = ()
+    *,
+    raw_root: Path,
+    catalog_root: Path,
+    spine_dir: Path,
+    out_dir: Path,
+    only: Iterable[str] = (),
+    builders: dict[str, Callable[[Context], Out]] = BUILDERS,
+    needs_zones: frozenset[str] = NEEDS_ZONES,
+    model_only: frozenset[str] = MODEL_ONLY,
 ) -> list[tuple[Out, list[str]]]:
     """``out_dir`` also holds ``words/`` (PDFs), ``cells/`` (old Excel) and ``transcriptions/``."""
-    chosen = list(only) or list(BUILDERS)
+    chosen = list(only) or list(builders)
     zones: Any = None
     hierarchy = Hierarchy([], {}, {})
-    if NEEDS_ZONES & set(chosen):
+    if needs_zones & set(chosen):
         zones = load_zones(spine_dir)
         hierarchy = Hierarchy.from_spine(zones, spine_dir)
     ctx = Context([raw_root.parent], catalog_root, zones, hierarchy, out_dir, out_dir)
@@ -620,11 +628,11 @@ def build(
         folder.mkdir(parents=True, exist_ok=True)
         table = folder / "observations.parquet"
         table.unlink(missing_ok=True)  # an earlier build may hold values that are now withheld
-        out = BUILDERS[name](ctx)
+        out = builders[name](ctx)
         errors = check_frame(out.frame) if len(out.frame) else []
         if len(out.frame):
             frame = out.frame
-            if name in MODEL_ONLY:
+            if name in model_only:
                 frame = frame.assign(preferred=False, preferred_reason="Model output; not a fact about the place.")  # fmt: skip
             frame = frame.assign(breakdown=[json.dumps(b) if isinstance(b, dict) else None for b in frame["breakdown"]])  # fmt: skip
             frame.to_parquet(table, index=False)

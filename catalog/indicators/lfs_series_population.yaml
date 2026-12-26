@@ -1,0 +1,19 @@
+id: lfs_series_population
+name: "People of working age in the labour survey"
+short_name: "People of working age in the labour survey"
+topic: [labour]
+measure_type: count
+unit: persons
+universe: persons
+numerator: null
+denominator: null
+aggregation: none
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Household population the labour survey covers, estimated. Until 2013 the survey counts people
+  aged 10 and over, from 2014 aged 15 and over (`ages`): do not join the two into one line.
+source_definition_ref: "lfs-district-tables (catalog/datasets/lfs-district-tables.yaml)"
+methodology_notes: docs/methods/archive-tables.md

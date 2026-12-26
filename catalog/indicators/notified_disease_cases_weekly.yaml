@@ -1,0 +1,19 @@
+id: notified_disease_cases_weekly
+name: "Notified disease cases by week"
+short_name: "Notified disease cases by week"
+topic: [health]
+measure_type: count
+unit: cases
+universe: notified_cases
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: worse
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Cases doctors notified in the week, by disease, 2006 to 2020. Only notified cases: fewer can
+  mean less testing or reporting.
+source_definition_ref: "notified-diseases-weekly (catalog/datasets/notified-diseases-weekly.yaml)"
+methodology_notes: docs/methods/archive-tables.md

@@ -1,0 +1,20 @@
+id: lfs_series_unemployed
+name: "Unemployed people over time"
+short_name: "Unemployed people over time"
+topic: [labour]
+measure_type: count
+unit: persons
+universe: labour_force
+numerator: null
+denominator: null
+aggregation: none
+higher_is: worse
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  People without work who look for it, estimated from a sample. Small districts are very
+  uncertain. Until 2013 the survey counts people aged 10 and over, from 2014 aged 15 and over
+  (`ages`): do not join the two into one line.
+source_definition_ref: "lfs-district-tables (catalog/datasets/lfs-district-tables.yaml)"
+methodology_notes: docs/methods/archive-tables.md

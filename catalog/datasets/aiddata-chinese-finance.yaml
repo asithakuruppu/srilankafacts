@@ -1,0 +1,35 @@
+id: aiddata-chinese-finance
+source: aiddata
+title: Projects financed by China in Sri Lanka, 2000 to 2021 (AidData)
+landing_page: https://github.com/aiddata/gcdf-geospatial-data
+pipeline_module: slf.archive_tables
+schedule: manual
+geography_scheme: null
+geography_vintage: null
+reference_period: null
+rights:
+  status: permitted_with_conditions
+  licence: ODC-By 1.0 (projects), ODbL 1.0 (shapes from OpenStreetMap)
+  commercial_reuse: 'yes'
+  attribution: AidData; OpenStreetMap contributors
+  evidence:
+  - https://github.com/aiddata/gcdf-geospatial-data/blob/main/LICENSE.md (read 2026-12-26)
+  last_reviewed: '2026-12-26'
+spatial:
+  support: line
+  scheme: null
+  level: null
+  vintage: null
+  coverage: LK
+  measured_in: null
+  positional_accuracy: null
+  crs_source: EPSG:4326
+  resolution: null
+  information_unit: null
+  information_count: null
+  derived_by: null
+indicators: []
+cross_checks: []
+status: active
+notes: 'A map layer only. Rewrite titles neutrally; do not add up amounts. Private; no publication decision. Method:
+  docs/methods/archive-tables.md.'

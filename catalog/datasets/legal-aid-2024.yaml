@@ -1,0 +1,34 @@
+id: legal-aid-2024
+source: legal-aid-commission
+title: Legal advice given by centre, 2024
+landing_page: https://www.parliament.lk/uploads/businessdocs/english/24033_english_2026-07-24.pdf
+pipeline_module: slf.archive_tables
+schedule: manual
+geography_scheme: null
+geography_vintage: null
+reference_period: null
+rights:
+  status: unclear
+  licence: null
+  commercial_reuse: unknown
+  attribution: Legal Aid Commission of Sri Lanka
+  evidence: []
+  last_reviewed: '2026-12-26'
+spatial:
+  support: national
+  scheme: null
+  level: null
+  vintage: null
+  coverage: LK
+  measured_in: null
+  positional_accuracy: null
+  crs_source: null
+  resolution: null
+  information_unit: null
+  information_count: null
+  derived_by: null
+indicators:
+- legal_aid_clients
+cross_checks: []
+status: active
+notes: 'Centres are a table; they are not districts. Private; no publication decision. Method: docs/methods/archive-tables.md.'

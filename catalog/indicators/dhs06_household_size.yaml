@@ -1,0 +1,18 @@
+id: dhs06_household_size
+name: "People per household, 2006/07"
+short_name: "People per household, 2006/07"
+topic: [population]
+measure_type: mean
+unit: persons
+universe: households
+numerator: null
+denominator: null
+aggregation: none
+higher_is: neutral
+distribution: downloads_only
+decimals: 1
+sensitivity: public
+definition: >
+  Average household size. Provisional.
+source_definition_ref: "dhs-2006 (catalog/datasets/dhs-2006.yaml)"
+methodology_notes: docs/methods/archive-tables.md

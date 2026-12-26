@@ -1,0 +1,18 @@
+id: hies_income_gini
+name: "Income inequality (Gini)"
+short_name: "Income inequality (Gini)"
+topic: [economy, poverty]
+measure_type: index
+unit: index
+universe: households
+numerator: null
+denominator: null
+aggregation: none
+higher_is: worse
+distribution: downloads_only
+decimals: 2
+sensitivity: public
+definition: >
+  How unequal household incomes are inside the district, from 0 (all equal) to 1.
+source_definition_ref: "hies-district-tables (catalog/datasets/hies-district-tables.yaml)"
+methodology_notes: docs/methods/archive-tables.md

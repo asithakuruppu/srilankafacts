@@ -1,0 +1,20 @@
+id: manufacturing_value_added
+name: "Manufacturing value added, 2006 to 2008"
+short_name: "Manufacturing value added, 2006 to 2008"
+topic: [economy]
+measure_type: currency
+unit: rupees
+universe: manufacturing_establishments
+numerator: null
+denominator: null
+aggregation: none
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Value of output less value of inputs, in rupees of the year. From a sample survey of factories
+  with 5 or more workers. **Do not read as a trend:** the yearly figures jump in ways that look
+  like changes in the survey.
+source_definition_ref: "industry-survey (catalog/datasets/industry-survey.yaml)"
+methodology_notes: docs/methods/archive-tables.md

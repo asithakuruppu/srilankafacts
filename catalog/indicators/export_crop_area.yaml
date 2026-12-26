@@ -1,0 +1,19 @@
+id: export_crop_area
+name: "Spices and other export crops"
+short_name: "Spices and other export crops"
+topic: [agriculture]
+measure_type: count
+unit: hectares
+universe: export_crops
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Estimated land under each crop. An estimate that starts from the 2002 census and adds new
+  planting; the source marks 2014 as provisional.
+source_definition_ref: "export-crops (catalog/datasets/export-crops.yaml)"
+methodology_notes: docs/methods/archive-tables.md

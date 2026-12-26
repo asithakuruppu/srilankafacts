@@ -1,0 +1,18 @@
+id: hies_welfare_households
+name: "Households on food stamps, Janasaviya or Samurdhi, 1995/96"
+short_name: "Households on food stamps, Janasaviya or Samurdhi, 1995/96"
+topic: [social_protection]
+measure_type: ratio
+unit: percent
+universe: households
+numerator: null
+denominator: null
+aggregation: none
+higher_is: neutral
+distribution: downloads_only
+decimals: 1
+sensitivity: public
+definition: >
+  Share of households that received food stamps, Janasaviya or Samurdhi.
+source_definition_ref: "hies-district-tables (catalog/datasets/hies-district-tables.yaml)"
+methodology_notes: docs/methods/archive-tables.md

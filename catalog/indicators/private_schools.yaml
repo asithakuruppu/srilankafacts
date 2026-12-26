@@ -1,0 +1,19 @@
+id: private_schools
+name: "Private schools, 2006 to 2008"
+short_name: "Private schools, 2006 to 2008"
+topic: [education]
+measure_type: count
+unit: schools
+universe: private_schools
+numerator: null
+denominator: null
+aggregation: sum
+higher_is: neutral
+distribution: downloads_only
+decimals: 0
+sensitivity: public
+definition: >
+  Private schools the statistics department counted, with special education schools. International
+  schools are probably not included.
+source_definition_ref: "school-census-2006-2008 (catalog/datasets/school-census-2006-2008.yaml)"
+methodology_notes: docs/methods/archive-tables.md

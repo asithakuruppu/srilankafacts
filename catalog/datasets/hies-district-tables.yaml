@@ -1,0 +1,43 @@
+id: hies-district-tables
+source: dcs
+title: Household income, spending and poverty by district, 1990/91, 1995/96 and 2009/10
+landing_page: https://nada.statistics.gov.lk/index.php/catalog/36
+pipeline_module: slf.archive_tables
+schedule: manual
+geography_scheme: admin
+geography_vintage: cod-ab-v03
+reference_period: null
+rights:
+  status: unclear
+  licence: null
+  commercial_reuse: unknown
+  attribution: Department of Census and Statistics
+  evidence: []
+  last_reviewed: '2026-12-26'
+spatial:
+  support: area
+  scheme: admin
+  level: district
+  vintage: cod-ab-v03
+  coverage: LK
+  measured_in: null
+  positional_accuracy: null
+  crs_source: null
+  resolution: null
+  information_unit: null
+  information_count: null
+  derived_by: null
+indicators:
+- hies_household_income
+- hies_household_spending
+- hies_households_with
+- hies_housing_conditions
+- hies_income_gini
+- hies_income_per_person
+- hies_poverty_gap
+- hies_poverty_headcount
+- hies_welfare_households
+cross_checks: []
+status: active
+notes: 'Sample surveys. Rupees not adjusted for prices. The first two leave out the north and east. Private; no
+  publication decision. Method: docs/methods/archive-tables.md.'

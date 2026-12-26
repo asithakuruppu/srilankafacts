@@ -1,0 +1,18 @@
+id: hies_households_with
+name: "Households owning a phone, appliance or vehicle, 2009/10"
+short_name: "Households owning a phone, appliance or vehicle, 2009/10"
+topic: [housing]
+measure_type: ratio
+unit: percent
+universe: households
+numerator: null
+denominator: null
+aggregation: none
+higher_is: neutral
+distribution: downloads_only
+decimals: 1
+sensitivity: public
+definition: >
+  Share of households that own the item (`item`).
+source_definition_ref: "hies-district-tables (catalog/datasets/hies-district-tables.yaml)"
+methodology_notes: docs/methods/archive-tables.md
